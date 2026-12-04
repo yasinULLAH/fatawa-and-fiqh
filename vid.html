@@ -1,44 +1,162 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktabatullah Video Player</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-video {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #111814;
+    color: #eef4ef;
+    font-family: "Jameel Noori Nastaleeq", system-ui, sans-serif;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    background: #1a241e;
+    border: 1px solid #2d3e33;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h2 {
+    margin: 0 0 12px 0;
+    color: #7ee2a8;
+    font-size: 1.4rem;
+  }
+  video {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-.rapper {
-    text-align: center;
-}
-
-button {
-    width: 95%;
-    height: 50px;
-    position: relative;
-}
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    border-radius: 10px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .speeds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, a.btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #355040;
+    background: #23342a;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  button.active, button:hover, a.btn:hover {
+    background: #0f6b3a;
+    border-color: #169753;
+  }
+  .status {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #222e27;
+    color: #cde3d4;
+    display: none;
+  }
+  .path-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  input[type="text"] {
+    flex: 1;
+    min-width: 240px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #355040;
+    background: #0f1511;
+    color: #fff;
+    direction: ltr;
+  }
 </style>
-<script src="jquery.min.js"></script>
-<meta content="text/html; charset=utf-8" http-equiv=Content-Type>
+</head>
 <body>
-</body>
+<div class="wrap">
+  <h2 id="vidTitle">ویڈیو پلیئر</h2>
+  <video id="player" controls autoplay></video>
+  <div class="controls">
+    <div class="speeds">
+      <span>رفتار:</span>
+      <button type="button" data-rate="1">1x</button>
+      <button type="button" data-rate="1.25">1.25x</button>
+      <button type="button" data-rate="1.5">1.5x</button>
+      <button type="button" data-rate="1.8">1.8x</button>
+      <button type="button" data-rate="2">2x</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a id="ytBtn" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">YouTube پر دیکھیں</a>
+      <a class="btn" href="index.html">واپس سرچ انجن</a>
+    </div>
+  </div>
+  <div class="path-row">
+    <input id="basePath" type="text" placeholder="Local video folder path">
+    <button type="button" id="savePathBtn">فولڈر پاتھ محفوظ کریں</button>
+  </div>
+  <div id="statusBox" class="status"></div>
+</div>
 <script>
-function getUrlVars() {
-    var vars = {};
-    var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
-        vars[key] = value;
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var rawTitle = params.get("video") || "Video";
+  var youtubeUrl = params.get("ytube") || "";
+  var cleanName = rawTitle.replace(/\s{0,4}\?/, "?").replace(/(.*)\?.*/, "$1").replace(/[\\/:*?"<>|]/g, "").trim();
+  var defaultBase = localStorage.getItem("maktab_video_base") || "file:///D:/Short Clips Aap Kay Masail Live Transmission/";
+
+  document.getElementById("vidTitle").textContent = rawTitle;
+  document.getElementById("basePath").value = defaultBase;
+
+  var ytBtn = document.getElementById("ytBtn");
+  if (/^https?:\/\//i.test(youtubeUrl)) {
+    ytBtn.href = youtubeUrl;
+    ytBtn.style.display = "inline-block";
+  }
+
+  var player = document.getElementById("player");
+  var statusBox = document.getElementById("statusBox");
+
+  function loadVideo(base) {
+    var normalizedBase = base.endsWith("/") || base.endsWith("\\") ? base : base + "/";
+    player.src = normalizedBase + encodeURIComponent(cleanName + ".mp4");
+    statusBox.style.display = "none";
+  }
+
+  player.addEventListener("error", function () {
+    statusBox.style.display = "block";
+    statusBox.textContent = "مقامی ویڈیو فائل لوڈ نہیں ہو سکی۔ براہ کرم فولڈر پاتھ چیک کریں یا YouTube بٹن استعمال کریں۔";
+  });
+
+  document.querySelectorAll("[data-rate]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var rate = parseFloat(this.getAttribute("data-rate"));
+      player.playbackRate = rate;
+      document.querySelectorAll("[data-rate]").forEach(function (b) { b.classList.remove("active"); });
+      this.classList.add("active");
     });
-    return vars;
-}
-var youtube= getUrlVars()["ytube"];
-var mytext = getUrlVars()["video"];
-mytext = decodeURI(mytext).replace(/\s{0,4}\?/,"?").replace(/(.*)\?.*/,"$1")
-mytext = mytext+".mp4"
-console.log(decodeURI(mytext))
-mytext = "file://D:/Short Clips Aap Kay Masail Live Transmission/"+decodeURI(mytext)
-console.log(mytext)
-thedata = '<video controls autoplay width="95%"><source src="'+mytext+'" type="video/mp4"></video>';
-document.getElementsByTagName("body")[0].innerHTML = thedata
-document.getElementsByTagName("body")[0].innerHTML += "<div class='rapper'><button onclick=\"document.getElementsByTagName('video')[0].playbackRate=1.8\">Speed</button></div>"
-setTimeout(function(){
-	if(document.getElementsByTagName("video")[0].readyState!=4){
-		location.href = youtube;
-	}
-},2800)
+  });
+
+  document.getElementById("savePathBtn").addEventListener("click", function () {
+    var val = document.getElementById("basePath").value.trim();
+    if (val) {
+      localStorage.setItem("maktab_video_base", val);
+      loadVideo(val);
+    }
+  });
+
+  loadVideo(defaultBase);
+})();
 </script>
+</body>
+</html>

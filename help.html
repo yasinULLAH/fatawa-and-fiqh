@@ -1,48 +1,258 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رہنمائی و علامات | Maktabatullah Fatawa &amp; Fiqh</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-table {
-    border-radius: 14px;
-    word-spacing: 1px;
-    font-size: 2vw;
-    font-family: jameel noori nastaleeq;
-    border: 1px solid #ff0606;
-}
+  :root {
+    --bg: #edf2ef;
+    --surface: #ffffff;
+    --surface-subtle: #f4f7f5;
+    --text: #0b1911;
+    --text-secondary: #1f3327;
+    --muted: #465c4f;
+    --primary: #065f38;
+    --primary-hover: #04472a;
+    --primary-soft: #dcfce7;
+    --primary-border: #86efac;
+    --border: #cbd6cf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    border: 1px solid var(--primary);
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn.secondary {
+    background: var(--surface-subtle);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 1.02rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: right;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: var(--surface-subtle); }
+  .op-badge {
+    display: inline-block;
+    min-width: 38px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-weight: 700;
+    font-size: 1.15rem;
+    direction: ltr;
+  }
+  .try-link {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border: 1px solid var(--primary-border);
+  }
+  .try-link:hover {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .tip-card {
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .tip-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    direction: ltr;
+    display: inline-block;
+    font-family: Consolas, monospace;
+    font-size: 0.88rem;
+  }
 </style>
-<title>maktabatullah help</title>
+</head>
 <body>
-<table width="100%" border="1" align="center">
-  <tr>
-    <th width="69%" scope="col">مثال</th>
-    <th width="25%" scope="col">مطلب</th>
-    <th width="6%" class="headings" scope="col">لفظ</th>
-  </tr>
-  <tr>
-    <td height="37" colspan="3" align="center" valign="middle">
-    <a class='mblV' style='text-decoration:none;' target='_blank' href='https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH'>استعمال کرنے کا طریقہ اور مزید معلومات کیلئے کلک کریں</a></td>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">فر۔ض مطلب &quot;فر&quot; اور &quot;ض&quot; کے درمیان کتنے ہی الفاظ کتنی ہی بار آئے ہو یا کوئی بھی لفظ نہ آیا ہو ہمیں مطلوب ہیں اب یہ تلاش کریگا فرض یا فریضہ یا فرائض یا مفروضں وغیرہ۔ مثال 2 شر۔ط تلاش کریگا شرائط یا مشروط یا شرط وغیرہ</td>
-    <td align="center" valign="middle">وئی بھی لفظ کتنی ہی بار یا کوئی بھی نہیں</td>
-    <th align="center" valign="middle" class="headings"><strong>۔</strong></th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">فر،ض مطلب &quot;فر&quot; اور &quot;ض&quot; کے درمیان کتنے ہی الفاظ کتنی ہی بار آئے ہو لیکن ایک سے کم نہ ہو ہمیں مطلوب ہیں اب یہ تلاش کریگا فریضہ یا فرائض یا مفروضں وغیرہ لیکن پہلے کی طرح فرض کو تلاش نہیں کریگا (ایک سے کم نہ ہو)۔ مثال 2 شر،ط تلاش کریگا شرائط یا مشروط وغیرہ لیکن یہ بھی پہلے کی طرح شرط کو تلاش نہیں کریگا (ایک سے کم نہ ہو)۔<br></td>
-    <td align="center" valign="middle">وئی بھی لفظ کتنی ہی بار مگر ایک سے کم نہیں</td>
-    <th align="center" valign="middle" class="headings">،</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">نماز وقت/اوقات&quot; مطلب نماز وقت 'یا' اوقات اب یہ تلاش کریگا نماز وقت یا نماز اوقات مثال 2 &quot;موبائل/فون/انٹرنیٹ دم&quot; مطلب موبائل یا فون یا انٹرنیٹ دم تلاش کریگا موبائل دم یا فون دم یا انٹرنیٹ دم</td>
-    <td align="center" valign="middle">دو یا زیادہ الفاظ کے درمیان یا کا کام کریگا</td>
-    <th align="center" valign="middle" class="headings">/ </th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">&quot;نماز فضیلت&amp;نماز فضائل&quot; مطلب نماز فضیلت 'یا' نماز فضائل مثال 2 'زکوہ سید&amp;زکوہ ہاشمی&amp;زکوہ ال رسول' تلاش کریگا زکوہ ال رسول 'یا' زکوہ سید 'یا زکوہ ہاشمی</td>
-    <td align="center" valign="middle">دو یا زیادہ جزیات کے درمیان یا کا کام کرتاہے</td>
-    <th align="center" valign="middle" class="headings">&amp;</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">&quot;انک'ر&quot; مطلب 'انک' اور 'ر' کے درمیان یا ایک لفظ ہوگا یہ نا ہوگا یہ تلاش کریگا انکار یا انکیر یا انکر وغیرہ مثال 2 &quot;نماز نک'ر&quot; تلاش کریگا نماز انکار یا منکر یا نکیر وغیرہ</td>
-    <td align="center" valign="middle">کوئی بھی ایک لفظ یا کوئی نہیں</td>
-    <th align="center" valign="middle" class="headings">' </th>
-  </tr>
-</table>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>فتاویٰ و فقہ سرچ انجن — علامات و رہنمائی</h1>
+      <div style="color:var(--muted);font-size:0.88rem;font-family:system-ui,sans-serif;" dir="ltr">Maktabatullah Fatawa &amp; Fiqh Search Operators &amp; Shortcuts</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="index.html">واپس سرچ انجن</a>
+      <a class="btn secondary" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">YouTube ٹیوٹوریل</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th width="10%">علامت</th>
+        <th width="30%">مطلب</th>
+        <th width="60%">مثالیں</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="op-badge">۔</span></td>
+        <td>صفر یا زیادہ حروف (<code>.{0,}</code>)</td>
+        <td><code>فر۔ض</code> سے فرض، فریضہ، فرائض، مفروضہ تلاش ہوں گے۔ <code>س1۔3ر</code> میں 1 تا 3 حروف کا فاصلہ۔ <a class="try-link" href="index.html?q=%D9%81%D8%B1%DB%94%D8%B6">آزمائیں: فر۔ض</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">،</span></td>
+        <td>کم از کم ایک یا زیادہ حروف (<code>.+</code>)</td>
+        <td><code>فر،ض</code> سے فریضہ، فرائض تلاش ہوں گے لیکن صرف فرض نہیں۔ <a class="try-link" href="index.html?q=%D9%81%D8%B1%D8%8C%D8%B6">آزمائیں: فر،ض</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">'</span></td>
+        <td>ایک حرف یا کوئی نہیں (<code>.?</code>)</td>
+        <td><code>انک'ر</code> سے انکار، انکیر، انکر تلاش ہوں گے۔ <a class="try-link" href="index.html?q=%D8%A7%D9%86%DA%A9%27%D8%B1">آزمائیں: انک'ر</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">؎ / ْ</span></td>
+        <td>بالکل ایک حرف (<code>.</code>)</td>
+        <td><code>زک؎ۃ</code> سے زکوۃ، زکاۃ تلاش ہوں گے۔ <a class="try-link" href="index.html?q=%D8%B2%DA%A9%D8%8E%DB%83">آزمائیں: زک؎ۃ</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">؟</span></td>
+        <td>0 تا 2 حروف (<code>.{0,2}</code>)</td>
+        <td>معمولی املائی فرق کے لیے، جیسے <code>مس۔؟لہ</code>۔</td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">؛</span></td>
+        <td>پچھلا لفظ اختیاری</td>
+        <td><code>نماز فجر؛ وقت</code> سے "نماز فجر وقت" اور "نماز وقت" دونوں ملیں گے۔</td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">ٓ</span></td>
+        <td>ہر حرف کے درمیان <code>.?</code></td>
+        <td><code>انکرٓ</code> خودکار طور پر <code>ا.?ن.?ک.?ر</code> بن جاتا ہے۔</td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">/</span></td>
+        <td>الفاظ کے درمیان "یا" (OR)</td>
+        <td><code>موبائل/فون نماز</code> سے موبائل نماز یا فون نماز تلاش ہوں گے۔ <a class="try-link" href="index.html?q=%D9%85%D9%88%D8%A8%D8%A7%D8%A6%D9%84/%D9%81%D9%88%D9%86%20%D9%86%D9%85%D8%A7%D8%B2">آزمائیں</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">&amp;</span></td>
+        <td>جملوں کے درمیان "یا" (OR)</td>
+        <td><code>نماز فضیلت&amp;نماز فضائل</code> دونوں صورتیں تلاش کرے گا۔ <a class="try-link" href="index.html?q=%D9%86%D9%85%D8%A7%D8%B2%20%D9%81%D8%B6%DB%8C%D9%84%D8%AA%26%D9%86%D9%85%D8%A7%D8%B2%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84">آزمائیں</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">٪ / %</span></td>
+        <td>مکمل لفظ کی قید</td>
+        <td><code>حق٪</code> صرف مکمل لفظ "حق" تلاش کرے گا۔ <a class="try-link" href="index.html?q=%D8%AD%D9%82%D9%AA">آزمائیں: حق٪</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">٭</span></td>
+        <td>عبارت کی ابتدا (<code>^</code>)</td>
+        <td><code>٭زکوۃ</code> صرف "زکوۃ" سے شروع ہونے والے عنوانات دکھائے گا۔ <a class="try-link" href="index.html?q=%D9%AD%D8%B2%DA%A9%D9%88%DB%83">آزمائیں</a></td>
+      </tr>
+      <tr>
+        <td><span class="op-badge">!</span></td>
+        <td>انگریزی / PDF نام تلاش</td>
+        <td><code>!QAMOOS</code> یا <code>!DNA</code> لکھنے سے براہِ راست انگریزی سرچ آن ہو جاتی ہے۔</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tips">
+    <div class="tip-card">
+      <h3>تلاش کے آپشنز</h3>
+      <ul>
+        <li><strong>مترادفات:</strong> ہم معنی فقہی الفاظ خودکار شامل کرتا ہے۔</li>
+        <li><strong>انگریزی سرچ:</strong> بند ہونے پر انگریزی الفاظ کا اردو ترجمہ، آن ہونے پر براہِ راست انگریزی و PDF نام تلاش۔</li>
+        <li><strong>اعراب نظرانداز:</strong> زبر، زیر، پیش اور آ/ا، ی/ی، ہ/ۃ کا فرق ختم کرتا ہے۔</li>
+        <li><strong>ترتیب نظرانداز:</strong> الفاظ کی ترتیب کے بغیر تلاش۔</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>کی بورڈ شارٹ کٹس</h3>
+      <ul>
+        <li><code>/</code> یا <code>Ctrl + K</code> : سرچ باکس</li>
+        <li><code>Alt + F</code> : نتائج فلٹر باکس</li>
+        <li><code>Alt + L</code> : کتب ڈائریکٹری (620 کتب)</li>
+        <li><code>Alt + B</code> : بک مارکس</li>
+        <li><code>Esc</code> : پینل بند کریں</li>
+      </ul>
+    </div>
+  </div>
+</div>
 </body>
+</html>
