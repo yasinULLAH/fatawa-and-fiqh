@@ -12,8 +12,14 @@
 <title>فتاویٰ و فقہ سرچ انجن | Maktabatullah Fatawa &amp; Fiqh</title>
 <meta name="Description" content="Maktabatullah Fatawa and Fiqh advance search engine with regular expressions and Urdu synonyms">
 <meta name="Keywords" content="Maktabatullah,Fatawa and fiqh search,maktaba jibreel,fatwa search,fatawa">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>
+if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.location.pathname)) {
+  window.location.replace(window.location.pathname.replace(/\/{2,}/g, "/") + window.location.search + window.location.hash);
+}
+</script>
 <script src="jquery.min.js"></script>
 <script src="localforage.js"></script>
 <script src="eng_ur_db.js?v=3"></script>
@@ -1824,6 +1830,7 @@ body.modal-open {
       <button type="button" class="btn nav-btn nav-desktop-only" id="openSettingsBtn">سیٹنگز</button>
       <button type="button" class="btn nav-btn" id="openHelpBtn">رہنمائی</button>
       <button type="button" class="btn nav-btn" id="themeToggleBtn">تھیم</button>
+      <button type="button" class="btn primary" id="installPwaBtn" style="display:none;">ایپ انسٹال کریں</button>
     </nav>
   </div>
 </header>
@@ -2208,6 +2215,8 @@ body.modal-open {
               بیک اپ بحال کریں (.json)
               <input type="file" id="importBackupInput" accept=".json" style="display:none;">
             </label>
+            <button type="button" class="btn btn-sm primary" id="settingsInstallPwaBtn" style="display:none;">ایپ انسٹال کریں (PWA)</button>
+            <div id="pwaStatusText" style="font-size:0.82rem;color:var(--muted);"></div>
           </div>
         </div>
       </div>
@@ -5873,6 +5882,56 @@ body.modal-open {
     });
   }
 
+  var deferredInstallPrompt = null;
+
+  function updatePwaInstallUi() {
+    var topBtn = document.getElementById("installPwaBtn");
+    var setBtn = document.getElementById("settingsInstallPwaBtn");
+    var statusEl = document.getElementById("pwaStatusText");
+    var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    if (isStandalone) {
+      if (topBtn) topBtn.style.display = "none";
+      if (setBtn) setBtn.style.display = "none";
+      if (statusEl) statusEl.textContent = "ایپ پہلے سے انسٹال شدہ حالت میں چل رہی ہے۔";
+      return;
+    }
+    var canPrompt = deferredInstallPrompt !== null;
+    if (topBtn) topBtn.style.display = canPrompt ? "inline-flex" : "none";
+    if (setBtn) setBtn.style.display = canPrompt ? "inline-flex" : "none";
+    if (statusEl) {
+      statusEl.textContent = canPrompt
+        ? "ایپ انسٹال کے لیے تیار ہے۔"
+        : "Chrome/Edge کے ایڈریس بار یا مینو (⋮) سے 'Install app' منتخب کریں۔";
+    }
+  }
+
+  function triggerPwaInstall() {
+    if (!deferredInstallPrompt) return;
+    var promptEv = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    promptEv.prompt();
+    promptEv.userChoice.then(function (choice) {
+      if (choice && choice.outcome === "accepted") {
+        showToast("ایپ انسٹال ہو رہی ہے");
+      }
+      updatePwaInstallUi();
+    }).catch(function () {
+      updatePwaInstallUi();
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (ev) {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+    updatePwaInstallUi();
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    updatePwaInstallUi();
+    showToast("ایپ کامیابی سے انسٹال ہو گئی");
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(localStorage.getItem("maktab_theme") || "light");
     applyTypography();
@@ -5885,6 +5944,11 @@ body.modal-open {
     initDictionaries();
     firstME();
     bindEvents();
+    var topInstallBtn = document.getElementById("installPwaBtn");
+    if (topInstallBtn) topInstallBtn.addEventListener("click", triggerPwaInstall);
+    var setInstallBtn = document.getElementById("settingsInstallPwaBtn");
+    if (setInstallBtn) setInstallBtn.addEventListener("click", triggerPwaInstall);
+    updatePwaInstallUi();
     initData();
 
     if ((window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && "serviceWorker" in navigator) {
@@ -5895,7 +5959,7 @@ body.modal-open {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=4").then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=5", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }

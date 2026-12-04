@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabatullah-v4';
+const CACHE_NAME = 'maktabatullah-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,9 @@ const CORE_ASSETS = [
   './fatawa_eng.js',
   './eng_ur_db.js',
   './icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './manifest.json',
   './manifest.webmanifest'
 ];
 
@@ -52,6 +55,7 @@ self.addEventListener('fetch', function (event) {
     event.request.mode === 'navigate' ||
     pathname.endsWith('.html') ||
     pathname.endsWith('.js') ||
+    pathname.endsWith('.json') ||
     pathname.endsWith('.webmanifest') ||
     pathname.endsWith('/');
 
