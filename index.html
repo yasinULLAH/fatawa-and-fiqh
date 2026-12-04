@@ -1255,6 +1255,290 @@ select.ctrl-select:focus {
   transition: width 0.12s linear;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  max-height: 290px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-suggestions.open {
+  display: block;
+}
+
+.suggestion-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 8px 13px;
+  text-align: right;
+  font-family: inherit;
+  font-size: 0.96rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.suggestion-tag {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.filter-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter-clear-btn {
+  position: absolute;
+  left: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 4px;
+  display: none;
+}
+
+.filter-clear-btn.visible {
+  display: inline-block;
+}
+
+.pdf-tag {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 7px;
+  border-radius: 5px;
+  direction: ltr;
+}
+
+.modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.modal-tab-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.modal-tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.book-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.book-cat-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.book-cat-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.pdf-viewer-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pdf-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-missing-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  color: var(--text);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 10;
+  gap: 12px;
+}
+
+.pdf-missing-overlay.visible {
+  display: flex;
+}
+
+.pdf-topics-panel {
+  width: 320px;
+  max-width: 42vw;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pdf-topics-panel.open {
+  display: flex;
+}
+
+.pdf-topics-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pdf-topics-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-page-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdf-page-input {
+  width: 62px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  direction: ltr;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 85;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.calc-result-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.bm-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 @media (max-width: 780px) {
   .topbar-inner {
     padding: 8px 12px;
@@ -1320,7 +1604,8 @@ select.ctrl-select:focus {
     border-radius: 999px;
   }
   .strip-right {
-    display: none;
+    display: flex;
+    justify-content: flex-start;
   }
   .operator-drawer.open {
     flex-wrap: nowrap;
@@ -1358,6 +1643,9 @@ select.ctrl-select:focus {
   }
   .results-surface {
     border-radius: 0 0 14px 14px;
+  }
+  .filter-input-wrap {
+    width: 100%;
   }
   #txtR {
     width: 100%;
@@ -1467,6 +1755,20 @@ select.ctrl-select:focus {
   .toc-pane {
     max-height: 36vh;
   }
+  .pdf-viewer-layout {
+    flex-direction: column;
+  }
+  .pdf-topics-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 38vh;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+  .back-to-top {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
   .toast {
     bottom: calc(74px + env(safe-area-inset-bottom));
     left: 12px;
@@ -1483,6 +1785,7 @@ select.ctrl-select:focus {
   .more-wrap,
   .modal-backdrop,
   .mobile-tabbar,
+  .back-to-top,
   .toast {
     display: none !important;
   }
@@ -1517,6 +1820,7 @@ select.ctrl-select:focus {
     <nav class="nav-actions">
       <button type="button" class="btn nav-btn nav-desktop-only" id="openBooksBtn" title="کتب کی فہرست (Alt+L)">کتب <span class="count-tag" id="booksCountBadge">0</span></button>
       <button type="button" class="btn nav-btn nav-desktop-only" id="openBookmarksBtn" title="بک مارکس (Alt+B)">بک مارکس <span class="count-tag" id="bookmarksCountBadge">0</span></button>
+      <button type="button" class="btn nav-btn" id="openToolsBtn" title="فقہی لغت و شرعی اوزان (Alt+T)">لغت و اوزان</button>
       <button type="button" class="btn nav-btn nav-desktop-only" id="openSettingsBtn">سیٹنگز</button>
       <button type="button" class="btn nav-btn" id="openHelpBtn">رہنمائی</button>
       <button type="button" class="btn nav-btn" id="themeToggleBtn">تھیم</button>
@@ -1528,16 +1832,19 @@ select.ctrl-select:focus {
   <section class="search-box-wrap">
     <div class="search-header-row">
       <span class="search-heading">جامع فتاویٰ و فقہ تلاش</span>
-      <span class="search-hint" dir="ltr">Ctrl+K Search • Alt+F Filter • Alt+L Books</span>
+      <span class="search-hint" dir="ltr">Ctrl+K Search • Alt+F Filter • Alt+L Books • Alt+T Glossary</span>
     </div>
 
-    <div class="search-input-group">
-      <input type="text" id="txt" dir="auto" autofocus autocomplete="off" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
-      <div class="input-actions">
-        <button type="button" id="clearTxtBtn" class="icon-btn" title="صاف کریں">×</button>
-        <button type="button" id="toggleOpsBtn" class="icon-btn" title="ریجیکس علامات">علامات ⌄</button>
-        <button type="button" id="searchRunBtn" class="search-submit-btn">تلاش</button>
+    <div class="search-input-wrap">
+      <div class="search-input-group">
+        <input type="text" id="txt" dir="auto" autofocus autocomplete="off" aria-label="تلاش کی عبارت" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
+        <div class="input-actions">
+          <button type="button" id="clearTxtBtn" class="icon-btn" title="صاف کریں" aria-label="تلاش صاف کریں">×</button>
+          <button type="button" id="toggleOpsBtn" class="icon-btn" title="ریجیکس علامات">علامات ⌄</button>
+          <button type="button" id="searchRunBtn" class="search-submit-btn">تلاش</button>
+        </div>
       </div>
+      <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
     </div>
 
     <div class="controls-strip">
@@ -1563,10 +1870,14 @@ select.ctrl-select:focus {
       <button type="button" class="op-chip" data-insert="؟" title="0 تا 2 حروف (.{0,2})">؟</button>
       <button type="button" class="op-chip" data-insert="؛" title="پچھلا لفظ اختیاری">؛</button>
       <button type="button" class="op-chip" data-insert="ٓ" title="ہر حرف کے درمیان .?">ٓ</button>
+      <button type="button" class="op-chip" data-insert=":" title="دو حروف میں سے ایک (x:y)">:</button>
       <button type="button" class="op-chip" data-insert="٪" title="مکمل لفظ">٪</button>
       <button type="button" class="op-chip" data-insert="٭" title="عبارت کی ابتدا (^)">٭</button>
       <button type="button" class="op-chip" data-insert="/" title="الفاظ کے درمیان یا">/</button>
       <button type="button" class="op-chip" data-insert="&" title="جملوں کے درمیان یا">&amp;</button>
+      <button type="button" class="op-chip" data-insert="-" title="لفظ خارج کریں (NOT)">-</button>
+      <button type="button" class="op-chip" data-insert='""' title="متصل جملہ (&quot;...&quot;)">"</button>
+      <button type="button" class="op-chip" data-insert="()" title="گروپ بندی (...)">( )</button>
       <button type="button" class="op-chip" data-insert="!" title="انگریزی سرچ شارٹ کٹ">!</button>
     </div>
 
@@ -1586,14 +1897,25 @@ select.ctrl-select:focus {
     <div class="results-status">
       <span id="cnt">Total Result: 0</span>
       <span class="query-meta" id="queryMeta"></span>
+      <button type="button" class="btn btn-sm" id="bookBreakdownBtn" style="display:none;" title="نتائج بلحاظ کتب دیکھیں">بلحاظ کتب</button>
+      <button type="button" class="btn btn-sm" id="shareSearchBtn" style="display:none;" title="تلاش کا لنک کاپی کریں">لنک کاپی</button>
     </div>
     <div class="results-tools">
-      <input type="text" id="txtR" dir="auto" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()">
+      <div class="filter-input-wrap">
+        <input type="text" id="txtR" dir="auto" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()">
+        <button type="button" id="clearFilterBtn" class="filter-clear-btn" title="فلٹر صاف کریں">×</button>
+      </div>
       <select id="sortSelect" class="ctrl-select" title="ترتیب">
         <option value="default">اصل ترتیب</option>
         <option value="book">نام کتاب</option>
         <option value="page">صفحہ نمبر</option>
         <option value="short">مختصر عنوان</option>
+      </select>
+      <select id="pageSizeSelect" class="ctrl-select" title="تعداد فی صفحہ">
+        <option value="25">25 فی بار</option>
+        <option value="50" selected>50 فی بار</option>
+        <option value="100">100 فی بار</option>
+        <option value="200">200 فی بار</option>
       </select>
       <select id="exportSelect" class="ctrl-select" title="ایکسپورٹ">
         <option value="">ایکسپورٹ...</option>
@@ -1613,6 +1935,8 @@ select.ctrl-select:focus {
     </noscript>
   </div>
 </main>
+
+<button type="button" class="back-to-top" id="backToTopBtn" title="اوپر جائیں">▲ اوپر</button>
 
 <nav class="mobile-tabbar" id="mobileTabbar">
   <button type="button" class="tab-item active" data-tab="search" id="tabSearchBtn">
@@ -1634,14 +1958,29 @@ select.ctrl-select:focus {
   </button>
 </nav>
 
-<div class="modal-backdrop" id="booksModal">
+<div class="modal-backdrop" id="booksModal" role="dialog" aria-modal="true" aria-label="کتب ڈائریکٹری">
   <div class="modal-box">
     <span class="sheet-handle"></span>
     <div class="modal-header">
       <h3>فتاویٰ و فقہ کتب ڈائریکٹری</h3>
-      <button type="button" class="btn btn-sm" data-close="booksModal">بند کریں ×</button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select id="bookSortSelect" class="ctrl-select" title="ترتیب کتب">
+          <option value="alpha">حروفِ تہجی</option>
+          <option value="most">زیادہ مسائل</option>
+          <option value="least">کم مسائل</option>
+        </select>
+        <button type="button" class="btn btn-sm" data-close="booksModal">بند کریں ×</button>
+      </div>
     </div>
     <div class="modal-body">
+      <div class="book-cat-chips" id="bookCatChips" style="margin-bottom:10px;">
+        <button type="button" class="book-cat-chip active" data-cat="all">سب کتب</button>
+        <button type="button" class="book-cat-chip" data-cat="fatawa">فتاویٰ</button>
+        <button type="button" class="book-cat-chip" data-cat="fiqh">فقہ و اصول</button>
+        <button type="button" class="book-cat-chip" data-cat="ibadat">عبادات</button>
+        <button type="button" class="book-cat-chip" data-cat="nikah">نکاح و طلاق</button>
+        <button type="button" class="book-cat-chip" data-cat="muamlat">معاملات و جدید</button>
+      </div>
       <div class="books-split">
         <div class="books-list-pane">
           <input type="text" id="bookDirSearch" class="form-input" dir="auto" placeholder="کتاب کا نام یا PDF تلاش کریں...">
@@ -1663,25 +2002,139 @@ select.ctrl-select:focus {
   </div>
 </div>
 
-<div class="modal-backdrop" id="bookmarksModal">
+<div class="modal-backdrop" id="bookmarksModal" role="dialog" aria-modal="true" aria-label="بک مارکس و حالیہ مطالعہ">
   <div class="modal-box">
     <span class="sheet-handle"></span>
     <div class="modal-header">
-      <h3>محفوظ شدہ بک مارکس و نوٹس</h3>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button type="button" class="btn btn-sm" id="exportBookmarksBtn">ایکسپورٹ JSON</button>
+      <h3>بک مارکس، نوٹس و حالیہ مطالعہ</h3>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <select id="exportBookmarksFormat" class="ctrl-select" title="بک مارکس ایکسپورٹ">
+          <option value="">ایکسپورٹ...</option>
+          <option value="json">JSON</option>
+          <option value="txt">TXT</option>
+          <option value="html">HTML</option>
+        </select>
         <button type="button" class="btn btn-sm danger" id="clearBookmarksBtn">سب صاف</button>
         <button type="button" class="btn btn-sm" data-close="bookmarksModal">× بند</button>
       </div>
     </div>
     <div class="modal-body">
-      <input type="text" id="bookmarkSearchInput" class="form-input" dir="auto" placeholder="بک مارکس اور نوٹس میں تلاش کریں..." style="margin-bottom:12px;">
-      <div id="bookmarksList"></div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" data-bm-tab="saved">محفوظ شدہ (<span id="bmTabCount">0</span>)</button>
+        <button type="button" class="modal-tab-btn" data-bm-tab="recent">حالیہ مطالعہ (<span id="recentTabCount">0</span>)</button>
+      </div>
+      <div id="bmSavedPane">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input type="text" id="bookmarkSearchInput" class="form-input" dir="auto" placeholder="بک مارکس اور نوٹس میں تلاش کریں..." style="flex:1;min-width:180px;">
+          <select id="bookmarkCatFilter" class="ctrl-select">
+            <option value="all">تمام زمروں</option>
+            <option value="عام">عام</option>
+            <option value="عبادات">عبادات</option>
+            <option value="معاملات">معاملات</option>
+            <option value="نکاح و طلاق">نکاح و طلاق</option>
+            <option value="تحقیق">تحقیق</option>
+          </select>
+        </div>
+        <div id="bookmarksList"></div>
+      </div>
+      <div id="bmRecentPane" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:0.88rem;color:var(--muted);">حال ہی میں دیکھے گئے مسائل</span>
+          <button type="button" class="btn btn-sm danger" id="clearRecentBtn">حالیہ مطالعہ صاف کریں</button>
+        </div>
+        <div id="recentList"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="settingsModal">
+<div class="modal-backdrop" id="bookBreakdownModal" role="dialog" aria-modal="true" aria-label="نتائج بلحاظ کتب">
+  <div class="modal-box">
+    <span class="sheet-handle"></span>
+    <div class="modal-header">
+      <h3>موجودہ نتائج بلحاظ کتب</h3>
+      <button type="button" class="btn btn-sm" data-close="bookBreakdownModal">× بند</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="breakdownSearchInput" class="form-input" dir="auto" placeholder="کتاب کا نام تلاش کریں..." style="margin-bottom:10px;">
+      <div id="bookBreakdownList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="toolsModal" role="dialog" aria-modal="true" aria-label="فقہی لغت و شرعی اوزان">
+  <div class="modal-box">
+    <span class="sheet-handle"></span>
+    <div class="modal-header">
+      <h3>فقہی لغت، مترادفات و شرعی اوزان</h3>
+      <button type="button" class="btn btn-sm" data-close="toolsModal">× بند</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" data-tools-tab="synonyms">اردو مترادفات</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="eng">انگریزی تا اردو لغت</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="zakat">شرعی اوزان و زکوۃ حساب</button>
+      </div>
+      <div id="toolsSynPane">
+        <input type="text" id="synExplorerSearch" class="form-input" dir="auto" placeholder="مترادف لفظ تلاش کریں (مثلاً نماز، نکاح، سود)..." style="margin-bottom:10px;">
+        <div id="synExplorerList"></div>
+      </div>
+      <div id="toolsEngPane" style="display:none;">
+        <input type="text" id="engExplorerSearch" class="form-input" dir="auto" placeholder="انگریزی یا اردو اصطلاح تلاش کریں (مثلاً zakat, divorce, riba)..." style="margin-bottom:10px;">
+        <div id="engExplorerList"></div>
+      </div>
+      <div id="toolsZakatPane" style="display:none;">
+        <div class="settings-card" style="margin-bottom:14px;">
+          <h4>آسان حسابِ زکوۃ (2.5% / چالیسواں حصہ)</h4>
+          <div class="calc-grid">
+            <div class="form-field">
+              <label>سونے کی مالیت (روپے)</label>
+              <input type="number" min="0" id="zGoldVal" class="form-input" dir="ltr" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label>چاندی کی مالیت (روپے)</label>
+              <input type="number" min="0" id="zSilverVal" class="form-input" dir="ltr" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label>نقد رقم / بینک بیلنس (روپے)</label>
+              <input type="number" min="0" id="zCashVal" class="form-input" dir="ltr" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label>مالِ تجارت (روپے)</label>
+              <input type="number" min="0" id="zTradeVal" class="form-input" dir="ltr" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label>واجبی قرض / اخراجات منہا (روپے)</label>
+              <input type="number" min="0" id="zDebtVal" class="form-input" dir="ltr" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label>موجودہ نصابِ چاندی (52.5 تولہ / 612.36g مالیت)</label>
+              <input type="number" min="0" id="zNisabVal" class="form-input" dir="ltr" placeholder="مثلاً 180000">
+            </div>
+          </div>
+          <div id="zakatCalcOutput" class="calc-result-box">رقم درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔</div>
+        </div>
+        <h4 style="margin:0 0 8px;">مستند شرعی مقادیر و اوزان (فقہ حنفی)</h4>
+        <table class="help-table">
+          <thead>
+            <tr><th>شرعی مقدار</th><th>وزن / پیمائش</th><th>اہم تفصیل</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>نصابِ سونا</td><td dir="ltr">7.5 Tola / 87.48 g</td><td>خالص سونا (20 مثقال)</td></tr>
+            <tr><td>نصابِ چاندی</td><td dir="ltr">52.5 Tola / 612.36 g</td><td>خالص چاندی (200 درہم)</td></tr>
+            <tr><td>مقدارِ زکوۃ</td><td dir="ltr">2.5% (1 / 40)</td><td>حولانِ حول (ایک قمری سال) کے بعد</td></tr>
+            <tr><td>مسافتِ قصر</td><td dir="ltr">~77.24 km (48 Miles)</td><td>تین دن کی پیدل مسافت (سفرِ شرعی)</td></tr>
+            <tr><td>صدقہ فطر (گندم)</td><td dir="ltr">~1.6 – 1.75 kg</td><td>نصف صاع گندم یا اس کی قیمت</td></tr>
+            <tr><td>صدقہ فطر (جو / کھجور / کشمش)</td><td dir="ltr">~3.2 – 3.5 kg</td><td>ایک صاع یا اس کی قیمت</td></tr>
+            <tr><td>مہرِ فاطمی</td><td dir="ltr">~1530.9 g Silver (500 Dirham)</td><td>تقریباً 131.25 تولہ چاندی</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="سیٹنگز">
   <div class="modal-box">
     <span class="sheet-handle"></span>
     <div class="modal-header">
@@ -1726,9 +2179,11 @@ select.ctrl-select:focus {
             <select id="fontFamilySelect" class="ctrl-select" style="width:100%;">
               <option value="jameel">Jameel Noori Nastaleeq</option>
               <option value="noto">Noto Nastaliq Urdu</option>
+              <option value="calibri">Calibri</option>
               <option value="system">System UI / Sans-Serif</option>
             </select>
           </div>
+          <button type="button" class="btn btn-sm" id="resetPrefsBtn">ترتیبات ڈیفالٹ کریں</button>
         </div>
 
         <div class="settings-card">
@@ -1746,7 +2201,7 @@ select.ctrl-select:focus {
 
         <div class="settings-card">
           <h4>بیک اپ و بحالی</h4>
-          <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px;">بک مارکس، ہسٹری اور سیٹنگز محفوظ یا بحال کریں۔</p>
+          <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px;">بک مارکس، ہسٹری، حالیہ مطالعہ اور سیٹنگز محفوظ یا بحال کریں۔</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button type="button" class="btn btn-sm primary" id="exportBackupBtn">بیک اپ ڈاؤن لوڈ (.json)</button>
             <label class="btn btn-sm" style="cursor:pointer;">
@@ -1760,11 +2215,18 @@ select.ctrl-select:focus {
   </div>
 </div>
 
-<div class="modal-backdrop" id="pdfModal">
+<div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-label="PDF مطالعہ">
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="pdfModalTitle">PDF مطالعہ</h3>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <div class="pdf-page-nav">
+          <button type="button" class="btn btn-sm" id="pdfPrevPageBtn" title="پچھلا صفحہ">◀</button>
+          <input type="number" min="1" id="pdfPageInput" class="pdf-page-input" value="1" title="صفحہ نمبر">
+          <button type="button" class="btn btn-sm" id="pdfNextPageBtn" title="اگلا صفحہ">▶</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="pdfBookmarkBtn">☆ بک مارک</button>
+        <button type="button" class="btn btn-sm" id="pdfToggleTopicsBtn">صفحے کے مسائل</button>
         <button type="button" class="btn btn-sm" id="pdfNativeFsBtn" title="فل اسکرین">⛶ فل اسکرین</button>
         <a id="pdfOpenNewTabBtn" class="btn btn-sm primary" target="_blank" rel="noopener">نئے ٹیب میں</a>
         <button type="button" class="btn btn-sm" id="pdfBookTocBtn">فہرستِ کتاب</button>
@@ -1776,12 +2238,35 @@ select.ctrl-select:focus {
         <span id="pdfModalNoticeText"></span>
         <button type="button" class="btn btn-sm" id="dismissPdfNoticeBtn">×</button>
       </div>
-      <iframe id="pdfFrame" class="pdf-frame" allowfullscreen title="PDF Viewer"></iframe>
+      <div class="pdf-viewer-layout">
+        <div class="pdf-frame-wrap">
+          <div class="pdf-missing-overlay" id="pdfMissingOverlay">
+            <h3 style="margin:0;">PDF فائل اس پاتھ پر دستیاب نہیں</h3>
+            <p id="pdfMissingDesc" style="margin:0;color:var(--muted);max-width:520px;"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <label class="btn primary" style="cursor:pointer;">
+                لوکل PDF فولڈر منسلک کریں
+                <input type="file" id="pdfModalAttachDir" webkitdirectory multiple style="display:none;">
+              </label>
+              <button type="button" class="btn" id="pdfMissingShowTopicsBtn">اس صفحے کے مسائل دیکھیں</button>
+              <button type="button" class="btn" id="pdfMissingTocBtn">فہرستِ کتاب</button>
+            </div>
+          </div>
+          <iframe id="pdfFrame" class="pdf-frame" allowfullscreen title="PDF Viewer"></iframe>
+        </div>
+        <aside class="pdf-topics-panel" id="pdfTopicsPanel">
+          <div class="pdf-topics-head">
+            <span>اس صفحے و قرب و جوار کے مسائل</span>
+            <button type="button" class="btn btn-sm" id="pdfCloseTopicsBtn">×</button>
+          </div>
+          <div class="pdf-topics-list" id="pdfTopicsList"></div>
+        </aside>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="helpModal">
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="تلاش کی علامات و شارٹ کٹس">
   <div class="modal-box">
     <span class="sheet-handle"></span>
     <div class="modal-header">
@@ -1805,14 +2290,23 @@ select.ctrl-select:focus {
           <tr><td><strong>۔</strong></td><td>0 یا زیادہ حروف (<code>.{0,}</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر۔ض">فر۔ض</button></td></tr>
           <tr><td><strong>،</strong></td><td>1 یا زیادہ حروف (<code>.+</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر،ض">فر،ض</button></td></tr>
           <tr><td><strong>'</strong></td><td>کوئی 1 حرف یا نہیں (<code>.?</code>)</td><td><button class="btn btn-sm try-sample" data-query="انک'ر">انک'ر</button></td></tr>
+          <tr><td><strong>؎ / ْ</strong></td><td>بالکل ایک حرف (<code>.</code>)</td><td><button class="btn btn-sm try-sample" data-query="زک؎ۃ">زک؎ۃ</button></td></tr>
+          <tr><td><strong>؟</strong></td><td>0 تا 2 حروف (<code>.{0,2}</code>)</td><td><button class="btn btn-sm try-sample" data-query="مس؟لہ">مس؟لہ</button></td></tr>
+          <tr><td><strong>؛</strong></td><td>پچھلا لفظ اختیاری</td><td><button class="btn btn-sm try-sample" data-query="نماز فجر؛ وقت">نماز فجر؛ وقت</button></td></tr>
+          <tr><td><strong>ٓ</strong></td><td>ہر حرف کے درمیان <code>.?</code></td><td><button class="btn btn-sm try-sample" data-query="انکرٓ">انکرٓ</button></td></tr>
+          <tr><td><strong>x:y</strong></td><td>دونوں میں سے ایک حرف</td><td><button class="btn btn-sm try-sample" data-query="زکو:اۃ">زکو:اۃ</button></td></tr>
+          <tr><td><strong>1۔3</strong></td><td>حروف کا درمیانی فاصلہ</td><td><button class="btn btn-sm try-sample" data-query="ف1۔3ض">ف1۔3ض</button></td></tr>
           <tr><td><strong>/</strong></td><td>الفاظ کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="موبائل/فون نماز">موبائل/فون نماز</button></td></tr>
           <tr><td><strong>&amp;</strong></td><td>جملوں کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="نماز فضیلت&نماز فضائل">نماز فضیلت&amp;نماز فضائل</button></td></tr>
+          <tr><td><strong>-</strong></td><td>لفظ خارج کریں (NOT)</td><td><button class="btn btn-sm try-sample" data-query="نماز -جمعہ">نماز -جمعہ</button></td></tr>
+          <tr><td><strong>"..."</strong></td><td>متصل جملہ</td><td><button class="btn btn-sm try-sample" data-query='"نماز فجر"'>"نماز فجر"</button></td></tr>
+          <tr><td><strong>( )</strong></td><td>گروپ بندی</td><td><button class="btn btn-sm try-sample" data-query="(نماز فجر) & (روزہ رمضان)">(نماز فجر) &amp; (روزہ رمضان)</button></td></tr>
           <tr><td><strong>٪</strong></td><td>مکمل لفظ (Whole Word)</td><td><button class="btn btn-sm try-sample" data-query="حق٪">حق٪</button></td></tr>
           <tr><td><strong>٭</strong></td><td>عبارت کی ابتدا (<code>^</code>)</td><td><button class="btn btn-sm try-sample" data-query="٭زکوۃ">٭زکوۃ</button></td></tr>
           <tr><td><strong>!</strong></td><td>انگریزی / PDF نام تلاش</td><td><button class="btn btn-sm try-sample" data-query="!QAMOOS">!QAMOOS</button></td></tr>
         </tbody>
       </table>
-      <p style="margin-top:12px;font-size:0.88rem;color:var(--muted);">شارٹ کٹس: <code>/</code> یا <code>Ctrl+K</code> سرچ • <code>Alt+F</code> فلٹر • <code>Alt+L</code> کتب • <code>Alt+B</code> بک مارکس • <code>Esc</code> بند</p>
+      <p style="margin-top:12px;font-size:0.88rem;color:var(--muted);">شارٹ کٹس: <code>/</code> یا <code>Ctrl+K</code> سرچ • <code>Alt+F</code> فلٹر • <code>Alt+L</code> کتب • <code>Alt+B</code> بک مارکس • <code>Alt+T</code> لغت و اوزان • <code>Esc</code> بند</p>
     </div>
   </div>
 </div>
@@ -1836,7 +2330,8 @@ select.ctrl-select:focus {
 
   var DIACRITICS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
   var DIACRITIC_CHAR_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/;
-  var URDU_WORD_CHAR_RE = /[\u0621-\u065F\u0670-\u06D3\u06D5]/;
+  var ZERO_WIDTH_RE = /[\u200B-\u200D\uFEFF]/g;
+  var URDU_WORD_CHAR_RE = /[\u0610-\u061A\u0621-\u065F\u0670-\u06D3\u06D5-\u06ED]/;
   var NORM_CHARS_RE = /[ؤكآأإٱىيئہھةۃه]/g;
   var NORM_MAP = {
     "ؤ": "و", "ك": "ک",
@@ -1844,7 +2339,14 @@ select.ctrl-select:focus {
     "ى": "ی", "ي": "ی", "ئ": "ی",
     "ہ": "ہ", "ھ": "ہ", "ة": "ہ", "ۃ": "ہ", "ه": "ہ"
   };
-  var PAGE_BATCH_SIZE = 50;
+  var SUPPORTS_LOOKBEHIND = (function () {
+    try {
+      new RegExp("(?<=a)b");
+      return true;
+    } catch (e) {
+      return false;
+    }
+  })();
   var STOPWORDS = {
     the: 1, a: 1, an: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1,
     of: 1, in: 1, on: 1, at: 1, to: 1, for: 1, by: 1, with: 1, from: 1,
@@ -1853,6 +2355,7 @@ select.ctrl-select:focus {
     your: 1, my: 1, we: 1, you: 1, i: 1
   };
   var STARTER_TOPICS = ["نماز", "زکوۃ", "طلاق", "وراثت", "قربانی", "اعتکاف", "بینکاری", "وضو", "حج", "جنازہ"];
+  var BOOKMARK_CATEGORIES = ["عام", "عبادات", "معاملات", "نکاح و طلاق", "تحقیق"];
 
   var state = {
     corpus: [],
@@ -1865,20 +2368,33 @@ select.ctrl-select:focus {
     synonymGroups: [],
     engSingleMap: Object.create(null),
     engPhrases: [],
+    engRawPairs: [],
+    fatawaEngEntries: [],
     allMatches: [],
     filteredMatches: [],
     renderedCount: 0,
+    pageBatchSize: 50,
     activeBookIdx: -1,
+    activeBookCat: "all",
     activeTocBookIdx: -1,
     activeTocPage: 0,
     bookmarks: [],
+    recentViewed: [],
     history: [],
     localPdfFiles: Object.create(null),
     localPdfObjectUrls: Object.create(null),
     lastQueryMeta: null,
     lastFilterRegs: null,
     liveTimer: null,
-    isLoading: false
+    suggestTimer: null,
+    suggestIndex: -1,
+    isLoading: false,
+    pdfViewer: {
+      rec: null,
+      bookIdx: -1,
+      page: 1,
+      href: ""
+    }
   };
 
   window.Words = [];
@@ -1918,7 +2434,7 @@ select.ctrl-select:focus {
   }
 
   function stripDiacritics(str) {
-    return String(str).replace(DIACRITICS_RE, "");
+    return String(str).replace(ZERO_WIDTH_RE, "").replace(DIACRITICS_RE, "");
   }
 
   function normalizeChar(ch) {
@@ -1930,8 +2446,9 @@ select.ctrl-select:focus {
     return ch;
   }
 
-  function normalizeText(str, normalizeLetters) {
-    var s = stripDiacritics(str);
+  function normalizeText(str, normalizeLetters, keepDiacritics) {
+    var s = String(str).replace(ZERO_WIDTH_RE, "");
+    if (!keepDiacritics) s = s.replace(DIACRITICS_RE, "");
     if (!normalizeLetters) return s;
     return s.replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
   }
@@ -1940,19 +2457,34 @@ select.ctrl-select:focus {
     var norm = "";
     var starts = [];
     var ends = [];
+    if (!ignoreDiacritics) {
+      for (var k = 0; k < raw.length; k++) {
+        norm += raw[k];
+        starts.push(k);
+        ends.push(k + 1);
+      }
+      return { norm: norm, starts: starts, ends: ends };
+    }
     for (var i = 0; i < raw.length; i++) {
       var ch = raw[i];
-      if (DIACRITIC_CHAR_RE.test(ch)) {
+      if (DIACRITIC_CHAR_RE.test(ch) || ch === "\u200B" || ch === "\u200C" || ch === "\u200D" || ch === "\uFEFF") {
         if (ends.length > 0) {
           ends[ends.length - 1] = i + 1;
         }
         continue;
       }
-      norm += ignoreDiacritics ? normalizeChar(ch) : ch;
+      norm += normalizeChar(ch);
       starts.push(i);
       ends.push(i + 1);
     }
     return { norm: norm, starts: starts, ends: ends };
+  }
+
+  function wrapWordBoundary(pattern) {
+    if (SUPPORTS_LOOKBEHIND) {
+      return "(?<=^|[\\s:،۔()\\[\\]/\"'])" + pattern + "(?=[\\s:،۔()\\[\\]/\"']|$)";
+    }
+    return "(?:^|[\\s:،۔()\\[\\]/\"'])" + pattern + "(?=[\\s:،۔()\\[\\]/\"']|$)";
   }
 
   function initDictionaries() {
@@ -1992,23 +2524,60 @@ select.ctrl-select:focus {
 
     var singleMap = Object.create(null);
     var phrases = [];
+    var rawPairs = [];
+    var fatawaEngEntries = [];
 
-    function registerEngEntry(engRaw, urVal) {
+    function sanitizeDictUrdu(val, isFatawaMap) {
+      var cleaned = String(val || "").replace(ZERO_WIDTH_RE, "").trim();
+      if (!isFatawaMap) {
+        cleaned = cleaned.split("/").map(function (seg) {
+          return seg.replace(/[.*+?^${}()|[\]\\]/g, "").trim();
+        }).filter(Boolean).join("/");
+      }
+      return cleaned;
+    }
+
+    function formatTranslatedValue(urVal) {
+      if (urVal.indexOf("/") === -1 || urVal.indexOf(" ") === -1) {
+        return urVal;
+      }
+      var branches = urVal.split("/").map(function (b) { return b.trim(); }).filter(Boolean);
+      if (branches.length <= 1) return urVal;
+      var allSingleOrTail = branches.slice(1).every(function (b) { return b.indexOf(" ") === -1; });
+      if (allSingleOrTail && branches[0].indexOf(" ") !== -1) {
+        var firstWords = branches[0].split(/\s+/);
+        var head = firstWords.slice(0, -1).join(" ");
+        var tail = firstWords[firstWords.length - 1];
+        var tailGroup = [tail].concat(branches.slice(1)).join("/");
+        return head ? (head + " " + tailGroup) : tailGroup;
+      }
+      return "(" + branches.join(" | ") + ")";
+    }
+
+    function registerEngEntry(engRaw, urVal, isFatawaMap) {
+      var safeUr = sanitizeDictUrdu(urVal, isFatawaMap);
+      if (!safeUr || !/[^\x00-\x7F]/.test(safeUr)) return;
+      var formattedUr = formatTranslatedValue(safeUr);
       var keys = engRaw.split("/");
       for (var k = 0; k < keys.length; k++) {
         var term = keys[k].trim().toLowerCase();
         if (!term) continue;
         if (term.indexOf(" ") !== -1) {
-          phrases.push({ eng: term, ur: urVal });
+          phrases.push({ eng: term, ur: formattedUr });
         } else if (!singleMap[term]) {
-          singleMap[term] = urVal;
+          singleMap[term] = formattedUr;
         }
+      }
+      if (!isFatawaMap) {
+        rawPairs.push({ eng: engRaw.trim(), ur: safeUr });
       }
     }
 
     if (window.FATAWA_ENG_MAP && typeof window.FATAWA_ENG_MAP === "object") {
       Object.keys(window.FATAWA_ENG_MAP).forEach(function (k) {
-        registerEngEntry(k, window.FATAWA_ENG_MAP[k]);
+        var v = window.FATAWA_ENG_MAP[k];
+        fatawaEngEntries.push({ eng: k, ur: v });
+        registerEngEntry(k, v, true);
       });
     }
 
@@ -2020,7 +2589,7 @@ select.ctrl-select:focus {
         var ek = pairs[p].slice(0, idx);
         var uv = pairs[p].slice(idx + 1).trim();
         if (ek && uv) {
-          registerEngEntry(ek, uv);
+          registerEngEntry(ek, uv, false);
         }
       }
     }
@@ -2030,6 +2599,8 @@ select.ctrl-select:focus {
     });
     state.engSingleMap = singleMap;
     state.engPhrases = phrases;
+    state.engRawPairs = rawPairs;
+    state.fatawaEngEntries = fatawaEngEntries;
   }
 
   function translateEnglishToUrdu(query) {
@@ -2039,16 +2610,23 @@ select.ctrl-select:focus {
       var ph = state.engPhrases[i];
       var rePh = new RegExp("\\b" + escapeRegex(ph.eng) + "\\b", "gi");
       if (rePh.test(out)) {
-        out = out.replace(rePh, ph.ur);
+        out = out.replace(rePh, " " + ph.ur + " ");
       }
     }
-    var words = out.split(/\s+/);
+
+    var words = out.trim().split(/\s+/);
     var translatedWords = [];
     var nonStopCount = 0;
     for (var w = 0; w < words.length; w++) {
       var token = words[w];
-      if (/^[a-zA-Z]+$/.test(token)) {
-        var low = token.toLowerCase();
+      if (!/[a-zA-Z]/.test(token)) {
+        translatedWords.push(token);
+        nonStopCount++;
+        continue;
+      }
+      if (/^[a-zA-Z]+[.,?!;:]*$/.test(token)) {
+        var alpha = token.replace(/[.,?!;:]+$/, "");
+        var low = alpha.toLowerCase();
         if (STOPWORDS[low]) {
           translatedWords.push({ stopword: low });
         } else if (state.engSingleMap[low]) {
@@ -2059,7 +2637,7 @@ select.ctrl-select:focus {
         var replaced = token.replace(/[a-zA-Z]+/g, function (m) {
           var ml = m.toLowerCase();
           return state.engSingleMap[ml] ? state.engSingleMap[ml] : "";
-        });
+        }).replace(/^[?!.,;:]+|[?!.,;:]+$/g, "");
         if (replaced) {
           translatedWords.push(replaced);
           nonStopCount++;
@@ -2076,21 +2654,24 @@ select.ctrl-select:focus {
         finalTokens.push(state.engSingleMap[item.stopword]);
       }
     }
-    return finalTokens.join(" ").trim();
+    return finalTokens.join(" ").replace(/\s+/g, " ").trim();
   }
 
   function buildSynonymAltRegex(alt, normalizeLetters) {
     var hasWholeWord = alt.indexOf("٪") !== -1;
-    var cleaned = alt.replace(/٪/g, "").replace(/\s+/g, ".{0,}?").replace(/"/g, ".{0,}?").replace(/ـ/g, ".{0,}?");
-    cleaned = normalizeText(cleaned, normalizeLetters);
+    var cleaned = escapeRegex(alt.replace(/٪/g, "").replace(/"/g, "").replace(/ـ/g, ""))
+      .replace(/\\\s+/g, ".{0,}?")
+      .replace(/\s+/g, ".{0,}?");
+    cleaned = normalizeText(cleaned, normalizeLetters, !normalizeLetters);
     if (hasWholeWord) {
-      return "(?<=^|[\\s:،۔()\\[\\]/\"'])" + cleaned + "(?=[\\s:،۔()\\[\\]/\"']|$)";
+      return wrapWordBoundary(cleaned);
     }
     return cleaned;
   }
 
   function expandTokenWithSynonyms(token, normalizeLetters) {
     var cleanTok = normalizeText(token, true);
+    if (!cleanTok) return null;
     var matchedAlts = null;
     for (var g = 0; g < state.synonymGroups.length; g++) {
       var grp = state.synonymGroups[g];
@@ -2122,13 +2703,24 @@ select.ctrl-select:focus {
 
   function convertUrduRegexToken(rawToken, useSynonyms, normalizeLetters) {
     var token = rawToken.trim();
-    if (!token) return "";
+    if (!token) return null;
 
     var subParts = token.split("/");
     var compiledSubs = [];
+    var compiledHSubs = [];
 
     for (var s = 0; s < subParts.length; s++) {
       var part = subParts[s].trim();
+      if (!part) continue;
+
+      var hasStartAnchor = part.charAt(0) === "٭";
+      if (hasStartAnchor) part = part.slice(1);
+
+      var isOptional = /؛$/.test(part);
+      if (isOptional) part = part.slice(0, -1);
+
+      var hasWordBound = /^[٪%]|[٪%]$/.test(part);
+      part = part.replace(/^[٪%]+|[٪%]+$/g, "");
       if (!part) continue;
 
       if (part.indexOf("ٓ") !== -1) {
@@ -2136,30 +2728,36 @@ select.ctrl-select:focus {
         part = strippedMadd.split("").join("'");
       }
 
-      var synAlts = useSynonyms && !/[۔،'؎ْ؛؟٭"()]/.test(part)
-        ? expandTokenWithSynonyms(part.replace(/٪|%/g, ""), normalizeLetters)
+      var hasOperators = /[۔،'؎ْ؛؟٭"():]/.test(part);
+      var synAlts = useSynonyms && !hasStartAnchor && !isOptional && !hasOperators
+        ? expandTokenWithSynonyms(part, normalizeLetters)
         : null;
 
-      var hasWordBound = /[٪%]$/.test(part);
-      var core = part.replace(/[٪%]+$/g, "");
-
-      core = core.replace(/٭/g, "^");
+      var core = escapeRegex(part);
       core = core.replace(/(.)\:(.)/g, "[$1$2]");
-      core = core.replace(/(\d)۔(\d+)/g, ".{$1,$2}");
+      core = core.replace(/(\d+)۔(\d+)/g, function (_m, a, b) {
+        var min = Math.min(parseInt(a, 10), parseInt(b, 10));
+        var max = Math.min(100, Math.max(parseInt(a, 10), parseInt(b, 10)));
+        return ".{" + min + "," + max + "}";
+      });
       core = core.replace(/۔/g, ".{0,}?");
       core = core.replace(/،/g, ".+?");
       core = core.replace(/'/g, ".?");
       core = core.replace(/ْ/g, ".");
       core = core.replace(/؎/g, ".");
-      core = core.replace(/(\S+)؛/g, "(?:$1){0,1}");
+      core = core.replace(/؛/g, "");
       core = core.replace(/؟/g, ".{0,2}");
       core = core.replace(/"/g, ".{0,}?");
-      core = normalizeText(core, normalizeLetters);
+      core = normalizeText(core, normalizeLetters, !normalizeLetters);
 
+      if (hasStartAnchor) {
+        core = "^" + core;
+      }
       if (hasWordBound) {
-        core = "(?<=^|[\\s:،۔()\\[\\]/\"'])" + core + "(?=[\\s:،۔()\\[\\]/\"']|$)";
+        core = wrapWordBoundary(core);
       }
 
+      var basePat = core;
       if (synAlts && synAlts.length > 0) {
         var dedup = [core];
         var seen = Object.create(null);
@@ -2170,15 +2768,249 @@ select.ctrl-select:focus {
             dedup.push(synAlts[a]);
           }
         }
-        compiledSubs.push("(?:" + dedup.join("|") + ")");
-      } else {
-        compiledSubs.push(core);
+        basePat = "(?:" + dedup.join("|") + ")";
       }
+
+      compiledHSubs.push(basePat);
+      compiledSubs.push(isOptional ? "(?:" + basePat + "){0,1}" : basePat);
     }
 
-    if (compiledSubs.length === 0) return "";
-    if (compiledSubs.length === 1) return compiledSubs[0];
-    return "(?:" + compiledSubs.join("|") + ")";
+    if (compiledSubs.length === 0) return null;
+    return {
+      pattern: compiledSubs.length === 1 ? compiledSubs[0] : ("(?:" + compiledSubs.join("|") + ")"),
+      highlightPattern: compiledHSubs.length === 1 ? compiledHSubs[0] : ("(?:" + compiledHSubs.join("|") + ")")
+    };
+  }
+
+  function splitTopLevelClauses(query) {
+    var rawClauses = [];
+    var buf = "";
+    var depth = 0;
+    var inQuote = false;
+    for (var i = 0; i < query.length; i++) {
+      var ch = query[i];
+      if (ch === '"' && query.indexOf('"', i + 1) !== -1 && !inQuote) {
+        inQuote = true;
+        buf += ch;
+        continue;
+      } else if (ch === '"' && inQuote) {
+        inQuote = false;
+        buf += ch;
+        continue;
+      }
+      if (!inQuote) {
+        if (ch === "(") depth++;
+        else if (ch === ")") {
+          if (depth === 0) throw new Error('قوسین "(" اور ")" متوازن نہیں ہیں');
+          depth--;
+        }
+        if (depth === 0 && (ch === "&" || ch === "|")) {
+          if (buf.trim()) rawClauses.push(buf.trim());
+          buf = "";
+          continue;
+        }
+      }
+      buf += ch;
+    }
+    if (depth !== 0) {
+      throw new Error('قوسین "(" اور ")" مکمل نہیں ہیں');
+    }
+    if (buf.trim()) rawClauses.push(buf.trim());
+    return rawClauses;
+  }
+
+  function tokenizeClauseItems(clauseStr) {
+    var items = [];
+    var i = 0;
+    var n = clauseStr.length;
+    while (i < n) {
+      while (i < n && /\s/.test(clauseStr[i])) i++;
+      if (i >= n) break;
+
+      var neg = false;
+      if (clauseStr[i] === "-" && i + 1 < n && !/\s/.test(clauseStr[i + 1])) {
+        neg = true;
+        i++;
+      }
+
+      if (clauseStr[i] === "(") {
+        var d = 1;
+        var start = i + 1;
+        i++;
+        while (i < n && d > 0) {
+          if (clauseStr[i] === "(") d++;
+          else if (clauseStr[i] === ")") d--;
+          i++;
+        }
+        if (d !== 0) throw new Error('قوسین "(" اور ")" مکمل نہیں ہیں');
+        var inner = clauseStr.slice(start, i - 1).trim();
+        if (inner) items.push({ kind: "group", neg: neg, text: inner });
+      } else if (clauseStr[i] === '"' && clauseStr.indexOf('"', i + 1) !== -1) {
+        var qEnd = clauseStr.indexOf('"', i + 1);
+        var phrase = clauseStr.slice(i + 1, qEnd).trim();
+        i = qEnd + 1;
+        if (phrase) items.push({ kind: "phrase", neg: neg, text: phrase });
+      } else {
+        var tStart = i;
+        while (i < n && !/\s/.test(clauseStr[i])) {
+          if (clauseStr[i] === "(") {
+            var gd = 1;
+            i++;
+            while (i < n && gd > 0) {
+              if (clauseStr[i] === "(") gd++;
+              else if (clauseStr[i] === ")") gd--;
+              i++;
+            }
+          } else {
+            i++;
+          }
+        }
+        var tok = clauseStr.slice(tStart, i).trim();
+        if (tok) items.push({ kind: "token", neg: neg, text: tok });
+      }
+    }
+    return items;
+  }
+
+  function compilePhraseItem(phraseText, opts) {
+    var words = phraseText.split(/\s+/).filter(Boolean);
+    if (words.length === 0) return null;
+    var parts = [];
+    for (var i = 0; i < words.length; i++) {
+      var res = convertUrduRegexToken(words[i], false, opts.ignoreDiacritics);
+      if (res) parts.push(res.pattern);
+    }
+    if (parts.length === 0) return null;
+    var pat = parts.join("\\s+");
+    return {
+      kind: "leaf",
+      re: new RegExp(pat, "i"),
+      hRe: new RegExp(pat, "gi"),
+      pattern: pat
+    };
+  }
+
+  function compileExpression(exprStr, opts) {
+    var rawClauses = splitTopLevelClauses(exprStr);
+    var compiledClauses = [];
+
+    for (var c = 0; c < rawClauses.length; c++) {
+      var items = tokenizeClauseItems(rawClauses[c]);
+      if (items.length === 0) continue;
+
+      var posItems = [];
+      var negItems = [];
+      var allLeafOnly = true;
+      var seqPatterns = [];
+      var seqHighlights = [];
+
+      for (var t = 0; t < items.length; t++) {
+        var item = items[t];
+        if (item.kind === "group") {
+          allLeafOnly = false;
+          var sub = compileExpression(item.text, opts);
+          if (sub.length > 0) {
+            if (item.neg) negItems.push({ kind: "group", clauses: sub });
+            else posItems.push({ kind: "group", clauses: sub });
+          }
+        } else if (item.kind === "phrase") {
+          var ph = compilePhraseItem(item.text, opts);
+          if (ph) {
+            if (item.neg) {
+              negItems.push(ph);
+            } else {
+              posItems.push(ph);
+              seqPatterns.push(ph.pattern);
+              seqHighlights.push(ph.hRe);
+            }
+          }
+        } else {
+          var tok = convertUrduRegexToken(item.text, opts.useSynonyms && !opts.useEnglishDirect && !item.neg, opts.ignoreDiacritics);
+          if (tok) {
+            var leaf = {
+              kind: "leaf",
+              re: new RegExp(tok.pattern, "i"),
+              hRe: new RegExp(tok.highlightPattern, "gi"),
+              pattern: tok.pattern
+            };
+            if (item.neg) {
+              negItems.push(leaf);
+            } else {
+              posItems.push(leaf);
+              seqPatterns.push(tok.pattern);
+              seqHighlights.push(leaf.hRe);
+            }
+          }
+        }
+      }
+
+      if (posItems.length === 0 && negItems.length === 0) continue;
+
+      var orderedRe = null;
+      if (!opts.anyOrder && allLeafOnly && seqPatterns.length > 1) {
+        orderedRe = new RegExp(seqPatterns.join(".*"), "i");
+      }
+
+      compiledClauses.push({
+        posItems: posItems,
+        negItems: negItems,
+        orderedRe: orderedRe,
+        seqHighlights: seqHighlights
+      });
+    }
+
+    return compiledClauses;
+  }
+
+  function matchCompiledClauses(clauses, target) {
+    for (var c = 0; c < clauses.length; c++) {
+      var cl = clauses[c];
+      var blocked = false;
+      for (var n = 0; n < cl.negItems.length; n++) {
+        var neg = cl.negItems[n];
+        if (neg.kind === "leaf") {
+          if (neg.re.test(target)) {
+            blocked = true;
+            break;
+          }
+        } else if (matchCompiledClauses(neg.clauses, target) !== null) {
+          blocked = true;
+          break;
+        }
+      }
+      if (blocked) continue;
+
+      if (cl.orderedRe) {
+        if (cl.orderedRe.test(target)) {
+          return cl.seqHighlights;
+        }
+        continue;
+      }
+
+      var ok = true;
+      var collectedHighlights = [];
+      for (var p = 0; p < cl.posItems.length; p++) {
+        var pos = cl.posItems[p];
+        if (pos.kind === "leaf") {
+          if (!pos.re.test(target)) {
+            ok = false;
+            break;
+          }
+          collectedHighlights.push(pos.hRe);
+        } else {
+          var subH = matchCompiledClauses(pos.clauses, target);
+          if (!subH) {
+            ok = false;
+            break;
+          }
+          for (var sh = 0; sh < subH.length; sh++) {
+            collectedHighlights.push(subH[sh]);
+          }
+        }
+      }
+      if (ok) return collectedHighlights;
+    }
+    return null;
   }
 
   function compileSearchSpec(rawInput, options) {
@@ -2190,88 +3022,54 @@ select.ctrl-select:focus {
     var ignoreDiacritics = options.ignoreDiacritics;
     var anyOrder = options.anyOrder;
     var exactMode = options.exactMode;
+    var usedBangShortcut = false;
 
     if (!exactMode && query.indexOf("!") !== -1) {
       query = query.replace(/!/g, "").trim();
       useEnglishDirect = true;
       useSynonyms = false;
-      var engEl = document.getElementById("engsrch");
-      var synEl = document.getElementById("dpsrch");
-      if (engEl && synEl) {
-        engEl.checked = true;
-        synEl.checked = false;
-        syncCheckboxStyles();
-      }
+      usedBangShortcut = true;
     }
 
     if (!query) return null;
 
     if (exactMode) {
-      var litNorm = normalizeText(query, ignoreDiacritics);
+      var litNorm = normalizeText(query, ignoreDiacritics, !ignoreDiacritics);
       var litRe = new RegExp(escapeRegex(litNorm), "i");
       var litGlobalRe = new RegExp(escapeRegex(litNorm), "gi");
       return {
-        clauses: [{ regs: [litRe], highlightRegs: [litGlobalRe] }],
+        clauses: [{
+          posItems: [{ kind: "leaf", re: litRe, hRe: litGlobalRe, pattern: litRe.source }],
+          negItems: [],
+          orderedRe: null,
+          seqHighlights: [litGlobalRe]
+        }],
         ignoreDiacritics: ignoreDiacritics,
         useEnglishDirect: useEnglishDirect,
+        usedBangShortcut: usedBangShortcut,
+        translatedFrom: "",
         effectiveQuery: query
       };
     }
 
-    if (!useEnglishDirect) {
+    var translatedFrom = "";
+    if (!useEnglishDirect && /[a-zA-Z]/.test(query)) {
+      var beforeTrans = query;
       query = translateEnglishToUrdu(query);
       query = query.replace(/[a-zA-Z]+/g, " ").replace(/\s+/g, " ").trim();
       if (!query) return null;
+      if (query !== beforeTrans) translatedFrom = query;
     }
 
-    query = query.replace(/^&|^\||&$|\|$/g, "").replace(/\s*&\s*/g, "&").trim();
+    query = query.replace(/^[&|]+|[&|]+$/g, "").replace(/\s*&\s*/g, "&").trim();
     if (!query) return null;
 
-    var rawClauses = [];
-    var buf = "";
-    var depth = 0;
-    for (var qi = 0; qi < query.length; qi++) {
-      var qch = query[qi];
-      if (qch === "(" && query[qi - 1] !== "\\") depth++;
-      else if (qch === ")" && query[qi - 1] !== "\\" && depth > 0) depth--;
-      if (depth === 0 && (qch === "&" || qch === "|")) {
-        if (buf.trim()) rawClauses.push(buf.trim());
-        buf = "";
-      } else {
-        buf += qch;
-      }
-    }
-    if (buf.trim()) rawClauses.push(buf.trim());
-
-    var compiledClauses = [];
-    for (var c = 0; c < rawClauses.length; c++) {
-      var clauseStr = rawClauses[c];
-      var tokens = clauseStr.split(/\s+/).filter(Boolean);
-      var compiledTokens = [];
-      for (var t = 0; t < tokens.length; t++) {
-        var ct = convertUrduRegexToken(tokens[t], useSynonyms && !useEnglishDirect, ignoreDiacritics);
-        if (ct) compiledTokens.push(ct);
-      }
-      if (compiledTokens.length === 0) continue;
-
-      if (anyOrder && compiledTokens.length > 1) {
-        var regs = [];
-        var hRegs = [];
-        for (var r = 0; r < compiledTokens.length; r++) {
-          regs.push(new RegExp(compiledTokens[r], "i"));
-          hRegs.push(new RegExp(compiledTokens[r], "gi"));
-        }
-        compiledClauses.push({ regs: regs, highlightRegs: hRegs });
-      } else {
-        var fullPattern = compiledTokens.join(".*");
-        var reMain = new RegExp(fullPattern, "i");
-        var hList = [];
-        for (var h = 0; h < compiledTokens.length; h++) {
-          hList.push(new RegExp(compiledTokens[h], "gi"));
-        }
-        compiledClauses.push({ regs: [reMain], highlightRegs: hList });
-      }
-    }
+    var compiledClauses = compileExpression(query, {
+      useSynonyms: useSynonyms,
+      useEnglishDirect: useEnglishDirect,
+      ignoreDiacritics: ignoreDiacritics,
+      anyOrder: anyOrder
+    });
 
     if (compiledClauses.length === 0) return null;
 
@@ -2279,25 +3077,17 @@ select.ctrl-select:focus {
       clauses: compiledClauses,
       ignoreDiacritics: ignoreDiacritics,
       useEnglishDirect: useEnglishDirect,
+      usedBangShortcut: usedBangShortcut,
+      translatedFrom: translatedFrom,
       effectiveQuery: query
     };
   }
 
   function matchRecordAgainstSpec(rec, spec) {
     var target = spec.ignoreDiacritics ? rec.norm : rec.raw;
-    var testTarget = spec.useEnglishDirect ? (target + " " + state.books[rec.bookIdx].pdf) : target;
-    for (var c = 0; c < spec.clauses.length; c++) {
-      var cl = spec.clauses[c];
-      var ok = true;
-      for (var r = 0; r < cl.regs.length; r++) {
-        if (!cl.regs[r].test(testTarget)) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) return cl;
-    }
-    return null;
+    var book = (rec.bookIdx >= 0 && state.books[rec.bookIdx]) ? state.books[rec.bookIdx] : null;
+    var testTarget = spec.useEnglishDirect && book ? (target + " " + book.pdf) : target;
+    return matchCompiledClauses(spec.clauses, testTarget);
   }
 
   function highlightRawText(rawText, highlightRegs, filterRegs, ignoreDiacritics) {
@@ -2376,6 +3166,16 @@ select.ctrl-select:focus {
     return out;
   }
 
+  function classifyBookCategory(title) {
+    var t = normalizeText(title || "", true);
+    if (/فتاوی|فتوی|احکام|سوال|مسائل/.test(t) && !/جدید/.test(t)) return "fatawa";
+    if (/نماز|صلو|وضو|طہارت|غسل|روز|رمضان|زکو|حج|عمرہ|قربانی|جناز|اعتکاف|اذان|تراویح/.test(t)) return "ibadat";
+    if (/نکاح|طلاق|شادی|مہر|خلع|عدت|عورت|خواتین|پردہ|زیور|گوہر/.test(t)) return "nikah";
+    if (/تجارت|بیع|بینک|سود|ربا|قرض|شرکت|اجارہ|معاملات|وراثت|میراث|وقف|جدید|سائنس|طبی|انشورنس/.test(t)) return "muamlat";
+    if (/فقہ|اصول|ہدایہ|قدوری|شامی|عالمگیری|مبسوط|الاشباہ|طحاوی|رد المحتار|احسن|محیط|مختصر/.test(t)) return "fiqh";
+    return "fatawa";
+  }
+
   function parseRecordLine(line, idx, registerInCorpus) {
     var trimmed = line.trim();
     if (!trimmed) return null;
@@ -2431,16 +3231,18 @@ select.ctrl-select:focus {
       if (bookIdx === undefined) {
         bookIdx = state.books.length;
         state.bookByPdf[bookKey] = bookIdx;
+        var resolvedTitle = bookTitle || pdf || "متفرق";
         state.books.push({
           id: bookIdx,
           pdf: pdf,
-          title: bookTitle || pdf || "متفرق",
+          title: resolvedTitle,
+          cat: classifyBookCategory(resolvedTitle),
           entries: []
         });
       }
     }
 
-    var norm = visible.replace(DIACRITICS_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+    var norm = visible.replace(ZERO_WIDTH_RE, "").replace(DIACRITICS_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
     var rec = {
       id: idx,
       href: href,
@@ -2518,7 +3320,7 @@ select.ctrl-select:focus {
     state.books = [];
     state.bookByPdf = Object.create(null);
 
-    var lines = rawData.indexOf("--1--") !== -1 ? rawData.split("--1--") : rawData.split("\n");
+    var lines = rawData.indexOf("--1--") !== -1 ? rawData.split("--1--") : rawData.split(/\r?\n/);
     state.rawLines = lines;
     state.indexCursor = 0;
     state.indexDone = false;
@@ -2556,6 +3358,32 @@ select.ctrl-select:focus {
     bar.appendChild(clrBtn);
   }
 
+  function revokeLocalPdfUrls() {
+    Object.keys(state.localPdfObjectUrls).forEach(function (k) {
+      try { URL.revokeObjectURL(state.localPdfObjectUrls[k]); } catch (e) {}
+    });
+    state.localPdfObjectUrls = Object.create(null);
+  }
+
+  function attachLocalPdfFiles(fileList) {
+    var files = fileList || [];
+    var count = 0;
+    revokeLocalPdfUrls();
+    state.localPdfFiles = Object.create(null);
+    for (var i = 0; i < files.length; i++) {
+      if (/\.pdf$/i.test(files[i].name)) {
+        state.localPdfFiles[files[i].name.toLowerCase()] = files[i];
+        count++;
+      }
+    }
+    var statusEl = document.getElementById("localPdfStatus");
+    if (statusEl) {
+      statusEl.textContent = count > 0 ? count + " PDF فائلیں منسلک ہو گئیں" : "کوئی PDF فائل نہیں ملی";
+    }
+    showToast(count + " PDF فائلیں منسلک ہو گئیں");
+    return count;
+  }
+
   function getPdfUrl(href) {
     if (!href) return "";
     if (/^https?:\/\//i.test(href)) return href;
@@ -2577,11 +3405,33 @@ select.ctrl-select:focus {
     return customBase + fileName + hash;
   }
 
+  function buildHrefForPage(href, page) {
+    if (!href) return "";
+    var base = href.split("#")[0];
+    return page > 0 ? (base + "#page=" + page) : base;
+  }
+
   function isBookmarked(recId) {
     for (var i = 0; i < state.bookmarks.length; i++) {
       if (state.bookmarks[i].id === recId) return true;
     }
     return false;
+  }
+
+  function syncResultBookmarkButtons() {
+    document.querySelectorAll("[data-bm-rec-id]").forEach(function (btn) {
+      var id = parseInt(btn.getAttribute("data-bm-rec-id"), 10);
+      var marked = isBookmarked(id);
+      btn.className = "row-action-btn" + (marked ? " bookmarked" : "");
+      btn.textContent = marked ? "★ محفوظ" : "☆ بک مارک";
+    });
+    if (state.pdfViewer.rec) {
+      var pdfBm = document.getElementById("pdfBookmarkBtn");
+      if (pdfBm) {
+        var active = isBookmarked(state.pdfViewer.rec.id);
+        pdfBm.textContent = active ? "★ محفوظ" : "☆ بک مارک";
+      }
+    }
   }
 
   function toggleBookmark(rec) {
@@ -2602,10 +3452,11 @@ select.ctrl-select:focus {
         id: rec.id,
         raw: rec.raw,
         topic: rec.topic,
-        book: book ? book.title : "",
+        book: book ? book.title : (rec.bookTitle || ""),
         pdf: book ? book.pdf : "",
         page: rec.page,
         href: rec.href,
+        category: "عام",
         note: "",
         savedAt: new Date().toISOString()
       });
@@ -2613,6 +3464,7 @@ select.ctrl-select:focus {
     }
     saveBookmarks();
     updateBookmarkBadge();
+    syncResultBookmarkButtons();
   }
 
   function saveBookmarks() {
@@ -2635,11 +3487,57 @@ select.ctrl-select:focus {
   function updateBookmarkBadge() {
     var val = String(state.bookmarks.length);
     document.getElementById("bookmarksCountBadge").textContent = val;
+    var tabCount = document.getElementById("bmTabCount");
+    if (tabCount) tabCount.textContent = val;
     var mob = document.getElementById("mobileBmBadge");
     if (mob) {
       mob.textContent = val;
       mob.style.display = state.bookmarks.length > 0 ? "inline-block" : "none";
     }
+  }
+
+  function loadRecentViewed() {
+    try {
+      var raw = localStorage.getItem("maktab_recent_v1");
+      state.recentViewed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(state.recentViewed)) state.recentViewed = [];
+    } catch (e) {
+      state.recentViewed = [];
+    }
+    updateRecentBadge();
+  }
+
+  function saveRecentViewed() {
+    try {
+      localStorage.setItem("maktab_recent_v1", JSON.stringify(state.recentViewed.slice(0, 40)));
+    } catch (e) {}
+    updateRecentBadge();
+  }
+
+  function updateRecentBadge() {
+    var el = document.getElementById("recentTabCount");
+    if (el) el.textContent = String(state.recentViewed.length);
+  }
+
+  function recordRecentView(rec) {
+    if (!rec || !rec.raw) return;
+    var bIdx = resolveRecBookIdx(rec);
+    var book = bIdx >= 0 ? state.books[bIdx] : null;
+    for (var i = state.recentViewed.length - 1; i >= 0; i--) {
+      if (state.recentViewed[i].id === rec.id) state.recentViewed.splice(i, 1);
+    }
+    state.recentViewed.unshift({
+      id: rec.id,
+      raw: rec.raw,
+      topic: rec.topic,
+      book: book ? book.title : (rec.bookTitle || ""),
+      pdf: book ? book.pdf : "",
+      page: rec.page,
+      href: rec.href,
+      viewedAt: new Date().toISOString()
+    });
+    if (state.recentViewed.length > 40) state.recentViewed.length = 40;
+    saveRecentViewed();
   }
 
   function resolveRecBookIdx(rec) {
@@ -2649,7 +3547,24 @@ select.ctrl-select:focus {
       rec.bookIdx = state.bookByPdf[rec.bookKey];
       return rec.bookIdx;
     }
+    if (rec.href) {
+      var baseHref = rec.href.split("#")[0];
+      var pdfName = baseHref.slice(Math.max(baseHref.lastIndexOf("/"), baseHref.lastIndexOf("\\")) + 1);
+      if (pdfName && state.bookByPdf[pdfName] !== undefined) {
+        rec.bookIdx = state.bookByPdf[pdfName];
+        return rec.bookIdx;
+      }
+    }
     return -1;
+  }
+
+  function copyCitation(rec, displayBookTitle) {
+    var cite = (rec.topic || rec.raw) + (displayBookTitle ? " — " + displayBookTitle : "") + (rec.page ? "، صفحہ " + rec.page : "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cite).then(function () { showToast("حوالہ کاپی ہو گیا"); }).catch(function () { showToast(cite); });
+    } else {
+      showToast(cite);
+    }
   }
 
   function createResultRow(matchItem, displayNumber) {
@@ -2706,6 +3621,12 @@ select.ctrl-select:focus {
       pg.textContent = "صفحہ " + rec.page;
       source.appendChild(pg);
     }
+    if (book && book.pdf && state.lastQueryMeta && state.lastQueryMeta.useEnglishDirect) {
+      var pdfSpan = document.createElement("span");
+      pdfSpan.className = "pdf-tag";
+      pdfSpan.innerHTML = highlightRawText(book.pdf, matchItem.highlightRegs, state.lastFilterRegs, ignoreDia);
+      source.appendChild(pdfSpan);
+    }
 
     var actions = document.createElement("div");
     actions.className = "row-actions";
@@ -2729,23 +3650,17 @@ select.ctrl-select:focus {
     copyBtn.className = "row-action-btn";
     copyBtn.textContent = "حوالہ کاپی";
     copyBtn.addEventListener("click", function () {
-      var cite = rec.topic + " — " + displayBookTitle + (rec.page ? "، صفحہ " + rec.page : "");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cite).then(function () { showToast("حوالہ کاپی ہو گیا"); });
-      } else {
-        showToast(cite);
-      }
+      copyCitation(rec, displayBookTitle);
     });
     actions.appendChild(copyBtn);
 
     var bmBtn = document.createElement("button");
     bmBtn.type = "button";
+    bmBtn.setAttribute("data-bm-rec-id", String(rec.id));
     bmBtn.className = "row-action-btn" + (isBookmarked(rec.id) ? " bookmarked" : "");
     bmBtn.textContent = isBookmarked(rec.id) ? "★ محفوظ" : "☆ بک مارک";
     bmBtn.addEventListener("click", function () {
       toggleBookmark(rec);
-      bmBtn.className = "row-action-btn" + (isBookmarked(rec.id) ? " bookmarked" : "");
-      bmBtn.textContent = isBookmarked(rec.id) ? "★ محفوظ" : "☆ بک مارک";
     });
     actions.appendChild(bmBtn);
 
@@ -2756,9 +3671,98 @@ select.ctrl-select:focus {
     return row;
   }
 
+  function renderPdfSamePageTopics(bookIdx, page) {
+    var listEl = document.getElementById("pdfTopicsList");
+    listEl.innerHTML = "";
+    var book = bookIdx >= 0 ? state.books[bookIdx] : null;
+    if (!book) {
+      listEl.innerHTML = "<div style=\"padding:12px;color:var(--muted);\">اس کتاب کی فہرست دستیاب نہیں۔</div>";
+      return;
+    }
+    var near = book.entries.filter(function (e) {
+      return Math.abs(e.page - page) <= 2;
+    }).sort(function (a, b) {
+      return (a.page - b.page) || (a.id - b.id);
+    });
+
+    if (near.length === 0) {
+      near = book.entries.slice(0, 30);
+    }
+
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < near.length; i++) {
+      (function (entry) {
+        var row = document.createElement("div");
+        row.className = "toc-row" + (entry.page === page ? " highlight-page" : "");
+        var left = document.createElement("div");
+        left.innerHTML = "<span>" + escapeHtml(entry.topic) + "</span>" + (entry.page ? " <span class=\"count-tag\">ص " + entry.page + "</span>" : "");
+        var goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "btn btn-sm";
+        goBtn.textContent = "صفحہ";
+        goBtn.addEventListener("click", function () {
+          navigatePdfPage(entry.page || 1, entry);
+        });
+        row.appendChild(left);
+        row.appendChild(goBtn);
+        frag.appendChild(row);
+      })(near[i]);
+    }
+    listEl.appendChild(frag);
+  }
+
+  function loadPdfFrameForViewer(href, book, page) {
+    var resolved = getPdfUrl(buildHrefForPage(href, page));
+    var frame = document.getElementById("pdfFrame");
+    var missingOverlay = document.getElementById("pdfMissingOverlay");
+    missingOverlay.classList.remove("visible");
+
+    document.getElementById("pdfModalTitle").textContent = (book ? book.title : "PDF") + (page ? " — صفحہ " + page : "");
+    document.getElementById("pdfPageInput").value = String(page || 1);
+    document.getElementById("pdfOpenNewTabBtn").href = resolved || "#";
+
+    var notice = document.getElementById("pdfModalNotice");
+    var noticeText = document.getElementById("pdfModalNoticeText");
+    var hasLocal = book && state.localPdfFiles[(book.pdf || "").toLowerCase()];
+    var msg = hasLocal
+      ? "لوکل منسلک PDF فولڈر سے لوڈ ہو رہا ہے۔"
+      : "پاتھ: " + resolved + " — اگر PDF دستیاب نہ ہو تو لوکل فولڈر منتخب کریں یا 'صفحے کے مسائل' دیکھیں۔";
+    if (noticeText) noticeText.textContent = msg;
+    notice.classList.add("visible");
+
+    frame.src = resolved;
+
+    if (!hasLocal && resolved && /^https?:\/\//i.test(window.location.href) && resolved.indexOf("blob:") !== 0) {
+      var headTarget = resolved.split("#")[0];
+      try {
+        var resolvedUrl = new URL(headTarget, window.location.href);
+        if (resolvedUrl.origin === window.location.origin) {
+          fetch(resolvedUrl.href, { method: "HEAD" }).then(function (resp) {
+            if (!resp.ok && state.pdfViewer.href === href) {
+              document.getElementById("pdfMissingDesc").textContent =
+                "فائل '" + headTarget + "' سرور پر موجود نہیں (HTTP " + resp.status + ")۔ آپ کمپیوٹر سے لوکل PDF فولڈر منسلک کر سکتے ہیں یا اس صفحے کے اشاریہ شدہ مسائل دیکھ سکتے ہیں۔";
+              missingOverlay.classList.add("visible");
+            }
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+  }
+
+  function navigatePdfPage(targetPage, optionalRec) {
+    var p = Math.max(1, parseInt(targetPage, 10) || 1);
+    state.pdfViewer.page = p;
+    if (optionalRec) state.pdfViewer.rec = optionalRec;
+    var book = state.pdfViewer.bookIdx >= 0 ? state.books[state.pdfViewer.bookIdx] : null;
+    loadPdfFrameForViewer(state.pdfViewer.href, book, p);
+    renderPdfSamePageTopics(state.pdfViewer.bookIdx, p);
+    syncResultBookmarkButtons();
+  }
+
   function openResourceViewer(rec) {
+    recordRecentView(rec);
     var href = rec.href || "";
-    if (/^https?:\/\/.*youtube\.com/i.test(href)) {
+    if (/^https?:\/\/.*(youtube\.com|youtu\.be)/i.test(href)) {
       popup("vid.html?video=" + encodeURIComponent(rec.raw) + "&ytube=" + encodeURIComponent(href));
       return;
     }
@@ -2770,24 +3774,26 @@ select.ctrl-select:focus {
     }
 
     var book = bIdx >= 0 ? state.books[bIdx] : null;
-    document.getElementById("pdfModalTitle").textContent = (book ? book.title : "PDF") + (rec.page ? " — صفحہ " + rec.page : "");
-    document.getElementById("pdfOpenNewTabBtn").href = resolved;
-    document.getElementById("pdfBookTocBtn").onclick = function () {
-      closeModal("pdfModal");
-      openBookTocModal(bIdx, rec.page);
+    var pageNum = rec.page || 1;
+    state.pdfViewer = {
+      rec: rec,
+      bookIdx: bIdx,
+      page: pageNum,
+      href: href
     };
 
-    var notice = document.getElementById("pdfModalNotice");
-    var noticeText = document.getElementById("pdfModalNoticeText");
-    var hasLocal = book && state.localPdfFiles[(book.pdf || "").toLowerCase()];
-    var msg = hasLocal
-      ? "لوکل منسلک PDF فولڈر سے لوڈ ہو رہا ہے۔"
-      : "پاتھ: " + resolved + " — اگر PDF دستیاب نہ ہو تو سیٹنگز سے لوکل فولڈر منتخب کریں یا 'فہرستِ کتاب' دیکھیں۔";
-    if (noticeText) noticeText.textContent = msg;
-    else notice.textContent = msg;
-    notice.classList.add("visible");
+    document.getElementById("pdfBookTocBtn").onclick = function () {
+      closeModal("pdfModal");
+      openBookTocModal(bIdx, state.pdfViewer.page);
+    };
+    document.getElementById("pdfMissingTocBtn").onclick = function () {
+      closeModal("pdfModal");
+      openBookTocModal(bIdx, state.pdfViewer.page);
+    };
 
-    document.getElementById("pdfFrame").src = resolved;
+    renderPdfSamePageTopics(bIdx, pageNum);
+    loadPdfFrameForViewer(href, book, pageNum);
+    syncResultBookmarkButtons();
     openModal("pdfModal");
   }
 
@@ -2803,11 +3809,11 @@ select.ctrl-select:focus {
 
     var total = state.filteredMatches.length;
     if (total === 0) {
-      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p></div>";
+      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p></div>";
       return;
     }
 
-    var end = Math.min(state.renderedCount + PAGE_BATCH_SIZE, total);
+    var end = Math.min(state.renderedCount + state.pageBatchSize, total);
     var frag = document.createDocumentFragment();
     for (var i = state.renderedCount; i < end; i++) {
       frag.appendChild(createResultRow(state.filteredMatches[i], i + 1));
@@ -2839,8 +3845,8 @@ select.ctrl-select:focus {
       state.filteredMatches.sort(function (a, b) { return a.rec.id - b.rec.id; });
     } else if (mode === "book") {
       state.filteredMatches.sort(function (a, b) {
-        var ba = state.books[a.rec.bookIdx].title;
-        var bb = state.books[b.rec.bookIdx].title;
+        var ba = (a.rec.bookIdx >= 0 && state.books[a.rec.bookIdx]) ? state.books[a.rec.bookIdx].title : (a.rec.bookTitle || "");
+        var bb = (b.rec.bookIdx >= 0 && state.books[b.rec.bookIdx]) ? state.books[b.rec.bookIdx].title : (b.rec.bookTitle || "");
         var cmp = ba.localeCompare(bb, "ur");
         return cmp !== 0 ? cmp : a.rec.page - b.rec.page;
       });
@@ -2851,13 +3857,20 @@ select.ctrl-select:focus {
     }
   }
 
+  function updateResultToolbarButtons(hasMatches, hasQuery) {
+    var bdBtn = document.getElementById("bookBreakdownBtn");
+    var shareBtn = document.getElementById("shareSearchBtn");
+    if (bdBtn) bdBtn.style.display = hasMatches && state.activeBookIdx < 0 ? "inline-flex" : "none";
+    if (shareBtn) shareBtn.style.display = hasQuery ? "inline-flex" : "none";
+  }
+
   function runSearchCore() {
     showError("");
     if (state.isLoading || state.rawLines.length === 0) return;
 
     var rawInput = document.getElementById("txt").value;
     document.getElementById("clearTxtBtn").classList.toggle("visible", rawInput.length > 0);
-    if (rawInput.trim()) {
+    if (rawInput.trim() || state.activeBookIdx >= 0) {
       ensureCorpusIndexedSync();
     }
 
@@ -2874,11 +3887,43 @@ select.ctrl-select:focus {
     try {
       spec = compileSearchSpec(rawInput, options);
     } catch (err) {
-      showError("تلاش کی عبارت میں ریجیکس غلطی ہے: " + err.message);
+      showError("تلاش کی عبارت میں غلطی: " + err.message);
       return;
     }
 
+    if (spec && spec.usedBangShortcut) {
+      var engEl = document.getElementById("engsrch");
+      var synEl = document.getElementById("dpsrch");
+      if (engEl && synEl) {
+        engEl.checked = true;
+        synEl.checked = false;
+        syncCheckboxStyles();
+      }
+    }
+
     if (!spec) {
+      if (state.activeBookIdx >= 0 && state.books[state.activeBookIdx]) {
+        var bookEntries = state.books[state.activeBookIdx].entries.slice().sort(function (a, b) {
+          return (a.page - b.page) || (a.id - b.id);
+        });
+        state.allMatches = bookEntries.map(function (r) { return { rec: r, highlightRegs: [] }; });
+        state.filteredMatches = state.allMatches.slice();
+        state.lastQueryMeta = null;
+        state.lastFilterRegs = null;
+        document.getElementById("cnt").textContent = "Total Result: " + state.filteredMatches.length;
+        document.getElementById("queryMeta").textContent = state.books[state.activeBookIdx].title;
+        var fInput = document.getElementById("txtR");
+        fInput.disabled = state.allMatches.length === 0;
+        document.getElementById("clearFilterBtn").classList.toggle("visible", fInput.value.length > 0);
+        updateResultToolbarButtons(state.allMatches.length > 0, false);
+        if (fInput.value.trim() && state.allMatches.length > 0) {
+          rns3();
+        } else {
+          renderResultsPage(true);
+        }
+        return;
+      }
+
       state.allMatches = [];
       state.filteredMatches = [];
       state.lastQueryMeta = null;
@@ -2887,6 +3932,8 @@ select.ctrl-select:focus {
       document.getElementById("queryMeta").textContent = "";
       document.getElementById("txtR").disabled = true;
       document.getElementById("txtR").value = "";
+      document.getElementById("clearFilterBtn").classList.remove("visible");
+      updateResultToolbarButtons(false, false);
       theRand();
       return;
     }
@@ -2899,9 +3946,9 @@ select.ctrl-select:focus {
     for (var i = 0; i < corpus.length; i++) {
       var rec = corpus[i];
       if (bookFilter >= 0 && rec.bookIdx !== bookFilter) continue;
-      var matchedClause = matchRecordAgainstSpec(rec, spec);
-      if (matchedClause) {
-        matches.push({ rec: rec, highlightRegs: matchedClause.highlightRegs });
+      var matchedHighlights = matchRecordAgainstSpec(rec, spec);
+      if (matchedHighlights) {
+        matches.push({ rec: rec, highlightRegs: matchedHighlights });
       }
     }
 
@@ -2910,16 +3957,23 @@ select.ctrl-select:focus {
     state.filteredMatches = matches.slice();
     state.lastFilterRegs = null;
 
+    var metaText = elapsed + " ms";
+    if (spec.translatedFrom) {
+      metaText += " • ترجمہ: " + spec.translatedFrom;
+    }
+    document.getElementById("queryMeta").textContent = metaText;
+
     var filterInput = document.getElementById("txtR");
     filterInput.disabled = matches.length === 0;
     if (matches.length === 0) filterInput.value = "";
+    document.getElementById("clearFilterBtn").classList.toggle("visible", filterInput.value.length > 0);
+    updateResultToolbarButtons(matches.length > 0, true);
 
     if (filterInput.value.trim() && matches.length > 0) {
       rns3();
     } else {
       sortFilteredMatches();
       document.getElementById("cnt").textContent = "Total Result: " + state.filteredMatches.length;
-      document.getElementById("queryMeta").textContent = elapsed + " ms";
       renderResultsPage(true);
     }
   }
@@ -2929,8 +3983,26 @@ select.ctrl-select:focus {
     runSearchCore();
   };
 
+  function collectClauseHighlightRegs(clauses) {
+    var out = [];
+    for (var c = 0; c < clauses.length; c++) {
+      var posItems = clauses[c].posItems || [];
+      for (var p = 0; p < posItems.length; p++) {
+        if (posItems[p].kind === "leaf") {
+          out.push(posItems[p].hRe);
+        } else if (posItems[p].clauses) {
+          var sub = collectClauseHighlightRegs(posItems[p].clauses);
+          for (var s = 0; s < sub.length; s++) out.push(sub[s]);
+        }
+      }
+    }
+    return out;
+  }
+
   window.rns3 = function () {
-    var filterVal = document.getElementById("txtR").value.trim();
+    var filterInputEl = document.getElementById("txtR");
+    var filterVal = filterInputEl.value.trim();
+    document.getElementById("clearFilterBtn").classList.toggle("visible", filterInputEl.value.length > 0);
     if (!filterVal) {
       state.lastFilterRegs = null;
       state.filteredMatches = state.allMatches.slice();
@@ -2963,21 +4035,21 @@ select.ctrl-select:focus {
         return;
       }
 
-      var hRegs = [];
-      for (var hc = 0; hc < filterSpec.clauses.length; hc++) {
-        hRegs = hRegs.concat(filterSpec.clauses[hc].highlightRegs);
-      }
-      state.lastFilterRegs = hRegs;
+      state.lastFilterRegs = collectClauseHighlightRegs(filterSpec.clauses);
 
-      state.filteredMatches = state.allMatches.filter(function (m) {
-        return matchRecordAgainstSpec(m.rec, filterSpec) !== null;
-      });
+      var nextFiltered = [];
+      for (var i = 0; i < state.allMatches.length; i++) {
+        var m = state.allMatches[i];
+        var matchedH = matchRecordAgainstSpec(m.rec, filterSpec);
+        if (matchedH) nextFiltered.push(m);
+      }
+      state.filteredMatches = nextFiltered;
 
       sortFilteredMatches();
       document.getElementById("cnt").textContent = "Total Result: " + state.filteredMatches.length + " (از " + state.allMatches.length + ")";
       renderResultsPage(true);
     } catch (err) {
-      showError("فلٹر کی عبارت میں ریجیکس غلطی ہے: " + err.message);
+      showError("فلٹر کی عبارت میں غلطی: " + err.message);
     }
   };
 
@@ -3057,6 +4129,96 @@ select.ctrl-select:focus {
     }
     container.appendChild(frag);
   };
+
+  function getSuggestionsForQuery(rawVal) {
+    var q = rawVal.trim();
+    if (!q || q.length < 1) return [];
+    var normQ = normalizeText(q.toLowerCase(), true);
+    var out = [];
+    var seen = Object.create(null);
+
+    function addSug(text, tag) {
+      if (out.length >= 8) return;
+      var k = text.toLowerCase();
+      if (seen[k] || k === q.toLowerCase()) return;
+      seen[k] = true;
+      out.push({ text: text, tag: tag });
+    }
+
+    for (var h = 0; h < state.history.length && out.length < 3; h++) {
+      if (normalizeText(state.history[h].toLowerCase(), true).indexOf(normQ) !== -1) {
+        addSug(state.history[h], "حالیہ");
+      }
+    }
+
+    for (var s = 0; s < STARTER_TOPICS.length; s++) {
+      if (normalizeText(STARTER_TOPICS[s], true).indexOf(normQ) !== -1) {
+        addSug(STARTER_TOPICS[s], "موضوع");
+      }
+    }
+
+    if (/[a-zA-Z]/.test(q)) {
+      var lowQ = q.toLowerCase();
+      for (var e = 0; e < state.fatawaEngEntries.length && out.length < 8; e++) {
+        var entry = state.fatawaEngEntries[e];
+        if (entry.eng.toLowerCase().indexOf(lowQ) !== -1) {
+          addSug(entry.eng, entry.ur);
+        }
+      }
+    } else {
+      for (var g = 0; g < state.synonymGroups.length && out.length < 8; g++) {
+        var grp = state.synonymGroups[g];
+        for (var m = 0; m < grp.length; m++) {
+          var cleanTerm = grp[m].replace(/٪/g, "");
+          if (normalizeText(cleanTerm, true).indexOf(normQ) !== -1) {
+            addSug(cleanTerm, "مترادف");
+            break;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function closeSuggestions() {
+    var box = document.getElementById("searchSuggestions");
+    if (box) {
+      box.classList.remove("open");
+      box.innerHTML = "";
+    }
+    state.suggestIndex = -1;
+  }
+
+  function renderSuggestions() {
+    var txtEl = document.getElementById("txt");
+    var box = document.getElementById("searchSuggestions");
+    var list = getSuggestionsForQuery(txtEl.value);
+    if (list.length === 0) {
+      closeSuggestions();
+      return;
+    }
+    box.innerHTML = "";
+    state.suggestIndex = -1;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "suggestion-item";
+        btn.innerHTML = "<span>" + escapeHtml(item.text) + "</span><span class=\"suggestion-tag\">" + escapeHtml(item.tag) + "</span>";
+        btn.addEventListener("mousedown", function (ev) {
+          ev.preventDefault();
+          txtEl.value = item.text;
+          closeSuggestions();
+          rns2();
+          searchTT();
+        });
+        frag.appendChild(btn);
+      })(list[i]);
+    }
+    box.appendChild(frag);
+    box.classList.add("open");
+  }
 
   function loadHistory() {
     try {
@@ -3147,6 +4309,7 @@ select.ctrl-select:focus {
 
   window.clr = function () {
     document.getElementById("dpsrch").checked = false;
+    saveTogglesState();
     rns2();
   };
 
@@ -3263,6 +4426,7 @@ select.ctrl-select:focus {
       if (ev.target.files && ev.target.files[0]) {
         loadFromLocalAmFile(ev.target.files[0]);
       }
+      ev.target.value = "";
     });
     fileLabel.appendChild(fileInput);
     actions.appendChild(fileLabel);
@@ -3333,15 +4497,33 @@ select.ctrl-select:focus {
     });
   }
 
+  function syncBodyModalState() {
+    var hasOpen = document.querySelectorAll(".modal-backdrop.open").length > 0;
+    document.body.classList.toggle("modal-open", hasOpen);
+  }
+
   function openModal(id) {
     document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
       if (m.id !== id) closeModal(m.id);
     });
     var el = document.getElementById(id);
     if (el) el.classList.add("open");
-    if (id === "booksModal") setActiveMobileTab("books");
-    else if (id === "bookmarksModal") setActiveMobileTab("bookmarks");
-    else if (id === "settingsModal") setActiveMobileTab("settings");
+    syncBodyModalState();
+    if (id === "booksModal") {
+      setActiveMobileTab("books");
+      setTimeout(function () {
+        var bSearch = document.getElementById("bookDirSearch");
+        if (bSearch) bSearch.focus();
+      }, 40);
+    } else if (id === "bookmarksModal") {
+      setActiveMobileTab("bookmarks");
+      setTimeout(function () {
+        var bmSearch = document.getElementById("bookmarkSearchInput");
+        if (bmSearch && document.getElementById("bmSavedPane").style.display !== "none") bmSearch.focus();
+      }, 40);
+    } else if (id === "settingsModal") {
+      setActiveMobileTab("settings");
+    }
   }
 
   function closeModal(id) {
@@ -3349,10 +4531,12 @@ select.ctrl-select:focus {
     if (el) el.classList.remove("open");
     if (id === "pdfModal") {
       document.getElementById("pdfFrame").src = "about:blank";
+      document.getElementById("pdfMissingOverlay").classList.remove("visible");
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(function () {});
       }
     }
+    syncBodyModalState();
     if (document.querySelectorAll(".modal-backdrop.open").length === 0) {
       setActiveMobileTab("search");
     }
@@ -3360,13 +4544,23 @@ select.ctrl-select:focus {
 
   function renderBooksDirectory() {
     var query = normalizeText(document.getElementById("bookDirSearch").value.trim().toLowerCase(), true);
+    var sortMode = document.getElementById("bookSortSelect").value;
+    var catFilter = state.activeBookCat || "all";
     var listEl = document.getElementById("booksDirList");
     listEl.innerHTML = "";
 
+    var booksCopy = state.books.slice();
+    if (sortMode === "most") {
+      booksCopy.sort(function (a, b) { return b.entries.length - a.entries.length; });
+    } else if (sortMode === "least") {
+      booksCopy.sort(function (a, b) { return a.entries.length - b.entries.length; });
+    }
+
     var frag = document.createDocumentFragment();
     var matched = 0;
-    for (var i = 0; i < state.books.length; i++) {
-      var bk = state.books[i];
+    for (var i = 0; i < booksCopy.length; i++) {
+      var bk = booksCopy[i];
+      if (catFilter !== "all" && bk.cat !== catFilter) continue;
       if (query) {
         var hay = normalizeText(bk.title.toLowerCase(), true) + " " + bk.pdf.toLowerCase();
         if (hay.indexOf(query) === -1) continue;
@@ -3376,7 +4570,9 @@ select.ctrl-select:focus {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "book-item" + (state.activeTocBookIdx === bookObj.id ? " active" : "");
-        btn.innerHTML = "<span>" + escapeHtml(bookObj.title) + "</span><span class=\"count-tag\">" + bookObj.entries.length + "</span>";
+        btn.innerHTML = "<div style=\"min-width:0;text-align:right;\"><div>" + escapeHtml(bookObj.title) + "</div>" +
+          (bookObj.pdf ? "<div style=\"font-family:var(--font-ui);font-size:0.72rem;color:var(--muted);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;\">" + escapeHtml(bookObj.pdf) + "</div>" : "") +
+          "</div><span class=\"count-tag\">" + bookObj.entries.length + "</span>";
         btn.addEventListener("click", function () {
           renderBookToc(bookObj.id, 0);
         });
@@ -3467,14 +4663,155 @@ select.ctrl-select:focus {
     }
   }
 
+  function renderBookBreakdownModal() {
+    ensureCorpusIndexedSync();
+    var query = normalizeText(document.getElementById("breakdownSearchInput").value.trim().toLowerCase(), true);
+    var listEl = document.getElementById("bookBreakdownList");
+    listEl.innerHTML = "";
+
+    var counts = Object.create(null);
+    for (var i = 0; i < state.filteredMatches.length; i++) {
+      var bIdx = state.filteredMatches[i].rec.bookIdx;
+      if (bIdx < 0) continue;
+      counts[bIdx] = (counts[bIdx] || 0) + 1;
+    }
+
+    var rows = Object.keys(counts).map(function (k) {
+      var id = parseInt(k, 10);
+      return { book: state.books[id], count: counts[k] };
+    }).filter(function (item) {
+      if (!item.book) return false;
+      if (!query) return true;
+      var hay = normalizeText(item.book.title.toLowerCase(), true) + " " + item.book.pdf.toLowerCase();
+      return hay.indexOf(query) !== -1;
+    }).sort(function (a, b) {
+      return b.count - a.count;
+    });
+
+    if (rows.length === 0) {
+      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی کتاب نہیں ملی</div>";
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    for (var r = 0; r < rows.length; r++) {
+      (function (item) {
+        var row = document.createElement("div");
+        row.className = "toc-row";
+        row.style.marginBottom = "6px";
+
+        var info = document.createElement("div");
+        info.innerHTML = "<strong>" + escapeHtml(item.book.title) + "</strong>" +
+          (item.book.pdf ? " <span class=\"pdf-tag\">" + escapeHtml(item.book.pdf) + "</span>" : "");
+
+        var right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.gap = "8px";
+        right.style.alignItems = "center";
+
+        var badge = document.createElement("span");
+        badge.className = "count-tag";
+        badge.textContent = item.count + " نتائج";
+
+        var filterBtn = document.createElement("button");
+        filterBtn.type = "button";
+        filterBtn.className = "btn btn-sm primary";
+        filterBtn.textContent = "صرف یہ کتاب";
+        filterBtn.addEventListener("click", function () {
+          state.activeBookIdx = item.book.id;
+          renderActiveFiltersBar();
+          closeModal("bookBreakdownModal");
+          rns2();
+        });
+
+        right.appendChild(badge);
+        right.appendChild(filterBtn);
+        row.appendChild(info);
+        row.appendChild(right);
+        frag.appendChild(row);
+      })(rows[r]);
+    }
+    listEl.appendChild(frag);
+  }
+
+  function renderRecentModalList() {
+    var listEl = document.getElementById("recentList");
+    listEl.innerHTML = "";
+    if (state.recentViewed.length === 0) {
+      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">ابھی کوئی فتویٰ یا صفحہ نہیں دیکھا گیا۔</div>";
+      return;
+    }
+    var surface = document.createElement("div");
+    surface.className = "results-surface";
+    surface.style.borderRadius = "8px";
+
+    for (var i = 0; i < state.recentViewed.length; i++) {
+      (function (item, idx) {
+        var row = document.createElement("div");
+        row.className = "result-row";
+
+        var num = document.createElement("span");
+        num.className = "row-num";
+        num.textContent = String(idx + 1);
+        row.appendChild(num);
+
+        var body = document.createElement("div");
+        body.className = "row-body";
+
+        var title = document.createElement("div");
+        title.style.fontWeight = "600";
+        title.textContent = item.raw;
+        body.appendChild(title);
+
+        var meta = document.createElement("div");
+        meta.className = "bm-meta-row";
+        if (item.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(item.book) + "</span>";
+        if (item.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + item.page + "</span>";
+        if (item.viewedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(item.viewedAt).toLocaleDateString("ur-PK")) + "</span>";
+        body.appendChild(meta);
+
+        var actions = document.createElement("div");
+        actions.className = "row-actions";
+        actions.style.marginTop = "8px";
+
+        var openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "row-action-btn";
+        openBtn.textContent = "دوبارہ کھولیں";
+        openBtn.addEventListener("click", function () {
+          ensureCorpusIndexedSync();
+          var rec = state.corpus.filter(function (r) { return r.id === item.id; })[0];
+          openResourceViewer(rec || {
+            id: item.id,
+            raw: item.raw,
+            topic: item.topic || item.raw,
+            page: item.page || 0,
+            href: item.href || "",
+            bookIdx: -1,
+            bookTitle: item.book || ""
+          });
+        });
+
+        actions.appendChild(openBtn);
+        body.appendChild(actions);
+        row.appendChild(body);
+        surface.appendChild(row);
+      })(state.recentViewed[i], i);
+    }
+    listEl.appendChild(surface);
+  }
+
   function renderBookmarksModal() {
     var query = normalizeText(document.getElementById("bookmarkSearchInput").value.trim(), true);
+    var catFilter = document.getElementById("bookmarkCatFilter").value;
     var listEl = document.getElementById("bookmarksList");
     listEl.innerHTML = "";
 
     var filtered = state.bookmarks.filter(function (bm) {
+      var bmCat = bm.category || "عام";
+      if (catFilter !== "all" && bmCat !== catFilter) return false;
       if (!query) return true;
-      var hay = normalizeText((bm.raw || "") + " " + (bm.note || ""), true);
+      var hay = normalizeText((bm.raw || "") + " " + (bm.note || "") + " " + (bm.book || ""), true);
       return hay.indexOf(query) !== -1;
     });
 
@@ -3505,19 +4842,58 @@ select.ctrl-select:focus {
         title.textContent = bm.raw;
         body.appendChild(title);
 
+        var meta = document.createElement("div");
+        meta.className = "bm-meta-row";
+        if (bm.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(bm.book) + "</span>";
+        if (bm.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + bm.page + "</span>";
+        if (bm.savedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(bm.savedAt).toLocaleDateString("ur-PK")) + "</span>";
+        body.appendChild(meta);
+
+        var controlsRow = document.createElement("div");
+        controlsRow.style.display = "flex";
+        controlsRow.style.gap = "8px";
+        controlsRow.style.marginTop = "6px";
+        controlsRow.style.flexWrap = "wrap";
+
+        var catSelect = document.createElement("select");
+        catSelect.className = "ctrl-select";
+        for (var c = 0; c < BOOKMARK_CATEGORIES.length; c++) {
+          var opt = document.createElement("option");
+          opt.value = BOOKMARK_CATEGORIES[c];
+          opt.textContent = BOOKMARK_CATEGORIES[c];
+          if ((bm.category || "عام") === BOOKMARK_CATEGORIES[c]) opt.selected = true;
+          catSelect.appendChild(opt);
+        }
+        catSelect.addEventListener("change", function () {
+          bm.category = catSelect.value;
+          saveBookmarks();
+          showToast("زمرہ محفوظ ہو گیا");
+        });
+
         var noteInput = document.createElement("input");
         noteInput.type = "text";
         noteInput.className = "form-input";
         noteInput.dir = "auto";
         noteInput.placeholder = "ذاتی نوٹ لکھیں...";
         noteInput.value = bm.note || "";
-        noteInput.style.marginTop = "6px";
+        noteInput.style.flex = "1";
+        noteInput.style.minWidth = "180px";
+        var noteSaveTimer = null;
+        noteInput.addEventListener("input", function () {
+          bm.note = noteInput.value;
+          clearTimeout(noteSaveTimer);
+          noteSaveTimer = setTimeout(saveBookmarks, 300);
+        });
         noteInput.addEventListener("change", function () {
+          clearTimeout(noteSaveTimer);
           bm.note = noteInput.value;
           saveBookmarks();
           showToast("نوٹ محفوظ ہو گیا");
         });
-        body.appendChild(noteInput);
+
+        controlsRow.appendChild(catSelect);
+        controlsRow.appendChild(noteInput);
+        body.appendChild(controlsRow);
 
         var actions = document.createElement("div");
         actions.className = "row-actions";
@@ -3528,9 +4904,25 @@ select.ctrl-select:focus {
         openBtn.className = "row-action-btn";
         openBtn.textContent = "کھولیں";
         openBtn.addEventListener("click", function () {
+          ensureCorpusIndexedSync();
           var rec = state.corpus.filter(function (r) { return r.id === bm.id; })[0];
-          if (rec) openResourceViewer(rec);
-          else popup(getPdfUrl(bm.href));
+          openResourceViewer(rec || {
+            id: bm.id,
+            raw: bm.raw,
+            topic: bm.topic || bm.raw,
+            page: bm.page || 0,
+            href: bm.href || "",
+            bookIdx: -1,
+            bookTitle: bm.book || ""
+          });
+        });
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "row-action-btn";
+        copyBtn.textContent = "حوالہ کاپی";
+        copyBtn.addEventListener("click", function () {
+          copyCitation({ topic: bm.topic || bm.raw, raw: bm.raw, page: bm.page }, bm.book || "");
         });
 
         var delBtn = document.createElement("button");
@@ -3541,10 +4933,12 @@ select.ctrl-select:focus {
           state.bookmarks = state.bookmarks.filter(function (x) { return x.id !== bm.id; });
           saveBookmarks();
           updateBookmarkBadge();
+          syncResultBookmarkButtons();
           renderBookmarksModal();
         });
 
         actions.appendChild(openBtn);
+        actions.appendChild(copyBtn);
         actions.appendChild(delBtn);
         body.appendChild(actions);
         row.appendChild(body);
@@ -3552,6 +4946,180 @@ select.ctrl-select:focus {
       })(filtered[i], i);
     }
     listEl.appendChild(surface);
+  }
+
+  function exportBookmarks(format) {
+    if (!format) return;
+    document.getElementById("exportBookmarksFormat").value = "";
+    if (state.bookmarks.length === 0) {
+      showToast("ایکسپورٹ کے لیے کوئی بک مارک موجود نہیں");
+      return;
+    }
+    var content = "";
+    var mime = "text/plain;charset=utf-8";
+    var ext = format;
+    if (format === "json") {
+      mime = "application/json;charset=utf-8";
+      content = JSON.stringify(state.bookmarks, null, 2);
+    } else if (format === "txt") {
+      content = state.bookmarks.map(function (b, idx) {
+        return (idx + 1) + ". [" + (b.category || "عام") + "] " + b.raw + (b.note ? "\n   نوٹ: " + b.note : "");
+      }).join("\n\n");
+    } else if (format === "html") {
+      mime = "text/html;charset=utf-8";
+      content = "<!DOCTYPE html><html lang=\"ur\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>Fatawa Bookmarks</title></head><body><h2>محفوظ شدہ بک مارکس (" + state.bookmarks.length + ")</h2><ol>" +
+        state.bookmarks.map(function (b) {
+          return "<li><strong>" + escapeHtml(b.raw) + "</strong>" + (b.note ? "<br><em>نوٹ: " + escapeHtml(b.note) + "</em>" : "") + "</li>";
+        }).join("") + "</ol></body></html>";
+    }
+    downloadBlob(content, mime, "fatawa-bookmarks." + ext);
+    showToast("بک مارکس ایکسپورٹ ہو گئے");
+  }
+
+  function renderSynExplorer() {
+    var query = normalizeText(document.getElementById("synExplorerSearch").value.trim(), true);
+    var listEl = document.getElementById("synExplorerList");
+    listEl.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    var count = 0;
+
+    for (var i = 0; i < state.synonymGroups.length; i++) {
+      var grp = state.synonymGroups[i];
+      var joined = grp.join(" ");
+      if (query && normalizeText(joined, true).indexOf(query) === -1) continue;
+      count++;
+      var card = document.createElement("div");
+      card.className = "toc-row";
+      card.style.marginBottom = "6px";
+      card.style.flexWrap = "wrap";
+
+      var chips = document.createElement("div");
+      chips.style.display = "flex";
+      chips.style.flexWrap = "wrap";
+      chips.style.gap = "5px";
+      for (var k = 0; k < grp.length; k++) {
+        (function (term) {
+          var cleanTerm = term.replace(/٪/g, "");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "starter-chip";
+          btn.style.fontSize = "0.86rem";
+          btn.style.padding = "2px 10px";
+          btn.textContent = cleanTerm;
+          btn.addEventListener("click", function () {
+            document.getElementById("txt").value = cleanTerm;
+            closeModal("toolsModal");
+            rns2();
+            searchTT();
+          });
+          chips.appendChild(btn);
+        })(grp[k]);
+      }
+      card.appendChild(chips);
+      frag.appendChild(card);
+    }
+
+    if (count === 0) {
+      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی مترادف گروپ نہیں ملا</div>";
+    } else {
+      listEl.appendChild(frag);
+    }
+  }
+
+  function renderEngExplorer() {
+    var qRaw = document.getElementById("engExplorerSearch").value.trim().toLowerCase();
+    var qNorm = normalizeText(qRaw, true);
+    var listEl = document.getElementById("engExplorerList");
+    listEl.innerHTML = "";
+
+    var matches = [];
+    for (var i = 0; i < state.fatawaEngEntries.length; i++) {
+      var fe = state.fatawaEngEntries[i];
+      if (!qRaw || fe.eng.toLowerCase().indexOf(qRaw) !== -1 || normalizeText(fe.ur, true).indexOf(qNorm) !== -1) {
+        matches.push({ eng: fe.eng, ur: fe.ur, badge: "فقہی اصطلاح" });
+      }
+    }
+    if (qRaw) {
+      for (var j = 0; j < state.engRawPairs.length && matches.length < 80; j++) {
+        var rp = state.engRawPairs[j];
+        if (rp.eng.toLowerCase().indexOf(qRaw) !== -1 || normalizeText(rp.ur, true).indexOf(qNorm) !== -1) {
+          matches.push({ eng: rp.eng, ur: rp.ur, badge: "لغت" });
+        }
+      }
+    }
+
+    if (matches.length === 0) {
+      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی اصطلاح نہیں ملی</div>";
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    for (var m = 0; m < matches.length; m++) {
+      (function (item) {
+        var row = document.createElement("div");
+        row.className = "toc-row";
+        row.style.marginBottom = "6px";
+
+        var info = document.createElement("div");
+        info.innerHTML = "<strong dir=\"ltr\">" + escapeHtml(item.eng) + "</strong> → <span>" + escapeHtml(item.ur) + "</span> <span class=\"count-tag\">" + escapeHtml(item.badge) + "</span>";
+
+        var goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "btn btn-sm primary";
+        goBtn.textContent = "تلاش کریں";
+        goBtn.addEventListener("click", function () {
+          document.getElementById("engsrch").checked = false;
+          document.getElementById("dpsrch").checked = true;
+          saveTogglesState();
+          document.getElementById("txt").value = item.eng;
+          closeModal("toolsModal");
+          rns2();
+          searchTT();
+        });
+
+        row.appendChild(info);
+        row.appendChild(goBtn);
+        frag.appendChild(row);
+      })(matches[m]);
+    }
+    listEl.appendChild(frag);
+  }
+
+  function updateZakatCalculator() {
+    var gold = Math.max(0, parseFloat(document.getElementById("zGoldVal").value) || 0);
+    var silver = Math.max(0, parseFloat(document.getElementById("zSilverVal").value) || 0);
+    var cash = Math.max(0, parseFloat(document.getElementById("zCashVal").value) || 0);
+    var trade = Math.max(0, parseFloat(document.getElementById("zTradeVal").value) || 0);
+    var debt = Math.max(0, parseFloat(document.getElementById("zDebtVal").value) || 0);
+    var nisab = Math.max(0, parseFloat(document.getElementById("zNisabVal").value) || 0);
+
+    var gross = gold + silver + cash + trade;
+    var net = Math.max(0, gross - debt);
+    var outEl = document.getElementById("zakatCalcOutput");
+
+    if (gross === 0 && debt === 0) {
+      outEl.textContent = "رقم درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔";
+      return;
+    }
+
+    var zakat = net * 0.025;
+    if (nisab > 0 && net < nisab) {
+      outEl.innerHTML = "<strong>کل قابلِ زکوۃ اثاثے:</strong> " + Math.round(net).toLocaleString() + " روپے<br>موجودہ نصاب (" + Math.round(nisab).toLocaleString() + " روپے) سے کم ہونے کی وجہ سے زکوۃ واجب نہیں۔";
+    } else {
+      outEl.innerHTML = "<strong>کل قابلِ زکوۃ اثاثے:</strong> " + Math.round(net).toLocaleString() + " روپے<br><strong>واجب الادا زکوۃ (2.5%):</strong> " + Math.round(zakat).toLocaleString() + " روپے";
+    }
+  }
+
+  function downloadBlob(content, mime, filename) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
   function exportResults(format) {
@@ -3572,14 +5140,14 @@ select.ctrl-select:focus {
 
     if (format === "txt") {
       content = rows.map(function (m, idx) {
-        var bk = state.books[m.rec.bookIdx];
+        var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
         return (idx + 1) + ". " + m.rec.raw + (bk ? " [" + bk.pdf + "]" : "");
       }).join("\n");
     } else if (format === "csv") {
       mime = "text/csv;charset=utf-8";
       content = "\uFEFFTopic,Book,Page,PDF\n" + rows.map(function (m) {
-        var bk = state.books[m.rec.bookIdx];
-        return [m.rec.topic, bk ? bk.title : "", m.rec.page, bk ? bk.pdf : ""].map(function (v) {
+        var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
+        return [m.rec.topic, bk ? bk.title : m.rec.bookTitle, m.rec.page, bk ? bk.pdf : ""].map(function (v) {
           return "\"" + String(v || "").replace(/"/g, "\"\"") + "\"";
         }).join(",");
       }).join("\n");
@@ -3589,48 +5157,93 @@ select.ctrl-select:focus {
         rows.map(function (m) { return "<li>" + escapeHtml(m.rec.raw) + "</li>"; }).join("") + "</ol></body></html>";
     }
 
-    var blob = new Blob([content], { type: mime });
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-    link.href = url;
-    link.download = "fatawa-results." + ext;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    downloadBlob(content, mime, "fatawa-results." + ext);
     showToast("نتائج ایکسپورٹ ہو گئے");
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("maktab_theme", theme);
+    var safeTheme = (theme === "light" || theme === "sepia" || theme === "dark") ? theme : "light";
+    document.documentElement.setAttribute("data-theme", safeTheme);
+    localStorage.setItem("maktab_theme", safeTheme);
     var labels = { light: "روشن", sepia: "مطالعہ", dark: "تاریک" };
     var metaColors = { light: "#065f38", sepia: "#7c3f0d", dark: "#080d0a" };
-    document.getElementById("themeToggleBtn").textContent = "تھیم: " + (labels[theme] || labels.light);
-    document.getElementById("themeSelect").value = theme;
+    document.getElementById("themeToggleBtn").textContent = "تھیم: " + labels[safeTheme];
+    document.getElementById("themeSelect").value = safeTheme;
     var metaEl = document.getElementById("themeColorMeta");
-    if (metaEl) metaEl.setAttribute("content", metaColors[theme] || metaColors.light);
+    if (metaEl) metaEl.setAttribute("content", metaColors[safeTheme]);
   }
 
   function applyTypography() {
-    var size = localStorage.getItem("maktab_font_size") || "20";
-    var familyKey = localStorage.getItem("maktab_font_family") || "jameel";
+    var rawSize = parseInt(localStorage.getItem("maktab_font_size") || "20", 10);
+    var size = isNaN(rawSize) ? 20 : Math.max(15, Math.min(28, rawSize));
     var families = {
       jameel: "\"Jameel Noori Nastaleeq\", \"Noto Nastaliq Urdu\", system-ui, sans-serif",
       noto: "\"Noto Nastaliq Urdu\", \"Traditional Arabic\", system-ui, sans-serif",
+      calibri: "Calibri, \"Segoe UI\", Tahoma, sans-serif",
       system: "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif"
     };
+    var familyKey = localStorage.getItem("maktab_font_family") || "jameel";
+    if (!Object.prototype.hasOwnProperty.call(families, familyKey)) familyKey = "jameel";
     document.documentElement.style.setProperty("--result-size", size + "px");
-    document.documentElement.style.setProperty("--font-main", families[familyKey] || families.jameel);
+    document.documentElement.style.setProperty("--font-main", families[familyKey]);
     document.getElementById("fontSizeVal").textContent = size + "px";
-    document.getElementById("fontSizeSlider").value = size;
+    document.getElementById("fontSizeSlider").value = String(size);
     document.getElementById("fontFamilySelect").value = familyKey;
+  }
+
+  function saveTogglesState() {
+    try {
+      var data = {
+        dpsrch: document.getElementById("dpsrch").checked,
+        engsrch: document.getElementById("engsrch").checked,
+        ch: document.getElementById("ch").checked,
+        od: document.getElementById("od").checked,
+        exactMode: document.getElementById("exactMode").checked,
+        liveSearch: document.getElementById("liveSearch").checked
+      };
+      localStorage.setItem("maktab_toggles_v1", JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function loadTogglesState() {
+    try {
+      var raw = localStorage.getItem("maktab_toggles_v1");
+      if (!raw) return;
+      var t = JSON.parse(raw);
+      if (!t || typeof t !== "object") return;
+      if (typeof t.dpsrch === "boolean") document.getElementById("dpsrch").checked = t.dpsrch;
+      if (typeof t.engsrch === "boolean") document.getElementById("engsrch").checked = t.engsrch;
+      if (typeof t.ch === "boolean") document.getElementById("ch").checked = t.ch;
+      if (typeof t.od === "boolean") document.getElementById("od").checked = t.od;
+      if (typeof t.exactMode === "boolean") document.getElementById("exactMode").checked = t.exactMode;
+      if (typeof t.liveSearch === "boolean") document.getElementById("liveSearch").checked = t.liveSearch;
+      if (document.getElementById("dpsrch").checked && document.getElementById("engsrch").checked) {
+        document.getElementById("engsrch").checked = false;
+      }
+    } catch (e) {}
+  }
+
+  function loadPageBatchSize() {
+    var ps = parseInt(localStorage.getItem("maktab_page_size") || "50", 10);
+    if (ps !== 25 && ps !== 50 && ps !== 100 && ps !== 200) ps = 50;
+    state.pageBatchSize = ps;
+    var sel = document.getElementById("pageSizeSelect");
+    if (sel) sel.value = String(ps);
   }
 
   function updateDbInfoBox() {
     var box = document.getElementById("dbInfoBox");
     if (!box) return;
-    box.textContent = "مسائل: " + state.corpus.length.toLocaleString() + " • کتب: " + state.books.length.toLocaleString() + " • مترادفات: " + state.synonymGroups.length;
+    var baseText = "مسائل: " + state.corpus.length.toLocaleString() + " • کتب: " + state.books.length.toLocaleString() + " • مترادفات: " + state.synonymGroups.length;
+    box.textContent = baseText;
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(function (est) {
+        if (est && typeof est.usage === "number") {
+          var mb = (est.usage / (1024 * 1024)).toFixed(1);
+          box.textContent = baseText + " • اسٹوریج: " + mb + " MB";
+        }
+      }).catch(function () {});
+    }
   }
 
   function syncCheckboxStyles() {
@@ -3646,7 +5259,8 @@ select.ctrl-select:focus {
     var val = el.value;
     el.value = val.slice(0, start) + text + val.slice(end);
     el.focus();
-    el.selectionStart = el.selectionEnd = start + text.length;
+    var cursorOffset = (text === "()" || text === '""') ? 1 : text.length;
+    el.selectionStart = el.selectionEnd = start + cursorOffset;
     document.getElementById("clearTxtBtn").classList.toggle("visible", el.value.length > 0);
   }
 
@@ -3667,7 +5281,7 @@ select.ctrl-select:focus {
       );
     }
     Promise.all(tasks).finally(function () {
-      window.location.reload(true);
+      window.location.reload();
     });
   }
 
@@ -3678,24 +5292,62 @@ select.ctrl-select:focus {
   function bindEvents() {
     var txtEl = document.getElementById("txt");
     txtEl.addEventListener("keydown", function (ev) {
+      var sugBox = document.getElementById("searchSuggestions");
+      var sugOpen = sugBox && sugBox.classList.contains("open");
+      if (sugOpen && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
+        ev.preventDefault();
+        var items = sugBox.querySelectorAll(".suggestion-item");
+        if (items.length === 0) return;
+        if (ev.key === "ArrowDown") {
+          state.suggestIndex = (state.suggestIndex + 1) % items.length;
+        } else {
+          state.suggestIndex = (state.suggestIndex - 1 + items.length) % items.length;
+        }
+        items.forEach(function (it, idx) {
+          it.classList.toggle("active", idx === state.suggestIndex);
+        });
+        return;
+      }
       if (ev.key === "Enter") {
         ev.preventDefault();
+        if (sugOpen && state.suggestIndex >= 0) {
+          var activeItem = sugBox.querySelectorAll(".suggestion-item")[state.suggestIndex];
+          if (activeItem) {
+            txtEl.value = activeItem.querySelector("span").textContent;
+          }
+        }
+        closeSuggestions();
         rns2();
         searchTT();
+      } else if (ev.key === "Escape" && sugOpen) {
+        closeSuggestions();
       }
     });
     txtEl.addEventListener("input", function () {
       document.getElementById("clearTxtBtn").classList.toggle("visible", txtEl.value.length > 0);
+      clearTimeout(state.suggestTimer);
+      state.suggestTimer = setTimeout(renderSuggestions, 80);
       if (document.getElementById("liveSearch").checked) {
         clearTimeout(state.liveTimer);
         state.liveTimer = setTimeout(function () { rns2(); }, 280);
       }
     });
+    txtEl.addEventListener("blur", function () {
+      setTimeout(closeSuggestions, 160);
+    });
 
     document.getElementById("clearTxtBtn").addEventListener("click", function () {
       txtEl.value = "";
+      closeSuggestions();
       txtEl.focus();
       rns2();
+    });
+
+    document.getElementById("clearFilterBtn").addEventListener("click", function () {
+      var fr = document.getElementById("txtR");
+      fr.value = "";
+      fr.focus();
+      rns3();
     });
 
     document.getElementById("toggleOpsBtn").addEventListener("click", function () {
@@ -3703,22 +5355,37 @@ select.ctrl-select:focus {
     });
 
     document.getElementById("searchRunBtn").addEventListener("click", function () {
+      closeSuggestions();
       rns2();
       searchTT();
     });
 
     document.getElementById("dpsrch").addEventListener("change", function () {
       if (this.checked) document.getElementById("engsrch").checked = false;
+      saveTogglesState();
       rns2();
     });
     document.getElementById("engsrch").addEventListener("change", function () {
       if (this.checked) document.getElementById("dpsrch").checked = false;
+      saveTogglesState();
       rns2();
     });
-    document.getElementById("ch").addEventListener("change", rns2);
-    document.getElementById("od").addEventListener("change", rns2);
-    document.getElementById("exactMode").addEventListener("change", rns2);
-    document.getElementById("liveSearch").addEventListener("change", syncCheckboxStyles);
+    document.getElementById("ch").addEventListener("change", function () {
+      saveTogglesState();
+      rns2();
+    });
+    document.getElementById("od").addEventListener("change", function () {
+      saveTogglesState();
+      rns2();
+    });
+    document.getElementById("exactMode").addEventListener("change", function () {
+      saveTogglesState();
+      rns2();
+    });
+    document.getElementById("liveSearch").addEventListener("change", function () {
+      saveTogglesState();
+      syncCheckboxStyles();
+    });
 
     document.querySelectorAll(".op-chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
@@ -3737,8 +5404,39 @@ select.ctrl-select:focus {
       renderResultsPage(true);
     });
 
+    document.getElementById("pageSizeSelect").addEventListener("change", function () {
+      var val = parseInt(this.value, 10) || 50;
+      state.pageBatchSize = val;
+      localStorage.setItem("maktab_page_size", String(val));
+      if (state.filteredMatches.length > 0) {
+        renderResultsPage(true);
+      }
+    });
+
     document.getElementById("exportSelect").addEventListener("change", function () {
       exportResults(this.value);
+    });
+
+    document.getElementById("bookBreakdownBtn").addEventListener("click", function () {
+      renderBookBreakdownModal();
+      openModal("bookBreakdownModal");
+    });
+    document.getElementById("breakdownSearchInput").addEventListener("input", renderBookBreakdownModal);
+
+    document.getElementById("shareSearchBtn").addEventListener("click", function () {
+      var q = txtEl.value.trim();
+      if (!q) return;
+      var baseUrl = window.location.href.split("?")[0].split("#")[0];
+      var shareUrl = baseUrl + "?q=" + encodeURIComponent(q);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          showToast("تلاش کا لنک کاپی ہو گیا");
+        }).catch(function () {
+          showToast(shareUrl);
+        });
+      } else {
+        showToast(shareUrl);
+      }
     });
 
     document.getElementById("openBooksBtn").addEventListener("click", function () {
@@ -3748,33 +5446,72 @@ select.ctrl-select:focus {
       openBookTocModal(state.activeTocBookIdx, 0);
     });
     document.getElementById("bookDirSearch").addEventListener("input", renderBooksDirectory);
+    document.getElementById("bookSortSelect").addEventListener("change", renderBooksDirectory);
+    document.querySelectorAll("#bookCatChips .book-cat-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#bookCatChips .book-cat-chip").forEach(function (c) { c.classList.remove("active"); });
+        this.classList.add("active");
+        state.activeBookCat = this.getAttribute("data-cat") || "all";
+        renderBooksDirectory();
+      });
+    });
     document.getElementById("tocSearchInput").addEventListener("input", function () {
       if (state.activeTocBookIdx >= 0) renderBookToc(state.activeTocBookIdx, state.activeTocPage);
     });
 
     document.getElementById("openBookmarksBtn").addEventListener("click", function () {
       renderBookmarksModal();
+      renderRecentModalList();
       openModal("bookmarksModal");
     });
+    document.querySelectorAll("[data-bm-tab]").forEach(function (tabBtn) {
+      tabBtn.addEventListener("click", function () {
+        var tab = this.getAttribute("data-bm-tab");
+        document.querySelectorAll("[data-bm-tab]").forEach(function (b) { b.classList.toggle("active", b === tabBtn); });
+        document.getElementById("bmSavedPane").style.display = tab === "saved" ? "block" : "none";
+        document.getElementById("bmRecentPane").style.display = tab === "recent" ? "block" : "none";
+        if (tab === "recent") renderRecentModalList();
+      });
+    });
     document.getElementById("bookmarkSearchInput").addEventListener("input", renderBookmarksModal);
+    document.getElementById("bookmarkCatFilter").addEventListener("change", renderBookmarksModal);
     document.getElementById("clearBookmarksBtn").addEventListener("click", function () {
       if (confirm("کیا آپ تمام بک مارکس حذف کرنا چاہتے ہیں؟")) {
         state.bookmarks = [];
         saveBookmarks();
         updateBookmarkBadge();
+        syncResultBookmarkButtons();
         renderBookmarksModal();
       }
     });
-    document.getElementById("exportBookmarksBtn").addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify(state.bookmarks, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "fatawa-bookmarks.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    document.getElementById("clearRecentBtn").addEventListener("click", function () {
+      state.recentViewed = [];
+      saveRecentViewed();
+      renderRecentModalList();
+      showToast("حالیہ مطالعہ صاف ہو گیا");
+    });
+    document.getElementById("exportBookmarksFormat").addEventListener("change", function () {
+      exportBookmarks(this.value);
+    });
+
+    document.getElementById("openToolsBtn").addEventListener("click", function () {
+      renderSynExplorer();
+      renderEngExplorer();
+      openModal("toolsModal");
+    });
+    document.querySelectorAll("[data-tools-tab]").forEach(function (tabBtn) {
+      tabBtn.addEventListener("click", function () {
+        var tab = this.getAttribute("data-tools-tab");
+        document.querySelectorAll("[data-tools-tab]").forEach(function (b) { b.classList.toggle("active", b === tabBtn); });
+        document.getElementById("toolsSynPane").style.display = tab === "synonyms" ? "block" : "none";
+        document.getElementById("toolsEngPane").style.display = tab === "eng" ? "block" : "none";
+        document.getElementById("toolsZakatPane").style.display = tab === "zakat" ? "block" : "none";
+      });
+    });
+    document.getElementById("synExplorerSearch").addEventListener("input", renderSynExplorer);
+    document.getElementById("engExplorerSearch").addEventListener("input", renderEngExplorer);
+    ["zGoldVal", "zSilverVal", "zCashVal", "zTradeVal", "zDebtVal", "zNisabVal"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateZakatCalculator);
     });
 
     document.getElementById("openSettingsBtn").addEventListener("click", function () {
@@ -3789,6 +5526,36 @@ select.ctrl-select:focus {
 
     document.getElementById("dismissPdfNoticeBtn").addEventListener("click", function () {
       document.getElementById("pdfModalNotice").classList.remove("visible");
+    });
+
+    document.getElementById("pdfPrevPageBtn").addEventListener("click", function () {
+      if (state.pdfViewer.page > 1) navigatePdfPage(state.pdfViewer.page - 1);
+    });
+    document.getElementById("pdfNextPageBtn").addEventListener("click", function () {
+      navigatePdfPage(state.pdfViewer.page + 1);
+    });
+    document.getElementById("pdfPageInput").addEventListener("change", function () {
+      navigatePdfPage(this.value);
+    });
+    document.getElementById("pdfBookmarkBtn").addEventListener("click", function () {
+      if (state.pdfViewer.rec) toggleBookmark(state.pdfViewer.rec);
+    });
+    document.getElementById("pdfToggleTopicsBtn").addEventListener("click", function () {
+      document.getElementById("pdfTopicsPanel").classList.toggle("open");
+    });
+    document.getElementById("pdfCloseTopicsBtn").addEventListener("click", function () {
+      document.getElementById("pdfTopicsPanel").classList.remove("open");
+    });
+    document.getElementById("pdfMissingShowTopicsBtn").addEventListener("click", function () {
+      document.getElementById("pdfTopicsPanel").classList.add("open");
+    });
+    document.getElementById("pdfModalAttachDir").addEventListener("change", function (ev) {
+      var count = attachLocalPdfFiles(ev.target.files);
+      ev.target.value = "";
+      if (count > 0 && state.pdfViewer.href) {
+        var book = state.pdfViewer.bookIdx >= 0 ? state.books[state.pdfViewer.bookIdx] : null;
+        loadPdfFrameForViewer(state.pdfViewer.href, book, state.pdfViewer.page);
+      }
     });
 
     document.getElementById("pdfNativeFsBtn").addEventListener("click", function () {
@@ -3813,6 +5580,7 @@ select.ctrl-select:focus {
     });
     document.getElementById("tabBookmarksBtn").addEventListener("click", function () {
       renderBookmarksModal();
+      renderRecentModalList();
       openModal("bookmarksModal");
     });
     document.getElementById("tabSettingsBtn").addEventListener("click", function () {
@@ -3842,19 +5610,31 @@ select.ctrl-select:focus {
     });
 
     document.getElementById("localPdfDirInput").addEventListener("change", function (ev) {
-      var files = ev.target.files || [];
-      var count = 0;
-      state.localPdfFiles = Object.create(null);
-      for (var i = 0; i < files.length; i++) {
-        if (/\.pdf$/i.test(files[i].name)) {
-          state.localPdfFiles[files[i].name.toLowerCase()] = files[i];
-          count++;
-        }
-      }
-      document.getElementById("localPdfStatus").textContent = count > 0
-        ? count + " PDF فائلیں منسلک ہو گئیں"
-        : "کوئی PDF فائل نہیں ملی";
-      showToast(count + " PDF فائلیں منسلک ہو گئیں");
+      attachLocalPdfFiles(ev.target.files);
+      ev.target.value = "";
+    });
+
+    document.getElementById("resetPrefsBtn").addEventListener("click", function () {
+      if (!confirm("کیا آپ تمام ظاہری و تلاش کی ترتیبات ڈیفالٹ پر بحال کرنا چاہتے ہیں؟")) return;
+      localStorage.removeItem("maktab_theme");
+      localStorage.removeItem("maktab_font_size");
+      localStorage.removeItem("maktab_font_family");
+      localStorage.removeItem("maktab_pdf_base");
+      localStorage.removeItem("maktab_toggles_v1");
+      localStorage.removeItem("maktab_page_size");
+      applyTheme("light");
+      applyTypography();
+      document.getElementById("pdfBaseInput").value = "../PDF/";
+      document.getElementById("dpsrch").checked = true;
+      document.getElementById("engsrch").checked = false;
+      document.getElementById("ch").checked = true;
+      document.getElementById("od").checked = true;
+      document.getElementById("exactMode").checked = false;
+      document.getElementById("liveSearch").checked = false;
+      state.pageBatchSize = 50;
+      document.getElementById("pageSizeSelect").value = "50";
+      syncCheckboxStyles();
+      showToast("تمام ترتیبات ڈیفالٹ ہو گئیں");
     });
 
     document.getElementById("clearAppCacheBtn").addEventListener("click", function () {
@@ -3874,55 +5654,93 @@ select.ctrl-select:focus {
         closeModal("settingsModal");
         loadFromLocalAmFile(ev.target.files[0]);
       }
+      ev.target.value = "";
     });
 
     document.getElementById("exportBackupBtn").addEventListener("click", function () {
       var payload = {
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         bookmarks: state.bookmarks,
+        recentViewed: state.recentViewed,
         history: state.history,
+        toggles: {
+          dpsrch: document.getElementById("dpsrch").checked,
+          engsrch: document.getElementById("engsrch").checked,
+          ch: document.getElementById("ch").checked,
+          od: document.getElementById("od").checked,
+          exactMode: document.getElementById("exactMode").checked,
+          liveSearch: document.getElementById("liveSearch").checked
+        },
         settings: {
           theme: localStorage.getItem("maktab_theme") || "light",
           fontSize: localStorage.getItem("maktab_font_size") || "20",
           fontFamily: localStorage.getItem("maktab_font_family") || "jameel",
-          pdfBase: localStorage.getItem("maktab_pdf_base") || "../PDF/"
+          pdfBase: localStorage.getItem("maktab_pdf_base") || "../PDF/",
+          videoBase: localStorage.getItem("maktab_video_base") || "",
+          pageSize: state.pageBatchSize
         }
       };
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "fatawa-backup.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      downloadBlob(JSON.stringify(payload, null, 2), "application/json;charset=utf-8", "fatawa-backup.json");
+      showToast("بیک اپ ڈاؤن لوڈ ہو گیا");
     });
 
     document.getElementById("importBackupInput").addEventListener("change", function (ev) {
       var file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
       if (!file) return;
       var reader = new FileReader();
       reader.onload = function (e) {
         try {
           var data = JSON.parse(e.target.result);
+          if (!data || typeof data !== "object" || Array.isArray(data)) {
+            throw new Error("Invalid backup object");
+          }
+          var restoredAny = false;
           if (Array.isArray(data.bookmarks)) {
-            state.bookmarks = data.bookmarks;
+            state.bookmarks = data.bookmarks.filter(function (b) { return b && typeof b.raw === "string"; });
             saveBookmarks();
             updateBookmarkBadge();
+            syncResultBookmarkButtons();
+            restoredAny = true;
+          }
+          if (Array.isArray(data.recentViewed)) {
+            state.recentViewed = data.recentViewed.filter(function (r) { return r && typeof r.raw === "string"; }).slice(0, 40);
+            saveRecentViewed();
+            restoredAny = true;
           }
           if (Array.isArray(data.history)) {
-            state.history = data.history;
+            state.history = data.history.filter(function (h) { return typeof h === "string" && h.trim(); }).slice(0, 30);
             saveHistory();
             renderHistory();
+            restoredAny = true;
           }
-          if (data.settings) {
+          if (data.toggles && typeof data.toggles === "object") {
+            localStorage.setItem("maktab_toggles_v1", JSON.stringify(data.toggles));
+            loadTogglesState();
+            syncCheckboxStyles();
+            restoredAny = true;
+          }
+          if (data.settings && typeof data.settings === "object") {
             if (data.settings.theme) applyTheme(data.settings.theme);
-            if (data.settings.fontSize) localStorage.setItem("maktab_font_size", data.settings.fontSize);
-            if (data.settings.fontFamily) localStorage.setItem("maktab_font_family", data.settings.fontFamily);
-            if (data.settings.pdfBase) localStorage.setItem("maktab_pdf_base", data.settings.pdfBase);
+            if (data.settings.fontSize) localStorage.setItem("maktab_font_size", String(data.settings.fontSize));
+            if (data.settings.fontFamily) localStorage.setItem("maktab_font_family", String(data.settings.fontFamily));
+            if (data.settings.pdfBase && typeof data.settings.pdfBase === "string") {
+              localStorage.setItem("maktab_pdf_base", data.settings.pdfBase);
+              document.getElementById("pdfBaseInput").value = data.settings.pdfBase;
+            }
+            if (data.settings.videoBase && typeof data.settings.videoBase === "string") {
+              localStorage.setItem("maktab_video_base", data.settings.videoBase);
+            }
+            if (data.settings.pageSize) {
+              localStorage.setItem("maktab_page_size", String(data.settings.pageSize));
+              loadPageBatchSize();
+            }
             applyTypography();
+            restoredAny = true;
+          }
+          if (!restoredAny) {
+            throw new Error("No valid sections found");
           }
           showToast("بیک اپ بحال ہو گیا");
         } catch (err) {
@@ -3962,6 +5780,11 @@ select.ctrl-select:focus {
       });
     });
 
+    var backToTopBtn = document.getElementById("backToTopBtn");
+    backToTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
     var topbarEl = document.getElementById("topbar");
     var tabbarEl = document.getElementById("mobileTabbar");
     var lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
@@ -3992,6 +5815,9 @@ select.ctrl-select:focus {
       if (tabbarEl && botH > 0) {
         tabbarEl.style.transform = bottomHideOffset > 0 ? ("translate3d(0, " + bottomHideOffset + "px, 0)") : "translate3d(0, 0, 0)";
       }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle("visible", curY > 450 && !document.querySelector(".modal-backdrop.open"));
+      }
 
       if ((window.innerHeight + curY) >= (document.documentElement.scrollHeight - 250)) {
         var moreBtn = document.getElementById("more");
@@ -4011,12 +5837,19 @@ select.ctrl-select:focus {
     }, { passive: true });
 
     document.addEventListener("keydown", function (ev) {
+      if (state.isLoading) return;
       if (ev.key === "Escape") {
+        closeSuggestions();
         document.querySelectorAll(".modal-backdrop.open").forEach(function (m) { closeModal(m.id); });
         return;
       }
-      if ((ev.ctrlKey && ev.key.toLowerCase() === "k") || (ev.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA")) {
+      var activeEl = document.activeElement;
+      var isEditable = activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT" || activeEl.isContentEditable);
+      var anyModalOpen = document.querySelector(".modal-backdrop.open") !== null;
+
+      if ((ev.ctrlKey && ev.key.toLowerCase() === "k") || (ev.key === "/" && !isEditable && !anyModalOpen)) {
         ev.preventDefault();
+        document.querySelectorAll(".modal-backdrop.open").forEach(function (m) { closeModal(m.id); });
         txtEl.focus();
         txtEl.select();
       } else if (ev.altKey && ev.key.toLowerCase() === "f") {
@@ -4026,10 +5859,16 @@ select.ctrl-select:focus {
       } else if (ev.altKey && ev.key.toLowerCase() === "b") {
         ev.preventDefault();
         renderBookmarksModal();
+        renderRecentModalList();
         openModal("bookmarksModal");
       } else if (ev.altKey && ev.key.toLowerCase() === "l") {
         ev.preventDefault();
         openBookTocModal(state.activeTocBookIdx, 0);
+      } else if (ev.altKey && ev.key.toLowerCase() === "t") {
+        ev.preventDefault();
+        renderSynExplorer();
+        renderEngExplorer();
+        openModal("toolsModal");
       }
     });
   }
@@ -4037,7 +5876,10 @@ select.ctrl-select:focus {
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(localStorage.getItem("maktab_theme") || "light");
     applyTypography();
+    loadTogglesState();
+    loadPageBatchSize();
     loadBookmarks();
+    loadRecentViewed();
     loadHistory();
     renderHistory();
     initDictionaries();
@@ -4053,7 +5895,7 @@ select.ctrl-select:focus {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=3").then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=4").then(function (reg) {
         reg.update();
       }).catch(function () {});
     }

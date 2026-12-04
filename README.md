@@ -56,9 +56,9 @@ The whole interface is Urdu-first and right-to-left, with English search support
 
 | Item | Detail | تفصیل |
 |---|---|---|
-| Indexed topics | **221,899** records | **2,21,899** اندراجات |
+| Indexed topics | **221,900** records | **2,21,900** اندراجات |
 | Books referenced | **620** PDF volumes | **620** کتب |
-| Synonym groups | **265** unique fiqhi Urdu groups (272 definitions) | **265** فقہی مترادف گروپ |
+| Synonym groups | **265** unique fiqhi Urdu groups (271 active definitions) | **265** فقہی مترادف گروپ |
 | English → Urdu terms | **~10,000** entries + phrase map | **تقریباً 10,000** اصطلاحات |
 | Data file | `data.AM` — 41,601,935 bytes | `data.AM` — تقریباً 41.6 MB |
 | Interface | Urdu RTL, optional English search | اردو RTL، اختیاری انگریزی تلاش |
@@ -87,10 +87,11 @@ The whole interface is Urdu-first and right-to-left, with English search support
 - Keeps recent searches (click to repeat, × or right-click to remove).
 - Provides a searchable directory of all 620 books with a per-book table of contents, page numbers, and a "search only this book" filter.
 - Opens the referenced PDF page inside the app (iframe), in a new tab, in fullscreen, or via the book's TOC. You can attach a local PDF folder so copyrighted files never leave your computer.
-- Saves bookmarks with personal notes, searches them, deletes them, exports them as JSON, and backs up/restores everything as one JSON file.
-- Supports light, sepia and dark themes, adjustable font size (15–28 px) and three Urdu/UI font families.
+- Saves bookmarks with categories and personal notes, tracks recently viewed rulings, searches them, deletes them, exports them as JSON/TXT/HTML, and backs up/restores everything as one versioned JSON file (`version: 3`).
+- Includes a Fiqh Glossary, Synonym Explorer & interactive Zakat / Shar'i Measures calculator (`Alt+T`), live search suggestions, and a Results-by-Book breakdown modal.
+- Supports light, sepia and dark themes, adjustable font size (15–28 px), configurable batch sizes (25/50/100/200), persisted search toggles, and four Urdu/UI font families (`Jameel Noori Nastaleeq`, `Noto Nastaliq Urdu`, `Calibri`, `System UI`).
 - Works as an installable PWA with an offline app shell; the data file is excluded from the service-worker cache and handled separately through localForage.
-- Includes a dedicated help page (`help.html`) and an in-app operator/shortcut sheet, plus a video player (`vid.html`) for entries whose link is a YouTube video.
+- Includes a dedicated help page (`help.html`) and an in-app operator/shortcut sheet, plus an upgraded video player (`vid.html`) with local video file picker and inline YouTube embed support.
 - Is fully responsive: desktop top navigation, mobile bottom tab bar, touch-friendly sheets and modals.
 
 **اردو۔**
@@ -108,10 +109,11 @@ The whole interface is Urdu-first and right-to-left, with English search support
 - حالیہ تلاش محفوظ رکھتی ہے (کلک سے دوبارہ، × یا دائیں کلک سے حذف)۔
 - تمام 620 کتب کی تلاش کے قابل ڈائریکٹری، ہر کتاب کی فہرستِ مضامین، صفحہ نمبر اور "صرف اسی کتاب میں تلاش" فلٹر دیتی ہے۔
 - متعلقہ PDF صفحہ ایپ کے اندر، نئے ٹیب میں، فل اسکرین میں یا کتاب کی فہرست کے ذریعے کھولتی ہے۔ آپ اپنا لوکل PDF فولڈر منسلک کر سکتے ہیں تاکہ کاپی رائٹ والی فائلیں کمپیوٹر سے باہر نہ جائیں۔
-- بک مارکس مع ذاتی نوٹس محفوظ کرتی ہے، ان میں تلاش، حذف، JSON ایکسپورٹ اور مکمل بیک اپ/بحالی کی سہولت دیتی ہے۔
-- روشن، مطالعہ (Sepia) اور تاریک تھیم، فونٹ سائز (15–28 px) اور تین فونٹ فیملیاں فراہم کرتی ہے۔
+- بک مارکس مع زمرہ جات اور ذاتی نوٹس، حالیہ مطالعہ (Recently Viewed)، تلاش، حذف، JSON/TXT/HTML ایکسپورٹ اور مکمل بیک اپ/بحالی (`version: 3`) کی سہولت دیتی ہے۔
+- فقہی لغت، 265 مترادفات ڈائریکٹری، حسابِ زکوۃ و شرعی اوزان (`Alt+T`)، خودکار تلاش تجاویز، اور نتائج بلحاظ کتب کی سہولت فراہم کرتی ہے۔
+- روشن، مطالعہ (Sepia) اور تاریک تھیم، فونٹ سائز (15–28 px)، فی صفحہ نتائج کی تعداد (25/50/100/200)، محفوظ رہنے والے سرچ ٹوگلز اور چار فونٹ فیملیاں (`Jameel Noori Nastaleeq`، `Noto Nastaliq Urdu`، `Calibri`، `System UI`) فراہم کرتی ہے۔
 - انسٹال ہونے والی PWA کی طرح آف لائن شیل کے ساتھ کام کرتی ہے؛ ڈیٹا فائل سروس ورکر کیش سے الگ رکھی جاتی ہے اور localForage سے سنبھالی جاتی ہے۔
-- الگ رہنمائی صفحہ (`help.html`)، ایپ کے اندر علامات/شارٹ کٹ شیٹ، اور یوٹیوب حوالوں کے لیے ویڈیو پلیئر (`vid.html`) شامل ہے۔
+- الگ رہنمائی صفحہ (`help.html`)، ایپ کے اندر علامات/شارٹ کٹ شیٹ، اور یوٹیوب ایمبیڈ و لوکل ویڈیو فائل چننے والے ویڈیو پلیئر (`vid.html`) شامل ہے۔
 - مکمل ریسپانسیو ہے: کمپیوٹر پر اوپر نیویگیشن، موبائل پر نیچے ٹیب بار، چھونے کے لیے آسان شیٹس اور موڈلز۔
 
 ---
@@ -156,31 +158,31 @@ The repository intentionally **does not ship the PDFs** (copyright). Only the in
 
 ### 4.1 Header & Brand Bar | ہیڈر اور برانڈ بار
 
-**English.** Shows the app icon, title "فتاویٰ و فقہ سرچ انجن", and a live badge with the number of indexed issues and books (e.g. `2,21,899 مسائل • 620 کتب`). Desktop navigation has: **کتب** with a count badge, **بک مارکس** with a count badge, **سیٹنگز**, **رہنمائی**, and a **تھیم** toggle that cycles light → sepia → dark. On small screens, the first three move to the bottom tab bar.
+**English.** Shows the app icon, title "فتاویٰ و فقہ سرچ انجن", and a live badge with the number of indexed issues and books (e.g. `2,21,900 مسائل • 620 کتب`). Desktop navigation has: **کتب** with a count badge, **بک مارکس** with a count badge, **لغت و اوزان** (`Alt+T`), **سیٹنگز**, **رہنمائی**, and a **تھیم** toggle that cycles light → sepia → dark. On small screens, the first three move to the bottom tab bar while **لغت و اوزان**, **رہنمائی**, and **تھیم** remain accessible in the header.
 
-**اردو۔** ایپ کا آئیکن، عنوان "فتاویٰ و فقہ سرچ انجن" اور اندراجات/کتب کی تعداد والا بیج دکھاتا ہے (مثلاً `2,21,899 مسائل • 620 کتب`)۔ کمپیوٹر پر نیویگیشن: **کتب** (گنتی کے ساتھ)، **بک مارکس** (گنتی کے ساتھ)، **سیٹنگز**، **رہنمائی** اور **تھیم** بٹن جو روشن → مطالعہ → تاریک بدلتا ہے۔ چھوٹی اسکرین پر پہلے تین نیچے ٹیب بار میں چلے جاتے ہیں۔
+**اردو۔** ایپ کا آئیکن، عنوان "فتاویٰ و فقہ سرچ انجن" اور اندراجات/کتب کی تعداد والا بیج دکھاتا ہے (مثلاً `2,21,900 مسائل • 620 کتب`)۔ کمپیوٹر پر نیویگیشن: **کتب** (گنتی کے ساتھ)، **بک مارکس** (گنتی کے ساتھ)، **لغت و اوزان** (`Alt+T`)، **سیٹنگز**، **رہنمائی** اور **تھیم** بٹن جو روشن → مطالعہ → تاریک بدلتا ہے۔ چھوٹی اسکرین پر پہلے تین نیچے ٹیب بار میں چلے جاتے ہیں جبکہ **لغت و اوزان**، **رہنمائی** اور **تھیم** اوپر موجود رہتے ہیں۔
 
 ### 4.2 Search Card | سرچ کارڈ
 
-**English.** A large RTL search field with autofocus, a clear (×) button, a "علامات" drawer toggle, and a **تلاش** button. Below it sits the toggle strip: **مترادفات**, **انگریزی سرچ**, **اعراب نظرانداز**, **ترتیب نظرانداز**, **حرف بہ حرف**, **فوری تلاش**, plus **کتاب منتخب کریں**. Each toggle has a green active state. Enter runs the search and records it in history.
+**English.** A large RTL search field with autofocus, live keyboard-navigable autocomplete suggestions (from history, starter topics, synonyms and Islamic English terms), a clear (×) button, a "علامات" drawer toggle, and a **تلاش** button. Below it sits the toggle strip: **مترادفات**, **انگریزی سرچ**, **اعراب نظرانداز**, **ترتیب نظرانداز**, **حرف بہ حرف**, **فوری تلاش**, plus **کتاب منتخب کریں**. Each toggle has a green active state and its preference is saved across reloads (`maktab_toggles_v1`). Enter runs the search and records it in history.
 
 - **Synonyms** (on by default) and **English search** are mutually exclusive: enabling one disables the other.
-- **Any order** (on by default) requires every word to appear somewhere in the record; turning it off joins words with `.*`, i.e. they must appear in the typed order, possibly with text between.
+- **Any order** (on by default) requires every word or grouped expression to appear somewhere in the record; turning it off joins words in typed order.
 - **Exact mode** bypasses operators, synonyms, translation and normalization of letters; it searches the literal typed text (diacritics option still applies).
 - **Live search** runs a new search 280 ms after you stop typing.
 
-**اردو۔** بڑا RTL سرچ باکس، خودکار فوکس، صاف (×) بٹن، "علامات" دراز اور **تلاش** بٹن۔ نیچے ٹوگل پٹی: **مترادفات**، **انگریزی سرچ**، **اعراب نظرانداز**، **ترتیب نظرانداز**، **حرف بہ حرف**، **فوری تلاش** اور **کتاب منتخب کریں**۔ ہر ٹوگل کی فعال حالت سبز ہے۔ Enter سے تلاش چلتی ہے اور سرگزشت میں محفوظ ہوتی ہے۔
+**اردو۔** بڑا RTL سرچ باکس، خودکار فوکس، ٹائپ کرتے ہی تجاویز (حالیہ، مقبول موضوعات، مترادفات اور انگریزی اصطلاحات)، صاف (×) بٹن، "علامات" دراز اور **تلاش** بٹن۔ نیچے ٹوگل پٹی: **مترادفات**، **انگریزی سرچ**، **اعراب نظرانداز**، **ترتیب نظرانداز**، **حرف بہ حرف**، **فوری تلاش** اور **کتاب منتخب کریں**۔ ہر ٹوگل کی فعال حالت سبز ہے اور یہ ترجیحات براؤزر میں محفوظ رہتی ہیں۔ Enter سے تلاش چلتی ہے اور سرگزشت میں محفوظ ہوتی ہے۔
 
 - **مترادفات** (ڈیفالٹ آن) اور **انگریزی سرچ** ایک ساتھ نہیں چل سکتے: ایک آن کرنے سے دوسرا بند ہو جاتا ہے۔
-- **ترتیب نظرانداز** (ڈیفالٹ آن) میں ہر لفظ کا کہیں موجود ہونا ضروری ہے؛ بند کرنے پر الفاظ اسی ترتیب میں، درمیان میں متن کے ساتھ، ملنے چاہئیں۔
+- **ترتیب نظرانداز** (ڈیفالٹ آن) میں ہر لفظ یا گروپ کا کہیں موجود ہونا ضروری ہے؛ بند کرنے پر الفاظ لکھی ترتیب میں ملنے چاہئیں۔
 - **حرف بہ حرف** میں علامات، مترادفات، ترجمہ اور حروف کی یکسانی سب نظرانداز ہو کر بالکل لکھا ہوا متن تلاش ہوتا ہے (اعراب کا آپشن پھر بھی لاگو رہتا ہے)۔
 - **فوری تلاش** ٹائپ کرنا روکنے کے 280 ملی سیکنڈ بعد خود بخود تلاش چلاتی ہے۔
 
 ### 4.3 Operator Drawer | علامات کی دراز
 
-**English.** A row of 12 one-tap chips inserts a symbol at the cursor: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`. Each chip has a tooltip explaining its meaning, and the same reference appears in the in-app help modal and in `help.html`, with clickable sample queries that run immediately.
+**English.** A row of 16 one-tap chips inserts a symbol at the cursor: `۔ ، ' ؎ ؟ ؛ ٓ : ٪ ٭ / & - " () !`. Each chip has a tooltip explaining its meaning, and the same reference appears in the in-app help modal and in `help.html`, with clickable sample queries that run immediately.
 
-**اردو۔** 12 بٹنوں کی قطار جو کرسر کی جگہ علامت لگاتی ہے: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`۔ ہر بٹن پر اس کا مطلب ٹول ٹپ میں ہے، اور یہی جدول ایپ کی رہنمائی اور `help.html` میں بھی ہے، جہاں نمونہ سوالات پر کلک کر کے فوراً تلاش چلائی جا سکتی ہے۔
+**اردو۔** 16 بٹنوں کی قطار جو کرسر کی جگہ علامت لگاتی ہے: `۔ ، ' ؎ ؟ ؛ ٓ : ٪ ٭ / & - " () !`۔ ہر بٹن پر اس کا مطلب ٹول ٹپ میں ہے، اور یہی جدول ایپ کی رہنمائی اور `help.html` میں بھی ہے، جہاں نمونہ سوالات پر کلک کر کے فوراً تلاش چلائی جا سکتی ہے۔
 
 ### 4.4 Recent Searches | حالیہ تلاش
 
@@ -202,19 +204,19 @@ The repository intentionally **does not ship the PDFs** (copyright). Only the in
 
 ### 4.6 Results Area | نتائج کا حصہ
 
-**English.** The result bar shows `Total Result: N` and the search time in milliseconds. Every row contains:
+**English.** The result bar shows `Total Result: N`, search time in milliseconds (plus translated Urdu preview when English→Urdu runs), **بلحاظ کتب** (Results Breakdown by Book), and **لنک کاپی** (Share Search Link). Every row contains:
 - A sequence number and the highlighted record text (yellow marks for query matches, green marks for secondary-filter matches).
-- The book name as a clickable button that filters to that book, and a page tag (`صفحہ 12`).
+- The book name as a clickable button that filters to that book, a page tag (`صفحہ 12`), and a PDF filename badge when searching in English-direct mode.
 - Actions: **کھولیں** (opens the PDF/video), **فہرست** (opens that book's TOC at the page), **حوالہ کاپی** (copies `topic — book، صفحہ N` to the clipboard), **☆ بک مارک / ★ محفوظ** (toggle bookmark).
 
-Results load 50 at a time. **مزید دکھایئے (loaded / total)** appends the next batch; scrolling within 250 px of the bottom auto-loads the next batch. Empty searches show a friendly "کوئی نتیجہ نہیں ملا" state with a suggestion to change words or toggle options.
+Results load in configurable batches (`25 / 50 / 100 / 200`, default 50). **مزید دکھایئے (loaded / total)** appends the next batch; scrolling within 250 px of the bottom auto-loads the next batch, and a floating **▲ اوپر** button scrolls back to the top. Empty searches with an active book filter display that book's full topic list; otherwise they show a friendly "کوئی نتیجہ نہیں ملا" state with a suggestion to change words or toggle options.
 
-**اردو۔** نتائج کی پٹی `Total Result: N` اور تلاش کا وقت ملی سیکنڈوں میں دکھاتی ہے۔ ہر سطر میں:
+**اردو۔** نتائج کی پٹی `Total Result: N`، تلاش کا وقت ملی سیکنڈوں میں (انگریزی سے اردو ترجمے کی تفصیل سمیت)، **بلحاظ کتب** اور **لنک کاپی** بٹن دکھاتی ہے۔ ہر سطر میں:
 - نمبر اور نمایاں متن (سوال کے ملے حصے پیلے، دوبارہ فلٹر کے ملے حصے سبز)۔
-- کتاب کا نام بطور بٹن جو صرف اسی کتاب میں نتائج دکھاتا ہے، اور صفحہ ٹیگ (`صفحہ 12`)۔
+- کتاب کا نام بطور بٹن جو صرف اسی کتاب میں نتائج دکھاتا ہے، صفحہ ٹیگ (`صفحہ 12`) اور انگریزی سرچ میں PDF فائل کا نام۔
 - بٹن: **کھولیں** (PDF/ویڈیو)، **فہرست** (اسی کتاب کی فہرست اسی صفحہ پر)، **حوالہ کاپی** (`موضوع — کتاب، صفحہ N` کلپ بورڈ پر)، **☆ بک مارک / ★ محفوظ**۔
 
-نتائج 50 کے بچوں میں لوڈ ہوتے ہیں۔ **مزید دکھایئے (لوڈ شدہ / کل)** اگلا بچہ لاتا ہے؛ نیچے سے 250 px کے اندر اسکرول کرنے پر خود بخود اگلا بچہ لوڈ ہوتا ہے۔ خالی تلاش پر "کوئی نتیجہ نہیں ملا" اور الفاظ/آپشن بدلنے کی تجویز دکھائی جاتی ہے۔
+نتائج قابلِ انتخاب بچوں (`25 / 50 / 100 / 200`، ڈیفالٹ 50) میں لوڈ ہوتے ہیں۔ **مزید دکھایئے (لوڈ شدہ / کل)** اگلا بچہ لاتا ہے؛ نیچے سے 250 px کے اندر اسکرول کرنے پر خود بخود اگلا بچہ لوڈ ہوتا ہے اور **▲ اوپر** بٹن واپس اوپر لے جاتا ہے۔ کتاب فلٹر فعال ہونے پر خالی تلاش میں اسی کتاب کے تمام عنوانات دکھائے جاتے ہیں؛ عام خالی تلاش پر "کوئی نتیجہ نہیں ملا" اور الفاظ/آپشن بدلنے کی تجویز دکھائی جاتی ہے۔
 
 ### 4.7 Filter, Sort & Export | فلٹر، ترتیب اور ایکسپورٹ
 
@@ -230,22 +232,23 @@ Results load 50 at a time. **مزید دکھایئے (loaded / total)** appends 
 
 ### 4.8 Books Directory | کتب ڈائریکٹری
 
-**English.** `کتب` (`Alt+L`) opens a two-pane workspace:
-- **Left:** searchable list of all 620 books with topic counts. Search matches both the Urdu title and the PDF file name, and is diacritic/letter-normalized.
+**English.** `کتب` (`Alt+L`) opens a two-pane workspace with category filter chips (`سب کتب`, `فتاویٰ`, `فقہ و اصول`, `عبادات`, `نکاح و طلاق`, `معاملات و جدید`) and a sort selector (alphabetical / most entries / fewest entries):
+- **Left:** searchable list of all 620 books with topic counts and PDF filename sub-labels. Search matches both the Urdu title and the PDF file name, and is diacritic/letter-normalized.
 - **Right:** the selected book's table of contents, sorted by page, with per-entry page tags and **کھولیں**. The TOC has its own search box. The row matching the current page is highlighted and scrolled into view. **صرف اس کتاب میں تلاش** sets a book filter and closes the dialog.
 - When a book filter is active, a strip under the search card shows `محدود کتاب: …` with a **ختم کریں ×** button.
 
-**اردو۔** `کتب` (`Alt+L`) دو حصوں والا خانہ کھولتا ہے:
-- **بائیں:** تمام 620 کتب کی تلاش کے قابل فہرست، ہر کتاب کے عنوانات کی گنتی کے ساتھ۔ تلاش اردو عنوان اور PDF فائل نام دونوں پر چلتی ہے، اعراب/حروف کی یکسانی کے ساتھ۔
+**اردو۔** `کتب` (`Alt+L`) زمرہ جاتی فلٹرز (سب کتب، فتاویٰ، فقہ و اصول، عبادات، نکاح و طلاق، معاملات و جدید) اور ترتیب مینو (حروفِ تہجی / زیادہ مسائل / کم مسائل) کے ساتھ دو حصوں والا خانہ کھولتا ہے:
+- **بائیں:** تمام 620 کتب کی تلاش کے قابل فہرست، ہر کتاب کے عنوانات کی گنتی اور PDF فائل نام کے ساتھ۔ تلاش اردو عنوان اور PDF فائل نام دونوں پر چلتی ہے، اعراب/حروف کی یکسانی کے ساتھ۔
 - **دائیں:** منتخب کتاب کی فہرستِ مضامین، صفحہ کے مطابق ترتیب، ہر اندراج کے صفحہ ٹیگ اور **کھولیں** کے ساتھ۔ فہرست کا اپنا سرچ باکس ہے۔ موجودہ صفحہ والی سطر نمایاں اور اسکرول ہو کر سامنے آتی ہے۔ **صرف اس کتاب میں تلاش** کتاب فلٹر لگا کر خانہ بند کرتا ہے۔
 - کتاب فلٹر فعال ہو تو سرچ کارڈ کے نیچے `محدود کتاب: …` اور **ختم کریں ×** دکھائی دیتا ہے۔
 
 ### 4.9 PDF Viewer | PDF ویور
 
 **English.** Clicking a result opens a modal with the book title and page. It offers:
-- An embedded iframe of the PDF at `#page=N`.
-- **⛶ فل اسکرین** (Fullscreen API), **نئے ٹیب میں**, **فہرستِ کتاب**, **× بند**.
-- A notice explaining where the file is loading from; it says when a local folder is in use, otherwise it shows the resolved path and suggests attaching a local folder or opening the TOC. The notice can be dismissed.
+- An embedded iframe of the PDF at `#page=N`, plus **Page `-` / `+` / Go-to-Page** controls in the header.
+- **☆ بک مارک / ★ محفوظ**, **صفحے کے مسائل** (collapsible panel listing indexed topics on the current and adjacent pages), **⛶ فل اسکرین** (Fullscreen API), **نئے ٹیب میں**, **فہرستِ کتاب**, **× بند**.
+- Automatic missing-PDF detection (`HEAD` check for same-origin URLs) showing a clean fallback overlay with one-click local PDF folder attachment, same-page topics, and TOC buttons instead of a broken 404 frame.
+- A notice explaining where the file is loading from; it says when a local folder is in use, otherwise it shows the resolved path and suggests attaching a local folder or viewing same-page topics. The notice can be dismissed.
 - Closing the modal resets the iframe and exits fullscreen.
 
 Path resolution order: online `http(s)` href → attached local PDF file (matched by file name, exposed through an object URL) → `localStorage` PDF base (`../PDF/` by default) + file name + `#page`.
@@ -253,9 +256,10 @@ Path resolution order: online `http(s)` href → attached local PDF file (matche
 If an entry's link is a YouTube URL, the app opens `vid.html` in a centered popup instead of the PDF viewer.
 
 **اردو۔** نتیجے پر کلک کرنے سے کتاب کے نام اور صفحہ کے ساتھ موڈل کھلتا ہے:
-- PDF کا اندرونی فریم `#page=N` پر۔
-- **⛶ فل اسکرین**, **نئے ٹیب میں**, **فہرستِ کتاب**, **× بند**۔
-- ایک اطلاع بتاتی ہے کہ فائل کہاں سے لوڈ ہو رہی ہے؛ لوکل فولڈر ہو تو اس کی اطلاع، ورنہ راستہ اور لوکل فولڈر منسلک کرنے یا فہرست کھولنے کی تجویز۔ اطلاع بند کی جا سکتی ہے۔
+- PDF کا اندرونی فریم `#page=N` پر، اور ہیڈر میں **پچھلا / اگلا صفحہ** اور براہِ راست صفحہ نمبر بدلنے کی سہولت۔
+- **☆ بک مارک / ★ محفوظ**، **صفحے کے مسائل** (اسی صفحے و قرب و جوار کے مسائل دکھانے والا پینل)، **⛶ فل اسکرین**, **نئے ٹیب میں**, **فہرستِ کتاب**, **× بند**۔
+- اگر PDF فائل سرور پر موجود نہ ہو تو 404 صفحے کے بجائے صاف پیغام کھلتا ہے جہاں سے فوراً لوکل PDF فولڈر منسلک کرنے، صفحے کے مسائل دیکھنے یا کتاب کی فہرست کھولنے کی سہولت ملتی ہے۔
+- ایک اطلاع بتاتی ہے کہ فائل کہاں سے لوڈ ہو رہی ہے؛ لوکل فولڈر ہو تو اس کی اطلاع، ورنہ راستہ اور لوکل فولڈر منسلک کرنے یا صفحے کے مسائل دیکھنے کی تجویز۔ اطلاع بند کی جا سکتی ہے۔
 - موڈل بند کرنے پر فریم ری سیٹ اور فل اسکرین ختم ہو جاتا ہے۔
 
 راستہ تلاش کی ترتیب: آن لائن `http(s)` لنک → منسلک لوکل PDF فائل (نام سے، object URL کے ذریعے) → `localStorage` میں محفوظ PDF بیس (`../PDF/` ڈیفالٹ) + فائل نام + `#page`۔
@@ -268,44 +272,44 @@ If an entry's link is a YouTube URL, the app opens `vid.html` in a centered popu
 
 **اردو۔** سیٹنگز → **کمپیوٹر سے لوکل PDF فولڈر منتخب کریں** ڈائریکٹری پکر (`webkitdirectory`) استعمال کرتا ہے۔ ہر `.pdf` فائل کا نام یادداشت میں محفوظ ہوتا ہے اور `URL.createObjectURL` سے کھلتا ہے۔ کچھ اپلوڈ یا کاپی نہیں ہوتا؛ براؤزر کو صرف عارضی پڑھنے کی اجازت ملتی ہے۔ اسٹیٹس لائن بتاتی ہے کہ کتنی PDF منسلک ہوئیں۔ یہ تعلق موجودہ سیشن تک رہتا ہے (مکمل ری لوڈ کے بعد دوبارہ منسلک کریں)۔
 
-### 4.11 Bookmarks & Notes | بک مارکس اور نوٹس
+### 4.11 Bookmarks, Notes & Recently Viewed | بک مارکس، نوٹس اور حالیہ مطالعہ
 
-**English.** Any result can be bookmarked (`☆`), which stores its raw text, topic, book title, PDF name, page, href, empty note and ISO timestamp. The badge in the header and mobile tab bar updates instantly. The bookmarks dialog (`Alt+B`) offers:
-- Full-text search over bookmark text and notes (normalized).
-- A free-text **ذاتی نوٹ** field per bookmark, saved on change with a toast.
-- **کھولیں** (opens the original record, or the PDF directly), **حذف کریں**.
-- **ایکسپورٹ JSON**, **سب صاف** (with confirmation).
+**English.** Any result can be bookmarked (`☆`) from results or the PDF viewer, storing its raw text, topic, book title, PDF name, page, href, category (`عام`), empty note and ISO timestamp. The badge in the header and mobile tab bar updates instantly and stays in sync with visible result buttons. The bookmarks dialog (`Alt+B`) offers two tabs — **محفوظ شدہ** and **حالیہ مطالعہ** (up to 40 recently opened rulings in `maktab_recent_v1`) — plus:
+- Full-text search over bookmark text, book title and notes (normalized), plus category filter (`عام`, `عبادات`, `معاملات`, `نکاح و طلاق`, `تحقیق`).
+- Per-bookmark category selector and a free-text **ذاتی نوٹ** field with debounced auto-save and toast confirmation.
+- **کھولیں**, **حوالہ کاپی**, **حذف کریں**.
+- **ایکسپورٹ** (JSON, TXT or HTML), **سب صاف** (with confirmation).
 Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in the full backup.
 
-**اردو۔** کسی بھی نتیجے کو بک مارک (`☆`) کیا جا سکتا ہے؛ اس میں متن، موضوع، کتاب، PDF نام، صفحہ، href، خالی نوٹ اور وقت محفوظ ہوتا ہے۔ ہیڈر اور موبائل ٹیب بار کا بیج فوراً اپ ڈیٹ ہوتا ہے۔ بک مارکس خانہ (`Alt+B`) دیتا ہے:
-- بک مارک متن اور نوٹس میں مکمل تلاش (نارملائزڈ)۔
-- ہر بک مارک کے لیے **ذاتی نوٹ** خانہ، تبدیلی پر خودکار محفوظ اور اطلاع۔
-- **کھولیں** (اصل اندراج یا سیدھا PDF)، **حذف کریں**۔
-- **ایکسپورٹ JSON**, **سب صاف** (تصدیق کے ساتھ)۔
+**اردو۔** کسی بھی نتیجے یا PDF ویور سے بک مارک (`☆`) محفوظ کیا جا سکتا ہے؛ اس میں متن، موضوع، کتاب، PDF نام، صفحہ، href، زمرہ (`عام`)، خالی نوٹ اور وقت محفوظ ہوتا ہے۔ ہیڈر، موبائل ٹیب بار اور نتائج کی سطروں پر بٹن فوراً اپ ڈیٹ رہتے ہیں۔ بک مارکس خانہ (`Alt+B`) دو ٹیب دیتا ہے — **محفوظ شدہ** اور **حالیہ مطالعہ** (حال ہی میں دیکھے گئے 40 مسائل) — اور یہ سہولیات:
+- بک مارک متن، کتاب اور نوٹس میں مکمل تلاش (نارملائزڈ) اور زمرہ کے لحاظ سے فلٹر (`عام`، `عبادات`، `معاملات`، `نکاح و طلاق`، `تحقیق`)۔
+- ہر بک مارک کے لیے زمرہ اور **ذاتی نوٹ** خانہ، ٹائپ کرتے ہی اور تبدیلی پر خودکار محفوظ اور اطلاع۔
+- **کھولیں**, **حوالہ کاپی**, **حذف کریں**۔
+- **ایکسپورٹ** (JSON، TXT یا HTML), **سب صاف** (تصدیق کے ساتھ)۔
 بک مارکس `localStorage` (`maktab_bookmarks_v2`) میں رہتے ہیں اور مکمل بیک اپ میں شامل ہیں۔
 
 ### 4.12 Backup & Restore | بیک اپ اور بحالی
 
 **English.**
-- **بیک اپ ڈاؤن لوڈ (.json)** creates `fatawa-backup.json` with `version: 2`, export timestamp, all bookmarks (including notes), search history, and settings (theme, font size, font family, PDF base path).
-- **بیک اپ بحال کریں (.json)** reads the file, validates JSON, then restores any of those arrays/settings that exist; a toast confirms, malformed files show an error. The data file itself is not part of the backup (it is downloadable separately from the repository), and local PDF attachment is not persisted.
+- **بیک اپ ڈاؤن لوڈ (.json)** creates `fatawa-backup.json` with `version: 3`, export timestamp, all bookmarks (with categories & notes), recently viewed items, search history, search toggles, and settings (theme, font size, font family including Calibri, page size, PDF & video base paths).
+- **بیک اپ بحال کریں (.json)** reads the file, validates JSON (supporting both v2 and v3 backups), then restores any valid sections/settings; a toast confirms, malformed files show an error. The data file itself is not part of the backup (it is downloadable separately from the repository), and local PDF attachment is not persisted.
 
 **اردو۔**
-- **بیک اپ ڈاؤن لوڈ (.json)** فائل `fatawa-backup.json` بناتی ہے جس میں `version: 2`، تاریخ، تمام بک مارکس (نوٹس سمیت)، تلاش کی سرگزشت اور سیٹنگز (تھیم، فونٹ سائز، فونٹ، PDF راستہ) ہوتے ہیں۔
-- **بیک اپ بحال کریں (.json)** فائل پڑھ کر JSON جانچتی ہے، پھر جو حصے/سیٹنگز موجود ہوں وہ بحال کرتی ہے؛ کامیابی پر اطلاع، خراب فائل پر غلطی۔ ڈیٹا فائل بیک اپ کا حصہ نہیں (وہ ریپوزٹری سے الگ ملتی ہے)، اور لوکل PDF تعلق محفوظ نہیں رہتا۔
+- **بیک اپ ڈاؤن لوڈ (.json)** فائل `fatawa-backup.json` بناتی ہے جس میں `version: 3`، تاریخ، تمام بک مارکس (زمروں و نوٹس سمیت)، حالیہ مطالعہ، تلاش کی سرگزشت، تلاش ٹوگلز اور سیٹنگز (تھیم، فونٹ سائز، فونٹ فیملی بشمول Calibri، نتائج فی صفحہ، PDF و ویڈیو راستے) ہوتے ہیں۔
+- **بیک اپ بحال کریں (.json)** فائل پڑھ کر JSON جانچتی ہے (v2 اور v3 دونوں بیک اپ سپورٹ ہیں)، پھر درست حصے/سیٹنگز بحال کرتی ہے؛ کامیابی پر اطلاع، خراب فائل پر غلطی۔ ڈیٹا فائل بیک اپ کا حصہ نہیں (وہ ریپوزٹری سے الگ ملتی ہے)، اور لوکل PDF تعلق محفوظ نہیں رہتا۔
 
 ### 4.13 Settings | سیٹنگز
 
 **English.** Four cards:
 1. **PDF فولڈر پاتھ** — editable base path with **محفوظ کریں** and **ڈیفالٹ** (`../PDF/`), plus the local folder picker and status.
-2. **ظاہری شکل و فونٹ** — theme select (روشن/مطالعہ/تاریک), font-size slider 15–28 px with live label, font family (Jameel Noori Nastaleeq, Noto Nastaliq Urdu, System UI).
-3. **ڈیٹابیس و ایپ کیش** — live counts (issues, books, synonyms); **ایپ کیش صاف کر کے تازہ لوڈ کریں** (deletes all Cache API caches and unregisters service workers, then reloads); **data.AM دوبارہ لوڈ کریں** (clears the `db` flag and refetches, with confirmation); **کمپیوٹر سے .AM فائل لوڈ کریں**.
+2. **ظاہری شکل و فونٹ** — theme select (روشن/مطالعہ/تاریک), font-size slider 15–28 px with live label, font family (Jameel Noori Nastaleeq, Noto Nastaliq Urdu, **Calibri**, System UI), and **ترتیبات ڈیفالٹ کریں** (reset preferences).
+3. **ڈیٹابیس و ایپ کیش** — live counts (issues, books, synonyms, and browser storage usage); **ایپ کیش صاف کر کے تازہ لوڈ کریں** (deletes all Cache API caches and unregisters service workers, then reloads); **data.AM دوبارہ لوڈ کریں** (clears the `db` flag and refetches, with confirmation); **کمپیوٹر سے .AM فائل لوڈ کریں**.
 4. **بیک اپ و بحالی** — export and import as described above.
 
 **اردو۔** چار کارڈ:
 1. **PDF فولڈر پاتھ** — راستہ لکھیں، **محفوظ کریں** یا **ڈیفالٹ** (`../PDF/`)، اور لوکل فولڈر منتخب کرنے کی سہولت و اسٹیٹس۔
-2. **ظاہری شکل و فونٹ** — تھیم (روشن/مطالعہ/تاریک)، فونٹ سائز سلائیڈر 15–28 px فوری لیبل کے ساتھ، فونٹ فیملی (Jameel Noori Nastaleeq، Noto Nastaliq Urdu، System UI)۔
-3. **ڈیٹابیس و ایپ کیش** — زندہ گنتیاں (مسائل، کتب، مترادفات)؛ **ایپ کیش صاف کر کے تازہ لوڈ کریں** (تمام Cache API کیش حذف اور سروس ورکر غیر رجسٹر، پھر ری لوڈ)؛ **data.AM دوبارہ لوڈ کریں** (تصدیق کے ساتھ `db` جھنڈا صاف کر کے دوبارہ حاصل)؛ **کمپیوٹر سے .AM فائل لوڈ کریں**۔
+2. **ظاہری شکل و فونٹ** — تھیم (روشن/مطالعہ/تاریک)، فونٹ سائز سلائیڈر 15–28 px فوری لیبل کے ساتھ، فونٹ فیملی (Jameel Noori Nastaleeq، Noto Nastaliq Urdu، **Calibri**، System UI) اور **ترتیبات ڈیفالٹ کریں** بٹن۔
+3. **ڈیٹابیس و ایپ کیش** — زندہ گنتیاں (مسائل، کتب، مترادفات اور براؤزر اسٹوریج کا استعمال)؛ **ایپ کیش صاف کر کے تازہ لوڈ کریں** (تمام Cache API کیش حذف اور سروس ورکر غیر رجسٹر، پھر ری لوڈ)؛ **data.AM دوبارہ لوڈ کریں** (تصدیق کے ساتھ `db` جھنڈا صاف کر کے دوبارہ حاصل)؛ **کمپیوٹر سے .AM فائل لوڈ کریں**۔
 4. **بیک اپ و بحالی** — اوپر بیان کردہ ایکسپورٹ/امپورٹ۔
 
 ### 4.14 Themes, Typography & RTL | تھیم، فونٹ اور RTL
@@ -328,29 +332,29 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ### 4.17 Video Player | ویڈیو پلیئر
 
-**English.** `vid.html` is a standalone player for video-linked index entries. It reads `?video=` (title) and `?ytube=` (optional YouTube URL), shows a **YouTube پر دیکھیں** button when a link exists, offers playback speeds **1x, 1.25x, 1.5x, 1.8x, 2x**, and loads a local `.mp4` from a configurable folder base (default `file:///D:/Short Clips Aap Kay Masail Live Transmission/`, saved as `maktab_video_base`). If the local file cannot load, it explains the problem and points to the YouTube button. A **واپس سرچ انجن** button returns to the app.
+**English.** `vid.html` is a standalone player for video-linked index entries. It reads `?video=` (title) and `?ytube=` (optional YouTube URL), syncs your saved theme and font family (`maktab_theme`, `maktab_font_family`), shows **YouTube پر دیکھیں** and an inline **ایپ میں چلائیں (YouTube)** embed toggle when a link exists, offers playback speeds **1x, 1.25x, 1.5x, 1.8x, 2x**, keyboard shortcuts (`Space`, `←`/`→`, `F`), a local video file picker (so local `.mp4` files play even over `http://`/`https://`), and loads from a configurable folder base (`maktab_video_base`). A **واپس سرچ انجن** button returns to the app.
 
-**اردو۔** `vid.html` ان اندراجات کے لیے الگ پلیئر ہے جن کا لنک ویڈیو ہے۔ یہ `?video=` (عنوان) اور `?ytube=` (اختیاری یوٹیوب لنک) پڑھتا ہے، لنک ہونے پر **یوٹیوب پر دیکھیں** بٹن دکھاتا ہے، رفتار **1x, 1.25x, 1.5x, 1.8x, 2x** دیتا ہے، اور قابلِ تبدیل فولڈر بیس سے لوکل `.mp4` لوڈ کرتا ہے (ڈیفالٹ `file:///D:/Short Clips Aap Kay Masail Live Transmission/`، `maktab_video_base` میں محفوظ)۔ لوکل فائل نہ کھلے تو وجہ بتاتا ہے اور یوٹیوب بٹن کی طرف رہنمائی کرتا ہے۔ **واپس سرچ انجن** بٹن ایپ پر واپس لاتا ہے۔
+**اردو۔** `vid.html` ان اندراجات کے لیے الگ پلیئر ہے جن کا لنک ویڈیو ہے۔ یہ `?video=` (عنوان) اور `?ytube=` (اختیاری یوٹیوب لنک) پڑھتا ہے، محفوظ شدہ تھیم اور فونٹ فیملی لاگو کرتا ہے، لنک ہونے پر **یوٹیوب پر دیکھیں** اور ایپ میں ہی چلانے کا بٹن دکھاتا ہے، رفتار **1x, 1.25x, 1.5x, 1.8x, 2x**، کی بورڈ شارٹ کٹس (`Space`, `←`/`→`, `F`)، اور لوکل ویڈیو فائل منتخب کرنے کا بٹن دیتا ہے۔ قابلِ تبدیل فولڈر بیس (`maktab_video_base`) اور **واپس سرچ انجن** بٹن بھی موجود ہے۔
 
 ### 4.18 Offline / PWA | آف لائن / PWA
 
-**English.** `manifest.webmanifest` declares the name, short name, description, `start_url: ./index.html`, `display: standalone`, theme `#0f6b3a`, background `#f4f7f4`, and a 192×192 icon. `sw.js` (cache `maktabatullah-v3`) precaches the app shell: `/`, `index.html`, `help.html`, `vid.html`, `jquery.min.js`, `localforage.js`, `fatawa.js`, `fatawa_eng.js`, `eng_ur_db.js`, `icon.png`, `manifest.webmanifest`. Fetch strategy:
+**English.** `manifest.webmanifest` declares `lang: "ur"`, `dir: "rtl"`, the name, short name, description, `start_url: ./index.html`, `display: standalone`, theme `#065f38`, background `#f4f7f4`, and a `224×222` icon. `sw.js` (cache `maktabatullah-v4`) precaches the app shell: `/`, `index.html`, `help.html`, `vid.html`, `jquery.min.js`, `localforage.js`, `fatawa.js`, `fatawa_eng.js`, `eng_ur_db.js`, `icon.png`, `manifest.webmanifest`. Fetch strategy:
 - Only same-origin `GET` requests are handled.
 - `.am` and `.pdf` requests are deliberately skipped (they are large / user-supplied).
-- App shell requests (navigations, `.html`, `.js`, `.webmanifest`, `/`) use **network-first** with cache fallback and refresh the cache on success.
+- App shell requests (navigations, `.html`, `.js`, `.webmanifest`, `/`) use **network-first** with `{ ignoreSearch: true }` cache fallback and refresh the cache on success.
 - Other same-origin assets use **cache-first** with runtime caching.
 - On activate, old caches are deleted; `skipWaiting` + `clients.claim` apply updates quickly; the page reloads once on `controllerchange`.
-- Registration happens only on `https:`, `localhost` or `127.0.0.1` and requests `sw.js?v=3`.
+- Registration happens only on `https:`, `localhost` or `127.0.0.1` and requests `sw.js?v=4`.
 
 `localforage` stores the full 41.6 MB text under the key `QuranData`; `localStorage.db = "3"` marks the cache as current. On the next visit the app reads localForage first and only downloads `data.AM` if the flag or value is missing. The first-load overlay shows percentage plus MB loaded / total, with **دوبارہ کوشش** and **data.AM فائل منتخب کریں** fallbacks. A local `.AM` file can also be loaded from Settings.
 
-**اردو۔** `manifest.webmanifest` نام، مختصر نام، تفصیل، `start_url: ./index.html`، `display: standalone`، تھیم `#0f6b3a`، پس منظر `#f4f7f4` اور 192×192 آئیکن بتاتا ہے۔ `sw.js` (کیش `maktabatullah-v3`) ایپ شیل پہلے سے محفوظ کرتا ہے: `/`، `index.html`، `help.html`، `vid.html`، `jquery.min.js`، `localforage.js`، `fatawa.js`، `fatawa_eng.js`، `eng_ur_db.js`، `icon.png`، `manifest.webmanifest`۔ حکمتِ عملی:
+**اردو۔** `manifest.webmanifest` میں `lang: "ur"`، `dir: "rtl"`، نام، مختصر نام، تفصیل، `start_url: ./index.html`، `display: standalone`، تھیم `#065f38`، پس منظر `#f4f7f4` اور `224×222` آئیکن درج ہے۔ `sw.js` (کیش `maktabatullah-v4`) ایپ شیل پہلے سے محفوظ کرتا ہے: `/`، `index.html`، `help.html`، `vid.html`، `jquery.min.js`، `localforage.js`، `fatawa.js`، `fatawa_eng.js`، `eng_ur_db.js`، `icon.png`، `manifest.webmanifest`۔ حکمتِ عملی:
 - صرف اسی origin کی `GET` درخواستیں سنبھالی جاتی ہیں۔
 - `.am` اور `.pdf` جان بوجھ کر چھوڑ دی جاتی ہیں (بڑی / صارف کی فراہم کردہ)۔
-- ایپ شیل (نیویگیشن، `.html`، `.js`، `.webmanifest`، `/`) **پہلے نیٹ ورک** پھر کیش؛ کامیابی پر کیش تازہ۔
+- ایپ شیل (نیویگیشن، `.html`، `.js`، `.webmanifest`، `/`) **پہلے نیٹ ورک** پھر `{ ignoreSearch: true }` کیش؛ کامیابی پر کیش تازہ۔
 - باقی اسی origin کے اثاثے **پہلے کیش** پھر نیٹ ورک، رن ٹائم کیشنگ کے ساتھ۔
 - فعال ہونے پر پرانے کیش حذف؛ `skipWaiting` + `clients.claim` سے اپ ڈیٹ فوراً؛ `controllerchange` پر صفحہ ایک بار ری لوڈ۔
-- رجسٹریشن صرف `https:`، `localhost` یا `127.0.0.1` پر اور `sw.js?v=3` کے ساتھ۔
+- رجسٹریشن صرف `https:`، `localhost` یا `127.0.0.1` پر اور `sw.js?v=4` کے ساتھ۔
 
 `localforage` پوری 41.6 MB متن `QuranData` کلید میں رکھتا ہے؛ `localStorage.db = "3"` کیش کے تازہ ہونے کا نشان ہے۔ اگلی بار ایپ پہلے localForage پڑھتی ہے اور صرف جھنڈا/قدر نہ ملنے پر `data.AM` ڈاؤن لوڈ کرتی ہے۔ پہلی لوڈنگ اوورلے فیصد اور MB (لوڈ شدہ / کل) دکھاتا ہے، **دوبارہ کوشش** اور **data.AM فائل منتخب کریں** کے متبادل کے ساتھ۔ سیٹنگز سے لوکل `.AM` فائل بھی لوڈ ہو سکتی ہے۔
 
@@ -359,6 +363,18 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 **English.** Toasts confirm bookmark/note/path/backup actions for 2.4 s. A red error banner reports invalid regex, load failure or bad backup JSON. An info banner style exists for PDF notices. The first-load overlay blocks interaction until data is ready and provides retry/file fallbacks. Destructive actions (clear bookmarks, reload database) ask for confirmation. All user text is HTML-escaped before rendering, and highlighting is done with escaped segments.
 
 **اردو۔** ٹوسٹ بک مارک/نوٹ/راستہ/بیک اپ کے عمل کی 2.4 سیکنڈ تک تصدیق کرتے ہیں۔ سرخ ایرر بینر غلط ریجیکس، لوڈ ناکامی یا خراب بیک اپ JSON بتاتا ہے۔ PDF اطلاع کے لیے معلوماتی بینر اسٹائل موجود ہے۔ پہلی لوڈنگ اوورلے ڈیٹا تیار ہونے تک روکتا ہے اور دوبارہ کوشش/فائل کا متبادل دیتا ہے۔ تباہ کن عمل (بک مارکس صاف، ڈیٹابیس دوبارہ لوڈ) تصدیق مانگتے ہیں۔ تمام صارف متن رینڈر سے پہلے HTML-escape ہوتا ہے اور ہائی لائٹنگ بھی محفوظ حصوں سے ہوتی ہے۔
+
+### 4.20 Fiqh Glossary, Synonym Explorer & Zakat Calculator | فقہی لغت، مترادفات اور حسابِ زکوۃ
+
+**English.** **لغت و اوزان** (`Alt+T`) opens a three-tab research companion:
+- **اردو مترادفات:** searchable directory of all 265 Urdu fiqhi synonym groups; click any term to run a search immediately.
+- **انگریزی تا اردو لغت:** searchable directory of `FATAWA_ENG_MAP` Islamic phrases and the ~9,973-pair `eng_ur_db.js` dictionary with one-click search.
+- **شرعی اوزان و زکوۃ حساب:** live 2.5% Zakat calculator across gold, silver, cash, trade goods and deductible debts with Nisab comparison, plus a reference table of Hanafi Shar'i measures (gold/silver Nisab, Qasr distance ~77.24 km, Sadaqah al-Fitr, Mahr Fatimi).
+
+**اردو۔** **لغت و اوزان** (`Alt+T`) تین حصوں والا تحقیقی مددگار کھولتا ہے:
+- **اردو مترادفات:** تمام 265 فقہی مترادف گروپس کی تلاش کے قابل فہرست؛ کسی بھی لفظ پر کلک کر کے فوراً تلاش چلائیں۔
+- **انگریزی تا اردو لغت:** اسلامی انگریزی اصطلاحات اور تقریباً 10 ہزار الفاظ کی لغت میں تلاش اور فوری سرچ۔
+- **شرعی اوزان و زکوۃ حساب:** سونا، چاندی، نقدی، مالِ تجارت اور قرض منہا کر کے خودکار 2.5% زکوۃ و نصاب کا حساب، اور مستند فقہی اوزان و مسافتِ قصر کی جدول۔
 
 ---
 
@@ -443,7 +459,8 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 | `1۔3` | 1 تا 3 حروف کا فاصلہ | distance 1–3 | `.{1,3}` | `س1۔3ر` | 1 تا 3 حروف کے فاصلے والے |
 | `!` | انگریزی/PDF نام تلاش | English/PDF-name shortcut | mode switch | `!QAMOOS` | انگریزی ڈائریکٹ تلاش |
 | `()` | گروپنگ | grouping | group | `(نماز/روزہ) وقت` | گروپ والی شرط |
-| `"` | صفر یا زیادہ حروف (بغیر لالچ) | lazy any characters | `.{0,}?` | `نماز"وقت` | درمیانی متن کے ساتھ |
+| `"` | صفر یا زیادہ حروف (بغیر لالچ) یا متصل جملہ | exact sequential phrase (`"..."`) or lazy wildcard | `\s+` / `.{0,}?` | `"نماز فجر"` | بالکل متصل "نماز فجر" |
+| `-` | لفظ خارج کریں (NOT) | exclude term / group | negative clause | `نماز -جمعہ` | نماز کے مسائل بغیر جمعہ |
 
 > ℹ️ `&` اور `|` دونوں جملے الگ کرتے ہیں اور دونوں کا مطلب OR ہے (کوڈ دونوں کو ایک جیسا سنبھالتا ہے)۔ `؛` صرف پچھلے ٹوکن کو اختیاری کرتا ہے۔ حرف بہ حرف موڈ میں اوپر کی تمام علامات بند اور متن ویسا ہی تلاش ہوتا ہے۔
 
@@ -538,14 +555,17 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 | Local PDF folder | none | Maps local `.pdf` files by name for the session; no upload | سیشن کے لیے لوکل PDF فائلیں نام سے منسلک |
 | Theme | light / sepia / dark (light) | Colors, meta theme-color; saved in `maktab_theme` | رنگ اور موبائل اسٹیٹس بار |
 | Font size | 15–28 px (20) | Result text size; `maktab_font_size` | نتائج کے متن کا سائز |
-| Font family | Jameel / Noto / System (Jameel) | Result font stack; `maktab_font_family` | نتائج کا فونٹ |
+| Font family | Jameel / Noto / Calibri / System (Jameel) | Result font stack; `maktab_font_family` (persisted across reloads and synced to `help.html`/`vid.html`) | نتائج اور ایپ کا فونٹ |
+| Results per page | 25 / 50 / 100 / 200 (50) | Batch size for result rendering; `maktab_page_size` | فی صفحہ نتائج کی تعداد |
+| Search toggles | 6 checkboxes | Persisted in `maktab_toggles_v1` | تلاش کے محفوظ شدہ آپشن |
+| Reset preferences | button | Restores theme, typography, toggles, page size, PDF base | تمام ترتیبات ڈیفالٹ کریں |
 | App cache | button | Deletes Cache API caches + unregisters SW, reloads | ایپ کیش صاف اور تازہ لوڈ |
 | Reload database | button | Clears `db`, refetches `data.AM` with progress | ڈیٹا فائل دوبارہ حاصل |
 | Custom `.AM` | file picker | Loads and indexes a local data file | لوکل ڈیٹا فائل لوڈ |
-| Backup export | `.json` | Bookmarks, history, settings, version, date | بک مارکس، سرگزشت، سیٹنگز |
-| Backup import | `.json` | Restores valid sections/settings | محفوظ شدہ معلومات واپس |
+| Backup export | `.json` (`version: 3`) | Bookmarks, recently viewed, history, toggles, settings, version, date | بک مارکس، حالیہ مطالعہ، سرگزشت، سیٹنگز |
+| Backup import | `.json` | Restores valid sections/settings (supports v2 & v3) | محفوظ شدہ معلومات واپس |
 
-Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_pdf_base`, `maktab_video_base`, `maktab_bookmarks_v2`, `maktab_history_v2`, legacy `searchT`, `db`, and localForage key `QuranData`.
+Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_toggles_v1`, `maktab_page_size`, `maktab_pdf_base`, `maktab_video_base`, `maktab_bookmarks_v2`, `maktab_recent_v1`, `maktab_history_v2`, legacy `searchT`, `db`, and localForage key `QuranData`.
 
 ---
 
@@ -559,8 +579,9 @@ Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_
 | `Enter` (in search) | Run search + save to history | تلاش چلانا اور سرگزشت میں محفوظ |
 | `Alt + F` | Focus the results filter | نتائج کا فلٹر |
 | `Alt + L` | Open the books directory | کتب ڈائریکٹری |
-| `Alt + B` | Open bookmarks & notes | بک مارکس و نوٹس |
-| `Esc` | Close all open dialogs | تمام کھلے خانے بند |
+| `Alt + B` | Open bookmarks, notes & recently viewed | بک مارکس و حالیہ مطالعہ |
+| `Alt + T` | Open Fiqh Glossary, Synonyms & Zakat Calculator | فقہی لغت و شرعی اوزان |
+| `Esc` | Close all open dialogs / suggestions | تمام کھلے خانے بند |
 | `Ctrl + P` | Browser print / Save as PDF | پرنٹ یا PDF محفوظ |
 
 On mobile, use the bottom tabs instead.
@@ -576,10 +597,10 @@ fatawa-and-fiqh/
 ├── index.html              # Entire app: UI, styles, search engine, modals (single file)
 ├── help.html               # Standalone Urdu operator & shortcut guide
 ├── vid.html                # Video player for video/YouTube index entries
-├── sw.js                   # Service worker (cache maktabatullah-v3)
+├── sw.js                   # Service worker (cache maktabatullah-v4)
 ├── manifest.webmanifest    # PWA manifest
-├── icon.png                # App icon (192×192 declared)
-├── data.AM                 # 41.6 MB topic index (221,899 records, 620 books)
+├── icon.png                # App icon (224×222 declared)
+├── data.AM                 # 41.6 MB topic index (221,900 records, 620 books)
 ├── eng_ur_db.js            # ~9,973 English→Urdu term pairs (global `a`)
 ├── fatawa_eng.js           # window.FATAWA_ENG_MAP phrase dictionary
 ├── fatawa.js               # 272 Urdu synonym groups (inp.rp format)

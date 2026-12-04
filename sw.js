@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabatullah-v3';
+const CACHE_NAME = 'maktabatullah-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -64,18 +64,21 @@ self.addEventListener('fetch', function (event) {
             caches.open(CACHE_NAME).then(function (cache) {
               cache.put(event.request, copy);
             });
+            return response;
           }
-          return response;
+          return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
+            return cached || response;
+          });
         })
         .catch(function () {
-          return caches.match(event.request);
+          return caches.match(event.request, { ignoreSearch: true });
         })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
+    caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
       if (cached) return cached;
       return fetch(event.request).then(function (response) {
         if (response && response.status === 200) {
