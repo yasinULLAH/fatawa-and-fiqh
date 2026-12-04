@@ -5,7 +5,7 @@
 
 [![GitHub last commit](https://img.shields.io/github/last-commit/yasinULLAH/fatawa-and-fiqh?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
 [![Repo Size](https://img.shields.io/github/repo-size/yasinULLAH/fatawa-and-fiqh?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
 
 > An advanced, offline-first, single-page search engine for the **Maktaba Jibreel / Maktabatullah** collection — 221,899 indexed topics from 620 books of Fatawa, Fiqh, Tafsir, Lughat and other Islamic sciences, searchable with Urdu regex-style operators, synonyms, English-to-Urdu translation, diacritic-insensitive matching, a full book directory, PDF page jumping, bookmarks with personal notes, export/print, and a Progressive Web App shell.
 >
@@ -56,7 +56,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 |---|---|---|
 | Indexed topics | **221,899** records | **2,21,899** اندراجات |
 | Books referenced | **620** PDF volumes | **620** کتب |
-| Synonym groups | **250+** fiqhi Urdu groups (272 definitions) | **250+** فقہی مترادف گروپ |
+| Synonym groups | **265** unique fiqhi Urdu groups (272 definitions) | **265** فقہی مترادف گروپ |
 | English → Urdu terms | **~10,000** entries + phrase map | **تقریباً 10,000** اصطلاحات |
 | Data file | `data.AM` — 41,601,935 bytes | `data.AM` — تقریباً 41.6 MB |
 | Interface | Urdu RTL, optional English search | اردو RTL، اختیاری انگریزی تلاش |
@@ -170,9 +170,9 @@ The repository intentionally **does not ship the PDFs** (copyright). Only the in
 
 ### 4.3 Operator Drawer | علامات کی دراز
 
-**English.** A row of 13 one-tap chips inserts a symbol at the cursor: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`. Each chip has a tooltip explaining its meaning, and the same reference appears in the in-app help modal and in `help.html`, with clickable sample queries that run immediately.
+**English.** A row of 12 one-tap chips inserts a symbol at the cursor: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`. Each chip has a tooltip explaining its meaning, and the same reference appears in the in-app help modal and in `help.html`, with clickable sample queries that run immediately.
 
-**اردو۔** 13 بٹنوں کی قطار جو کرسر کی جگہ علامت لگاتی ہے: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`۔ ہر بٹن پر اس کا مطلب ٹول ٹپ میں ہے، اور یہی جدول ایپ کی رہنمائی اور `help.html` میں بھی ہے، جہاں نمونہ سوالات پر کلک کر کے فوراً تلاش چلائی جا سکتی ہے۔
+**اردو۔** 12 بٹنوں کی قطار جو کرسر کی جگہ علامت لگاتی ہے: `۔ ، ' ؎ ؟ ؛ ٓ ٪ ٭ / & !`۔ ہر بٹن پر اس کا مطلب ٹول ٹپ میں ہے، اور یہی جدول ایپ کی رہنمائی اور `help.html` میں بھی ہے، جہاں نمونہ سوالات پر کلک کر کے فوراً تلاش چلائی جا سکتی ہے۔
 
 ### 4.4 Recent Searches | حالیہ تلاش
 
