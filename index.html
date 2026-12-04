@@ -1545,6 +1545,286 @@ body.modal-open {
   color: var(--muted);
 }
 
+.tool-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.unit-pill-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.unit-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unit-pill-btn + .unit-pill-btn {
+  border-right: 1px solid var(--border);
+}
+
+.unit-pill-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.sub-tool-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sub-tool-btn {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sub-tool-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.preset-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.preset-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.preset-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.preset-chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.live-hint-txt {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.field-subhint {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.tool-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+}
+
+.calc-status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.calc-status-pill.eligible {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.calc-status-pill.below {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+
+.calc-result-box.not-eligible {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+.calc-breakdown-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.calc-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+
+.calc-breakdown-list li:last-child {
+  border-bottom: none;
+}
+
+.shariah-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.tool-details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 8px 12px;
+  margin-top: 10px;
+}
+
+.tool-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary-text);
+}
+
+.tool-details ul {
+  margin: 6px 0 0;
+  padding-right: 18px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.miras-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.miras-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.miras-check-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.miras-check-card.is-dimmed {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.miras-heir-box {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.miras-heir-box.is-blocked {
+  opacity: 0.6;
+}
+
+.miras-heir-box.is-active-heir {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.miras-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.miras-stepper input {
+  width: 58px;
+  text-align: center;
+  direction: ltr;
+}
+
+.miras-block-hint {
+  display: none;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.karat-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.karat-row select {
+  width: 110px;
+}
+
+.karat-row input {
+  flex: 1;
+}
+
 @media (max-width: 780px) {
   .topbar-inner {
     padding: 8px 12px;
@@ -1824,13 +2104,13 @@ body.modal-open {
       </div>
     </div>
     <nav class="nav-actions">
-      <button type="button" class="btn nav-btn nav-desktop-only" id="openBooksBtn" title="کتب کی فہرست (Alt+L)">کتب <span class="count-tag" id="booksCountBadge">0</span></button>
-      <button type="button" class="btn nav-btn nav-desktop-only" id="openBookmarksBtn" title="بک مارکس (Alt+B)">بک مارکس <span class="count-tag" id="bookmarksCountBadge">0</span></button>
-      <button type="button" class="btn nav-btn" id="openToolsBtn" title="فقہی لغت و شرعی اوزان (Alt+T)">لغت و اوزان</button>
-      <button type="button" class="btn nav-btn nav-desktop-only" id="openSettingsBtn">سیٹنگز</button>
-      <button type="button" class="btn nav-btn" id="openHelpBtn">رہنمائی</button>
-      <button type="button" class="btn nav-btn" id="themeToggleBtn">تھیم</button>
-      <button type="button" class="btn primary" id="installPwaBtn" style="display:none;">ایپ انسٹال کریں</button>
+      <button type="button" class="btn nav-btn nav-desktop-only" id="openBooksBtn" title="تمام فتاویٰ و فقہی کتب کی فہرست، درجہ بندی اور ابواب دیکھیں (Alt+L)">کتب <span class="count-tag" id="booksCountBadge">0</span></button>
+      <button type="button" class="btn nav-btn nav-desktop-only" id="openBookmarksBtn" title="محفوظ کیے گئے مسائل، ذاتی نوٹس اور حالیہ مطالعہ دیکھیں (Alt+B)">بک مارکس <span class="count-tag" id="bookmarksCountBadge">0</span></button>
+      <button type="button" class="btn nav-btn" id="openToolsBtn" title="اردو مترادفات، انگریزی-اردو فقہی لغت، زکوٰۃ، عشر، فدیہ، میراث اور شرعی اوزان (Alt+T)">لغت و اوزان</button>
+      <button type="button" class="btn nav-btn nav-desktop-only" id="openSettingsBtn" title="PDF فولڈر پاتھ، تھیم، فونٹ سائز، ڈیٹابیس کیش اور بیک اپ سیٹنگز کھولیں">سیٹنگز</button>
+      <button type="button" class="btn nav-btn" id="openHelpBtn" title="تلاش کی خصوصی علامات (ریجیکس)، مثالیں اور کی بورڈ شارٹ کٹس دیکھیں">رہنمائی</button>
+      <button type="button" class="btn nav-btn" id="themeToggleBtn" title="روشن (Light)، مطالعہ (Sepia) اور تاریک (Dark) تھیم تبدیل کریں">تھیم</button>
+      <button type="button" class="btn primary" id="installPwaBtn" style="display:none;" title="ایپ کو آف لائن استعمال کے لیے اپنے کمپیوٹر یا موبائل پر انسٹال کریں">ایپ انسٹال کریں</button>
     </nav>
   </div>
 </header>
@@ -1846,9 +2126,9 @@ body.modal-open {
       <div class="search-input-group">
         <input type="text" id="txt" dir="auto" autofocus autocomplete="off" aria-label="تلاش کی عبارت" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
         <div class="input-actions">
-          <button type="button" id="clearTxtBtn" class="icon-btn" title="صاف کریں" aria-label="تلاش صاف کریں">×</button>
-          <button type="button" id="toggleOpsBtn" class="icon-btn" title="ریجیکس علامات">علامات ⌄</button>
-          <button type="button" id="searchRunBtn" class="search-submit-btn">تلاش</button>
+          <button type="button" id="clearTxtBtn" class="icon-btn" title="تلاش کا خانہ صاف کریں" aria-label="تلاش صاف کریں">×</button>
+          <button type="button" id="toggleOpsBtn" class="icon-btn" title="پیچیدہ تلاش کے لیے خصوصی ریجیکس علامات (۔ ، ' ؎ ؟ ؛ ٓ : ٪ ٭ / &amp; -) کی پٹی کھولیں یا بند کریں">علامات ⌄</button>
+          <button type="button" id="searchRunBtn" class="search-submit-btn" title="درج شدہ عبارت کے مطابق فتاویٰ و فقہ میں تلاش شروع کریں (Enter)">تلاش</button>
         </div>
       </div>
       <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
@@ -1856,42 +2136,42 @@ body.modal-open {
 
     <div class="controls-strip">
       <div class="toggles-group">
-        <label class="chkbb active"><input id="dpsrch" type="checkbox" checked> مترادفات</label>
-        <label class="chkbb"><input id="engsrch" type="checkbox"> انگریزی سرچ</label>
-        <label class="chkbb active"><input id="ch" type="checkbox" checked> اعراب نظرانداز</label>
-        <label class="chkbb active"><input id="od" type="checkbox" checked> ترتیب نظرانداز</label>
-        <label class="chkbb"><input id="exactMode" type="checkbox"> حرف بہ حرف</label>
-        <label class="chkbb"><input id="liveSearch" type="checkbox"> فوری تلاش</label>
+        <label class="chkbb active" title="ایک لفظ کے تمام ہم معنی اور مترادف الفاظ بھی خودکار تلاش کرے گا (مثلاً نماز، صلوٰۃ، صلاۃ)۔ نوٹ: آن ہونے پر انگریزی سرچ خودکار بند ہو جاتی ہے۔"><input id="dpsrch" type="checkbox" checked title="مترادف الفاظ سمیت تلاش کریں"> مترادفات</label>
+        <label class="chkbb" title="انگریزی اصطلاحات یا PDF فائل نام براہِ راست تلاش کریں (مثلاً zakat, divorce, QAMOOS)۔ نوٹ: اس کے آن ہونے پر مترادفات بند ہو جاتے ہیں۔"><input id="engsrch" type="checkbox" title="انگریزی الفاظ یا PDF نام تلاش کریں"> انگریزی سرچ</label>
+        <label class="chkbb active" title="زیر، زبر، پیش اور مشابہ حروف (آ/ا/أ، ی/ي/ئ، ؤ/و، ہ/ۃ) کے فرق کو نظر انداز کر کے تلاش کرے گا (تجربہ کار نہ ہوں تو آن رکھیں)"><input id="ch" type="checkbox" checked title="اعراب اور مشابہ حروف کا فرق نظرانداز کریں"> اعراب نظرانداز</label>
+        <label class="chkbb active" title="الفاظ کی ترتیب ضروری نہیں؛ ایک ہی سطر یا عنوان میں تمام الفاظ کسی بھی جگہ موجود ہوں تو نتیجہ دکھائے گا"><input id="od" type="checkbox" checked title="الفاظ کی ترتیب کے بغیر تلاش کریں"> ترتیب نظرانداز</label>
+        <label class="chkbb" title="خصوصی علامات (۔ ، / &amp; -) کو نظرانداز کر کے لکھی گئی عبارت کو بالکل ہو بہو (Exact Literal) تلاش کرے گا"><input id="exactMode" type="checkbox" title="بغیر خصوصی علامات کے ہو بہو عبارت تلاش کریں"> حرف بہ حرف</label>
+        <label class="chkbb" title="ٹائپ کرتے ہی بغیر Enter یا بٹن دبائے خودکار فوری نتائج دکھائے گا"><input id="liveSearch" type="checkbox" title="ٹائپ کرتے ہی فوری تلاش"> فوری تلاش</label>
       </div>
       <div class="strip-right">
-        <button type="button" class="btn btn-sm" id="pickBookBtn">کتاب منتخب کریں</button>
+        <button type="button" class="btn btn-sm" id="pickBookBtn" title="کسی مخصوص کتاب کو منتخب کر کے صرف اس کے اندر تلاش یا فہرستِ ابواب دیکھیں">کتاب منتخب کریں</button>
       </div>
     </div>
 
     <div class="operator-drawer" id="operatorDrawer">
       <span style="font-size:0.84rem;color:var(--muted);margin-left:4px;white-space:nowrap;">علامات:</span>
-      <button type="button" class="op-chip" data-insert="۔" title="صفر یا زیادہ حروف (.{0,})">۔</button>
-      <button type="button" class="op-chip" data-insert="،" title="کم از کم ایک حرف (.+)">،</button>
-      <button type="button" class="op-chip" data-insert="'" title="اختیاری ایک حرف (.?)">'</button>
-      <button type="button" class="op-chip" data-insert="؎" title="بالکل ایک حرف (.)">؎</button>
-      <button type="button" class="op-chip" data-insert="؟" title="0 تا 2 حروف (.{0,2})">؟</button>
-      <button type="button" class="op-chip" data-insert="؛" title="پچھلا لفظ اختیاری">؛</button>
-      <button type="button" class="op-chip" data-insert="ٓ" title="ہر حرف کے درمیان .?">ٓ</button>
-      <button type="button" class="op-chip" data-insert=":" title="دو حروف میں سے ایک (x:y)">:</button>
-      <button type="button" class="op-chip" data-insert="٪" title="مکمل لفظ">٪</button>
-      <button type="button" class="op-chip" data-insert="٭" title="عبارت کی ابتدا (^)">٭</button>
-      <button type="button" class="op-chip" data-insert="/" title="الفاظ کے درمیان یا">/</button>
-      <button type="button" class="op-chip" data-insert="&" title="جملوں کے درمیان یا">&amp;</button>
-      <button type="button" class="op-chip" data-insert="-" title="لفظ خارج کریں (NOT)">-</button>
-      <button type="button" class="op-chip" data-insert='""' title="متصل جملہ (&quot;...&quot;)">"</button>
-      <button type="button" class="op-chip" data-insert="()" title="گروپ بندی (...)">( )</button>
-      <button type="button" class="op-chip" data-insert="!" title="انگریزی سرچ شارٹ کٹ">!</button>
+      <button type="button" class="op-chip" data-insert="۔" title="صفر یا زیادہ حروف (.{0,}) — دو حروف کے درمیان جتنے بھی حروف ہوں">۔</button>
+      <button type="button" class="op-chip" data-insert="،" title="کم از کم ایک حرف (.+) — دو حصوں کے درمیان 1 یا زیادہ حروف لازمی ہوں">،</button>
+      <button type="button" class="op-chip" data-insert="'" title="اختیاری ایک حرف (.?) — ایک حرف ہو یا نہ ہو (مثلاً انک'ر)">'</button>
+      <button type="button" class="op-chip" data-insert="؎" title="بالکل ایک حرف (.) — اس جگہ صرف ایک حرف لازمی ہو">؎</button>
+      <button type="button" class="op-chip" data-insert="؟" title="0 تا 2 حروف (.{0,2}) — درمیان میں 0 سے 2 حروف">؟</button>
+      <button type="button" class="op-chip" data-insert="؛" title="پچھلا لفظ اختیاری — پچھلا لفظ ہو تب بھی اور نہ ہو تب بھی نتیجہ آئے">؛</button>
+      <button type="button" class="op-chip" data-insert="ٓ" title="ہر حرف کے درمیان اختیاری حرف (.?) — اضافی حروف یا اعراب کے ساتھ تلاش">ٓ</button>
+      <button type="button" class="op-chip" data-insert=":" title="دو حروف میں سے ایک (x:y) — مثلاً زکو:اۃ سے زکوۃ اور زکواۃ دونوں">:</button>
+      <button type="button" class="op-chip" data-insert="٪" title="مکمل لفظ (Whole Word) — لفظ کے شروع یا آخر میں مزید حروف نہ جڑے ہوں">٪</button>
+      <button type="button" class="op-chip" data-insert="٭" title="عبارت کی ابتدا (^) — جملہ اسی لفظ سے شروع ہو">٭</button>
+      <button type="button" class="op-chip" data-insert="/" title="الفاظ کے درمیان 'یا' (OR) — مثلاً موبائل/فون">/</button>
+      <button type="button" class="op-chip" data-insert="&" title="جملوں کے درمیان 'یا' (OR) — دونوں میں سے کوئی ایک پورا جملہ ملے">&amp;</button>
+      <button type="button" class="op-chip" data-insert="-" title="لفظ خارج کریں (NOT) — مثلاً نماز -جمعہ (جس میں جمعہ نہ ہو)">-</button>
+      <button type="button" class="op-chip" data-insert='""' title='متصل جملہ ("...") — تمام الفاظ بالکل اسی ترتیب اور تسلسل سے آئیں'>"</button>
+      <button type="button" class="op-chip" data-insert="()" title="گروپ بندی (...) — متعدد الفاظ یا شرائط کو یکجا کرنے کے لیے">( )</button>
+      <button type="button" class="op-chip" data-insert="!" title="انگریزی سرچ شارٹ کٹ — شروع میں ! لگانے سے انگریزی اصطلاح یا PDF نام تلاش ہوتا ہے">!</button>
     </div>
 
     <div class="history-row" id="historyBar">
       <span style="color:var(--muted);font-weight:600;white-space:nowrap;">حالیہ:</span>
       <div id="searchT"></div>
-      <button type="button" class="btn btn-sm" id="clearHistoryBtn" style="flex-shrink:0;">صاف</button>
+      <button type="button" class="btn btn-sm" id="clearHistoryBtn" style="flex-shrink:0;" title="حالیہ تلاش کی تمام محفوظ تاریخ صاف کریں">صاف</button>
     </div>
 
     <div class="active-filter-strip" id="activeFiltersBar"></div>
@@ -1904,27 +2184,27 @@ body.modal-open {
     <div class="results-status">
       <span id="cnt">Total Result: 0</span>
       <span class="query-meta" id="queryMeta"></span>
-      <button type="button" class="btn btn-sm" id="bookBreakdownBtn" style="display:none;" title="نتائج بلحاظ کتب دیکھیں">بلحاظ کتب</button>
-      <button type="button" class="btn btn-sm" id="shareSearchBtn" style="display:none;" title="تلاش کا لنک کاپی کریں">لنک کاپی</button>
+      <button type="button" class="btn btn-sm" id="bookBreakdownBtn" style="display:none;" title="موجودہ تلاش کے نتائج کس کتاب میں کتنے ہیں، اس کی فہرست دیکھیں">بلحاظ کتب</button>
+      <button type="button" class="btn btn-sm" id="shareSearchBtn" style="display:none;" title="موجودہ تلاش کا لنک کاپی کریں تاکہ کسی کو بھیجا جا سکے">لنک کاپی</button>
     </div>
     <div class="results-tools">
       <div class="filter-input-wrap">
-        <input type="text" id="txtR" dir="auto" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()">
-        <button type="button" id="clearFilterBtn" class="filter-clear-btn" title="فلٹر صاف کریں">×</button>
+        <input type="text" id="txtR" dir="auto" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()" title="اوپر والے نتائج میں سے مزید مخصوص لفظ فلٹر کریں (Alt+F)">
+        <button type="button" id="clearFilterBtn" class="filter-clear-btn" title="نتائج کا فلٹر صاف کریں">×</button>
       </div>
-      <select id="sortSelect" class="ctrl-select" title="ترتیب">
+      <select id="sortSelect" class="ctrl-select" title="نتائج کو اصل ترتیب، کتاب کے نام، صفحہ نمبر یا مختصر عنوان کے لحاظ سے ترتیب دیں">
         <option value="default">اصل ترتیب</option>
         <option value="book">نام کتاب</option>
         <option value="page">صفحہ نمبر</option>
         <option value="short">مختصر عنوان</option>
       </select>
-      <select id="pageSizeSelect" class="ctrl-select" title="تعداد فی صفحہ">
+      <select id="pageSizeSelect" class="ctrl-select" title="ایک بار میں اسکرین پر کتنے نتائج دکھائے جائیں">
         <option value="25">25 فی بار</option>
         <option value="50" selected>50 فی بار</option>
         <option value="100">100 فی بار</option>
         <option value="200">200 فی بار</option>
       </select>
-      <select id="exportSelect" class="ctrl-select" title="ایکسپورٹ">
+      <select id="exportSelect" class="ctrl-select" title="موجودہ فلٹر شدہ نتائج کو ٹیکسٹ، CSV، HTML یا PDF/پرنٹ میں محفوظ کریں">
         <option value="">ایکسپورٹ...</option>
         <option value="txt">ٹیکسٹ (.txt)</option>
         <option value="csv">CSV شیٹ (.csv)</option>
@@ -1943,23 +2223,23 @@ body.modal-open {
   </div>
 </main>
 
-<button type="button" class="back-to-top" id="backToTopBtn" title="اوپر جائیں">▲ اوپر</button>
+<button type="button" class="back-to-top" id="backToTopBtn" title="صفحے کے سب سے اوپر واپس جائیں">▲ اوپر</button>
 
 <nav class="mobile-tabbar" id="mobileTabbar">
-  <button type="button" class="tab-item active" data-tab="search" id="tabSearchBtn">
+  <button type="button" class="tab-item active" data-tab="search" id="tabSearchBtn" title="تلاش کی اسکرین پر جائیں">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
     <span>تلاش</span>
   </button>
-  <button type="button" class="tab-item" data-tab="books" id="tabBooksBtn">
+  <button type="button" class="tab-item" data-tab="books" id="tabBooksBtn" title="کتب کی فہرست اور ابواب کھولیں">
     <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
     <span>کتب</span>
   </button>
-  <button type="button" class="tab-item" data-tab="bookmarks" id="tabBookmarksBtn">
+  <button type="button" class="tab-item" data-tab="bookmarks" id="tabBookmarksBtn" title="محفوظ شدہ مسائل اور حالیہ مطالعہ دیکھیں">
     <span class="tab-badge" id="mobileBmBadge">0</span>
     <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
     <span>محفوظ</span>
   </button>
-  <button type="button" class="tab-item" data-tab="settings" id="tabSettingsBtn">
+  <button type="button" class="tab-item" data-tab="settings" id="tabSettingsBtn" title="ایپ سیٹنگز، تھیم، فونٹ اور بیک اپ کھولیں">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.13H21a2 2 0 1 1 0 4h-.09c-.63.11-1.14.53-1.51 1.13z"></path></svg>
     <span>سیٹنگز</span>
   </button>
@@ -1971,22 +2251,22 @@ body.modal-open {
     <div class="modal-header">
       <h3>فتاویٰ و فقہ کتب ڈائریکٹری</h3>
       <div style="display:flex;gap:6px;align-items:center;">
-        <select id="bookSortSelect" class="ctrl-select" title="ترتیب کتب">
+        <select id="bookSortSelect" class="ctrl-select" title="کتب کو حروفِ تہجی یا مسائل کی تعداد کے لحاظ سے ترتیب دیں">
           <option value="alpha">حروفِ تہجی</option>
           <option value="most">زیادہ مسائل</option>
           <option value="least">کم مسائل</option>
         </select>
-        <button type="button" class="btn btn-sm" data-close="booksModal">بند کریں ×</button>
+        <button type="button" class="btn btn-sm" data-close="booksModal" title="کتب ڈائریکٹری بند کریں (Esc)">بند کریں ×</button>
       </div>
     </div>
     <div class="modal-body">
       <div class="book-cat-chips" id="bookCatChips" style="margin-bottom:10px;">
-        <button type="button" class="book-cat-chip active" data-cat="all">سب کتب</button>
-        <button type="button" class="book-cat-chip" data-cat="fatawa">فتاویٰ</button>
-        <button type="button" class="book-cat-chip" data-cat="fiqh">فقہ و اصول</button>
-        <button type="button" class="book-cat-chip" data-cat="ibadat">عبادات</button>
-        <button type="button" class="book-cat-chip" data-cat="nikah">نکاح و طلاق</button>
-        <button type="button" class="book-cat-chip" data-cat="muamlat">معاملات و جدید</button>
+        <button type="button" class="book-cat-chip active" data-cat="all" title="تمام دستیاب کتب دکھائیں">سب کتب</button>
+        <button type="button" class="book-cat-chip" data-cat="fatawa" title="صرف فتاویٰ کی کتب دکھائیں">فتاویٰ</button>
+        <button type="button" class="book-cat-chip" data-cat="fiqh" title="صرف فقہ و اصولِ فقہ کی کتب دکھائیں">فقہ و اصول</button>
+        <button type="button" class="book-cat-chip" data-cat="ibadat" title="صرف عبادات (نماز، روزہ، زکوٰۃ، حج) سے متعلق کتب دکھائیں">عبادات</button>
+        <button type="button" class="book-cat-chip" data-cat="nikah" title="صرف نکاح، طلاق اور عائلی مسائل کی کتب دکھائیں">نکاح و طلاق</button>
+        <button type="button" class="book-cat-chip" data-cat="muamlat" title="صرف معاملات، تجارت اور جدید مسائل کی کتب دکھائیں">معاملات و جدید</button>
       </div>
       <div class="books-split">
         <div class="books-list-pane">
@@ -1999,7 +2279,7 @@ body.modal-open {
               <strong id="tocBookTitle">کوئی کتاب منتخب کریں</strong>
               <div id="tocBookMeta" style="font-size:0.84rem;color:var(--muted);"></div>
             </div>
-            <button type="button" class="btn btn-sm primary" id="filterToBookBtn" style="display:none;">صرف اس کتاب میں تلاش</button>
+            <button type="button" class="btn btn-sm primary" id="filterToBookBtn" style="display:none;" title="مرکزی سرچ کو صرف اسی منتخب کتاب تک محدود کریں">صرف اس کتاب میں تلاش</button>
           </div>
           <input type="text" id="tocSearchInput" class="form-input" dir="auto" placeholder="اس کتاب کے عنوانات میں تلاش کریں...">
           <div class="toc-list" id="tocEntriesList"></div>
@@ -2015,25 +2295,25 @@ body.modal-open {
     <div class="modal-header">
       <h3>بک مارکس، نوٹس و حالیہ مطالعہ</h3>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <select id="exportBookmarksFormat" class="ctrl-select" title="بک مارکس ایکسپورٹ">
+        <select id="exportBookmarksFormat" class="ctrl-select" title="اپنے تمام بک مارکس اور ذاتی نوٹس JSON، TXT یا HTML فائل میں محفوظ کریں">
           <option value="">ایکسپورٹ...</option>
           <option value="json">JSON</option>
           <option value="txt">TXT</option>
           <option value="html">HTML</option>
         </select>
-        <button type="button" class="btn btn-sm danger" id="clearBookmarksBtn">سب صاف</button>
-        <button type="button" class="btn btn-sm" data-close="bookmarksModal">× بند</button>
+        <button type="button" class="btn btn-sm danger" id="clearBookmarksBtn" title="تمام محفوظ شدہ بک مارکس ہمیشہ کے لیے حذف کریں">سب صاف</button>
+        <button type="button" class="btn btn-sm" data-close="bookmarksModal" title="بک مارکس ونڈو بند کریں (Esc)">× بند</button>
       </div>
     </div>
     <div class="modal-body">
       <div class="modal-tabs">
-        <button type="button" class="modal-tab-btn active" data-bm-tab="saved">محفوظ شدہ (<span id="bmTabCount">0</span>)</button>
-        <button type="button" class="modal-tab-btn" data-bm-tab="recent">حالیہ مطالعہ (<span id="recentTabCount">0</span>)</button>
+        <button type="button" class="modal-tab-btn active" data-bm-tab="saved" title="محفوظ کیے گئے فتاویٰ و نوٹس کی فہرست">محفوظ شدہ (<span id="bmTabCount">0</span>)</button>
+        <button type="button" class="modal-tab-btn" data-bm-tab="recent" title="حال ہی میں کھولے گئے مسائل کی فہرست">حالیہ مطالعہ (<span id="recentTabCount">0</span>)</button>
       </div>
       <div id="bmSavedPane">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <input type="text" id="bookmarkSearchInput" class="form-input" dir="auto" placeholder="بک مارکس اور نوٹس میں تلاش کریں..." style="flex:1;min-width:180px;">
-          <select id="bookmarkCatFilter" class="ctrl-select">
+          <select id="bookmarkCatFilter" class="ctrl-select" title="بک مارکس کو موضوع کے زمرے کے لحاظ سے فلٹر کریں">
             <option value="all">تمام زمروں</option>
             <option value="عام">عام</option>
             <option value="عبادات">عبادات</option>
@@ -2047,7 +2327,7 @@ body.modal-open {
       <div id="bmRecentPane" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span style="font-size:0.88rem;color:var(--muted);">حال ہی میں دیکھے گئے مسائل</span>
-          <button type="button" class="btn btn-sm danger" id="clearRecentBtn">حالیہ مطالعہ صاف کریں</button>
+          <button type="button" class="btn btn-sm danger" id="clearRecentBtn" title="حالیہ دیکھے گئے مسائل کی تاریخ صاف کریں">حالیہ مطالعہ صاف کریں</button>
         </div>
         <div id="recentList"></div>
       </div>
@@ -2060,7 +2340,7 @@ body.modal-open {
     <span class="sheet-handle"></span>
     <div class="modal-header">
       <h3>موجودہ نتائج بلحاظ کتب</h3>
-      <button type="button" class="btn btn-sm" data-close="bookBreakdownModal">× بند</button>
+      <button type="button" class="btn btn-sm" data-close="bookBreakdownModal" title="ونڈو بند کریں (Esc)">× بند</button>
     </div>
     <div class="modal-body">
       <input type="text" id="breakdownSearchInput" class="form-input" dir="auto" placeholder="کتاب کا نام تلاش کریں..." style="margin-bottom:10px;">
@@ -2069,18 +2349,19 @@ body.modal-open {
   </div>
 </div>
 
-<div class="modal-backdrop" id="toolsModal" role="dialog" aria-modal="true" aria-label="فقہی لغت و شرعی اوزان">
+<div class="modal-backdrop" id="toolsModal" role="dialog" aria-modal="true" aria-label="فقہی لغت و شرعی ٹولز">
   <div class="modal-box">
     <span class="sheet-handle"></span>
     <div class="modal-header">
-      <h3>فقہی لغت، مترادفات و شرعی اوزان</h3>
-      <button type="button" class="btn btn-sm" data-close="toolsModal">× بند</button>
+      <h3>فقہی لغت، مترادفات و شرعی کیلکولیٹرز</h3>
+      <button type="button" class="btn btn-sm" data-close="toolsModal" title="ٹولز ونڈو بند کریں (Esc)">× بند</button>
     </div>
     <div class="modal-body">
       <div class="modal-tabs">
-        <button type="button" class="modal-tab-btn active" data-tools-tab="synonyms">اردو مترادفات</button>
-        <button type="button" class="modal-tab-btn" data-tools-tab="eng">انگریزی تا اردو لغت</button>
-        <button type="button" class="modal-tab-btn" data-tools-tab="zakat">شرعی اوزان و زکوۃ حساب</button>
+        <button type="button" class="modal-tab-btn active" data-tools-tab="synonyms" title="ایک جیسے معنی والے اردو و عربی فقہی الفاظ کے گروپ دیکھیں">اردو مترادفات</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="eng" title="انگریزی فقہی اصطلاحات کے اردو مترادفات دیکھیں اور سرچ کریں">انگریزی تا اردو لغت</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="zakat" title="حنفی فقہ و نصاب کے مکمل قواعد کے مطابق زکوٰۃ کا حساب اور شرعی اوزان دیکھیں">زکوٰۃ و شرعی اوزان</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="islamic" title="عشر، فدیہ/کفارہ/فطرانہ، ہجری تاریخ و حول اور فقہ حنفی میراث کیلکولیٹر">عشر، فدیہ، حول و میراث</button>
       </div>
       <div id="toolsSynPane">
         <input type="text" id="synExplorerSearch" class="form-input" dir="auto" placeholder="مترادف لفظ تلاش کریں (مثلاً نماز، نکاح، سود)..." style="margin-bottom:10px;">
@@ -2092,50 +2373,491 @@ body.modal-open {
       </div>
       <div id="toolsZakatPane" style="display:none;">
         <div class="settings-card" style="margin-bottom:14px;">
-          <h4>آسان حسابِ زکوۃ (2.5% / چالیسواں حصہ)</h4>
-          <div class="calc-grid">
-            <div class="form-field">
-              <label>سونے کی مالیت (روپے)</label>
-              <input type="number" min="0" id="zGoldVal" class="form-input" dir="ltr" placeholder="0">
-            </div>
-            <div class="form-field">
-              <label>چاندی کی مالیت (روپے)</label>
-              <input type="number" min="0" id="zSilverVal" class="form-input" dir="ltr" placeholder="0">
-            </div>
-            <div class="form-field">
-              <label>نقد رقم / بینک بیلنس (روپے)</label>
-              <input type="number" min="0" id="zCashVal" class="form-input" dir="ltr" placeholder="0">
-            </div>
-            <div class="form-field">
-              <label>مالِ تجارت (روپے)</label>
-              <input type="number" min="0" id="zTradeVal" class="form-input" dir="ltr" placeholder="0">
-            </div>
-            <div class="form-field">
-              <label>واجبی قرض / اخراجات منہا (روپے)</label>
-              <input type="number" min="0" id="zDebtVal" class="form-input" dir="ltr" placeholder="0">
-            </div>
-            <div class="form-field">
-              <label>موجودہ نصابِ چاندی (52.5 تولہ / 612.36g مالیت)</label>
-              <input type="number" min="0" id="zNisabVal" class="form-input" dir="ltr" placeholder="مثلاً 180000">
+          <div class="tool-toolbar-row">
+            <h4 style="margin:0;">حسابِ زکوٰۃ (فقہ حنفی — 2.5% / چالیسواں حصہ)</h4>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <div class="unit-pill-group" id="zUnitGroup">
+                <button type="button" class="unit-pill-btn active" data-zunit="tola" title="سونے اور چاندی کا وزن تولہ میں درج کریں (1 تولہ = 11.6638 گرام)">تولہ</button>
+                <button type="button" class="unit-pill-btn" data-zunit="gram" title="سونے اور چاندی کا وزن گرام میں درج کریں (نصاب: سونا 87.48g، چاندی 612.36g)">گرام</button>
+                <button type="button" class="unit-pill-btn" data-zunit="oz" title="سونے اور چاندی کا وزن ٹرائے اونس میں درج کریں (1 اونس = 31.1035 گرام)">اونس</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="zResetBtn" title="زکوٰۃ کیلکولیٹر کے تمام خانے صفر کریں">صاف کریں</button>
             </div>
           </div>
-          <div id="zakatCalcOutput" class="calc-result-box">رقم درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔</div>
+
+          <div class="tool-info-strip" id="zNisabPreviewStrip">
+            <span>نصابِ سونا (7.5 تولے): <strong id="zGoldNisabDisp">—</strong></span>
+            <span>نصابِ چاندی (52.5 تولے): <strong id="zSilverNisabDisp">—</strong></span>
+          </div>
+
+          <div class="calc-grid">
+            <div class="form-field">
+              <label>سونے کی قیمت (فی تولہ 24K خالص)</label>
+              <input type="number" min="0" step="any" id="zGoldRate" class="form-input" dir="ltr" value="381298" title="موجودہ مارکیٹ کے مطابق 24 کیرٹ خالص سونے کی فی تولہ قیمت درج کریں">
+            </div>
+            <div class="form-field">
+              <label>چاندی کی قیمت (فی تولہ 999)</label>
+              <input type="number" min="0" step="any" id="zSilverRate" class="form-input" dir="ltr" value="4723" title="موجودہ مارکیٹ کے مطابق خالص چاندی کی فی تولہ قیمت درج کریں">
+            </div>
+            <div class="form-field">
+              <label>مخلوط مال میں حساب کا طریقہ</label>
+              <select id="zCalcMethod" class="ctrl-select" style="width:100%;" title="ضم بالقیمۃ: تمام اثاثوں کی قیمت جمع کر کے نصاب سے موازنہ؛ ضم بالاجزاء: ہر جنس کا نصابی تناسب (جز) جوڑ کر 1 مکمل ہونا جانچا جاتا ہے">
+                <option value="value">بذریعہ قیمت (ضم بالقيمة)</option>
+                <option value="quantity">بذریعہ اجزاء (ضم بالاجزاء)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>ملا جلا نصاب معیار</label>
+              <select id="zNisabStd" class="ctrl-select" style="width:100%;" title="مخلوط اثاثوں (سونا/چاندی/نقد/مال تجارت) میں فقہ حنفی کا مفتی بہ معیار 52.5 تولے چاندی ہے تاکہ غریبوں کا فائدہ ہو">
+                <option value="silver">چاندی کا نصاب — 52.5 تولے (حنفی مفتی بہ)</option>
+                <option value="gold">سونے کا نصاب — 7.5 تولے</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>سونے کا کیرٹ</label>
+              <select id="zGoldKarat" class="ctrl-select" style="width:100%;" title="زیورات یا سونے کی خالصیت (24K خالص، 22K، 21K یا 18K) منتخب کریں — زکوٰۃ خالص سونے کی مقدار پر لگے گی">
+                <option value="24">24K (خالص)</option>
+                <option value="22">22K</option>
+                <option value="21">21K</option>
+                <option value="18">18K</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>سونا (<span class="z-unit-lbl">تولے</span>)</label>
+              <input type="number" min="0" step="any" id="zGoldWeight" class="form-input" dir="ltr" placeholder="0" title="صرف سونا ہونے کی صورت میں نصاب 7.5 تولے (87.48 گرام) خالص سونا ہے">
+              <span class="field-subhint" id="zGoldNisabHint">نصاب: 7.5 تولے (87.48 گرام)</span>
+              <span class="live-hint-txt" id="zGoldLiveVal"></span>
+            </div>
+            <div class="form-field">
+              <label>چاندی (<span class="z-unit-lbl">تولے</span>)</label>
+              <input type="number" min="0" step="any" id="zSilverWeight" class="form-input" dir="ltr" placeholder="0" title="صرف چاندی ہونے کی صورت میں نصاب 52.5 تولے (612.36 گرام) ہے">
+              <span class="field-subhint" id="zSilverNisabHint">نصاب: 52.5 تولے (612.36 گرام)</span>
+              <span class="live-hint-txt" id="zSilverLiveVal"></span>
+            </div>
+            <div class="form-field">
+              <label>نقد رقم / بینک بیلنس</label>
+              <input type="number" min="0" step="any" id="zCashVal" class="form-input" dir="ltr" placeholder="0" title="گھر میں موجود نقد رقم، کرنٹ/سیونگ بینک بیلنس اور پرائز بانڈ وغیرہ">
+            </div>
+            <div class="form-field">
+              <label>مالِ تجارت و سرمایہ کاری</label>
+              <input type="number" min="0" step="any" id="zTradeVal" class="form-input" dir="ltr" placeholder="0" title="فروخت کی نیت سے خریدا گیا کاروباری سامان یا پلاٹ (موجودہ بازاری قیمت کے حساب سے)">
+            </div>
+            <div class="form-field">
+              <label>وصول طلب قرضے</label>
+              <input type="number" min="0" step="any" id="zReceivablesVal" class="form-input" dir="ltr" placeholder="0" title="دوسروں کو دیے گئے قرض یا ادھار جن کی واپسی کی امید ہو (قوی قرض)">
+            </div>
+            <div class="form-field">
+              <label>فوری واجب الادا قرضے و بل (منہا)</label>
+              <input type="number" min="0" step="any" id="zDebtVal" class="form-input" dir="ltr" placeholder="0" title="صرف وہ قرضے اور بل جو فوری یا رواں سال میں واجب الادا ہوں؛ کل اثاثوں سے منہا ہوں گے">
+            </div>
+          </div>
+
+          <details class="tool-details" id="zExtraDetails">
+            <summary title="شیئرز، میوچل فنڈز، غیر ملکی کرنسی، کرپٹو اور پراویڈنٹ فنڈ شامل کرنے کے لیے کھولیں">اضافی اثاثے (شیئرز، غیر ملکی کرنسی، کرپٹو، پراویڈنٹ فنڈ)</summary>
+            <div class="calc-grid" style="margin-top:10px;">
+              <div class="form-field">
+                <label>شیئرز / میوچل فنڈز</label>
+                <input type="number" min="0" step="any" id="zStocksVal" class="form-input" dir="ltr" placeholder="0">
+              </div>
+              <div class="form-field">
+                <label>شیئرز زکوٰۃ طریقہ</label>
+                <select id="zStocksMethod" class="ctrl-select" style="width:100%;" title="تجارت (خرید و فروخت) کے شیئرز پر 100%؛ طویل مدتی سرمایہ کاری پر کمپنی کے قابلِ زکوٰۃ مائع اثاثوں کا تناسب (25% یا 30%)">
+                  <option value="1">مکمل مارکیٹ ویلیو (100% — تجارت)</option>
+                  <option value="0.25">شرعی قابلِ زکوٰۃ اثاثہ تناسب (25% — طویل مدتی)</option>
+                  <option value="0.30">کارپوریٹ مائع اثاثہ تناسب (30%)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>پراویڈنٹ فنڈ / کرایہ / دیگر بچت</label>
+                <input type="number" min="0" step="any" id="zOtherSavingsVal" class="form-input" dir="ltr" placeholder="0">
+              </div>
+              <div class="form-field">
+                <label>غیر ملکی کرنسی / کرپٹو رقم</label>
+                <input type="number" min="0" step="any" id="zFxAmount" class="form-input" dir="ltr" placeholder="0">
+              </div>
+              <div class="form-field">
+                <label>تبادلہ ریٹ (فی اکائی)</label>
+                <input type="number" min="0" step="any" id="zFxRate" class="form-input" dir="ltr" placeholder="مثلاً 278">
+                <span class="live-hint-txt" id="zFxLiveVal"></span>
+              </div>
+            </div>
+          </details>
+
+          <details class="tool-details">
+            <summary title="مختلف کیرٹ کے سونے کو خالص 24K میں بدل کر کیلکولیٹر میں بھرنے کا آسان مددگار">مختلف کیرٹ سونا جمع کرنے کا مددگار (24K میں تبدیلی)</summary>
+            <div style="margin-top:8px;">
+              <div id="zKaratRowsList"></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn btn-sm" id="zAddKaratRowBtn" title="مختلف کیرٹ کے سونے کی ایک اور سطر شامل کریں">+ مزید کیرٹ شامل کریں</button>
+                <span style="font-size:0.86rem;">کل خالص 24K وزن: <strong id="zKaratPureTotal">0 تولہ</strong></span>
+                <button type="button" class="btn btn-sm primary" id="zApplyKaratBtn" title="کل خالص 24K وزن کو اوپر زکوٰۃ کیلکولیٹر کے سونے والے خانے میں بھریں">کیلکولیٹر میں شامل کریں</button>
+              </div>
+            </div>
+          </details>
+
+          <div id="zakatCalcOutput" class="calc-result-box">اثاثے درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔</div>
+          <div class="shariah-note"><strong>شرعی احتیاط:</strong> یہ کیلکولیٹر عمومی رہنمائی کے لیے ہے؛ پیچیدہ یا حتمی شرعی مسائل میں ہمیشہ کسی مستند مفتی صاحب سے رجوع کریں۔</div>
         </div>
+
+        <details class="tool-details" style="margin-bottom:14px;">
+          <summary title="زکوٰۃ کے نصاب، حول اور مصارف کی مکمل شرعی وضاحت پڑھیں">زکوٰۃ کے بنیادی احکام اور مستحقین (فقہ حنفی)</summary>
+          <div style="margin-top:8px;font-size:0.88rem;line-height:1.8;">
+            <p style="margin:0 0 6px;"><strong>نصاب کا تعین:</strong> صرف سونا ہو تو <strong>7.5 تولے (87.48 گرام)</strong> خالص سونا، صرف چاندی ہو تو <strong>52.5 تولے (612.36 گرام)</strong> چاندی، اور ملا جلا مال (سونا، چاندی، نقد رقم، مالِ تجارت) ہو تو مفتی بہ قول کے مطابق <strong>52.5 تولے چاندی کی قیمت</strong> نصاب ہے۔</p>
+            <p style="margin:0 0 6px;"><strong>حولانِ حول:</strong> صاحبِ نصاب بننے کے بعد ایک پورا قمری سال (تقریباً 354.36 دن) گزرنے پر قرض منہا کرنے کے بعد <strong>2.5% (چالیسواں حصہ)</strong> واجب ہوتا ہے۔</p>
+            <p style="margin:0;"><strong>مستحقین و غیر مستحقین:</strong> سورۃ التوبہ (آیت 60) کے مطابق 8 مصارف ہیں (فقراء، مساکین، عاملین، مؤلفۃ القلوب، رقاب، غارمین، فی سبیل اللہ، ابن السبیل)۔ <strong>سادات کرام (آلِ رسول)، والدین، دادا/دادی، اولاد اور میاں بیوی کو واجب زکوٰۃ نہیں دی جا سکتی</strong>۔</p>
+          </div>
+        </details>
+
         <h4 style="margin:0 0 8px;">مستند شرعی مقادیر و اوزان (فقہ حنفی)</h4>
         <table class="help-table">
           <thead>
             <tr><th>شرعی مقدار</th><th>وزن / پیمائش</th><th>اہم تفصیل</th></tr>
           </thead>
           <tbody>
-            <tr><td>نصابِ سونا</td><td dir="ltr">7.5 Tola / 87.48 g</td><td>خالص سونا (20 مثقال)</td></tr>
-            <tr><td>نصابِ چاندی</td><td dir="ltr">52.5 Tola / 612.36 g</td><td>خالص چاندی (200 درہم)</td></tr>
-            <tr><td>مقدارِ زکوۃ</td><td dir="ltr">2.5% (1 / 40)</td><td>حولانِ حول (ایک قمری سال) کے بعد</td></tr>
-            <tr><td>مسافتِ قصر</td><td dir="ltr">~77.24 km (48 Miles)</td><td>تین دن کی پیدل مسافت (سفرِ شرعی)</td></tr>
-            <tr><td>صدقہ فطر (گندم)</td><td dir="ltr">~1.6 – 1.75 kg</td><td>نصف صاع گندم یا اس کی قیمت</td></tr>
-            <tr><td>صدقہ فطر (جو / کھجور / کشمش)</td><td dir="ltr">~3.2 – 3.5 kg</td><td>ایک صاع یا اس کی قیمت</td></tr>
+            <tr><td>نصابِ سونا</td><td dir="ltr">7.5 Tola / 87.48 g / 2.81 oz</td><td>خالص 24K سونا (20 مثقال — 1 تولہ = 11.6638g)</td></tr>
+            <tr><td>نصابِ چاندی</td><td dir="ltr">52.5 Tola / 612.36 g / 19.69 oz</td><td>خالص چاندی (200 درہم — مخلوط مال میں مفتی بہ معیار)</td></tr>
+            <tr><td>مقدارِ زکوٰۃ و حول</td><td dir="ltr">2.5% (1 / 40)</td><td>حولانِ حول (ایک قمری سال ~354.36 دن) کے بعد</td></tr>
+            <tr><td>نصابِ عشر (زرعی پیداوار)</td><td dir="ltr">5 Wasq / 653 kg (~16.33 من)</td><td>بارانی/قدرتی 10% • ٹیوب ویل/نہری 5% • مخلوط 7.5% (1 من = 40 کلو)</td></tr>
+            <tr><td>فدیہ (روزہ)</td><td dir="ltr">~1.75 kg Wheat / day</td><td>نصف صاع گندم یا بازاری قیمت (بڑھاپا یا دائمی بیماری)</td></tr>
+            <tr><td>صدقہ فطر (فطرانہ)</td><td dir="ltr">Wheat ~1.75–2 kg / Others ~3.5 kg</td><td>گندم نصف صاع (~1.75–2 کلو)، جو/کھجور/کشمش ایک صاع (~3.5 کلو)</td></tr>
+            <tr><td>کفارہ (روزہ / قسم)</td><td dir="ltr">60 Needy (Fast) / 10 Needy (Oath)</td><td>جان بوجھ کر روزہ توڑنا: 60 مساکین یا 60 روزے • قسم: 10 مساکین یا 3 روزے</td></tr>
+            <tr><td>جائز وصیت (میراث)</td><td dir="ltr">Up to 1/3 of Net Estate</td><td>تجہیز و تکفین اور قرض کے بعد باقی ترکہ کے 1/3 تک نافذ</td></tr>
+            <tr><td>مسافتِ قصر</td><td dir="ltr">~77.24 km (48 Miles)</td><td>تین دن کی مسافت (سفرِ شرعی)</td></tr>
             <tr><td>مہرِ فاطمی</td><td dir="ltr">~1530.9 g Silver (500 Dirham)</td><td>تقریباً 131.25 تولہ چاندی</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div id="toolsIslamicPane" style="display:none;">
+        <div class="sub-tool-pills">
+          <button type="button" class="sub-tool-btn active" data-subtool="ushr" title="زرعی پیداوار پر عشر (5%، 7.5% یا 10%) اور نصاب 653 کلو کا حساب لگائیں">عشر کیلکولیٹر</button>
+          <button type="button" class="sub-tool-btn" data-subtool="fk" title="روزے کا فدیہ، کفارہ روزہ و قسم اور صدقہ فطر کا حساب لگائیں">فدیہ، کفارہ و فطرانہ</button>
+          <button type="button" class="sub-tool-btn" data-subtool="hijri" title="ہجری عمر، عیسوی تا ہجری تاریخ کی تبدیلی اور زکوٰۃ حول کی تاریخ معلوم کریں">ہجری تاریخ و حول</button>
+          <button type="button" class="sub-tool-btn" data-subtool="miras" title="فقہ حنفی کے عول، رد اور حجب کے اصولوں کے مطابق وراثت کے شرعی حصے نکالیں">میراث (فقہ حنفی)</button>
+        </div>
+
+        <div id="subToolUshr">
+          <div class="settings-card">
+            <h4>عشر کیلکولیٹر (زرعی پیداوار — نصاب: 5 وسق / 653 کلوگرام)</h4>
+            <div class="calc-grid">
+              <div class="form-field">
+                <label>کل پیداوار</label>
+                <input type="number" min="0" step="any" id="uAmount" class="form-input" dir="ltr" placeholder="مثلاً 1000">
+                <span class="live-hint-txt" id="uMannDisp"></span>
+              </div>
+              <div class="form-field">
+                <label>پیداوار کی اکائی</label>
+                <select id="uUnit" class="ctrl-select" style="width:100%;" title="وزن کی اکائی منتخب کریں (1 من = 40 کلوگرام، 1 ٹن = 1000 کلوگرام)">
+                  <option value="kg">کلوگرام (Kg)</option>
+                  <option value="mann">من (1 من = 40 کلو)</option>
+                  <option value="ton">میٹرک ٹن (1000 کلو)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>فی کلو قیمت (روپے)</label>
+                <input type="number" min="0" step="any" id="uPriceKg" class="form-input" dir="ltr" placeholder="مثلاً 120">
+              </div>
+              <div class="form-field">
+                <label>آبپاشی کی قسم</label>
+                <select id="uIrrigation" class="ctrl-select" style="width:100%;" title="قدرتی بارش/دریا پر 10%، ٹیوب ویل/نہری خریدے ہوئے پانی پر 5%، دونوں ذرائع برابر ہوں تو 7.5%">
+                  <option value="0.10">قدرتی (بارانی، چشمے، دریا) - 10%</option>
+                  <option value="0.05">مصنوعی (ٹیوب ویل، نہری پانی) - 5%</option>
+                  <option value="0.075">مخلوط (دونوں ذرائع برابر) - 7.5%</option>
+                </select>
+              </div>
+            </div>
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip u-rate-chip active" data-urate="0.10" title="بغیر لاگت قدرتی بارش یا دریا کے پانی سے سیراب زمین پر 10% عشر">بارانی / قدرتی (10%)</button>
+              <button type="button" class="preset-chip u-rate-chip" data-urate="0.05" title="ٹیوب ویل یا محنت/خرچ سے حاصل شدہ پانی سے سیراب زمین پر نصف عشر 5%">ٹیوب ویل / نہری (5%)</button>
+              <button type="button" class="preset-chip u-rate-chip" data-urate="0.075" title="نصف قدرتی اور نصف مصنوعی آبپاشی کی صورت میں 7.5%">مخلوط آبپاشی (7.5%)</button>
+            </div>
+            <div id="ushrCalcOutput" class="calc-result-box">پیداوار درج کریں (نصاب: 653 کلوگرام / تقریباً 16.33 من)</div>
+            <div class="shariah-note">عشر اس زرعی پیداوار پر واجب ہوتا ہے جو زمین سے حاصل ہوتی ہے۔ اس کا نصاب 5 وسق (653 کلوگرام) ہے (1 من = 40 کلوگرام)۔</div>
+          </div>
+        </div>
+
+        <div id="subToolFk" style="display:none;">
+          <div class="settings-card">
+            <h4>فدیہ، کفارہ اور صدقہ فطر کیلکولیٹر</h4>
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip fk-preset active" data-fktype="fidya" data-fkqty="1" title="ایک روزے کا فدیہ منتخب کریں">1 دن فدیہ</button>
+              <button type="button" class="preset-chip fk-preset" data-fktype="fidya" data-fkqty="30" title="پورے رمضان (30 دن) کے روزوں کا فدیہ منتخب کریں">30 دن (پورا رمضان)</button>
+              <button type="button" class="preset-chip fk-preset" data-fktype="kaffara-fast" data-fkqty="60" title="جان بوجھ کر روزہ توڑنے کا کفارہ: 60 مساکین کو دو وقت کا کھانا">60 مساکین (کفارہ روزہ)</button>
+              <button type="button" class="preset-chip fk-preset" data-fktype="kaffara-oath" data-fkqty="10" title="قسم توڑنے کا کفارہ: 10 مساکین کو کھانا یا کپڑے">10 مساکین (کفارہ قسم)</button>
+              <button type="button" class="preset-chip fk-preset" data-fktype="fitrana" data-fkqty="4" title="4 افراد کے گھرانے کا صدقہ فطر منتخب کریں">فطرانہ (4 افراد)</button>
+            </div>
+            <div class="calc-grid">
+              <div class="form-field">
+                <label>قسم منتخب کریں</label>
+                <select id="fkType" class="ctrl-select" style="width:100%;" title="فدیہ، کفارہ روزہ، کفارہ قسم یا صدقہ فطر منتخب کریں">
+                  <option value="fidya">فدیہ (روزہ نہ رکھنے کا معاوضہ)</option>
+                  <option value="kaffara-fast">کفارہ (روزہ توڑنے کا - کھانا کھلانا)</option>
+                  <option value="kaffara-oath">کفارہ (قسم توڑنے کا - کھانا/کپڑے)</option>
+                  <option value="fitrana">صدقہ فطر / فطرانہ (فی فرد)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>فی کس / یومیہ لاگت (روپے)</label>
+                <input type="number" min="1" step="any" id="fkCost" class="form-input" dir="ltr" value="300">
+              </div>
+              <div class="form-field">
+                <label id="fkQtyLabel">دنوں کی تعداد</label>
+                <input type="number" min="1" id="fkQty" class="form-input" dir="ltr" value="1">
+              </div>
+            </div>
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip fk-rate-chip" data-fkcost="300" title="گندم کے حساب سے معیاری قیمت (300 روپے)">گندم (300)</button>
+              <button type="button" class="preset-chip fk-rate-chip" data-fkcost="650" title="جو کے حساب سے قیمت (650 روپے)">جو (650)</button>
+              <button type="button" class="preset-chip fk-rate-chip" data-fkcost="2400" title="کھجور کے حساب سے قیمت (2,400 روپے)">کھجور (2,400)</button>
+              <button type="button" class="preset-chip fk-rate-chip" data-fkcost="4800" title="کشمش کے حساب سے قیمت (4,800 روپے)">کشمش (4,800)</button>
+            </div>
+            <div id="fkCalcOutput" class="calc-result-box"></div>
+            <details class="tool-details" open>
+              <summary>فدیہ و صدقہ فطر کے شرعی احکام</summary>
+              <ul>
+                <li><strong>فدیہ:</strong> بڑھاپے یا ایسی دائمی بیماری میں جس سے صحت یابی کی امید نہ ہو، ہر روزے کے بدلے ~1.75 کلو گرام (نصف صاع) گندم یا اس کی موجودہ بازاری قیمت۔</li>
+                <li><strong>صدقہ فطر:</strong> گندم (تقریباً 1.75–2 کلو)، جو/کھجور/کشمش (تقریباً 3.5 کلو) یا اس کی قیمت۔</li>
+              </ul>
+            </details>
+            <details class="tool-details">
+              <summary>کفارہ کی اقسام اور احکام</summary>
+              <ul>
+                <li><strong>روزہ توڑنا (جان بوجھ کر):</strong> 60 دن لگاتار روزے رکھیں، یا (عذر کی صورت میں) 60 مسکینوں کو دو وقت کا کھانا کھلائیں۔</li>
+                <li><strong>قسم توڑنا / ایلاء:</strong> 10 مسکینوں کو کھانا کھلائیں یا کپڑے پہنائیں، یا استطاعت نہ ہونے پر 3 دن لگاتار روزے رکھیں۔</li>
+                <li><strong>ظہار:</strong> 60 دن لگاتار روزے رکھیں، یا 60 مسکینوں کو کھانا کھلائیں۔</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div id="subToolHijri" style="display:none;">
+          <div class="settings-card">
+            <div class="tool-toolbar-row">
+              <h4 style="margin:0;">ہجری عمر، تاریخ کنورٹر اور زکوٰۃ حول کیلکولیٹر</h4>
+              <div class="form-field" style="margin:0;min-width:170px;">
+                <select id="hMoonOffset" class="ctrl-select" style="width:100%;" title="مقامی رویتِ ہلال کے مطابق ہجری تاریخ میں -2 تا +2 دن کی ایڈجسٹمنٹ کریں">
+                  <option value="-2">چاند ایڈجسٹمنٹ: -2 دن</option>
+                  <option value="-1">چاند ایڈجسٹمنٹ: -1 دن</option>
+                  <option value="0" selected>چاند ایڈجسٹمنٹ: 0 (معیاری)</option>
+                  <option value="1">چاند ایڈجسٹمنٹ: +1 دن</option>
+                  <option value="2">چاند ایڈجسٹمنٹ: +2 دن</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-grid">
+              <div class="form-field">
+                <label>عیسوی سے ہجری تاریخ (اور قمری عمر)</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="date" id="hGregInput" class="form-input" dir="ltr">
+                  <button type="button" class="btn btn-sm primary" id="hConvertG2HBtn" title="منتخب عیسوی تاریخ کو ہجری میں بدلیں اور عمر معلوم کریں">تبدیل</button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>زکوٰۃ حول (نصاب کو 1 قمری سال پورا ہونا)</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="date" id="hHawlInput" class="form-input" dir="ltr" title="جس تاریخ کو آپ پہلی بار صاحبِ نصاب بنے وہ تاریخ منتخب کریں">
+                  <button type="button" class="btn btn-sm primary" id="hCalcHawlBtn" title="اس تاریخ سے ٹھیک 1 قمری سال (حول) بعد کی تاریخ معلوم کریں">حول نکالیں</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc-grid" style="margin-top:6px;">
+              <div class="form-field">
+                <label>ہجری دن (1-30)</label>
+                <input type="number" min="1" max="30" id="hDayInp" class="form-input" dir="ltr" value="1">
+              </div>
+              <div class="form-field">
+                <label>ہجری مہینہ</label>
+                <select id="hMonthInp" class="ctrl-select" style="width:100%;"></select>
+              </div>
+              <div class="form-field">
+                <label>ہجری سال</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="number" min="1300" max="1600" id="hYearInp" class="form-input" dir="ltr" value="1448">
+                  <button type="button" class="btn btn-sm primary" id="hConvertH2GBtn" title="درج شدہ ہجری تاریخ کو عیسوی تاریخ میں بدلیں">عیسوی</button>
+                </div>
+              </div>
+            </div>
+            <div id="hijriCalcOutput" class="calc-result-box">تاریخ منتخب کر کے بٹن دبائیں — اسلامی (ہجری) سال تقریباً 354.36 دن کا ہوتا ہے، اس لیے زکوٰۃ کا سال (حول) قمری تقویم سے شمار ہوتا ہے۔</div>
+          </div>
+        </div>
+
+        <div id="subToolMiras" style="display:none;">
+          <div class="settings-card">
+            <div class="tool-toolbar-row">
+              <h4 style="margin:0;">میراث کیلکولیٹر (فقہ حنفی — عول، رد اور حجب سمیت)</h4>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="calc-status-pill" id="mHeirsCount">0 منتخب</span>
+                <button type="button" class="btn btn-sm" id="mResetBtn" title="میراث کے تمام خانے اور ورثاء صاف کریں">ری سیٹ</button>
+              </div>
+            </div>
+
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip m-preset" data-mpreset="wife-kids" title="مثال لوڈ کریں: بیوی + 2 بیٹے + 1 بیٹی">بیوی + 2 بیٹے + 1 بیٹی</button>
+              <button type="button" class="preset-chip m-preset" data-mpreset="parents-son" title="مثال لوڈ کریں: والدین + 1 بیٹا">والدین + 1 بیٹا</button>
+              <button type="button" class="preset-chip m-preset" data-mpreset="husband-daughters" title="مثال لوڈ کریں: شوہر + 2 بیٹیاں (عول کی مثال)">شوہر + 2 بیٹیاں</button>
+            </div>
+
+            <div class="calc-grid">
+              <div class="form-field">
+                <label>کل جائیداد / ترکہ (روپے)</label>
+                <input type="number" min="0" step="any" id="mEstate" class="form-input" dir="ltr" placeholder="مثلاً 1000000">
+              </div>
+              <div class="form-field">
+                <label>تجہیز و تکفین (اخراجات)</label>
+                <input type="number" min="0" step="any" id="mFuneral" class="form-input" dir="ltr" value="0" title="مرحوم کے کفن دفن کے واجبی اخراجات ترکہ سے سب سے پہلے منہا ہوتے ہیں">
+              </div>
+              <div class="form-field">
+                <label>مرحوم کے قرضے</label>
+                <input type="number" min="0" step="any" id="mDebt" class="form-input" dir="ltr" value="0" title="تجہیز و تکفین کے بعد مرحوم کے تمام قرضے ادا کیے جاتے ہیں">
+              </div>
+              <div class="form-field">
+                <label>جائز وصیت (1/3 تک)</label>
+                <input type="number" min="0" step="any" id="mWill" class="form-input" dir="ltr" value="0" title="شرعاً وصیت قرض کے بعد باقی ترکہ کے صرف ایک تہائی (1/3) تک نافذ ہوتی ہے اور غیر وارث کے حق میں جائز ہے">
+              </div>
+            </div>
+            <div class="tool-info-strip">
+              <span>قابلِ تقسیم خالص ترکہ: <strong id="mNetVal">0</strong></span>
+              <span id="mWillWarn" style="color:var(--danger);font-weight:600;display:none;"></span>
+            </div>
+
+            <div class="miras-grid-2" style="margin-bottom:8px;">
+              <label class="miras-check-card" title="موانعِ ارث: شرعی اصول کے مطابق قاتل وارث مقتول کی میراث سے محروم ہوتا ہے — اسے ورثاء کی تعداد میں شامل نہ کریں">
+                <span>کوئی وارث قاتل ہے؟</span>
+                <input type="checkbox" id="mKiller">
+              </label>
+              <label class="miras-check-card" title="موانعِ ارث: اختلافِ دین کی وجہ سے غیر مسلم وارث کو وراثت سے حصہ نہیں ملتا — اسے ورثاء کی تعداد میں شامل نہ کریں">
+                <span>کوئی وارث غیر مسلم ہے؟</span>
+                <input type="checkbox" id="mNonMuslim">
+              </label>
+            </div>
+
+            <div class="tool-info-strip" style="justify-content:flex-start;gap:14px;">
+              <strong>شریکِ حیات:</strong>
+              <label style="cursor:pointer;" title="مرحوم کا کوئی شوہر یا بیوی زندہ نہیں"><input type="radio" name="mSpouse" value="none" checked> کوئی نہیں</label>
+              <label style="cursor:pointer;" title="بیوی کے انتقال پر شوہر کا حصہ: اولاد نہ ہو تو 1/2، اولاد ہو تو 1/4"><input type="radio" name="mSpouse" value="husband"> شوہر</label>
+              <label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;" title="شوہر کے انتقال پر بیوی (یا بیویوں) کا حصہ: اولاد نہ ہو تو 1/4، اولاد ہو تو 1/8">
+                <input type="radio" name="mSpouse" value="wife"> بیوی (تعداد:
+                <input type="number" id="mWives" min="1" max="4" value="1" class="form-input" style="width:54px;padding:2px 6px;" dir="ltr" title="بیویوں کی تعداد (1 تا 4)">)
+              </label>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">والدین اور دادا / دادی / نانی (اصول)</div>
+              <div class="miras-grid-2" style="margin-bottom:6px;">
+                <label class="miras-check-card" title="باپ زندہ ہوں تو دادا، دادی اور تمام بھائی بہن محجوب ہو جاتے ہیں"><input type="checkbox" id="mFather"> <span>باپ زندہ ہے؟</span></label>
+                <label class="miras-check-card" title="ماں زندہ ہوں تو دادی اور نانی محجوب ہو جاتی ہیں"><input type="checkbox" id="mMother"> <span>ماں زندہ ہے؟</span></label>
+              </div>
+              <div class="miras-grid-3">
+                <label class="miras-check-card" id="lblMPgf" title="باپ نہ ہونے کی صورت میں دادا؛ فقہ حنفی میں دادا بھائی بہنوں کو محجوب کر دیتے ہیں">
+                  <div><span>دادا (باپ کے والد)</span><small class="miras-block-hint" id="hintMPgf"></small></div>
+                  <input type="checkbox" id="mPgf">
+                </label>
+                <label class="miras-check-card" id="lblMPgm" title="ماں اور باپ دونوں نہ ہونے کی صورت میں دادی حصہ پاتی ہیں (فقہ حنفی)">
+                  <div><span>دادی (باپ کی والدہ)</span><small class="miras-block-hint" id="hintMPgm"></small></div>
+                  <input type="checkbox" id="mPgm">
+                </label>
+                <label class="miras-check-card" id="lblMMgm" title="ماں نہ ہونے کی صورت میں نانی حصہ پاتی ہیں">
+                  <div><span>نانی (ماں کی والدہ)</span><small class="miras-block-hint" id="hintMMgm"></small></div>
+                  <input type="checkbox" id="mMgm">
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">اولاد اور پوتے / پوتیاں (فروع)</div>
+              <div class="miras-grid-2">
+                <div class="miras-heir-box" id="fgMSons">
+                  <label>بیٹے</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSons" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mSons" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSons" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                </div>
+                <div class="miras-heir-box" id="fgMDaughters">
+                  <label>بیٹیاں</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mDaughters" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mDaughters" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mDaughters" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                </div>
+                <div class="miras-heir-box" id="fgMSonSons">
+                  <label>پوتے (بیٹے کے بیٹے)</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSonSons" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mSonSons" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSonSons" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMSonSons"></small>
+                </div>
+                <div class="miras-heir-box" id="fgMSonDaughters">
+                  <label>پوتیاں (بیٹے کی بیٹیاں)</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSonDaughters" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mSonDaughters" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mSonDaughters" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMSonDaughters"></small>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">بھائی اور بہنیں (حواشی — اولادِ نرینہ یا باپ/دادا پر محجوب)</div>
+              <div class="miras-grid-3">
+                <div class="miras-heir-box" id="fgMFullBros">
+                  <label>سگے بھائی</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mFullBros" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mFullBros" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mFullBros" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMFullBros"></small>
+                </div>
+                <div class="miras-heir-box" id="fgMFullSis">
+                  <label>سگی بہنیں</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mFullSis" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mFullSis" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mFullSis" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMFullSis"></small>
+                </div>
+                <div class="miras-heir-box" id="fgMPatBros">
+                  <label>باپ شریک بھائی</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mPatBros" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mPatBros" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mPatBros" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMPatBros"></small>
+                </div>
+                <div class="miras-heir-box" id="fgMPatSis">
+                  <label>باپ شریک بہنیں</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mPatSis" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mPatSis" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mPatSis" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMPatSis"></small>
+                </div>
+                <div class="miras-heir-box" id="fgMUter">
+                  <label title="ماں شریک بھائی اور بہنیں برابر کے شریک ہوتے ہیں: 1 کو 1/6 اور 2 یا زیادہ کو 1/3">ماں شریک بھائی/بہنیں</label>
+                  <div class="miras-stepper">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mUter" data-mstep="-1" title="تعداد کم کریں">-</button>
+                    <input type="number" min="0" id="mUter" class="form-input" value="0">
+                    <button type="button" class="btn btn-sm m-step-btn" data-mtarget="mUter" data-mstep="1" title="تعداد بڑھائیں">+</button>
+                  </div>
+                  <small class="miras-block-hint" id="hintMUter"></small>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn primary" id="mCalcBtn" title="فقہ حنفی کے اصولوں (ذوی الفروض، عصبہ، حجب، عول، رد) کے مطابق حصوں کا حساب لگائیں">وراثت کے حصوں کا حساب لگائیں</button>
+            <div id="mirasCalcOutput" class="calc-result-box" style="display:none;"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2146,7 +2868,7 @@ body.modal-open {
     <span class="sheet-handle"></span>
     <div class="modal-header">
       <h3>سیٹنگز و ڈیٹا</h3>
-      <button type="button" class="btn btn-sm" data-close="settingsModal">بند کریں ×</button>
+      <button type="button" class="btn btn-sm" data-close="settingsModal" title="سیٹنگز بند کریں (Esc)">بند کریں ×</button>
     </div>
     <div class="modal-body">
       <div class="settings-grid">
@@ -2154,15 +2876,15 @@ body.modal-open {
           <h4>PDF فولڈر پاتھ</h4>
           <div class="form-field">
             <label>PDF بیس پاتھ (<code>../PDF/</code> یا <code>./PDF/</code>)</label>
-            <input type="text" id="pdfBaseInput" class="form-input" dir="ltr" placeholder="../PDF/">
+            <input type="text" id="pdfBaseInput" class="form-input" dir="ltr" placeholder="../PDF/" title="وہ فولڈر پاتھ جہاں کتابوں کی PDF فائلیں رکھی ہیں">
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-            <button type="button" class="btn btn-sm primary" id="savePdfBaseBtn">محفوظ کریں</button>
-            <button type="button" class="btn btn-sm" id="resetPdfBaseBtn">ڈیفالٹ</button>
+            <button type="button" class="btn btn-sm primary" id="savePdfBaseBtn" title="درج شدہ PDF فولڈر پاتھ محفوظ کریں">محفوظ کریں</button>
+            <button type="button" class="btn btn-sm" id="resetPdfBaseBtn" title="PDF پاتھ کو واپس ڈیفالٹ (../PDF/) پر سیٹ کریں">ڈیفالٹ</button>
           </div>
           <div class="form-field">
             <label>کمپیوٹر سے لوکل PDF فولڈر منتخب کریں:</label>
-            <input type="file" id="localPdfDirInput" webkitdirectory multiple class="form-input">
+            <input type="file" id="localPdfDirInput" webkitdirectory multiple class="form-input" title="اگر سرور پر PDF دستیاب نہ ہوں تو اپنے کمپیوٹر کا PDF فولڈر عارضی طور پر منسلک کریں">
             <div id="localPdfStatus" style="font-size:0.84rem;color:var(--muted);margin-top:4px;">کوئی لوکل فولڈر منسلک نہیں</div>
           </div>
         </div>
@@ -2171,7 +2893,7 @@ body.modal-open {
           <h4>ظاہری شکل و فونٹ</h4>
           <div class="form-field">
             <label>تھیم</label>
-            <select id="themeSelect" class="ctrl-select" style="width:100%;">
+            <select id="themeSelect" class="ctrl-select" style="width:100%;" title="آنکھوں کی سہولت کے لیے روشن، مطالعہ (Sepia) یا تاریک تھیم منتخب کریں">
               <option value="light">روشن (Light)</option>
               <option value="sepia">مطالعہ (Sepia)</option>
               <option value="dark">تاریک (Dark)</option>
@@ -2179,27 +2901,27 @@ body.modal-open {
           </div>
           <div class="form-field">
             <label>فونٹ سائز: <span id="fontSizeVal">20px</span></label>
-            <input type="range" id="fontSizeSlider" min="15" max="28" value="20" style="width:100%;">
+            <input type="range" id="fontSizeSlider" min="15" max="28" value="20" style="width:100%;" title="نتائج کے متن کا سائز چھوٹا یا بڑا کریں (15px تا 28px)">
           </div>
           <div class="form-field">
             <label>فونٹ فیملی</label>
-            <select id="fontFamilySelect" class="ctrl-select" style="width:100%;">
+            <select id="fontFamilySelect" class="ctrl-select" style="width:100%;" title="اردو پڑھائی کے لیے پسندیدہ خط (نستعلیق یا سادہ فونٹ) منتخب کریں">
               <option value="jameel">Jameel Noori Nastaleeq</option>
               <option value="noto">Noto Nastaliq Urdu</option>
               <option value="calibri">Calibri</option>
               <option value="system">System UI / Sans-Serif</option>
             </select>
           </div>
-          <button type="button" class="btn btn-sm" id="resetPrefsBtn">ترتیبات ڈیفالٹ کریں</button>
+          <button type="button" class="btn btn-sm" id="resetPrefsBtn" title="تھیم، فونٹ اور تلاش کے بٹنوں کی تمام ترتیبات واپس ڈیفالٹ حالت میں لائیں">ترتیبات ڈیفالٹ کریں</button>
         </div>
 
         <div class="settings-card">
           <h4>ڈیٹابیس و ایپ کیش</h4>
           <div id="dbInfoBox" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:10px;"></div>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button type="button" class="btn btn-sm primary" id="clearAppCacheBtn">ایپ کیش صاف کر کے تازہ لوڈ کریں</button>
-            <button type="button" class="btn btn-sm" id="reloadDbBtn">data.AM دوبارہ لوڈ کریں</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
+            <button type="button" class="btn btn-sm primary" id="clearAppCacheBtn" title="براؤزر کا سروس ورکر کیش صاف کر کے ایپ کا تازہ ورژن دوبارہ لوڈ کریں">ایپ کیش صاف کر کے تازہ لوڈ کریں</button>
+            <button type="button" class="btn btn-sm" id="reloadDbBtn" title="مقامی محفوظ شدہ ڈیٹابیس حذف کر کے data.AM فائل نئے سرے سے لوڈ کریں">data.AM دوبارہ لوڈ کریں</button>
+            <label class="btn btn-sm" style="cursor:pointer;" title="اپنے کمپیوٹر سے کوئی کسٹم .AM یا .txt ڈیٹابیس فائل کھولیں">
               کمپیوٹر سے .AM فائل لوڈ کریں
               <input type="file" id="customAmFileInput" accept=".AM,.txt" style="display:none;">
             </label>
@@ -2210,12 +2932,12 @@ body.modal-open {
           <h4>بیک اپ و بحالی</h4>
           <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px;">بک مارکس، ہسٹری، حالیہ مطالعہ اور سیٹنگز محفوظ یا بحال کریں۔</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button type="button" class="btn btn-sm primary" id="exportBackupBtn">بیک اپ ڈاؤن لوڈ (.json)</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
+            <button type="button" class="btn btn-sm primary" id="exportBackupBtn" title="اپنے بک مارکس، ہسٹری اور سیٹنگز کی JSON بیک اپ فائل ڈاؤن لوڈ کریں">بیک اپ ڈاؤن لوڈ (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;" title="پہلے سے ڈاؤن لوڈ کردہ JSON بیک اپ فائل منتخب کر کے تمام ڈیٹا بحال کریں">
               بیک اپ بحال کریں (.json)
               <input type="file" id="importBackupInput" accept=".json" style="display:none;">
             </label>
-            <button type="button" class="btn btn-sm primary" id="settingsInstallPwaBtn" style="display:none;">ایپ انسٹال کریں (PWA)</button>
+            <button type="button" class="btn btn-sm primary" id="settingsInstallPwaBtn" style="display:none;" title="ایپ کو آف لائن استعمال کے لیے انسٹال کریں">ایپ انسٹال کریں (PWA)</button>
             <div id="pwaStatusText" style="font-size:0.82rem;color:var(--muted);"></div>
           </div>
         </div>
@@ -2230,22 +2952,22 @@ body.modal-open {
       <h3 id="pdfModalTitle">PDF مطالعہ</h3>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <div class="pdf-page-nav">
-          <button type="button" class="btn btn-sm" id="pdfPrevPageBtn" title="پچھلا صفحہ">◀</button>
-          <input type="number" min="1" id="pdfPageInput" class="pdf-page-input" value="1" title="صفحہ نمبر">
-          <button type="button" class="btn btn-sm" id="pdfNextPageBtn" title="اگلا صفحہ">▶</button>
+          <button type="button" class="btn btn-sm" id="pdfPrevPageBtn" title="کتاب کے پچھلے صفحے پر جائیں">◀</button>
+          <input type="number" min="1" id="pdfPageInput" class="pdf-page-input" value="1" title="مطلوبہ صفحہ نمبر لکھ کر Enter دبائیں">
+          <button type="button" class="btn btn-sm" id="pdfNextPageBtn" title="کتاب کے اگلے صفحے پر جائیں">▶</button>
         </div>
-        <button type="button" class="btn btn-sm" id="pdfBookmarkBtn">☆ بک مارک</button>
-        <button type="button" class="btn btn-sm" id="pdfToggleTopicsBtn">صفحے کے مسائل</button>
-        <button type="button" class="btn btn-sm" id="pdfNativeFsBtn" title="فل اسکرین">⛶ فل اسکرین</button>
-        <a id="pdfOpenNewTabBtn" class="btn btn-sm primary" target="_blank" rel="noopener">نئے ٹیب میں</a>
-        <button type="button" class="btn btn-sm" id="pdfBookTocBtn">فہرستِ کتاب</button>
-        <button type="button" class="btn btn-sm" data-close="pdfModal">× بند</button>
+        <button type="button" class="btn btn-sm" id="pdfBookmarkBtn" title="اس مسئلے اور صفحے کو بک مارک میں محفوظ کریں یا ہٹائیں">☆ بک مارک</button>
+        <button type="button" class="btn btn-sm" id="pdfToggleTopicsBtn" title="موجودہ صفحے اور اس کے آس پاس کے فتاویٰ و عنوانات کا پینل کھولیں/بند کریں">صفحے کے مسائل</button>
+        <button type="button" class="btn btn-sm" id="pdfNativeFsBtn" title="PDF ویور کو پوری اسکرین (Fullscreen) پر دیکھیں">⛶ فل اسکرین</button>
+        <a id="pdfOpenNewTabBtn" class="btn btn-sm primary" target="_blank" rel="noopener" title="اس PDF فائل کو براؤزر کے نئے ٹیب میں کھولیں">نئے ٹیب میں</a>
+        <button type="button" class="btn btn-sm" id="pdfBookTocBtn" title="اس پوری کتاب کی فہرستِ ابواب دیکھیں">فہرستِ کتاب</button>
+        <button type="button" class="btn btn-sm" data-close="pdfModal" title="PDF مطالعہ بند کریں (Esc)">× بند</button>
       </div>
     </div>
     <div class="modal-body">
       <div id="pdfModalNotice" class="alert-banner info">
         <span id="pdfModalNoticeText"></span>
-        <button type="button" class="btn btn-sm" id="dismissPdfNoticeBtn">×</button>
+        <button type="button" class="btn btn-sm" id="dismissPdfNoticeBtn" title="اطلاع بند کریں">×</button>
       </div>
       <div class="pdf-viewer-layout">
         <div class="pdf-frame-wrap">
@@ -2253,12 +2975,12 @@ body.modal-open {
             <h3 style="margin:0;">PDF فائل اس پاتھ پر دستیاب نہیں</h3>
             <p id="pdfMissingDesc" style="margin:0;color:var(--muted);max-width:520px;"></p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-              <label class="btn primary" style="cursor:pointer;">
+              <label class="btn primary" style="cursor:pointer;" title="اپنے کمپیوٹر سے وہ فولڈر منتخب کریں جس میں کتابوں کی PDF فائلیں موجود ہیں">
                 لوکل PDF فولڈر منسلک کریں
                 <input type="file" id="pdfModalAttachDir" webkitdirectory multiple style="display:none;">
               </label>
-              <button type="button" class="btn" id="pdfMissingShowTopicsBtn">اس صفحے کے مسائل دیکھیں</button>
-              <button type="button" class="btn" id="pdfMissingTocBtn">فہرستِ کتاب</button>
+              <button type="button" class="btn" id="pdfMissingShowTopicsBtn" title="اگر PDF موجود نہ ہو تب بھی اس صفحے کے عنوانات اور مسائل دیکھیں">اس صفحے کے مسائل دیکھیں</button>
+              <button type="button" class="btn" id="pdfMissingTocBtn" title="اس کتاب کے تمام ابواب کی فہرست دیکھیں">فہرستِ کتاب</button>
             </div>
           </div>
           <iframe id="pdfFrame" class="pdf-frame" allowfullscreen title="PDF Viewer"></iframe>
@@ -2266,7 +2988,7 @@ body.modal-open {
         <aside class="pdf-topics-panel" id="pdfTopicsPanel">
           <div class="pdf-topics-head">
             <span>اس صفحے و قرب و جوار کے مسائل</span>
-            <button type="button" class="btn btn-sm" id="pdfCloseTopicsBtn">×</button>
+            <button type="button" class="btn btn-sm" id="pdfCloseTopicsBtn" title="مسائل کا پینل بند کریں">×</button>
           </div>
           <div class="pdf-topics-list" id="pdfTopicsList"></div>
         </aside>
@@ -2281,9 +3003,9 @@ body.modal-open {
     <div class="modal-header">
       <h3>تلاش کی علامات و شارٹ کٹس</h3>
       <div style="display:flex;gap:6px;">
-        <a class="btn btn-sm primary" href="help.html" target="_blank">مکمل رہنمائی</a>
-        <a class="btn btn-sm" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH" target="_blank" rel="noopener">YouTube</a>
-        <button type="button" class="btn btn-sm" data-close="helpModal">× بند</button>
+        <a class="btn btn-sm primary" href="help.html" target="_blank" title="تفصیلی رہنمائی صفحہ نئے ٹیب میں کھولیں">مکمل رہنمائی</a>
+        <a class="btn btn-sm" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH" target="_blank" rel="noopener" title="یوٹیوب پر ویڈیو ٹیوٹوریلز دیکھیں">YouTube</a>
+        <button type="button" class="btn btn-sm" data-close="helpModal" title="رہنمائی ونڈو بند کریں (Esc)">× بند</button>
       </div>
     </div>
     <div class="modal-body">
@@ -2296,23 +3018,23 @@ body.modal-open {
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>۔</strong></td><td>0 یا زیادہ حروف (<code>.{0,}</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر۔ض">فر۔ض</button></td></tr>
-          <tr><td><strong>،</strong></td><td>1 یا زیادہ حروف (<code>.+</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر،ض">فر،ض</button></td></tr>
-          <tr><td><strong>'</strong></td><td>کوئی 1 حرف یا نہیں (<code>.?</code>)</td><td><button class="btn btn-sm try-sample" data-query="انک'ر">انک'ر</button></td></tr>
-          <tr><td><strong>؎ / ْ</strong></td><td>بالکل ایک حرف (<code>.</code>)</td><td><button class="btn btn-sm try-sample" data-query="زک؎ۃ">زک؎ۃ</button></td></tr>
-          <tr><td><strong>؟</strong></td><td>0 تا 2 حروف (<code>.{0,2}</code>)</td><td><button class="btn btn-sm try-sample" data-query="مس؟لہ">مس؟لہ</button></td></tr>
-          <tr><td><strong>؛</strong></td><td>پچھلا لفظ اختیاری</td><td><button class="btn btn-sm try-sample" data-query="نماز فجر؛ وقت">نماز فجر؛ وقت</button></td></tr>
-          <tr><td><strong>ٓ</strong></td><td>ہر حرف کے درمیان <code>.?</code></td><td><button class="btn btn-sm try-sample" data-query="انکرٓ">انکرٓ</button></td></tr>
-          <tr><td><strong>x:y</strong></td><td>دونوں میں سے ایک حرف</td><td><button class="btn btn-sm try-sample" data-query="زکو:اۃ">زکو:اۃ</button></td></tr>
-          <tr><td><strong>1۔3</strong></td><td>حروف کا درمیانی فاصلہ</td><td><button class="btn btn-sm try-sample" data-query="ف1۔3ض">ف1۔3ض</button></td></tr>
-          <tr><td><strong>/</strong></td><td>الفاظ کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="موبائل/فون نماز">موبائل/فون نماز</button></td></tr>
-          <tr><td><strong>&amp;</strong></td><td>جملوں کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="نماز فضیلت&نماز فضائل">نماز فضیلت&amp;نماز فضائل</button></td></tr>
-          <tr><td><strong>-</strong></td><td>لفظ خارج کریں (NOT)</td><td><button class="btn btn-sm try-sample" data-query="نماز -جمعہ">نماز -جمعہ</button></td></tr>
-          <tr><td><strong>"..."</strong></td><td>متصل جملہ</td><td><button class="btn btn-sm try-sample" data-query='"نماز فجر"'>"نماز فجر"</button></td></tr>
-          <tr><td><strong>( )</strong></td><td>گروپ بندی</td><td><button class="btn btn-sm try-sample" data-query="(نماز فجر) & (روزہ رمضان)">(نماز فجر) &amp; (روزہ رمضان)</button></td></tr>
-          <tr><td><strong>٪</strong></td><td>مکمل لفظ (Whole Word)</td><td><button class="btn btn-sm try-sample" data-query="حق٪">حق٪</button></td></tr>
-          <tr><td><strong>٭</strong></td><td>عبارت کی ابتدا (<code>^</code>)</td><td><button class="btn btn-sm try-sample" data-query="٭زکوۃ">٭زکوۃ</button></td></tr>
-          <tr><td><strong>!</strong></td><td>انگریزی / PDF نام تلاش</td><td><button class="btn btn-sm try-sample" data-query="!QAMOOS">!QAMOOS</button></td></tr>
+          <tr><td><strong>۔</strong></td><td>0 یا زیادہ حروف (<code>.{0,}</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر۔ض" title="اس مثال کو سرچ باکس میں آزمائیں">فر۔ض</button></td></tr>
+          <tr><td><strong>،</strong></td><td>1 یا زیادہ حروف (<code>.+</code>)</td><td><button class="btn btn-sm try-sample" data-query="فر،ض" title="اس مثال کو سرچ باکس میں آزمائیں">فر،ض</button></td></tr>
+          <tr><td><strong>'</strong></td><td>کوئی 1 حرف یا نہیں (<code>.?</code>)</td><td><button class="btn btn-sm try-sample" data-query="انک'ر" title="اس مثال کو سرچ باکس میں آزمائیں">انک'ر</button></td></tr>
+          <tr><td><strong>؎ / ْ</strong></td><td>بالکل ایک حرف (<code>.</code>)</td><td><button class="btn btn-sm try-sample" data-query="زک؎ۃ" title="اس مثال کو سرچ باکس میں آزمائیں">زک؎ۃ</button></td></tr>
+          <tr><td><strong>؟</strong></td><td>0 تا 2 حروف (<code>.{0,2}</code>)</td><td><button class="btn btn-sm try-sample" data-query="مس؟لہ" title="اس مثال کو سرچ باکس میں آزمائیں">مس؟لہ</button></td></tr>
+          <tr><td><strong>؛</strong></td><td>پچھلا لفظ اختیاری</td><td><button class="btn btn-sm try-sample" data-query="نماز فجر؛ وقت" title="اس مثال کو سرچ باکس میں آزمائیں">نماز فجر؛ وقت</button></td></tr>
+          <tr><td><strong>ٓ</strong></td><td>ہر حرف کے درمیان <code>.?</code></td><td><button class="btn btn-sm try-sample" data-query="انکرٓ" title="اس مثال کو سرچ باکس میں آزمائیں">انکرٓ</button></td></tr>
+          <tr><td><strong>x:y</strong></td><td>دونوں میں سے ایک حرف</td><td><button class="btn btn-sm try-sample" data-query="زکو:اۃ" title="اس مثال کو سرچ باکس میں آزمائیں">زکو:اۃ</button></td></tr>
+          <tr><td><strong>1۔3</strong></td><td>حروف کا درمیانی فاصلہ</td><td><button class="btn btn-sm try-sample" data-query="ف1۔3ض" title="اس مثال کو سرچ باکس میں آزمائیں">ف1۔3ض</button></td></tr>
+          <tr><td><strong>/</strong></td><td>الفاظ کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="موبائل/فون نماز" title="اس مثال کو سرچ باکس میں آزمائیں">موبائل/فون نماز</button></td></tr>
+          <tr><td><strong>&amp;</strong></td><td>جملوں کے درمیان یا (OR)</td><td><button class="btn btn-sm try-sample" data-query="نماز فضیلت&نماز فضائل" title="اس مثال کو سرچ باکس میں آزمائیں">نماز فضیلت&amp;نماز فضائل</button></td></tr>
+          <tr><td><strong>-</strong></td><td>لفظ خارج کریں (NOT)</td><td><button class="btn btn-sm try-sample" data-query="نماز -جمعہ" title="اس مثال کو سرچ باکس میں آزمائیں">نماز -جمعہ</button></td></tr>
+          <tr><td><strong>"..."</strong></td><td>متصل جملہ</td><td><button class="btn btn-sm try-sample" data-query='"نماز فجر"' title="اس مثال کو سرچ باکس میں آزمائیں">"نماز فجر"</button></td></tr>
+          <tr><td><strong>( )</strong></td><td>گروپ بندی</td><td><button class="btn btn-sm try-sample" data-query="(نماز فجر) & (روزہ رمضان)" title="اس مثال کو سرچ باکس میں آزمائیں">(نماز فجر) &amp; (روزہ رمضان)</button></td></tr>
+          <tr><td><strong>٪</strong></td><td>مکمل لفظ (Whole Word)</td><td><button class="btn btn-sm try-sample" data-query="حق٪" title="اس مثال کو سرچ باکس میں آزمائیں">حق٪</button></td></tr>
+          <tr><td><strong>٭</strong></td><td>عبارت کی ابتدا (<code>^</code>)</td><td><button class="btn btn-sm try-sample" data-query="٭زکوۃ" title="اس مثال کو سرچ باکس میں آزمائیں">٭زکوۃ</button></td></tr>
+          <tr><td><strong>!</strong></td><td>انگریزی / PDF نام تلاش</td><td><button class="btn btn-sm try-sample" data-query="!QAMOOS" title="اس مثال کو سرچ باکس میں آزمائیں">!QAMOOS</button></td></tr>
         </tbody>
       </table>
       <p style="margin-top:12px;font-size:0.88rem;color:var(--muted);">شارٹ کٹس: <code>/</code> یا <code>Ctrl+K</code> سرچ • <code>Alt+F</code> فلٹر • <code>Alt+L</code> کتب • <code>Alt+B</code> بک مارکس • <code>Alt+T</code> لغت و اوزان • <code>Esc</code> بند</p>
@@ -3358,6 +4080,7 @@ body.modal-open {
     clrBtn.type = "button";
     clrBtn.className = "btn btn-sm";
     clrBtn.textContent = "ختم کریں ×";
+    clrBtn.title = "کتاب کی پابندی ختم کر کے دوبارہ تمام کتب میں تلاش کریں";
     clrBtn.addEventListener("click", function () {
       state.activeBookIdx = -1;
       renderActiveFiltersBar();
@@ -3644,6 +4367,7 @@ body.modal-open {
     openBtn.type = "button";
     openBtn.className = "row-action-btn";
     openBtn.textContent = "کھولیں";
+    openBtn.title = "اس مسئلے کا متعلقہ PDF صفحہ کھولیں";
     openBtn.addEventListener("click", function () { openResourceViewer(rec); });
     actions.appendChild(openBtn);
 
@@ -3651,6 +4375,7 @@ body.modal-open {
     tocBtn.type = "button";
     tocBtn.className = "row-action-btn";
     tocBtn.textContent = "فہرست";
+    tocBtn.title = "اس کتاب کی مکمل فہرستِ ابواب اور اس صفحے کا مقام دیکھیں";
     tocBtn.addEventListener("click", function () { openBookTocModal(resolveRecBookIdx(rec), rec.page); });
     actions.appendChild(tocBtn);
 
@@ -3658,6 +4383,7 @@ body.modal-open {
     copyBtn.type = "button";
     copyBtn.className = "row-action-btn";
     copyBtn.textContent = "حوالہ کاپی";
+    copyBtn.title = "فتویٰ کا عنوان، کتاب کا نام اور صفحہ نمبر بطور حوالہ کاپی کریں";
     copyBtn.addEventListener("click", function () {
       copyCitation(rec, displayBookTitle);
     });
@@ -3668,6 +4394,7 @@ body.modal-open {
     bmBtn.setAttribute("data-bm-rec-id", String(rec.id));
     bmBtn.className = "row-action-btn" + (isBookmarked(rec.id) ? " bookmarked" : "");
     bmBtn.textContent = isBookmarked(rec.id) ? "★ محفوظ" : "☆ بک مارک";
+    bmBtn.title = "اس مسئلے کو بعد میں مطالعہ کے لیے بک مارکس میں محفوظ کریں یا ہٹائیں";
     bmBtn.addEventListener("click", function () {
       toggleBookmark(rec);
     });
@@ -3709,6 +4436,7 @@ body.modal-open {
         goBtn.type = "button";
         goBtn.className = "btn btn-sm";
         goBtn.textContent = "صفحہ";
+        goBtn.title = "PDF کو براہِ راست اس صفحے پر لے جائیں";
         goBtn.addEventListener("click", function () {
           navigatePdfPage(entry.page || 1, entry);
         });
@@ -4097,6 +4825,7 @@ body.modal-open {
         b.type = "button";
         b.className = "starter-chip";
         b.textContent = term;
+        b.title = "اس موضوع پر فتاویٰ و فقہی مسائل فوری تلاش کریں";
         b.addEventListener("click", function () {
           document.getElementById("txt").value = term;
           rns2();
@@ -4116,6 +4845,7 @@ body.modal-open {
     shuffleBtn.type = "button";
     shuffleBtn.className = "btn btn-sm";
     shuffleBtn.textContent = "نئے مسائل دکھائیں";
+    shuffleBtn.title = "مختلف کتب سے مزید نئے منتخب مسائل لوڈ کریں";
     shuffleBtn.addEventListener("click", window.theRand);
     secHead.appendChild(secTitle);
     secHead.appendChild(shuffleBtn);
@@ -4274,6 +5004,7 @@ body.modal-open {
 
         var label = document.createElement("span");
         label.textContent = term;
+        label.title = "اس سابقہ تلاش کو دوبارہ سرچ کریں";
         label.addEventListener("click", function () {
           document.getElementById("txt").value = term;
           rns2();
@@ -4283,6 +5014,7 @@ body.modal-open {
         del.type = "button";
         del.className = "del-chip";
         del.textContent = "×";
+        del.title = "اس لفظ کو حالیہ تلاش سے ہٹائیں";
         del.addEventListener("click", function (ev) {
           ev.stopPropagation();
           state.history.splice(index, 1);
@@ -4579,6 +5311,7 @@ body.modal-open {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "book-item" + (state.activeTocBookIdx === bookObj.id ? " active" : "");
+        btn.title = "اس کتاب کے تمام ابواب اور عنوانات دائیں طرف دیکھیں";
         btn.innerHTML = "<div style=\"min-width:0;text-align:right;\"><div>" + escapeHtml(bookObj.title) + "</div>" +
           (bookObj.pdf ? "<div style=\"font-family:var(--font-ui);font-size:0.72rem;color:var(--muted);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;\">" + escapeHtml(bookObj.pdf) + "</div>" : "") +
           "</div><span class=\"count-tag\">" + bookObj.entries.length + "</span>";
@@ -4649,6 +5382,7 @@ body.modal-open {
         openBtn.type = "button";
         openBtn.className = "btn btn-sm";
         openBtn.textContent = "کھولیں";
+        openBtn.title = "اس باب کا PDF صفحہ کھولیں";
         openBtn.addEventListener("click", function () { openResourceViewer(rec); });
 
         row.appendChild(left);
@@ -4726,6 +5460,7 @@ body.modal-open {
         filterBtn.type = "button";
         filterBtn.className = "btn btn-sm primary";
         filterBtn.textContent = "صرف یہ کتاب";
+        filterBtn.title = "موجودہ تلاش کو صرف اسی کتاب تک محدود کریں";
         filterBtn.addEventListener("click", function () {
           state.activeBookIdx = item.book.id;
           renderActiveFiltersBar();
@@ -4787,6 +5522,7 @@ body.modal-open {
         openBtn.type = "button";
         openBtn.className = "row-action-btn";
         openBtn.textContent = "دوبارہ کھولیں";
+        openBtn.title = "اس مسئلے کا PDF صفحہ دوبارہ کھولیں";
         openBtn.addEventListener("click", function () {
           ensureCorpusIndexedSync();
           var rec = state.corpus.filter(function (r) { return r.id === item.id; })[0];
@@ -4866,6 +5602,7 @@ body.modal-open {
 
         var catSelect = document.createElement("select");
         catSelect.className = "ctrl-select";
+        catSelect.title = "اس بک مارک کے لیے موضوع کا زمرہ منتخب کریں";
         for (var c = 0; c < BOOKMARK_CATEGORIES.length; c++) {
           var opt = document.createElement("option");
           opt.value = BOOKMARK_CATEGORIES[c];
@@ -4912,6 +5649,7 @@ body.modal-open {
         openBtn.type = "button";
         openBtn.className = "row-action-btn";
         openBtn.textContent = "کھولیں";
+        openBtn.title = "اس محفوظ شدہ مسئلے کا PDF صفحہ کھولیں";
         openBtn.addEventListener("click", function () {
           ensureCorpusIndexedSync();
           var rec = state.corpus.filter(function (r) { return r.id === bm.id; })[0];
@@ -4930,6 +5668,7 @@ body.modal-open {
         copyBtn.type = "button";
         copyBtn.className = "row-action-btn";
         copyBtn.textContent = "حوالہ کاپی";
+        copyBtn.title = "مکمل حوالہ کلپ بورڈ پر کاپی کریں";
         copyBtn.addEventListener("click", function () {
           copyCitation({ topic: bm.topic || bm.raw, raw: bm.raw, page: bm.page }, bm.book || "");
         });
@@ -4938,6 +5677,7 @@ body.modal-open {
         delBtn.type = "button";
         delBtn.className = "row-action-btn danger";
         delBtn.textContent = "حذف کریں";
+        delBtn.title = "اس بک مارک کو محفوظ شدہ فہرست سے ہٹائیں";
         delBtn.addEventListener("click", function () {
           state.bookmarks = state.bookmarks.filter(function (x) { return x.id !== bm.id; });
           saveBookmarks();
@@ -5015,6 +5755,7 @@ body.modal-open {
           btn.style.fontSize = "0.86rem";
           btn.style.padding = "2px 10px";
           btn.textContent = cleanTerm;
+          btn.title = "اس مترادف لفظ کو مرکزی سرچ میں تلاش کریں";
           btn.addEventListener("click", function () {
             document.getElementById("txt").value = cleanTerm;
             closeModal("toolsModal");
@@ -5076,6 +5817,7 @@ body.modal-open {
         goBtn.type = "button";
         goBtn.className = "btn btn-sm primary";
         goBtn.textContent = "تلاش کریں";
+        goBtn.title = "اس انگریزی اصطلاح کے مطابق اردو فتاویٰ تلاش کریں";
         goBtn.addEventListener("click", function () {
           document.getElementById("engsrch").checked = false;
           document.getElementById("dpsrch").checked = true;
@@ -5094,29 +5836,1004 @@ body.modal-open {
     listEl.appendChild(frag);
   }
 
+  var GRAMS_PER_TOLA = 11.6638038;
+  var GRAMS_PER_OZ = 31.1034768;
+  var UNIT_TO_TOLA = {
+    tola: 1,
+    gram: 1 / GRAMS_PER_TOLA,
+    oz: GRAMS_PER_OZ / GRAMS_PER_TOLA
+  };
+  var zWeightUnit = localStorage.getItem("maktab_z_unit") || "tola";
+  if (!UNIT_TO_TOLA[zWeightUnit]) zWeightUnit = "tola";
+  var zKaratRows = [{ karat: 22, weight: 0 }, { karat: 21, weight: 0 }];
+
+  function parseToolNum(v) {
+    var n = parseFloat(v);
+    return (!isFinite(n) || isNaN(n) || n < 0) ? 0 : n;
+  }
+
+  function fmtNum(n) {
+    return (Math.round((n || 0) * 100) / 100).toLocaleString("en-US");
+  }
+
+  function fmtMoney(n) {
+    return Math.round(n || 0).toLocaleString("en-US") + " روپے";
+  }
+
+  function applyZWeightUnitUI() {
+    var lblMap = { tola: "تولے", gram: "گرام", oz: "اونس" };
+    document.querySelectorAll("#zUnitGroup .unit-pill-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-zunit") === zWeightUnit);
+    });
+    document.querySelectorAll(".z-unit-lbl").forEach(function (el) {
+      el.textContent = lblMap[zWeightUnit] || "تولے";
+    });
+    var gh = document.getElementById("zGoldNisabHint");
+    var sh = document.getElementById("zSilverNisabHint");
+    if (gh) {
+      gh.textContent = zWeightUnit === "gram" ? "نصاب: 87.48 گرام (7.5 تولے)"
+        : zWeightUnit === "oz" ? "نصاب: 2.81 اونس (7.5 تولے)"
+        : "نصاب: 7.5 تولے (87.48 گرام)";
+    }
+    if (sh) {
+      sh.textContent = zWeightUnit === "gram" ? "نصاب: 612.36 گرام (52.5 تولے)"
+        : zWeightUnit === "oz" ? "نصاب: 19.69 اونس (52.5 تولے)"
+        : "نصاب: 52.5 تولے (612.36 گرام)";
+    }
+  }
+
+  function loadZakatRatesFromStorage() {
+    try {
+      var gr = localStorage.getItem("maktab_z_gold_rate");
+      var sr = localStorage.getItem("maktab_z_silver_rate");
+      var mt = localStorage.getItem("maktab_z_method");
+      var ns = localStorage.getItem("maktab_z_nisab_std");
+      if (gr !== null && document.getElementById("zGoldRate")) document.getElementById("zGoldRate").value = gr;
+      if (sr !== null && document.getElementById("zSilverRate")) document.getElementById("zSilverRate").value = sr;
+      if (mt && document.getElementById("zCalcMethod")) document.getElementById("zCalcMethod").value = mt;
+      if (ns && document.getElementById("zNisabStd")) document.getElementById("zNisabStd").value = ns;
+    } catch (e) {}
+  }
+
+  function saveZakatRatesToStorage() {
+    try {
+      localStorage.setItem("maktab_z_gold_rate", document.getElementById("zGoldRate").value);
+      localStorage.setItem("maktab_z_silver_rate", document.getElementById("zSilverRate").value);
+      localStorage.setItem("maktab_z_method", document.getElementById("zCalcMethod").value);
+      localStorage.setItem("maktab_z_nisab_std", document.getElementById("zNisabStd").value);
+    } catch (e) {}
+  }
+
+  function renderZKaratRows() {
+    var list = document.getElementById("zKaratRowsList");
+    if (!list) return;
+    var unitLbl = zWeightUnit === "gram" ? "گرام" : zWeightUnit === "oz" ? "اونس" : "تولہ";
+    list.innerHTML = zKaratRows.map(function (r, idx) {
+      return "<div class=\"karat-row\">" +
+        "<select class=\"ctrl-select zkr-karat\" data-idx=\"" + idx + "\" title=\"اس سونے کا کیرٹ منتخب کریں\">" +
+        "<option value=\"24\"" + (r.karat === 24 ? " selected" : "") + ">24K (خالص)</option>" +
+        "<option value=\"22\"" + (r.karat === 22 ? " selected" : "") + ">22K</option>" +
+        "<option value=\"21\"" + (r.karat === 21 ? " selected" : "") + ">21K</option>" +
+        "<option value=\"18\"" + (r.karat === 18 ? " selected" : "") + ">18K</option>" +
+        "</select>" +
+        "<input type=\"number\" min=\"0\" step=\"any\" class=\"form-input zkr-weight\" dir=\"ltr\" data-idx=\"" + idx + "\" value=\"" + r.weight + "\" placeholder=\"وزن (" + unitLbl + ")\">" +
+        "<button type=\"button\" class=\"btn btn-sm danger zkr-del\" data-idx=\"" + idx + "\" title=\"یہ سطر حذف کریں\">×</button>" +
+        "</div>";
+    }).join("");
+    updateZKaratTotalDisplay();
+    list.querySelectorAll(".zkr-karat").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        zKaratRows[parseInt(sel.getAttribute("data-idx"), 10)].karat = parseInt(sel.value, 10) || 24;
+        updateZKaratTotalDisplay();
+      });
+    });
+    list.querySelectorAll(".zkr-weight").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        zKaratRows[parseInt(inp.getAttribute("data-idx"), 10)].weight = parseToolNum(inp.value);
+        updateZKaratTotalDisplay();
+      });
+    });
+    list.querySelectorAll(".zkr-del").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        if (zKaratRows.length > 1) {
+          zKaratRows.splice(idx, 1);
+          renderZKaratRows();
+        }
+      });
+    });
+  }
+
+  function getZKaratPureTotal() {
+    return zKaratRows.reduce(function (sum, r) {
+      return sum + (parseToolNum(r.weight) * ((parseToolNum(r.karat) || 24) / 24));
+    }, 0);
+  }
+
+  function updateZKaratTotalDisplay() {
+    var unitLbl = zWeightUnit === "gram" ? "گرام" : zWeightUnit === "oz" ? "اونس" : "تولہ";
+    var el = document.getElementById("zKaratPureTotal");
+    if (el) el.textContent = fmtNum(getZKaratPureTotal()) + " " + unitLbl;
+  }
+
   function updateZakatCalculator() {
-    var gold = Math.max(0, parseFloat(document.getElementById("zGoldVal").value) || 0);
-    var silver = Math.max(0, parseFloat(document.getElementById("zSilverVal").value) || 0);
-    var cash = Math.max(0, parseFloat(document.getElementById("zCashVal").value) || 0);
-    var trade = Math.max(0, parseFloat(document.getElementById("zTradeVal").value) || 0);
-    var debt = Math.max(0, parseFloat(document.getElementById("zDebtVal").value) || 0);
-    var nisab = Math.max(0, parseFloat(document.getElementById("zNisabVal").value) || 0);
+    saveZakatRatesToStorage();
+    var goldPrice = parseToolNum(document.getElementById("zGoldRate").value);
+    var silverPrice = parseToolNum(document.getElementById("zSilverRate").value);
+    var method = document.getElementById("zCalcMethod").value || "value";
+    var nisabStandard = document.getElementById("zNisabStd").value || "silver";
+    var factorToTola = UNIT_TO_TOLA[zWeightUnit] || 1;
+    var karat = parseToolNum(document.getElementById("zGoldKarat").value) || 24;
+    var goldInput = parseToolNum(document.getElementById("zGoldWeight").value);
+    var silverInput = parseToolNum(document.getElementById("zSilverWeight").value);
+    var gold = goldInput * factorToTola;
+    var silver = silverInput * factorToTola;
+    var cash = parseToolNum(document.getElementById("zCashVal").value);
+    var goods = parseToolNum(document.getElementById("zTradeVal").value);
+    var receivables = parseToolNum(document.getElementById("zReceivablesVal").value);
+    var stocksRaw = parseToolNum(document.getElementById("zStocksVal").value);
+    var stocksRatio = parseToolNum(document.getElementById("zStocksMethod").value) || 1;
+    var stocksZakatable = stocksRaw * stocksRatio;
+    var fxAmount = parseToolNum(document.getElementById("zFxAmount").value);
+    var fxRate = parseToolNum(document.getElementById("zFxRate").value);
+    var fxConverted = fxAmount * fxRate;
+    var otherSavings = parseToolNum(document.getElementById("zOtherSavingsVal").value);
+    var liabilities = parseToolNum(document.getElementById("zDebtVal").value);
 
-    var gross = gold + silver + cash + trade;
-    var net = Math.max(0, gross - debt);
+    var pureGoldTolas = gold * (karat / 24);
+    var goldValue = pureGoldTolas * goldPrice;
+    var silverValue = silver * silverPrice;
+    var extraAssets = stocksZakatable + fxConverted + otherSavings;
+    var totalAssets = goldValue + silverValue + cash + goods + receivables + extraAssets;
+    var netWealth = Math.max(0, totalAssets - liabilities);
+
+    var goldNisab = 7.5 * goldPrice;
+    var silverNisab = 52.5 * silverPrice;
+    document.getElementById("zGoldNisabDisp").textContent = goldPrice > 0 ? fmtMoney(goldNisab) : "ریٹ درج کریں";
+    document.getElementById("zSilverNisabDisp").textContent = silverPrice > 0 ? fmtMoney(silverNisab) : "ریٹ درج کریں";
+
+    document.getElementById("zGoldLiveVal").textContent = gold > 0 ? (fmtNum(gold) + " تولہ (" + fmtNum(gold * GRAMS_PER_TOLA) + " گرام) ≈ " + fmtMoney(goldValue)) : "";
+    document.getElementById("zSilverLiveVal").textContent = silver > 0 ? (fmtNum(silver) + " تولہ (" + fmtNum(silver * GRAMS_PER_TOLA) + " گرام) ≈ " + fmtMoney(silverValue)) : "";
+    document.getElementById("zFxLiveVal").textContent = fxConverted > 0 ? ("≈ " + fmtMoney(fxConverted)) : "";
+
     var outEl = document.getElementById("zakatCalcOutput");
-
-    if (gross === 0 && debt === 0) {
-      outEl.textContent = "رقم درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔";
+    if (totalAssets === 0 && liabilities === 0) {
+      outEl.className = "calc-result-box";
+      outEl.textContent = "اثاثے درج کریں — واجب الادا زکوۃ خودکار معلوم ہو جائے گی۔";
       return;
     }
 
-    var zakat = net * 0.025;
-    if (nisab > 0 && net < nisab) {
-      outEl.innerHTML = "<strong>کل قابلِ زکوۃ اثاثے:</strong> " + Math.round(net).toLocaleString() + " روپے<br>موجودہ نصاب (" + Math.round(nisab).toLocaleString() + " روپے) سے کم ہونے کی وجہ سے زکوۃ واجب نہیں۔";
-    } else {
-      outEl.innerHTML = "<strong>کل قابلِ زکوۃ اثاثے:</strong> " + Math.round(net).toLocaleString() + " روپے<br><strong>واجب الادا زکوۃ (2.5%):</strong> " + Math.round(zakat).toLocaleString() + " روپے";
+    if (goldPrice <= 0 && silverPrice <= 0) {
+      outEl.className = "calc-result-box not-eligible";
+      outEl.innerHTML = "براہ کرم اوپر سونے اور چاندی کی فی تولہ قیمت درج کریں تاکہ شرعی نصاب کا تعین ہو سکے۔";
+      return;
     }
+
+    var onlyGold = gold > 0 && silver === 0 && cash === 0 && goods === 0 && receivables === 0 && extraAssets === 0;
+    var onlySilver = silver > 0 && gold === 0 && cash === 0 && goods === 0 && receivables === 0 && extraAssets === 0;
+    var isEligible = false;
+    var nisabUsed = nisabStandard === "gold" ? goldNisab : silverNisab;
+    var nisabLabel = nisabStandard === "gold" ? "نصابِ سونا (7.5 تولے)" : "نصابِ چاندی (52.5 تولے)";
+
+    if (totalAssets > 0) {
+      if (onlyGold) {
+        nisabUsed = goldNisab;
+        nisabLabel = "نصابِ سونا (7.5 تولے خالص)";
+        isEligible = goldPrice > 0 && pureGoldTolas >= 7.5 && netWealth >= goldNisab;
+      } else if (onlySilver) {
+        nisabUsed = silverNisab;
+        nisabLabel = "نصابِ چاندی (52.5 تولے)";
+        isEligible = silverPrice > 0 && silver >= 52.5 && netWealth >= silverNisab;
+      } else if (method === "quantity" && goldPrice > 0 && silverPrice > 0) {
+        nisabLabel = "ضم بالاجزاء (مخلوط نصاب)";
+        var fGold = pureGoldTolas / 7.5;
+        var fSilver = silver / 52.5;
+        var fOther = (cash + goods + receivables + extraAssets - liabilities) / (nisabStandard === "gold" ? goldNisab : silverNisab);
+        isEligible = (fGold + fSilver + fOther) >= 1 && netWealth > 0;
+      } else if (nisabStandard === "gold") {
+        nisabUsed = goldNisab;
+        nisabLabel = "نصابِ سونا (7.5 تولے — ضم بالقيمة)";
+        isEligible = goldPrice > 0 && netWealth >= goldNisab;
+      } else {
+        nisabUsed = silverNisab;
+        nisabLabel = "نصابِ چاندی (52.5 تولے — ضم بالقيمة)";
+        isEligible = silverPrice > 0 && netWealth >= silverNisab;
+      }
+    }
+
+    var zakatDue = isEligible ? netWealth * 0.025 : 0;
+    outEl.className = "calc-result-box" + (isEligible ? "" : " not-eligible");
+    outEl.innerHTML =
+      "<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;\">" +
+      "<strong>نتیجہ حسابِ زکوٰۃ</strong>" +
+      "<span class=\"calc-status-pill " + (isEligible ? "eligible" : "below") + "\">" + (isEligible ? "صاحبِ نصاب (2.5% واجب)" : "نصاب سے کم") + "</span>" +
+      "</div>" +
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>سونے کی مالیت (" + fmtNum(gold) + " تولے، " + karat + "K / خالص " + fmtNum(pureGoldTolas) + " تولے):</span><strong>" + fmtMoney(goldValue) + "</strong></li>" +
+      "<li><span>چاندی کی مالیت (" + fmtNum(silver) + " تولے):</span><strong>" + fmtMoney(silverValue) + "</strong></li>" +
+      "<li><span>نقد + مالِ تجارت + وصول طلب قرضے:</span><strong>" + fmtMoney(cash + goods + receivables) + "</strong></li>" +
+      (extraAssets > 0 ? "<li><span>اضافی اثاثے (شیئرز/کرنسی/بچت):</span><strong>" + fmtMoney(extraAssets) + "</strong></li>" : "") +
+      "<li><span>کل اثاثے:</span><strong>" + fmtMoney(totalAssets) + "</strong></li>" +
+      "<li><span>فوری واجب الادا قرضے (منہا):</span><strong>− " + fmtMoney(liabilities) + "</strong></li>" +
+      "<li><span>خالص قابلِ زکوٰۃ مال:</span><strong>" + fmtMoney(netWealth) + "</strong></li>" +
+      "<li><span>لاگو نصاب (" + escapeHtml(nisabLabel) + "):</span><strong>" + fmtMoney(nisabUsed) + "</strong></li>" +
+      "<li style=\"font-size:1.05rem;padding-top:6px;\"><span><strong>واجب الادا زکوٰۃ (2.5%):</strong></span><strong style=\"color:var(--primary-text);\">" + fmtMoney(zakatDue) + "</strong></li>" +
+      "</ul>";
+  }
+
+  var USHR_UNIT_KG = { kg: 1, mann: 40, ton: 1000 };
+
+  function updateUshrCalculator() {
+    var raw = parseToolNum(document.getElementById("uAmount").value);
+    var unit = document.getElementById("uUnit").value || "kg";
+    var kg = raw * (USHR_UNIT_KG[unit] || 1);
+    var ppk = parseToolNum(document.getElementById("uPriceKg").value);
+    var rate = parseToolNum(document.getElementById("uIrrigation").value) || 0.10;
+
+    document.querySelectorAll(".u-rate-chip").forEach(function (c) {
+      c.classList.toggle("active", Math.abs(parseFloat(c.getAttribute("data-urate")) - rate) < 0.001);
+    });
+
+    var mannDisp = document.getElementById("uMannDisp");
+    if (mannDisp) {
+      mannDisp.textContent = kg > 0 ? (fmtNum(kg) + " کلو ≈ " + fmtNum(kg / 40) + " من") : "";
+    }
+
+    var outEl = document.getElementById("ushrCalcOutput");
+    if (kg <= 0) {
+      outEl.className = "calc-result-box";
+      outEl.textContent = "پیداوار درج کریں (نصاب: 653 کلوگرام / تقریباً 16.33 من)";
+      return;
+    }
+
+    var eligible = kg >= 653;
+    var ushrKg = eligible ? kg * rate : 0;
+    var ushrVal = ushrKg * ppk;
+    outEl.className = "calc-result-box" + (eligible ? "" : " not-eligible");
+    outEl.innerHTML =
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>کل پیداوار:</span><strong>" + fmtNum(kg) + " کلو (" + fmtNum(kg / 40) + " من)</strong></li>" +
+      "<li><span>پیداوار کی کل مالیت:</span><strong>" + fmtMoney(kg * ppk) + "</strong></li>" +
+      "<li><span>نصاب کی کیفیت (5 وسق = 653 کلو):</span><strong>" + (eligible ? "صاحبِ نصاب ✓" : "نصاب سے کم — عشر واجب نہیں") + "</strong></li>" +
+      "<li><span>شرحِ عشر:</span><strong>" + fmtNum(rate * 100) + "%</strong></li>" +
+      "<li><span>واجب عشر (وزن):</span><strong>" + fmtNum(ushrKg) + " کلو (" + fmtNum(ushrKg / 40) + " من)</strong></li>" +
+      "<li style=\"font-size:1.05rem;padding-top:6px;\"><span><strong>واجب عشر (نقد مالیت):</strong></span><strong style=\"color:var(--primary-text);\">" + fmtMoney(ushrVal) + "</strong></li>" +
+      "</ul>";
+  }
+
+  function updateFkCalculator() {
+    var sel = document.getElementById("fkType");
+    var type = sel.value;
+    var typeText = sel.options[sel.selectedIndex].text;
+    var qLbl = document.getElementById("fkQtyLabel");
+    if (qLbl) {
+      qLbl.textContent = type === "fidya" ? "دنوں کی تعداد" : type === "fitrana" ? "افراد کی تعداد" : "مساکین کی تعداد";
+    }
+    var cost = parseToolNum(document.getElementById("fkCost").value);
+    var qty = parseToolNum(document.getElementById("fkQty").value);
+    var total = cost * qty;
+    document.querySelectorAll(".fk-preset").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-fktype") === type && String(b.getAttribute("data-fkqty")) === String(Math.round(qty)));
+    });
+    var outEl = document.getElementById("fkCalcOutput");
+    outEl.innerHTML =
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>قسم:</span><strong>" + escapeHtml(typeText) + "</strong></li>" +
+      "<li><span>تعداد:</span><strong>" + fmtNum(qty) + "</strong></li>" +
+      "<li><span>فی کس / یومیہ شرح:</span><strong>" + fmtMoney(cost) + "</strong></li>" +
+      "<li style=\"font-size:1.05rem;padding-top:6px;\"><span><strong>مجموعی واجب الادا رقم:</strong></span><strong style=\"color:var(--primary-text);\">" + fmtMoney(total) + "</strong></li>" +
+      "</ul>";
+  }
+
+  var HIJRI_MONTHS_UR = ["محرم الحرام", "صفر المظفر", "ربیع الاول", "ربیع الثانی", "جمادی الاول", "جمادی الثانی", "رجب المرجب", "شعبان المعظم", "رمضان المبارک", "شوال المکرم", "ذوالقعدۃ", "ذوالحجۃ"];
+  var umalquraFmt = null;
+  if (typeof Intl !== "undefined") {
+    ["islamic-umalqura", "islamic"].some(function (cal) {
+      try {
+        var f = new Intl.DateTimeFormat("en-u-ca-" + cal, { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
+        var test = f.format(new Date(Date.UTC(2024, 0, 1)));
+        if (test && /\d/.test(test)) {
+          umalquraFmt = f;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    });
+  }
+
+  function kuwaitiGregorianToHijri(date) {
+    var day = date.getDate();
+    var month = date.getMonth() + 1;
+    var year = date.getFullYear();
+    var m = month;
+    var y = year;
+    if (m < 3) { y -= 1; m += 12; }
+    var a = Math.floor(y / 100);
+    var b = 2 - a + Math.floor(a / 4);
+    var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524.5;
+    var daysSinceEpoch = Math.floor(jd - 1948439.5);
+    var hYear = Math.floor((30 * daysSinceEpoch + 10646) / 10631);
+    var yearStart = (hYear - 1) * 354 + Math.floor((3 + 11 * hYear) / 30);
+    var hDayOfYear = daysSinceEpoch - yearStart + 1;
+    if (hDayOfYear <= 0) {
+      hYear -= 1;
+      hDayOfYear = daysSinceEpoch - ((hYear - 1) * 354 + Math.floor((3 + 11 * hYear) / 30)) + 1;
+    }
+    var hMonth = Math.min(12, Math.max(1, Math.ceil(hDayOfYear / 29.5)));
+    var hDay = hDayOfYear - Math.ceil(29.5 * (hMonth - 1));
+    if (hDay <= 0) {
+      hMonth = Math.max(1, hMonth - 1);
+      hDay = hDayOfYear - Math.ceil(29.5 * (hMonth - 1));
+    }
+    if (hDay > 30) hDay = 30;
+    if (hDay < 1) hDay = 1;
+    return { day: hDay, month: hMonth, year: hYear };
+  }
+
+  function shiftLocalDate(date, days) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + (days || 0));
+  }
+
+  function formatLocalISODate(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function gregorianToHijriTool(date, offsetDays) {
+    var off = parseInt(offsetDays, 10) || 0;
+    var eff = shiftLocalDate(date, off);
+    var parts = null;
+    if (umalquraFmt) {
+      try {
+        var utcDate = new Date(Date.UTC(eff.getFullYear(), eff.getMonth(), eff.getDate(), 12, 0, 0));
+        var formattedParts = umalquraFmt.formatToParts(utcDate);
+        var vals = {};
+        formattedParts.forEach(function (p) {
+          if (p.type === "day" || p.type === "month" || p.type === "year") vals[p.type] = parseInt(p.value, 10);
+        });
+        if (vals.day && vals.month && vals.year) parts = vals;
+      } catch (e) {}
+    }
+    if (!parts) parts = kuwaitiGregorianToHijri(eff);
+    var mName = HIJRI_MONTHS_UR[parts.month - 1] || "";
+    return {
+      day: parts.day,
+      month: parts.month,
+      monthName: mName,
+      year: parts.year,
+      formatted: parts.day + " " + mName + " " + parts.year + " ہجری"
+    };
+  }
+
+  function hijriToGregorianTool(hDay, hMonth, hYear, offsetDays) {
+    var day = parseInt(hDay, 10);
+    var month = parseInt(hMonth, 10);
+    var year = parseInt(hYear, 10);
+    if (!day || !month || !year || month < 1 || month > 12 || day < 1 || day > 30) return null;
+    var off = parseInt(offsetDays, 10) || 0;
+    var epoch = Date.UTC(622, 6, 19, 12);
+    var days = ((year - 1) * 354.36708) + ((month - 1) * 29.530588) + (day - 1);
+    var estimate = new Date(epoch + days * 86400000);
+    var base = new Date(estimate.getUTCFullYear(), estimate.getUTCMonth(), estimate.getUTCDate());
+    for (var delta = -65; delta <= 65; delta++) {
+      var candidate = shiftLocalDate(base, delta);
+      var h = gregorianToHijriTool(candidate, off);
+      if (h.day === day && h.month === month && h.year === year) return candidate;
+    }
+    return null;
+  }
+
+  function getHijriMonthLengthTool(hMonth, hYear, off) {
+    return hijriToGregorianTool(30, hMonth, hYear, off) ? 30 : 29;
+  }
+
+  function initHijriToolDefaults() {
+    var sel = document.getElementById("hMonthInp");
+    if (sel && sel.options.length === 0) {
+      HIJRI_MONTHS_UR.forEach(function (name, idx) {
+        var opt = document.createElement("option");
+        opt.value = String(idx + 1);
+        opt.textContent = (idx + 1) + " - " + name;
+        sel.appendChild(opt);
+      });
+    }
+    var todayStr = formatLocalISODate(new Date());
+    var gInp = document.getElementById("hGregInput");
+    var hwlInp = document.getElementById("hHawlInput");
+    if (gInp && !gInp.value) gInp.value = todayStr;
+    if (hwlInp && !hwlInp.value) hwlInp.value = todayStr;
+  }
+
+  function runGToHAndAge() {
+    var val = document.getElementById("hGregInput").value;
+    if (!val) return;
+    var off = parseInt(document.getElementById("hMoonOffset").value, 10) || 0;
+    var parts = val.split("-").map(Number);
+    var d = new Date(parts[0], parts[1] - 1, parts[2]);
+    var h = gregorianToHijriTool(d, off);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var extraHtml = "";
+    if (d <= today) {
+      var totalDays = Math.floor((today - d) / 86400000);
+      var gY = today.getFullYear() - d.getFullYear();
+      var gM = today.getMonth() - d.getMonth();
+      var gD = today.getDate() - d.getDate();
+      if (gD < 0) { gM -= 1; gD += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+      if (gM < 0) { gY -= 1; gM += 12; }
+      var hToday = gregorianToHijriTool(today, off);
+      var hY = hToday.year - h.year;
+      var hM = hToday.month - h.month;
+      var hD = hToday.day - h.day;
+      if (hD < 0) {
+        hM -= 1;
+        var prevM = hToday.month === 1 ? 12 : hToday.month - 1;
+        var prevY = hToday.month === 1 ? hToday.year - 1 : hToday.year;
+        hD += getHijriMonthLengthTool(prevM, prevY, off);
+      }
+      if (hM < 0) { hY -= 1; hM += 12; }
+      extraHtml =
+        "<li><span>قمری (ہجری) عمر / مدت:</span><strong style=\"color:var(--primary-text);\">" + hY + " سال، " + hM + " ماہ، " + hD + " دن</strong></li>" +
+        "<li><span>شمسی (عیسوی) عمر / مدت:</span><strong>" + gY + " سال، " + gM + " ماہ، " + gD + " دن (" + totalDays.toLocaleString("en-US") + " دن)</strong></li>";
+    }
+    var outEl = document.getElementById("hijriCalcOutput");
+    outEl.className = "calc-result-box";
+    outEl.innerHTML =
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>ہجری تاریخ:</span><strong style=\"color:var(--primary-text);\">" + escapeHtml(h.formatted) + "</strong></li>" +
+      "<li><span>عددی شکل:</span><strong dir=\"ltr\">" + h.day + " / " + h.month + " / " + h.year + "</strong></li>" +
+      extraHtml +
+      "</ul>";
+  }
+
+  function runHToG() {
+    var off = parseInt(document.getElementById("hMoonOffset").value, 10) || 0;
+    var d = parseInt(document.getElementById("hDayInp").value, 10);
+    var m = parseInt(document.getElementById("hMonthInp").value, 10);
+    var y = parseInt(document.getElementById("hYearInp").value, 10);
+    var gDate = hijriToGregorianTool(d, m, y, off);
+    var outEl = document.getElementById("hijriCalcOutput");
+    if (!gDate) {
+      outEl.className = "calc-result-box not-eligible";
+      outEl.innerHTML = "یہ ہجری تاریخ موجود نہیں (ممکن ہے اس مہینے میں 29 دن ہوں)۔";
+      return;
+    }
+    outEl.className = "calc-result-box";
+    outEl.innerHTML =
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>عیسوی تاریخ:</span><strong dir=\"ltr\" style=\"color:var(--primary-text);\">" + escapeHtml(formatLocalISODate(gDate)) + "</strong></li>" +
+      "<li><span>دن:</span><strong>" + escapeHtml(gDate.toLocaleDateString("ur-PK", { weekday: "long" })) + "</strong></li>" +
+      "</ul>";
+  }
+
+  function runHawlCalc() {
+    var val = document.getElementById("hHawlInput").value;
+    if (!val) return;
+    var off = parseInt(document.getElementById("hMoonOffset").value, 10) || 0;
+    var parts = val.split("-").map(Number);
+    var startGreg = new Date(parts[0], parts[1] - 1, parts[2]);
+    var startH = gregorianToHijriTool(startGreg, off);
+    var endGreg = hijriToGregorianTool(startH.day, startH.month, startH.year + 1, off);
+    if (!endGreg && startH.day === 30) endGreg = hijriToGregorianTool(29, startH.month, startH.year + 1, off);
+    if (!endGreg) endGreg = shiftLocalDate(startGreg, 354);
+    var endH = gregorianToHijriTool(endGreg, off);
+    var totalDays = Math.round((endGreg - startGreg) / 86400000);
+    var outEl = document.getElementById("hijriCalcOutput");
+    outEl.className = "calc-result-box";
+    outEl.innerHTML =
+      "<ul class=\"calc-breakdown-list\">" +
+      "<li><span>آغازِ نصاب (ہجری):</span><strong>" + escapeHtml(startH.formatted) + "</strong></li>" +
+      "<li><span>تکمیلِ حول (ہجری):</span><strong style=\"color:var(--primary-text);\">" + escapeHtml(endH.formatted) + "</strong></li>" +
+      "<li><span>تکمیلِ حول (عیسوی):</span><strong dir=\"ltr\">" + escapeHtml(formatLocalISODate(endGreg)) + "</strong></li>" +
+      "<li><span>قمری سال کے کل دن:</span><strong>" + totalDays + " دن</strong></li>" +
+      "</ul>";
+  }
+
+  function MirasFraction(num, den) {
+    this.num = typeof num === "bigint" ? num : BigInt(num || 0);
+    this.den = typeof den === "bigint" ? den : BigInt(den == null ? 1 : den);
+    this.simplify();
+  }
+  MirasFraction.prototype.gcd = function (a, b) {
+    var z = BigInt(0);
+    a = a < z ? -a : a;
+    b = b < z ? -b : b;
+    while (b !== z) {
+      var t = b;
+      b = a % b;
+      a = t;
+    }
+    return a;
+  };
+  MirasFraction.prototype.simplify = function () {
+    var z = BigInt(0);
+    var one = BigInt(1);
+    if (this.den === z) { this.num = z; this.den = one; return; }
+    if (this.den < z) { this.num = -this.num; this.den = -this.den; }
+    if (this.num === z) { this.den = one; return; }
+    var g = this.gcd(this.num, this.den);
+    this.num /= g;
+    this.den /= g;
+  };
+  MirasFraction.prototype.add = function (o) { return new MirasFraction(this.num * o.den + o.num * this.den, this.den * o.den); };
+  MirasFraction.prototype.sub = function (o) { return new MirasFraction(this.num * o.den - o.num * this.den, this.den * o.den); };
+  MirasFraction.prototype.mul = function (o) { return new MirasFraction(this.num * o.num, this.den * o.den); };
+  MirasFraction.prototype.div = function (o) { return new MirasFraction(this.num * o.den, this.den * o.num); };
+  MirasFraction.prototype.gt = function (o) { return this.num * o.den > o.num * this.den; };
+  MirasFraction.prototype.lt = function (o) { return this.num * o.den < o.num * this.den; };
+  MirasFraction.prototype.isZero = function () { return this.num === BigInt(0); };
+  MirasFraction.prototype.toDecimal = function () { return Number(this.num) / Number(this.den); };
+  MirasFraction.prototype.toString = function () {
+    if (this.num === BigInt(0)) return "0";
+    if (this.den === BigInt(1)) return String(this.num);
+    return this.num + "/" + this.den;
+  };
+
+  function syncMCondCard(inputId, labelId, hintId, isBlocked, reasonText) {
+    var cb = document.getElementById(inputId);
+    var lbl = document.getElementById(labelId);
+    var hint = document.getElementById(hintId);
+    if (!cb) return false;
+    cb.disabled = Boolean(isBlocked);
+    if (isBlocked) cb.checked = false;
+    if (lbl) lbl.classList.toggle("is-dimmed", Boolean(isBlocked));
+    if (hint) {
+      hint.textContent = isBlocked ? reasonText : "";
+      hint.style.display = (isBlocked && reasonText) ? "block" : "none";
+    }
+    return Boolean(cb.checked);
+  }
+
+  function syncMStepperField(inputId, groupId, hintId, hardBlock, reasonText) {
+    var inp = document.getElementById(inputId);
+    if (!inp) return 0;
+    var val = parseInt(inp.value, 10);
+    if (isNaN(val) || val < 0) val = 0;
+    if (hardBlock) {
+      inp.disabled = true;
+      inp.value = "0";
+      val = 0;
+    } else {
+      inp.disabled = false;
+    }
+    var grp = document.getElementById(groupId);
+    if (grp) {
+      grp.classList.toggle("is-blocked", Boolean(hardBlock || reasonText));
+      grp.classList.toggle("is-active-heir", val > 0 && !hardBlock && !reasonText);
+    }
+    var hint = hintId ? document.getElementById(hintId) : null;
+    if (hint) {
+      hint.textContent = reasonText || "";
+      hint.style.display = reasonText ? "block" : "none";
+    }
+    return val;
+  }
+
+  function updateMirasLiveHelpers() {
+    var estate = parseToolNum(document.getElementById("mEstate").value);
+    var funeral = parseToolNum(document.getElementById("mFuneral").value);
+    var debt = parseToolNum(document.getElementById("mDebt").value);
+    var will = parseToolNum(document.getElementById("mWill").value);
+
+    var afterDebts = Math.max(0, estate - funeral - debt);
+    var maxWill = afterDebts / 3;
+    var appliedWill = Math.min(will, maxWill);
+    var net = Math.max(0, afterDebts - appliedWill);
+
+    document.getElementById("mNetVal").textContent = fmtMoney(net);
+    var warnEl = document.getElementById("mWillWarn");
+    if (estate > 0 && funeral + debt > estate) {
+      warnEl.style.display = "inline";
+      warnEl.textContent = "تجہیز و قرضے کل ترکہ سے زیادہ ہیں (قابلِ تقسیم مال 0)";
+    } else if (will > maxWill + 0.01 && afterDebts > 0) {
+      warnEl.style.display = "inline";
+      warnEl.textContent = "تنبیہ: وصیت باقی ترکہ کے 1/3 (" + fmtMoney(maxWill) + ") تک نافذ ہوگی";
+    } else {
+      warnEl.style.display = "none";
+    }
+
+    var father = document.getElementById("mFather").checked;
+    var mother = document.getElementById("mMother").checked;
+    var pgf = syncMCondCard("mPgf", "lblMPgf", "hintMPgf", father, "محجوب: باپ کی موجودگی میں دادا غیر فعال");
+    syncMCondCard("mMgm", "lblMMgm", "hintMMgm", mother, "محجوب: ماں کی موجودگی میں نانی غیر فعال");
+    var pgmReason = (mother && father) ? "محجوب: ماں اور باپ کی موجودگی میں دادی غیر فعال"
+      : (mother ? "محجوب: ماں کی موجودگی میں دادی غیر فعال" : (father ? "محجوب: باپ کی موجودگی میں دادی غیر فعال" : ""));
+    syncMCondCard("mPgm", "lblMPgm", "hintMPgm", mother || father, pgmReason);
+
+    var sons = syncMStepperField("mSons", "fgMSons", null, false, "");
+    var daughters = syncMStepperField("mDaughters", "fgMDaughters", null, false, "");
+    var sonSons = syncMStepperField("mSonSons", "fgMSonSons", "hintMSonSons", sons > 0, sons > 0 ? "محجوب: بیٹے کی موجودگی میں پوتے غیر فعال" : "");
+    var sdBlockedByDaughters = sons === 0 && daughters >= 2 && sonSons === 0;
+    var sdReason = sons > 0 ? "محجوب: بیٹے کی موجودگی میں پوتیاں غیر فعال"
+      : (sdBlockedByDaughters ? "محجوب: 2+ بیٹیوں پر (پوتے نہ ہوں تو) غیر فعال" : "");
+    var sonDaughters = syncMStepperField("mSonDaughters", "fgMSonDaughters", "hintMSonDaughters", sons > 0 || sdBlockedByDaughters, sdReason);
+
+    var hasFemaleDesc = daughters > 0 || sonDaughters > 0;
+    var maleOrAscBlocker = sons > 0 ? "بیٹے" : (sonSons > 0 ? "پوتے" : (father ? "باپ" : (pgf ? "دادا" : "")));
+    var motherReduceNote = ((father || pgf) && mother && sons === 0 && daughters === 0 && sonSons === 0 && sonDaughters === 0) ? " (2+ ہونے پر ماں 1/6)" : "";
+    var sibBaseReason = maleOrAscBlocker ? ("محجوب: " + maleOrAscBlocker + " کی وجہ سے حصہ نہیں" + motherReduceNote) : "";
+
+    var fullBros = syncMStepperField("mFullBros", "fgMFullBros", "hintMFullBros", false, sibBaseReason);
+    var fullSis = syncMStepperField("mFullSis", "fgMFullSis", "hintMFullSis", false, sibBaseReason);
+    var patBaseReason = sibBaseReason || (fullBros > 0 ? "محجوب: سگے بھائی کی وجہ سے حصہ نہیں" : ((hasFemaleDesc && fullSis > 0) ? "محجوب: سگی بہن (عصبہ مع الغیر) کی وجہ سے حصہ نہیں" : ""));
+    var patBros = syncMStepperField("mPatBros", "fgMPatBros", "hintMPatBros", false, patBaseReason);
+    var patSisReason = patBaseReason || ((fullSis >= 2 && patBros === 0) ? "محجوب: 2+ سگی بہنوں کی وجہ سے حصہ نہیں" : "");
+    syncMStepperField("mPatSis", "fgMPatSis", "hintMPatSis", false, patSisReason);
+    var uterReason = sibBaseReason || (hasFemaleDesc ? "محجوب: بیٹی / پوتی کی وجہ سے حصہ نہیں" : "");
+    syncMStepperField("mUter", "fgMUter", "hintMUter", false, uterReason);
+
+    var wifeRadio = document.querySelector("input[name=\"mSpouse\"][value=\"wife\"]");
+    var husbRadio = document.querySelector("input[name=\"mSpouse\"][value=\"husband\"]");
+    var wivesInp = document.getElementById("mWives");
+    if (wivesInp && wifeRadio) {
+      wivesInp.readOnly = !wifeRadio.checked;
+      wivesInp.style.opacity = wifeRadio.checked ? "1" : "0.45";
+    }
+
+    var count = 0;
+    if (wifeRadio && wifeRadio.checked) count += Math.min(4, Math.max(1, parseInt(wivesInp.value, 10) || 1));
+    if (husbRadio && husbRadio.checked) count += 1;
+    ["mSons", "mDaughters", "mSonSons", "mSonDaughters", "mFullBros", "mFullSis", "mPatBros", "mPatSis", "mUter"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && !el.disabled) count += Math.max(0, parseInt(el.value, 10) || 0);
+    });
+    ["mFather", "mMother", "mPgf", "mMgm", "mPgm"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && !el.disabled && el.checked) count += 1;
+    });
+    document.getElementById("mHeirsCount").textContent = count + " منتخب";
+  }
+
+  function calculateMirasExact(params) {
+    var estate = parseToolNum(params.estate);
+    var funeral = parseToolNum(params.funeral);
+    var debt = parseToolNum(params.debt);
+    var willReq = parseToolNum(params.will);
+    var afterDebts = Math.max(0, estate - funeral - debt);
+    var maxWill = afterDebts / 3;
+    var willApplied = Math.min(willReq, maxWill);
+    var net = Math.max(0, afterDebts - willApplied);
+    if (net <= 0) return { net: 0, estate: estate, funeral: funeral, debt: debt, willApplied: willApplied, shares: [], excluded: [], isUmariyyatayn: false, specialNote: "" };
+
+    var wives = params.wives || 0;
+    var husband = params.husband || 0;
+    var sons = params.sons || 0;
+    var daughters = params.daughters || 0;
+    var sonSonsRaw = params.sonSons || 0;
+    var sonDaughtersRaw = params.sonDaughters || 0;
+    var father = params.father ? 1 : 0;
+    var mother = params.mother ? 1 : 0;
+    var pgfRaw = params.pgf ? 1 : 0;
+    var mgmRaw = params.mgm ? 1 : 0;
+    var pgmRaw = params.pgm ? 1 : 0;
+    var fullBrosRaw = params.fullBros || 0;
+    var fullSisRaw = params.fullSis || 0;
+    var patBrosRaw = params.patBros || 0;
+    var patSisRaw = params.patSis || 0;
+    var uterRaw = params.uter || 0;
+
+    var excluded = [];
+    var pgf = father ? (pgfRaw ? (excluded.push({ name: "دادا", count: 1, reason: "باپ کی موجودگی میں محجوب" }), 0) : 0) : pgfRaw;
+    var mgm = mother ? (mgmRaw ? (excluded.push({ name: "نانی", count: 1, reason: "ماں کی موجودگی میں محجوب" }), 0) : 0) : mgmRaw;
+    var pgm = (mother || father) ? (pgmRaw ? (excluded.push({ name: "دادی", count: 1, reason: mother ? "ماں کی موجودگی میں محجوب" : "باپ کی موجودگی میں محجوب (فقہ حنفی)" }), 0) : 0) : pgmRaw;
+
+    var sonSons = sonSonsRaw;
+    var sonDaughters = sonDaughtersRaw;
+    if (sons > 0) {
+      if (sonSons > 0) excluded.push({ name: "پوتے", count: sonSons, reason: "بیٹے کی موجودگی میں محجوب" });
+      if (sonDaughters > 0) excluded.push({ name: "پوتیاں", count: sonDaughters, reason: "بیٹے کی موجودگی میں محجوب" });
+      sonSons = 0;
+      sonDaughters = 0;
+    } else if (daughters >= 2 && sonSons === 0 && sonDaughters > 0) {
+      excluded.push({ name: "پوتیاں", count: sonDaughters, reason: "دو یا زائد بیٹیوں (2/3) اور پوتے کی عدم موجودگی کی وجہ سے محجوب" });
+      sonDaughters = 0;
+    }
+
+    var fullBros = fullBrosRaw, fullSis = fullSisRaw, patBros = patBrosRaw, patSis = patSisRaw, uter = uterRaw;
+    if (sons > 0 || sonSons > 0 || father > 0 || pgf > 0) {
+      var blocker = sons > 0 ? "بیٹے" : (sonSons > 0 ? "پوتے" : (father > 0 ? "باپ" : "دادا (فقہ حنفی)"));
+      var bReason = blocker + " کی موجودگی میں محجوب";
+      if (fullBros) excluded.push({ name: "سگے بھائی", count: fullBros, reason: bReason });
+      if (fullSis) excluded.push({ name: "سگی بہنیں", count: fullSis, reason: bReason });
+      if (patBros) excluded.push({ name: "باپ شریک بھائی", count: patBros, reason: bReason });
+      if (patSis) excluded.push({ name: "باپ شریک بہنیں", count: patSis, reason: bReason });
+      if (uter) excluded.push({ name: "ماں شریک بھائی/بہنیں", count: uter, reason: bReason });
+      fullBros = fullSis = patBros = patSis = uter = 0;
+    } else {
+      var hasFemD = daughters > 0 || sonDaughters > 0;
+      if (hasFemD && uter > 0) {
+        excluded.push({ name: "ماں شریک بھائی/بہنیں", count: uter, reason: "بیٹی / پوتی کی موجودگی میں محجوب" });
+        uter = 0;
+      }
+      if (fullBros > 0) {
+        if (patBros) excluded.push({ name: "باپ شریک بھائی", count: patBros, reason: "سگے بھائی کی موجودگی میں محجوب" });
+        if (patSis) excluded.push({ name: "باپ شریک بہنیں", count: patSis, reason: "سگے بھائی کی موجودگی میں محجوب" });
+        patBros = patSis = 0;
+      }
+      if (hasFemD && fullSis > 0) {
+        if (patBros) excluded.push({ name: "باپ شریک بھائی", count: patBros, reason: "سگی بہن (عصبہ مع الغیر) کی وجہ سے محجوب" });
+        if (patSis) excluded.push({ name: "باپ شریک بہنیں", count: patSis, reason: "سگی بہن (عصبہ مع الغیر) کی وجہ سے محجوب" });
+        patBros = patSis = 0;
+      }
+      if (fullSis >= 2 && patBros === 0 && patSis > 0) {
+        excluded.push({ name: "باپ شریک بہنیں", count: patSis, reason: "دو یا زائد سگی بہنوں (2/3) کی وجہ سے محجوب" });
+        patSis = 0;
+      }
+    }
+
+    var hasDescendants = sons > 0 || daughters > 0 || sonSonsRaw > 0 || sonDaughtersRaw > 0;
+    var hasMaleDesc = sons > 0 || sonSons > 0;
+    var hasFemaleDesc = daughters > 0 || sonDaughters > 0;
+    var totalSiblings = fullBrosRaw + fullSisRaw + patBrosRaw + patSisRaw + uterRaw;
+
+    var ZERO = new MirasFraction(0, 1);
+    var ONE = new MirasFraction(1, 1);
+    var shares = [];
+
+    var spouseFrac = ZERO;
+    if (husband) {
+      spouseFrac = hasDescendants ? new MirasFraction(1, 4) : new MirasFraction(1, 2);
+      shares.push({ key: "husband", name: "شوہر", count: 1, fixed: spouseFrac, residuary: ZERO, type: "ذوی الفروض", label: spouseFrac.toString(), isSpouse: true });
+    }
+    if (wives) {
+      spouseFrac = hasDescendants ? new MirasFraction(1, 8) : new MirasFraction(1, 4);
+      shares.push({ key: "wife", name: wives > 1 ? ("بیویاں (" + wives + ")") : "بیوی", count: wives, fixed: spouseFrac, residuary: ZERO, type: "ذوی الفروض", label: spouseFrac.toString(), isSpouse: true });
+    }
+
+    var isUmariyyatayn = Boolean((husband || wives) && father && mother && !hasDescendants && totalSiblings < 2);
+    if (mother) {
+      var mFrac = (hasDescendants || totalSiblings >= 2) ? new MirasFraction(1, 6) : new MirasFraction(1, 3);
+      var mLbl = mFrac.toString();
+      if (isUmariyyatayn) {
+        mFrac = ONE.sub(spouseFrac).mul(new MirasFraction(1, 3));
+        mLbl = mFrac.toString() + " (غراوین)";
+      }
+      shares.push({ key: "mother", name: "ماں", count: 1, fixed: mFrac, residuary: ZERO, type: "ذوی الفروض", label: mLbl, isSpouse: false });
+    }
+
+    var gmCount = mgm + pgm;
+    if (gmCount > 0) {
+      var gmName = (mgm && pgm) ? "نانی اور دادی (مشترکہ)" : (mgm ? "نانی" : "دادی");
+      shares.push({ key: "gm", name: gmName, count: gmCount, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض", label: "1/6", isSpouse: false });
+    }
+
+    if (father) {
+      if (hasMaleDesc) {
+        shares.push({ key: "father", name: "باپ", count: 1, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض", label: "1/6", isSpouse: false });
+      } else if (hasFemaleDesc) {
+        shares.push({ key: "father", name: "باپ", count: 1, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض + عصبہ", label: "1/6 + بقیہ", isSpouse: false, takesResidue: true });
+      } else {
+        shares.push({ key: "father", name: "باپ", count: 1, fixed: ZERO, residuary: ZERO, type: "عصبہ", label: "عصبہ", isSpouse: false, takesResidue: true });
+      }
+    } else if (pgf) {
+      if (hasMaleDesc) {
+        shares.push({ key: "pgf", name: "دادا", count: 1, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض", label: "1/6", isSpouse: false });
+      } else if (hasFemaleDesc) {
+        shares.push({ key: "pgf", name: "دادا", count: 1, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض + عصبہ", label: "1/6 + بقیہ", isSpouse: false, takesResidue: true });
+      } else {
+        shares.push({ key: "pgf", name: "دادا", count: 1, fixed: ZERO, residuary: ZERO, type: "عصبہ", label: "عصبہ", isSpouse: false, takesResidue: true });
+      }
+    }
+
+    if (daughters > 0 && sons === 0) {
+      var dFrac = daughters === 1 ? new MirasFraction(1, 2) : new MirasFraction(2, 3);
+      shares.push({ key: "daughters", name: daughters > 1 ? "بیٹیاں" : "بیٹی", count: daughters, fixed: dFrac, residuary: ZERO, type: "ذوی الفروض", label: dFrac.toString(), isSpouse: false });
+    }
+
+    if (sonDaughters > 0 && sons === 0 && sonSons === 0) {
+      if (daughters === 0) {
+        var sdFrac = sonDaughters === 1 ? new MirasFraction(1, 2) : new MirasFraction(2, 3);
+        shares.push({ key: "sonDaughters", name: sonDaughters > 1 ? "پوتیاں" : "پوتی", count: sonDaughters, fixed: sdFrac, residuary: ZERO, type: "ذوی الفروض", label: sdFrac.toString(), isSpouse: false });
+      } else if (daughters === 1) {
+        shares.push({ key: "sonDaughters", name: sonDaughters > 1 ? "پوتیاں" : "پوتی", count: sonDaughters, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض", label: "1/6 (تکملۃ الثلثین)", isSpouse: false });
+      }
+    }
+
+    if (uter > 0) {
+      var uFrac = uter === 1 ? new MirasFraction(1, 6) : new MirasFraction(1, 3);
+      shares.push({ key: "uter", name: "ماں شریک بھائی/بہنیں", count: uter, fixed: uFrac, residuary: ZERO, type: "ذوی الفروض", label: uter === 1 ? "1/6" : "1/3 (برابر)", isSpouse: false });
+    }
+
+    if (fullSis > 0 && fullBros === 0 && !hasFemaleDesc) {
+      var fsFrac = fullSis === 1 ? new MirasFraction(1, 2) : new MirasFraction(2, 3);
+      shares.push({ key: "fullSis", name: fullSis > 1 ? "سگی بہنیں" : "سگی بہن", count: fullSis, fixed: fsFrac, residuary: ZERO, type: "ذوی الفروض", label: fsFrac.toString(), isSpouse: false });
+    }
+
+    if (patSis > 0 && patBros === 0 && !hasFemaleDesc) {
+      if (fullSis === 1) {
+        shares.push({ key: "patSis", name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, fixed: new MirasFraction(1, 6), residuary: ZERO, type: "ذوی الفروض", label: "1/6 (تکملۃ الثلثین)", isSpouse: false });
+      } else if (fullSis === 0) {
+        var psFrac = patSis === 1 ? new MirasFraction(1, 2) : new MirasFraction(2, 3);
+        shares.push({ key: "patSis", name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, fixed: psFrac, residuary: ZERO, type: "ذوی الفروض", label: psFrac.toString(), isSpouse: false });
+      }
+    }
+
+    var totalFixed = ZERO;
+    shares.forEach(function (h) { totalFixed = totalFixed.add(h.fixed); });
+
+    var specialNote = "";
+    var hasAsabah = false;
+
+    if (totalFixed.lt(ONE)) {
+      var rem = ONE.sub(totalFixed);
+      if (sons > 0) {
+        hasAsabah = true;
+        var partsS = sons * 2 + daughters;
+        shares.push({ key: "sons", name: sons > 1 ? "بیٹے" : "بیٹا", count: sons, fixed: ZERO, residuary: rem.mul(new MirasFraction(sons * 2, partsS)), type: "عصبہ", label: "عصبہ (2:1)", isSpouse: false });
+        if (daughters > 0) {
+          shares.push({ key: "daughters", name: daughters > 1 ? "بیٹیاں" : "بیٹی", count: daughters, fixed: ZERO, residuary: rem.mul(new MirasFraction(daughters, partsS)), type: "عصبہ بالغیر", label: "عصبہ (2:1)", isSpouse: false });
+        }
+      } else if (sonSons > 0) {
+        hasAsabah = true;
+        var partsSS = sonSons * 2 + sonDaughters;
+        shares.push({ key: "sonSons", name: sonSons > 1 ? "پوتے" : "پوتا", count: sonSons, fixed: ZERO, residuary: rem.mul(new MirasFraction(sonSons * 2, partsSS)), type: "عصبہ", label: sonDaughters > 0 ? "عصبہ (2:1)" : "عصبہ", isSpouse: false });
+        if (sonDaughters > 0) {
+          shares.push({ key: "sonDaughters", name: sonDaughters > 1 ? "پوتیاں" : "پوتی", count: sonDaughters, fixed: ZERO, residuary: rem.mul(new MirasFraction(sonDaughters, partsSS)), type: "عصبہ بالغیر", label: "عصبہ (2:1)", isSpouse: false });
+        }
+      } else if (father || pgf) {
+        hasAsabah = true;
+        var asc = shares.filter(function (h) { return h.takesResidue; })[0];
+        if (asc) asc.residuary = asc.residuary.add(rem);
+      } else if (fullBros > 0) {
+        hasAsabah = true;
+        var partsFB = fullBros * 2 + fullSis;
+        shares.push({ key: "fullBros", name: fullBros > 1 ? "سگے بھائی" : "سگا بھائی", count: fullBros, fixed: ZERO, residuary: rem.mul(new MirasFraction(fullBros * 2, partsFB)), type: "عصبہ", label: fullSis ? "عصبہ (2:1)" : "عصبہ", isSpouse: false });
+        if (fullSis > 0) {
+          shares.push({ key: "fullSis", name: fullSis > 1 ? "سگی بہنیں" : "سگی بہن", count: fullSis, fixed: ZERO, residuary: rem.mul(new MirasFraction(fullSis, partsFB)), type: "عصبہ بالغیر", label: "عصبہ (2:1)", isSpouse: false });
+        }
+      } else if (hasFemaleDesc && fullSis > 0) {
+        hasAsabah = true;
+        shares.push({ key: "fullSis", name: fullSis > 1 ? "سگی بہنیں" : "سگی بہن", count: fullSis, fixed: ZERO, residuary: rem, type: "عصبہ مع الغیر", label: "عصبہ مع الغیر", isSpouse: false });
+      } else if (patBros > 0) {
+        hasAsabah = true;
+        var partsPB = patBros * 2 + patSis;
+        shares.push({ key: "patBros", name: "باپ شریک بھائی", count: patBros, fixed: ZERO, residuary: rem.mul(new MirasFraction(patBros * 2, partsPB)), type: "عصبہ", label: patSis ? "عصبہ (2:1)" : "عصبہ", isSpouse: false });
+        if (patSis > 0) {
+          shares.push({ key: "patSis", name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, fixed: ZERO, residuary: rem.mul(new MirasFraction(patSis, partsPB)), type: "عصبہ بالغیر", label: "عصبہ (2:1)", isSpouse: false });
+        }
+      } else if (hasFemaleDesc && patSis > 0) {
+        hasAsabah = true;
+        shares.push({ key: "patSis", name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, fixed: ZERO, residuary: rem, type: "عصبہ مع الغیر", label: "عصبہ مع الغیر", isSpouse: false });
+      }
+    } else if (sons === 0 && !father && !pgf) {
+      var exhaustReason = "ذوی الفروض کے حصے مکمل ہونے کی وجہ سے عصبہ کے لیے بقیہ صفر بچا";
+      if (sonSons > 0) {
+        excluded.push({ name: sonSons > 1 ? "پوتے" : "پوتا", count: sonSons, reason: exhaustReason });
+        if (sonDaughters > 0) excluded.push({ name: sonDaughters > 1 ? "پوتیاں" : "پوتی", count: sonDaughters, reason: exhaustReason });
+      } else if (fullBros > 0) {
+        excluded.push({ name: fullBros > 1 ? "سگے بھائی" : "سگا بھائی", count: fullBros, reason: exhaustReason });
+        if (fullSis > 0) excluded.push({ name: fullSis > 1 ? "سگی بہنیں" : "سگی بہن", count: fullSis, reason: exhaustReason });
+      } else if (hasFemaleDesc && fullSis > 0) {
+        excluded.push({ name: fullSis > 1 ? "سگی بہنیں" : "سگی بہن", count: fullSis, reason: exhaustReason });
+      } else if (patBros > 0) {
+        excluded.push({ name: "باپ شریک بھائی", count: patBros, reason: exhaustReason });
+        if (patSis > 0) excluded.push({ name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, reason: exhaustReason });
+      } else if (hasFemaleDesc && patSis > 0) {
+        excluded.push({ name: patSis > 1 ? "باپ شریک بہنیں" : "باپ شریک بہن", count: patSis, reason: exhaustReason });
+      }
+    }
+
+    if (totalFixed.gt(ONE)) {
+      specialNote = "<strong>مسئلہ عول (Awl):</strong> ذوی الفروض کے مقررہ حصوں کا مجموعہ (" + totalFixed.toString() + ") کل ترکہ سے بڑھ گیا، چنانچہ فقہ حنفی کے مطابق تمام حصص میں متناسب کمی (عول) کی گئی ہے۔";
+      shares.forEach(function (h) {
+        h.finalFraction = h.fixed.div(totalFixed);
+        h.label = h.finalFraction.toString() + " (بعد عول)";
+      });
+    } else if (!hasAsabah && totalFixed.lt(ONE) && shares.length > 0) {
+      var nonSpouse = shares.filter(function (h) { return !h.isSpouse && !h.fixed.isZero(); });
+      var spouseTotal = ZERO;
+      shares.filter(function (h) { return h.isSpouse; }).forEach(function (h) { spouseTotal = spouseTotal.add(h.fixed); });
+      var nonSpouseSum = ZERO;
+      nonSpouse.forEach(function (h) { nonSpouseSum = nonSpouseSum.add(h.fixed); });
+      if (nonSpouse.length > 0 && !nonSpouseSum.isZero()) {
+        var remForNonSpouse = ONE.sub(spouseTotal);
+        specialNote = "<strong>مسئلہ رد (Radd):</strong> کوئی عصبہ موجود نہ ہونے کی وجہ سے بچا ہوا ترکہ میاں/بیوی کے علاوہ دیگر ذوی الفروض میں ان کے حصوں کے تناسب سے واپس (رد) کر دیا گیا ہے۔";
+        shares.forEach(function (h) {
+          if (h.isSpouse) {
+            h.finalFraction = h.fixed;
+          } else {
+            h.finalFraction = h.fixed.div(nonSpouseSum).mul(remForNonSpouse);
+            h.label = h.finalFraction.toString() + " (مع رد)";
+          }
+        });
+      } else {
+        specialNote = "<strong>تنہا میاں یا بیوی:</strong> دیگر کوئی وارث موجود نہیں۔ متاخرین حنفی فتویٰ کے مطابق ذوی الارحام کی عدم موجودگی میں بقیہ ترکہ بھی میاں/بیوی کو دیا جا سکتا ہے۔";
+        shares.forEach(function (h) { h.finalFraction = h.fixed; });
+      }
+    } else {
+      shares.forEach(function (h) {
+        h.finalFraction = h.fixed.add(h.residuary);
+        if (!h.fixed.isZero() && !h.residuary.isZero()) {
+          h.label = h.finalFraction.toString() + " (" + h.fixed.toString() + " + عصبہ)";
+        } else if (h.fixed.isZero() && !h.residuary.isZero()) {
+          h.label = h.finalFraction.toString() + " (" + h.label + ")";
+        }
+      });
+    }
+
+    return { estate: estate, funeral: funeral, debt: debt, willApplied: willApplied, net: net, shares: shares, excluded: excluded, isUmariyyatayn: isUmariyyatayn, specialNote: specialNote };
+  }
+
+  function runMirasCalculator() {
+    var wivesInp = document.getElementById("mWives");
+    var clampedWives = Math.min(4, Math.max(1, parseInt(wivesInp.value, 10) || 1));
+    wivesInp.value = String(clampedWives);
+    var spouse = (document.querySelector("input[name=\"mSpouse\"]:checked") || {}).value || "none";
+    var params = {
+      estate: parseToolNum(document.getElementById("mEstate").value),
+      funeral: parseToolNum(document.getElementById("mFuneral").value),
+      debt: parseToolNum(document.getElementById("mDebt").value),
+      will: parseToolNum(document.getElementById("mWill").value),
+      wives: spouse === "wife" ? clampedWives : 0,
+      husband: spouse === "husband" ? 1 : 0,
+      sons: Math.max(0, parseInt(document.getElementById("mSons").value, 10) || 0),
+      daughters: Math.max(0, parseInt(document.getElementById("mDaughters").value, 10) || 0),
+      sonSons: Math.max(0, parseInt(document.getElementById("mSonSons").value, 10) || 0),
+      sonDaughters: Math.max(0, parseInt(document.getElementById("mSonDaughters").value, 10) || 0),
+      father: document.getElementById("mFather").checked ? 1 : 0,
+      mother: document.getElementById("mMother").checked ? 1 : 0,
+      pgf: document.getElementById("mPgf").checked ? 1 : 0,
+      mgm: document.getElementById("mMgm").checked ? 1 : 0,
+      pgm: document.getElementById("mPgm").checked ? 1 : 0,
+      fullBros: Math.max(0, parseInt(document.getElementById("mFullBros").value, 10) || 0),
+      fullSis: Math.max(0, parseInt(document.getElementById("mFullSis").value, 10) || 0),
+      patBros: Math.max(0, parseInt(document.getElementById("mPatBros").value, 10) || 0),
+      patSis: Math.max(0, parseInt(document.getElementById("mPatSis").value, 10) || 0),
+      uter: Math.max(0, parseInt(document.getElementById("mUter").value, 10) || 0)
+    };
+    var killer = document.getElementById("mKiller").checked;
+    var nonMuslim = document.getElementById("mNonMuslim").checked;
+    var out = document.getElementById("mirasCalcOutput");
+    var res = calculateMirasExact(params);
+
+    out.style.display = "block";
+    if (res.net <= 0) {
+      out.className = "calc-result-box not-eligible";
+      out.innerHTML = "تجہیز و تکفین اور قرضوں کی ادائیگی کے بعد قابلِ تقسیم ترکہ صفر ہے۔";
+      return;
+    }
+    if (!res.shares.length) {
+      out.className = "calc-result-box not-eligible";
+      out.innerHTML = "براہ کرم کم از کم ایک وارث منتخب کریں۔";
+      return;
+    }
+
+    var html = "";
+    if (killer || nonMuslim) {
+      var impWho = (killer ? "قاتل وارث" : "") + (killer && nonMuslim ? " اور " : "") + (nonMuslim ? "غیر مسلم وارث" : "");
+      html += "<div class=\"shariah-note\" style=\"border-color:var(--danger);color:var(--danger);margin-top:0;margin-bottom:8px;\"><strong>موانعِ ارث کی تنبیہ:</strong> شرعی اصول کے مطابق " + impWho + " میراث سے محروم ہوتا ہے۔ ایسے فرد کو ورثاء کی تعداد میں شامل نہ کریں۔</div>";
+    }
+    if (res.isUmariyyatayn) {
+      html += "<div class=\"shariah-note\" style=\"margin-top:0;margin-bottom:8px;\"><strong>مسئلہ غراوین (عمریّتین):</strong> صرف میاں/بیوی اور والدین کی موجودگی میں ماں کو میاں/بیوی کے حصے کے بعد بچے ہوئے ترکہ کا 1/3 دیا گیا ہے۔</div>";
+    }
+    if (res.specialNote) {
+      html += "<div class=\"shariah-note\" style=\"margin-top:0;margin-bottom:8px;\">" + res.specialNote + "</div>";
+    }
+
+    var totalPct = 0;
+    var totalAmt = 0;
+    var rowsHtml = res.shares.map(function (h) {
+      var dec = h.finalFraction.toDecimal();
+      var pct = dec * 100;
+      var amt = res.net * dec;
+      var perPerson = h.count > 0 ? amt / h.count : amt;
+      totalPct += pct;
+      totalAmt += amt;
+      return "<tr><td><strong>" + escapeHtml(h.name) + "</strong></td><td>" + h.count + "</td><td>" + escapeHtml(h.type) + "</td><td>" + escapeHtml(h.label) + "</td><td>" + pct.toFixed(2) + "%</td><td><strong>" + fmtMoney(amt) + "</strong></td><td>" + fmtMoney(perPerson) + "</td></tr>";
+    }).join("");
+    var excludedHtml = res.excluded.map(function (ex) {
+      return "<tr style=\"opacity:0.7;\"><td>" + escapeHtml(ex.name) + "</td><td>" + ex.count + "</td><td>محجوب</td><td colspan=\"4\">" + escapeHtml(ex.reason) + "</td></tr>";
+    }).join("");
+
+    html += "<div style=\"overflow-x:auto;\"><table class=\"help-table\"><thead><tr><th>وارث</th><th>تعداد</th><th>حیثیت</th><th>حصہ</th><th>فیصد</th><th>مجموعی رقم</th><th>فی کس رقم</th></tr></thead><tbody>" +
+      rowsHtml + excludedHtml +
+      "<tr><td colspan=\"4\"><strong>مجموعی تقسیم شدہ ترکہ</strong></td><td><strong>" + totalPct.toFixed(2) + "%</strong></td><td colspan=\"2\"><strong>" + fmtMoney(totalAmt) + "</strong></td></tr>" +
+      "</tbody></table></div>" +
+      "<div class=\"shariah-note\"><strong>شرعی احتیاط:</strong> میراث کی تقسیم ایک نازک شرعی معاملہ ہے؛ حتمی تقسیم سے پہلے بالخصوص پیچیدہ صورتحال یا ذوی الارحام کی موجودگی میں مستند مفتی صاحب سے تصدیق ضرور کروائیں۔</div>";
+    out.className = "calc-result-box";
+    out.innerHTML = html;
   }
 
   function downloadBlob(content, mime, filename) {
@@ -5503,11 +7220,21 @@ body.modal-open {
       exportBookmarks(this.value);
     });
 
-    document.getElementById("openToolsBtn").addEventListener("click", function () {
+    function openToolsModal() {
       renderSynExplorer();
       renderEngExplorer();
+      loadZakatRatesFromStorage();
+      applyZWeightUnitUI();
+      renderZKaratRows();
+      updateZakatCalculator();
+      updateUshrCalculator();
+      updateFkCalculator();
+      initHijriToolDefaults();
+      updateMirasLiveHelpers();
       openModal("toolsModal");
-    });
+    }
+
+    document.getElementById("openToolsBtn").addEventListener("click", openToolsModal);
     document.querySelectorAll("[data-tools-tab]").forEach(function (tabBtn) {
       tabBtn.addEventListener("click", function () {
         var tab = this.getAttribute("data-tools-tab");
@@ -5515,13 +7242,172 @@ body.modal-open {
         document.getElementById("toolsSynPane").style.display = tab === "synonyms" ? "block" : "none";
         document.getElementById("toolsEngPane").style.display = tab === "eng" ? "block" : "none";
         document.getElementById("toolsZakatPane").style.display = tab === "zakat" ? "block" : "none";
+        document.getElementById("toolsIslamicPane").style.display = tab === "islamic" ? "block" : "none";
+      });
+    });
+    document.querySelectorAll("[data-subtool]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sub = this.getAttribute("data-subtool");
+        document.querySelectorAll("[data-subtool]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.getElementById("subToolUshr").style.display = sub === "ushr" ? "block" : "none";
+        document.getElementById("subToolFk").style.display = sub === "fk" ? "block" : "none";
+        document.getElementById("subToolHijri").style.display = sub === "hijri" ? "block" : "none";
+        document.getElementById("subToolMiras").style.display = sub === "miras" ? "block" : "none";
       });
     });
     document.getElementById("synExplorerSearch").addEventListener("input", renderSynExplorer);
     document.getElementById("engExplorerSearch").addEventListener("input", renderEngExplorer);
-    ["zGoldVal", "zSilverVal", "zCashVal", "zTradeVal", "zDebtVal", "zNisabVal"].forEach(function (id) {
+
+    document.querySelectorAll("#zUnitGroup .unit-pill-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextUnit = this.getAttribute("data-zunit");
+        if (!UNIT_TO_TOLA[nextUnit] || nextUnit === zWeightUnit) return;
+        var prevToTola = UNIT_TO_TOLA[zWeightUnit];
+        var nextToTola = UNIT_TO_TOLA[nextUnit];
+        ["zGoldWeight", "zSilverWeight"].forEach(function (id) {
+          var inp = document.getElementById(id);
+          var curVal = parseToolNum(inp.value);
+          if (curVal > 0) {
+            var converted = (curVal * prevToTola) / nextToTola;
+            inp.value = String(Math.round(converted * 1000) / 1000);
+          }
+        });
+        zWeightUnit = nextUnit;
+        try { localStorage.setItem("maktab_z_unit", zWeightUnit); } catch (e) {}
+        applyZWeightUnitUI();
+        renderZKaratRows();
+        updateZakatCalculator();
+      });
+    });
+    ["zGoldRate", "zSilverRate", "zGoldWeight", "zSilverWeight", "zCashVal", "zTradeVal", "zReceivablesVal", "zDebtVal", "zStocksVal", "zOtherSavingsVal", "zFxAmount", "zFxRate"].forEach(function (id) {
       document.getElementById(id).addEventListener("input", updateZakatCalculator);
     });
+    ["zCalcMethod", "zNisabStd", "zGoldKarat", "zStocksMethod"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", updateZakatCalculator);
+    });
+    document.getElementById("zResetBtn").addEventListener("click", function () {
+      ["zGoldWeight", "zSilverWeight", "zCashVal", "zTradeVal", "zReceivablesVal", "zDebtVal", "zStocksVal", "zOtherSavingsVal", "zFxAmount", "zFxRate"].forEach(function (id) {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("zGoldKarat").value = "24";
+      document.getElementById("zStocksMethod").value = "1";
+      updateZakatCalculator();
+    });
+    document.getElementById("zAddKaratRowBtn").addEventListener("click", function () {
+      zKaratRows.push({ karat: 22, weight: 0 });
+      renderZKaratRows();
+    });
+    document.getElementById("zApplyKaratBtn").addEventListener("click", function () {
+      var pure = getZKaratPureTotal();
+      if (pure <= 0) {
+        showToast("براہ کرم کم از کم ایک کیرٹ وزن درج کریں");
+        return;
+      }
+      document.getElementById("zGoldKarat").value = "24";
+      document.getElementById("zGoldWeight").value = String(Math.round(pure * 1000) / 1000);
+      updateZakatCalculator();
+      showToast("خالص 24K وزن کیلکولیٹر میں شامل ہو گیا");
+    });
+
+    ["uAmount", "uPriceKg"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateUshrCalculator);
+    });
+    ["uUnit", "uIrrigation"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", updateUshrCalculator);
+    });
+    document.querySelectorAll(".u-rate-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("uIrrigation").value = this.getAttribute("data-urate");
+        updateUshrCalculator();
+      });
+    });
+
+    ["fkCost", "fkQty"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateFkCalculator);
+    });
+    document.getElementById("fkType").addEventListener("change", updateFkCalculator);
+    document.querySelectorAll(".fk-preset").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("fkType").value = this.getAttribute("data-fktype");
+        document.getElementById("fkQty").value = this.getAttribute("data-fkqty");
+        updateFkCalculator();
+      });
+    });
+    document.querySelectorAll(".fk-rate-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("fkCost").value = this.getAttribute("data-fkcost");
+        updateFkCalculator();
+      });
+    });
+
+    document.getElementById("hConvertG2HBtn").addEventListener("click", runGToHAndAge);
+    document.getElementById("hConvertH2GBtn").addEventListener("click", runHToG);
+    document.getElementById("hCalcHawlBtn").addEventListener("click", runHawlCalc);
+
+    ["mEstate", "mFuneral", "mDebt", "mWill", "mWives", "mSons", "mDaughters", "mSonSons", "mSonDaughters", "mFullBros", "mFullSis", "mPatBros", "mPatSis", "mUter"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateMirasLiveHelpers);
+    });
+    ["mFather", "mMother", "mPgf", "mPgm", "mMgm"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", updateMirasLiveHelpers);
+    });
+    document.querySelectorAll("input[name=\"mSpouse\"]").forEach(function (r) {
+      r.addEventListener("change", updateMirasLiveHelpers);
+    });
+    document.querySelectorAll(".m-step-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var inp = document.getElementById(this.getAttribute("data-mtarget"));
+        if (!inp || inp.disabled) return;
+        var step = parseInt(this.getAttribute("data-mstep"), 10) || 0;
+        var cur = parseInt(inp.value, 10) || 0;
+        inp.value = String(Math.max(0, cur + step));
+        updateMirasLiveHelpers();
+      });
+    });
+    document.querySelectorAll(".m-preset").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = this.getAttribute("data-mpreset");
+        var savedEstate = document.getElementById("mEstate").value || "1000000";
+        document.getElementById("mEstate").value = savedEstate;
+        document.getElementById("mFuneral").value = "0";
+        document.getElementById("mDebt").value = "0";
+        document.getElementById("mWill").value = "0";
+        document.getElementById("mKiller").checked = false;
+        document.getElementById("mNonMuslim").checked = false;
+        document.querySelector("input[name=\"mSpouse\"][value=\"none\"]").checked = true;
+        document.getElementById("mWives").value = "1";
+        ["mFather", "mMother", "mPgf", "mPgm", "mMgm"].forEach(function (id) { document.getElementById(id).checked = false; });
+        ["mSons", "mDaughters", "mSonSons", "mSonDaughters", "mFullBros", "mFullSis", "mPatBros", "mPatSis", "mUter"].forEach(function (id) { document.getElementById(id).value = "0"; });
+        if (preset === "wife-kids") {
+          document.querySelector("input[name=\"mSpouse\"][value=\"wife\"]").checked = true;
+          document.getElementById("mSons").value = "2";
+          document.getElementById("mDaughters").value = "1";
+        } else if (preset === "parents-son") {
+          document.getElementById("mFather").checked = true;
+          document.getElementById("mMother").checked = true;
+          document.getElementById("mSons").value = "1";
+        } else if (preset === "husband-daughters") {
+          document.querySelector("input[name=\"mSpouse\"][value=\"husband\"]").checked = true;
+          document.getElementById("mDaughters").value = "2";
+        }
+        updateMirasLiveHelpers();
+        runMirasCalculator();
+      });
+    });
+    document.getElementById("mResetBtn").addEventListener("click", function () {
+      document.getElementById("mEstate").value = "";
+      document.getElementById("mFuneral").value = "0";
+      document.getElementById("mDebt").value = "0";
+      document.getElementById("mWill").value = "0";
+      document.getElementById("mKiller").checked = false;
+      document.getElementById("mNonMuslim").checked = false;
+      document.querySelector("input[name=\"mSpouse\"][value=\"none\"]").checked = true;
+      document.getElementById("mWives").value = "1";
+      ["mFather", "mMother", "mPgf", "mPgm", "mMgm"].forEach(function (id) { document.getElementById(id).checked = false; });
+      ["mSons", "mDaughters", "mSonSons", "mSonDaughters", "mFullBros", "mFullSis", "mPatBros", "mPatSis", "mUter"].forEach(function (id) { document.getElementById(id).value = "0"; });
+      document.getElementById("mirasCalcOutput").style.display = "none";
+      updateMirasLiveHelpers();
+    });
+    document.getElementById("mCalcBtn").addEventListener("click", runMirasCalculator);
 
     document.getElementById("openSettingsBtn").addEventListener("click", function () {
       document.getElementById("pdfBaseInput").value = localStorage.getItem("maktab_pdf_base") || "../PDF/";
@@ -5875,9 +7761,7 @@ body.modal-open {
         openBookTocModal(state.activeTocBookIdx, 0);
       } else if (ev.altKey && ev.key.toLowerCase() === "t") {
         ev.preventDefault();
-        renderSynExplorer();
-        renderEngExplorer();
-        openModal("toolsModal");
+        openToolsModal();
       }
     });
   }
