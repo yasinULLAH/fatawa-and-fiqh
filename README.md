@@ -20,25 +20,27 @@
 
 ## 📑 Table of Contents | فہرست
 
-1. [Overview | تعارف](#1-overview--تعارف)
-2. [What This App Does | یہ ایپ کیا کرتی ہے](#2-what-this-app-does--یہ-ایپ-کیا-کرتی-ہے)
-3. [Collection & Data | مجموعہ اور ڈیٹا](#3-collection--data--مجموعہ-اور-ڈیٹا)
-4. [Feature Tour (all modules) | مکمل خصوصیات](#4-feature-tour-all-modules--مکمل-خصوصیات)
-5. [Search Reference | تلاش کی مکمل رہنمائی](#5-search-reference--تلاش-کی-مکمل-رہنمائی)
-6. [Operator Table | علامات کی جدول](#6-operator-table--علامات-کی-جدول)
-7. [Step-by-Step Workflows | مرحلہ وار طریقے](#7-step-by-step-workflows--مرحلہ-وار-طریقے)
-8. [Settings Reference | سیٹنگز کی رہنمائی](#8-settings-reference--سیٹنگز-کی-رہنمائی)
-9. [Keyboard Shortcuts | کی بورڈ شارٹ کٹس](#9-keyboard-shortcuts--کی-بورڈ-شارٹ-کٹس)
-10. [Files & Architecture | فائلیں اور ساخت](#10-files--architecture--فائلیں-اور-ساخت)
-11. [First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن](#11-first-load-cache--offline--پہلی-لوڈنگ-کیش-اور-آف-لائن)
-12. [Running & Deployment | چلانا اور شائع کرنا](#12-running--deployment--چلانا-اور-شائع-کرنا)
-13. [Data, Privacy & Limits | ڈیٹا، رازداری اور حدود](#13-data-privacy--limits--ڈیٹا-رازداری-اور-حدود)
-14. [Troubleshooting | مسائل کا حل](#14-troubleshooting--مسائل-کا-حل)
-15. [FAQ | اکثر پوچھے گئے سوالات](#15-faq--اکثر-پوچھے-گئے-سوالات)
-16. [Contributing & License | شراکت اور لائسنس](#16-contributing--license--شراکت-اور-لائسنس)
-17. [Credits | اعترافات](#17-credits--اعترافات)
+1. [Overview | تعارف](#sec-1)
+2. [What This App Does | یہ ایپ کیا کرتی ہے](#sec-2)
+3. [Collection & Data | مجموعہ اور ڈیٹا](#sec-3)
+4. [Feature Tour (all modules) | مکمل خصوصیات](#sec-4)
+5. [Search Reference | تلاش کی مکمل رہنمائی](#sec-5)
+6. [Operator Table | علامات کی جدول](#sec-6)
+7. [Step-by-Step Workflows | مرحلہ وار طریقے](#sec-7)
+8. [Settings Reference | سیٹنگز کی رہنمائی](#sec-8)
+9. [Keyboard Shortcuts | کی بورڈ شارٹ کٹس](#sec-9)
+10. [Files & Architecture | فائلیں اور ساخت](#sec-10)
+11. [First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن](#sec-11)
+12. [Running & Deployment | چلانا اور شائع کرنا](#sec-12)
+13. [Data, Privacy & Limits | ڈیٹا، رازداری اور حدود](#sec-13)
+14. [Troubleshooting | مسائل کا حل](#sec-14)
+15. [FAQ | اکثر پوچھے گئے سوالات](#sec-15)
+16. [Contributing & License | شراکت اور لائسنس](#sec-16)
+17. [Credits | اعترافات](#sec-17)
 
 ---
+
+<a id="sec-1"></a>
 
 ## 1. Overview | تعارف
 
@@ -65,6 +67,8 @@ The whole interface is Urdu-first and right-to-left, with English search support
 | Backend required | **None** — static files only | کوئی سرور نہیں، صرف اسٹیٹک فائلیں |
 
 ---
+
+<a id="sec-2"></a>
 
 ## 2. What This App Does | یہ ایپ کیا کرتی ہے
 
@@ -112,6 +116,8 @@ The whole interface is Urdu-first and right-to-left, with English search support
 
 ---
 
+<a id="sec-3"></a>
+
 ## 3. Collection & Data | مجموعہ اور ڈیٹا
 
 **English.** `data.AM` is a UTF-8 text file. Each line is one record in this exact shape:
@@ -143,6 +149,8 @@ The repository intentionally **does not ship the PDFs** (copyright). Only the in
 ریپوزٹری میں PDFs جان بوجھ کر **شامل نہیں** (کاپی رائٹ)۔ صرف اشاریہ اور نمونہ `PDF/some.txt` موجود ہے۔ PDF فولڈر آپ فراہم کرتے ہیں یا سیٹنگز سے لوکل فولڈر منسلک کرتے ہیں۔ ڈیفالٹ PDF راستہ `../PDF/` ہے۔
 
 ---
+
+<a id="sec-4"></a>
 
 ## 4. Feature Tour (all modules) | مکمل خصوصیات
 
@@ -354,6 +362,8 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ---
 
+<a id="sec-5"></a>
+
 ## 5. Search Reference | تلاش کی مکمل رہنمائی
 
 ### 5.1 How a query is compiled | سوال کیسے بنتا ہے
@@ -412,6 +422,8 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ---
 
+<a id="sec-6"></a>
+
 ## 6. Operator Table | علامات کی جدول
 
 | علامت | مطلب | Meaning | Regex | مثال | نتیجہ |
@@ -424,18 +436,20 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 | `؛` | پچھلا لفظ اختیاری | previous token optional | `(?:x){0,1}` | `نماز فجر؛ وقت` | "نماز فجر وقت" اور "نماز وقت" |
 | `ٓ` | ہر حرف کے درمیان ایک اختیاری حرف | optional char between letters | `.?` | `انکرٓ` | `ا.?ن.?ک.?ر` |
 | `/` | الفاظ کے درمیان "یا" | OR between words | alternation | `موبائل/فون نماز` | موبائل نماز یا فون نماز |
-| `&` یا `\|` | جملوں کے درمیان "یا" | OR between clauses | clause split | `نماز فضیلت&نماز فضائل` | دونوں صورتیں |
+| `&` (یا پائپ) | جملوں کے درمیان "یا" | OR between clauses | clause split | `نماز فضیلت&نماز فضائل` | دونوں صورتیں |
 | `٪` یا `%` | مکمل لفظ | whole word only | lookarounds | `حق٪` | صرف مکمل "حق" |
 | `٭` | عبارت کی ابتدا | start of text | `^` | `٭زکوۃ` | "زکوۃ" سے شروع ہونے والے عنوانات |
 | `x:y` | دو حروف میں سے کوئی ایک | either character | `[xy]` | `زک:اوۃ` | زکوۃ / زکاوۃ |
 | `1۔3` | 1 تا 3 حروف کا فاصلہ | distance 1–3 | `.{1,3}` | `س1۔3ر` | 1 تا 3 حروف کے فاصلے والے |
 | `!` | انگریزی/PDF نام تلاش | English/PDF-name shortcut | mode switch | `!QAMOOS` | انگریزی ڈائریکٹ تلاش |
-| `()` | گروپنگ | grouping | group | `(نماز\|روزہ) وقت` | گروپ والی شرط |
+| `()` | گروپنگ | grouping | group | `(نماز/روزہ) وقت` | گروپ والی شرط |
 | `"` | صفر یا زیادہ حروف (بغیر لالچ) | lazy any characters | `.{0,}?` | `نماز"وقت` | درمیانی متن کے ساتھ |
 
 > ℹ️ `&` اور `|` دونوں جملے الگ کرتے ہیں اور دونوں کا مطلب OR ہے (کوڈ دونوں کو ایک جیسا سنبھالتا ہے)۔ `؛` صرف پچھلے ٹوکن کو اختیاری کرتا ہے۔ حرف بہ حرف موڈ میں اوپر کی تمام علامات بند اور متن ویسا ہی تلاش ہوتا ہے۔
 
 ---
+
+<a id="sec-7"></a>
 
 ## 7. Step-by-Step Workflows | مرحلہ وار طریقے
 
@@ -514,6 +528,8 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ---
 
+<a id="sec-8"></a>
+
 ## 8. Settings Reference | سیٹنگز کی رہنمائی
 
 | Setting | Options / default | Effect | اثر |
@@ -533,6 +549,8 @@ Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_
 
 ---
 
+<a id="sec-9"></a>
+
 ## 9. Keyboard Shortcuts | کی بورڈ شارٹ کٹس
 
 | Shortcut | Action | عمل |
@@ -548,6 +566,8 @@ Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_
 On mobile, use the bottom tabs instead.
 
 ---
+
+<a id="sec-10"></a>
 
 ## 10. Files & Architecture | فائلیں اور ساخت
 
@@ -582,6 +602,8 @@ fatawa-and-fiqh/
 
 ---
 
+<a id="sec-11"></a>
+
 ## 11. First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن
 
 **English.** The first visit downloads `data.AM` with `XMLHttpRequest`, using `overrideMimeType("text/plain; charset=utf-8")`, progress events and a 41,601,935-byte fallback total so the bar never goes backwards. The app caps the visible progress at 99% until parsing begins, then shows 100% and "ڈیٹابیس تیار ہو رہا ہے...". The raw text is written to localForage under `QuranData` and `localStorage.db` is set to `"3"`. Subsequent loads read from localForage (much faster, no network), then build the in-memory index. If the database flag is missing/old (`"2"`), it refetches.
@@ -593,6 +615,8 @@ Clearing browser site data removes the corpus cache and requires a re-download; 
 براؤزر کی سائٹ ڈیٹا صاف کرنے سے کیش ختم اور دوبارہ ڈاؤن لوڈ ضروری؛ سیٹنگز کا بٹن یہی کرتا ہے مگر سروس ورکر بھی ہٹا دیتا ہے تاکہ نیا ورژن آ جائے۔ سروس ورکر HTML/JS کے لیے پہلے نیٹ ورک استعمال کرتا ہے، اس لیے آن لائن ہونے پر اپ ڈیٹ مل جاتی ہے؛ نیا ورکر کنٹرول لینے پر صفحہ ایک بار ری لوڈ ہوتا ہے۔
 
 ---
+
+<a id="sec-12"></a>
 
 ## 12. Running & Deployment | چلانا اور شائع کرنا
 
@@ -628,6 +652,8 @@ Any page can be linked with `index.html?q=YOUR_QUERY` (URL-encode Urdu). The app
 
 ---
 
+<a id="sec-13"></a>
+
 ## 13. Data, Privacy & Limits | ڈیٹا، رازداری اور حدود
 
 **English.**
@@ -656,6 +682,8 @@ Any page can be linked with `index.html?q=YOUR_QUERY` (URL-encode Urdu). The app
 
 ---
 
+<a id="sec-14"></a>
+
 ## 14. Troubleshooting | مسائل کا حل
 
 | Problem | Cause | Fix | حل |
@@ -675,6 +703,8 @@ Any page can be linked with `index.html?q=YOUR_QUERY` (URL-encode Urdu). The app
 | Mobile layout cramped | Browser zoom / very small screen | Use bottom tabs, rotate device, adjust font size | نیچے ٹیب بار اور فونٹ سائز استعمال کریں |
 
 ---
+
+<a id="sec-15"></a>
 
 ## 15. FAQ | اکثر پوچھے گئے سوالات
 
@@ -749,6 +779,8 @@ Copy the URL with `?q=…` (as used by `help.html`); the recipient gets the quer
 
 ---
 
+<a id="sec-16"></a>
+
 ## 16. Contributing & License | شراکت اور لائسنس
 
 Contributions, issues and feature requests are welcome. Fork the repository, create a feature branch, commit your changes, push, and open a pull request. Please keep the data format compatible and test both Urdu and English search paths.
@@ -758,6 +790,8 @@ Contributions, issues and feature requests are welcome. Fork the repository, cre
 Distributed under the **MIT License**. See the `LICENSE` file if present. | **MIT لائسنس** کے تحت تقسیم۔
 
 ---
+
+<a id="sec-17"></a>
 
 ## 17. Credits | اعترافات
 
