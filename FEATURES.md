@@ -3,9 +3,9 @@
 
 **Application:** Maktabatullah / Maktaba Jibreel Advanced Search Engine
 **Type:** Offline-first, static, single-page research application (PWA)
-**Version:** 4 (service worker `maktabatullah-v4`, data flag `db = "3"`)
+**Version:** 5 (service worker `maktabatullah-v5`, data flag `db = "3"`)
 **Author:** Yasin Ullah — Bannu Software Solutions
-**Platforms:** Desktop and mobile browsers (Chrome, Edge, Firefox, Safari); installable PWA
+**Platforms:** Desktop and mobile browsers (Chrome, Edge, Firefox, Safari); installable PWA; **Android APK** and **Windows portable EXE** built by GitHub Actions
 **Backend:** None — 100% client-side
 
 > This report documents every module, capability, interaction and data flow present in the current build, including the additions made after the original release: the rewritten recursive operator engine, six persisted search toggles, live search suggestions, boolean exclusion (`-`), exact phrase quotes, results-by-book breakdown, books directory with categories/sorting and per-book TOC, upgraded PDF viewer (page navigation, same-page topics panel, 404 fallback), local PDF attachment, categorized bookmarks with notes and recently viewed history, Fiqh glossary/synonym explorer & Zakat calculator (`Alt+T`), versioned JSON backup/restore (`version: 3`), themes and four typography families including Calibri, service-worker offline shell, mobile tab bar, help page and upgraded video player.
@@ -25,6 +25,28 @@
 | Export formats | **4** (TXT, CSV, HTML, Print/PDF) + Bookmark TXT/HTML/JSON |
 | Backup format | Versioned JSON (`version: 3`) |
 | Storage | `localStorage` (settings/toggles/bookmarks/recent/history) + localForage `QuranData` |
+
+---
+
+## 📦 Distribution & Auto-Builds
+
+| Deliverable | Direct link | Notes |
+|---|---|---|
+| 🤖 **Android APK** | [Maktabatullah-Android.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk) | Immersive fullscreen, Android 6.0+, `data.AM` bundled inside the APK |
+| 🪟 **Windows portable EXE** | [Maktabatullah-Windows-Portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe) | Single file, no installer, no admin rights, starts fullscreen |
+| 🏷️ **Latest release** | [Releases page](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest) | Version, changelog, SHA-256 checksums |
+| ⚙️ **Build workflow** | [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) | Runs on every push to `main` |
+
+**How the pipeline works**
+
+1. **Versioning** — the next semantic version is derived from the newest `v*` tag (`v1.0.0` → `v1.0.1` …). A manual run can override it. Android `versionCode` = workflow run number.
+2. **Android** — Ubuntu runner: JDK 21 + Android SDK 35, Capacitor 7 project generated on the fly, version/signing injected, `MainActivity` patched for immersive sticky fullscreen, `largeHeap` enabled, APK built and verified (`assets/public/data.AM` must exist).
+3. **Windows** — `windows-latest`: Electron 40 + electron-builder `portable` target. The app is served from a loopback-only HTTP server so XHR, the service worker and PDF iframes work exactly like the website; a `PDF` folder next to the EXE is served automatically.
+4. **Release** — both artifacts are downloaded, hashed (`SHA256SUMS.txt`), and published with bilingual notes containing a download table, changelog since the previous tag, install instructions and verification steps.
+
+**Signing:** the APK is signed with a keystore kept only in repository secrets, so future APKs update over older installs and keep user bookmarks. Missing secrets → automatic debug-APK fallback.
+
+**Offline behaviour:** both installers bundle the full 41.6 MB `data.AM`, so search and every app module work with no internet. The copyrighted PDF books are **not** bundled; page viewing requires the matching PDFs on the device.
 
 ---
 

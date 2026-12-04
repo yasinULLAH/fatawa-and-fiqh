@@ -1,0 +1,427 @@
+name: Build & Release (APK + Portable EXE)
+
+# Every push to main builds the next version and publishes a GitHub Release.
+# Nothing is built on your PC — all Android/Windows toolchains run on GitHub's
+# runners, so the repository stays small and your drive stays clean.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional version override (for example 1.2.3). Leave empty to auto-increment."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Serialise releases so two quick pushes cannot compute the same version.
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  ANDROID_COMPILE_SDK: "35"
+  ANDROID_BUILD_TOOLS: "35.0.0"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Resolve the next semantic version from existing tags
+  # ---------------------------------------------------------------------------
+  prepare:
+    name: Prepare version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      previous_tag: ${{ steps.version.outputs.previous_tag }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate version
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          PREV_TAG=""
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            VERSION="${INPUT_VERSION#v}"
+          else
+            PREV_TAG="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)"
+            if [ -z "$PREV_TAG" ]; then
+              VERSION="1.0.0"
+            else
+              BASE="${PREV_TAG#v}"
+              MAJOR="$(echo "$BASE" | cut -d. -f1)"
+              MINOR="$(echo "$BASE" | cut -d. -f2)"
+              PATCH="$(echo "$BASE" | cut -d. -f3)"
+              VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
+            fi
+          fi
+
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version '$VERSION'. Expected MAJOR.MINOR.PATCH."
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_code=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: v$VERSION (versionCode ${{ github.run_number }})"
+
+  # ---------------------------------------------------------------------------
+  # 2. Android APK — Capacitor + Gradle, fully offline assets inside the APK
+  # ---------------------------------------------------------------------------
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    needs: prepare
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: build/android/package-lock.json
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('build/android/package-lock.json', 'build/android/package.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Stage offline web assets
+        run: node build/scripts/stage-web.js build/android/www
+
+      - name: Install Capacitor dependencies
+        working-directory: build/android
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate Android project
+        working-directory: build/android
+        run: npx cap add android
+
+      - name: Sync web assets into the APK
+        working-directory: build/android
+        run: npx cap sync android
+
+      - name: Patch Android project (version, signing, fullscreen)
+        working-directory: build/android
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          APP_VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: node scripts/patch-android.js
+
+      - name: Build APK
+        working-directory: build/android/android
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          if [ -f keystore/release.p12 ]; then
+            echo "Building signed release APK…"
+            ./gradlew assembleRelease --no-daemon --stacktrace
+          else
+            echo "No signing secret found — building debug APK…"
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          fi
+
+      - name: Collect and verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ -f build/android/android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp build/android/android/app/build/outputs/apk/release/app-release.apk out/Maktabatullah-Android.apk
+            SIGNED="release"
+          else
+            cp build/android/android/app/build/outputs/apk/debug/app-debug.apk out/Maktabatullah-Android.apk
+            SIGNED="debug"
+          fi
+
+          SIZE="$(stat -c%s out/Maktabatullah-Android.apk)"
+          echo "APK size: $((SIZE / 1024 / 1024)) MB ($SIGNED signed)"
+          if [ "$SIZE" -lt 8388608 ]; then
+            echo "::error::APK is unexpectedly small ($SIZE bytes) — data.AM was probably not bundled."
+            exit 1
+          fi
+
+          unzip -l out/Maktabatullah-Android.apk | grep -q "assets/public/data.AM" \
+            || { echo "::error::data.AM is missing from the APK."; exit 1; }
+          unzip -l out/Maktabatullah-Android.apk | grep -q "assets/public/index.html" \
+            || { echo "::error::index.html is missing from the APK."; exit 1; }
+
+          DATA_BYTES="$(unzip -l out/Maktabatullah-Android.apk | awk '/assets\/public\/data.AM$/ {print $1}' | head -n1)"
+          echo "Bundled data.AM: ${DATA_BYTES:-0} bytes (expected 41601935)"
+          if [ "${DATA_BYTES:-0}" -lt 40000000 ]; then
+            echo "::error::Bundled data.AM is truncated or missing."
+            exit 1
+          fi
+
+          echo "--- APK metadata ---"
+          "$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}/aapt" dump badging out/Maktabatullah-Android.apk \
+            | grep -E "^(package|application-label|sdkVersion|targetSdkVersion)" || true
+          if [ "$SIGNED" = "release" ]; then
+            "$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}/apksigner" verify --print-certs out/Maktabatullah-Android.apk
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: out/Maktabatullah-Android.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # 3. Windows portable EXE — Electron, bundled offline assets
+  # ---------------------------------------------------------------------------
+  windows:
+    name: Build Windows portable EXE
+    runs-on: windows-latest
+    needs: prepare
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: build/electron/package-lock.json
+
+      - name: Stage offline web assets
+        run: node build/scripts/stage-web.js build/electron/www
+
+      - name: Install Electron dependencies
+        working-directory: build/electron
+        run: npm ci --no-audit --no-fund
+
+      - name: Set application version
+        working-directory: build/electron
+        run: npm pkg set version=${{ needs.prepare.outputs.version }}
+
+      - name: Build portable EXE
+        working-directory: build/electron
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES: "true"
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Verify EXE
+        shell: pwsh
+        run: |
+          $exe = "build/electron/dist/Maktabatullah-Windows-Portable.exe"
+          if (-not (Test-Path $exe)) {
+            Write-Error "Portable EXE was not produced."
+            exit 1
+          }
+          $sizeMb = [math]::Round((Get-Item $exe).Length / 1MB, 1)
+          Write-Host "Portable EXE size: $sizeMb MB"
+          if ($sizeMb -lt 40) {
+            Write-Error "EXE is unexpectedly small ($sizeMb MB) — the web assets are probably missing."
+            exit 1
+          }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item $exe out/Maktabatullah-Windows-Portable.exe
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: out/Maktabatullah-Windows-Portable.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # 4. Publish the GitHub Release with both installers + checksums
+  # ---------------------------------------------------------------------------
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [prepare, android, windows]
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout (for changelog)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release
+
+      - name: Download EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: release
+
+      - name: Generate checksums and release notes
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          PREVIOUS_TAG: ${{ needs.prepare.outputs.previous_tag }}
+        run: |
+          set -euo pipefail
+
+          cd release
+          sha256sum Maktabatullah-Android.apk Maktabatullah-Windows-Portable.exe > SHA256SUMS.txt
+          cd ..
+
+          if [ -n "${PREVIOUS_TAG:-}" ]; then
+            git log --no-merges --pretty=format:'- %s (%h)' "${PREVIOUS_TAG}..HEAD" | head -n 30 > changes.md || true
+          else
+            git log --no-merges --pretty=format:'- %s (%h)' HEAD | head -n 30 > changes.md || true
+          fi
+          if [ ! -s changes.md ]; then
+            echo "- Maintenance and rebuild." > changes.md
+          fi
+
+          APK_SIZE="$(du -h release/Maktabatullah-Android.apk | cut -f1)"
+          EXE_SIZE="$(du -h release/Maktabatullah-Windows-Portable.exe | cut -f1)"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          BUILD_DATE="$(date -u '+%Y-%m-%d %H:%M UTC')"
+          RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}"
+
+          {
+            cat <<EOF
+          <div align="center">
+
+          # 🕋 Maktabatullah v${VERSION}
+
+          **Offline Fatawa & Fiqh search engine — Android APK + Windows portable EXE**
+
+          Built from commit \`${SHORT_SHA}\` on ${BUILD_DATE}
+
+          </div>
+
+          ## ⬇️ Downloads
+
+          | Platform | File | Size | Direct download |
+          |---|---|---|---|
+          | 🤖 **Android** — fullscreen APK, works offline | \`Maktabatullah-Android.apk\` | ${APK_SIZE} | **[⬇️ Download APK](${RELEASE_URL}/Maktabatullah-Android.apk)** |
+          | 🪟 **Windows 10/11** — portable EXE, no install | \`Maktabatullah-Windows-Portable.exe\` | ${EXE_SIZE} | **[⬇️ Download EXE](${RELEASE_URL}/Maktabatullah-Windows-Portable.exe)** |
+
+          > 🔐 Verify your download with \`SHA256SUMS.txt\` (attached below).
+
+          ## ✨ Changes in this release
+
+          EOF
+            cat changes.md
+            echo ""
+            cat <<EOF
+
+          ## 📦 What is inside
+
+          - **221,900 topics** from **620 books** of Fatawa, Fiqh, Tafsir and Lughat.
+          - \`data.AM\` (41.6 MB index) is **bundled inside the APK/EXE** — search works with **zero internet**.
+          - Urdu RTL interface, regex-style Urdu operators, 265 synonym groups, English → Urdu search.
+          - Books directory with per-book table of contents, bookmarks with notes, export/print.
+          - Fiqh glossary, synonym explorer, Zakat & Shar'i measures calculator.
+          - Android: immersive fullscreen, Android 6.0+ (API 23), installable APK.
+          - Windows: single portable \`.exe\`, no installer, no admin rights, starts fullscreen
+            (\`F11\` toggles fullscreen, \`Esc\` exits fullscreen).
+
+          ## 📲 Install — Android
+
+          1. Download **Maktabatullah-Android.apk** on your phone.
+          2. Open the file. If Android asks, allow **Install unknown apps** for your browser or file manager.
+          3. Install and open **Maktabatullah**. The whole index is already inside the APK — no first-run download.
+
+          ## 🖥️ Run — Windows
+
+          1. Download **Maktabatullah-Windows-Portable.exe**.
+          2. Double-click it — there is nothing to install.
+          3. The build is unsigned, so Windows SmartScreen may warn: choose **More info → Run anyway**.
+          4. Optional: put a folder named \`PDF\` next to the EXE and copy your book PDFs into it
+             (file names must match the index) to read pages fully offline.
+
+          ## ⚠️ Notes
+
+          - **PDF books are not included** for copyright reasons. Search, TOC, bookmarks and every app
+            feature work offline; opening a page requires the matching PDF on your device.
+          - YouTube-linked entries need internet.
+          - Android updates install over the previous version and keep your bookmarks (same signing key).
+          - Versioning is automatic: every push to \`main\` publishes the next \`vX.Y.Z\` release.
+            The Android \`versionCode\` is the workflow run number (${GITHUB_RUN_NUMBER}).
+
+          ## 🧾 Verify
+
+          \`\`\`bash
+          sha256sum -c SHA256SUMS.txt
+          # Windows: certutil -hashfile Maktabatullah-Windows-Portable.exe SHA256
+          \`\`\`
+
+          **Documentation:** [README](https://github.com/${GITHUB_REPOSITORY}#readme) ·
+          [Urdu handbook](https://github.com/${GITHUB_REPOSITORY}/blob/main/CLIENT-README.md) ·
+          [Features](https://github.com/${GITHUB_REPOSITORY}/blob/main/FEATURES.md)
+          EOF
+          } > release-notes.md
+
+          echo "----- release-notes.md -----"
+          cat release-notes.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: Maktabatullah v${{ needs.prepare.outputs.version }}
+          body_path: release-notes.md
+          files: |
+            release/Maktabatullah-Android.apk
+            release/Maktabatullah-Windows-Portable.exe
+            release/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
+          draft: false
+          prerelease: false

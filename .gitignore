@@ -1,0 +1,26 @@
+# --- Build outputs (never commit) ---
+/out/
+/build/staging/
+/build/android/www/
+/build/android/android/
+/build/android/node_modules/
+/build/android/keystore/
+/build/electron/www/
+/build/electron/node_modules/
+/build/electron/dist/
+node_modules/
+dist/
+
+# --- Local signing key backup (NEVER commit) ---
+/signing/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*

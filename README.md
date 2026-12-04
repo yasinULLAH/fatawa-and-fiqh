@@ -5,11 +5,27 @@
 
 [![GitHub last commit](https://img.shields.io/github/last-commit/yasinULLAH/fatawa-and-fiqh?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
 [![Repo Size](https://img.shields.io/github/repo-size/yasinULLAH/fatawa-and-fiqh?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/yasinULLAH/fatawa-and-fiqh/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/yasinULLAH/fatawa-and-fiqh?style=flat-square&label=release)](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest)
+[![Build APK & EXE](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml/badge.svg)](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml)
 
-> An advanced, offline-first, single-page search engine for the **Maktaba Jibreel / Maktabatullah** collection — 221,899 indexed topics from 620 books of Fatawa, Fiqh, Tafsir, Lughat and other Islamic sciences, searchable with Urdu regex-style operators, synonyms, English-to-Urdu translation, diacritic-insensitive matching, a full book directory, PDF page jumping, bookmarks with personal notes, export/print, and a Progressive Web App shell.
+> **Maktabatullah** is a fast, offline-first research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 topics from 620 classical volumes** and finds them in milliseconds with Urdu regex-style operators, automatic synonym expansion, diacritic-insensitive matching and English → Urdu query translation — plus a complete book directory, PDF page jumping, bookmarks with notes, and export/print.
 >
-> مکتبہ جبریل / مکتبۃ اللہ کے مجموعے کے لیے ایک جدید، آف لائن-فرسٹ، سنگل پیج سرچ انجن — 620 کتبِ فقہ کے 2,21,899 عنوانات، اردو ریجیکس نما علامات، مترادفات، انگریزی سے اردو ترجمہ، اعراب سے پاک تلاش، مکمل کتب ڈائریکٹری، PDF صفحہ تک رسائی، بک مارکس مع ذاتی نوٹس، ایکسپورٹ/پرنٹ، اور پروگریسو ویب ایپ کی سہولت کے ساتھ۔
+> It is a single-page, backend-free application, shipped as an **installable PWA**, a **fullscreen Android APK** and a **portable Windows EXE** that all work entirely offline.
+>
+> **مکتبۃ اللہ** 620 کلاسیکی کتب کے **2,21,899 عنوانات** کو ملی سیکنڈوں میں تلاش کرنے والا آف لائن-فرسٹ تحقیقی انجن ہے — اردو ریجیکس نما علامات، خودکار مترادفات، اعراب سے پاک تلاش، انگریزی تا اردو ترجمہ، مکمل کتب ڈائریکٹری، PDF صفحہ تک رسائی، بک مارکس مع ذاتی نوٹس اور ایکسپورٹ/پرنٹ کے ساتھ۔
+
+### Why Maktabatullah | اہم خصوصیات
+
+- 🔍 **221,900 topics · 620 books** indexed locally — no server, accounts, analytics or tracking.
+- ⚡ **Urdu operator language** — roots, optional letters, word distance, alternatives, exclusion, exact phrases and nested groups.
+- 🌐 **Bilingual search** — ~10,000 English → Urdu terms plus an Islamic phrase map.
+- 📚 **Research workspace** — books directory with TOCs, PDF page jumping, bookmarks with categories/notes, recently viewed, and export (TXT/CSV/HTML/print).
+- 🧮 **Fiqh companion** — glossary, synonym explorer, Zakat and Shar'i measures calculator.
+- 📴 **Truly offline** — the full index is bundled inside the APK/EXE; the PWA caches it after the first load.
+- 🎨 **Comfortable reading** — light/sepia/dark themes, four font families, 15–28 px text, and a responsive mobile tab bar.
+
+**Tech stack | ٹیک اسٹیک:** Vanilla JavaScript · jQuery · localForage · Service Worker / PWA · Capacitor 7 (Android) · Electron 40 + electron-builder (Windows) · GitHub Actions CI/CD.
 
 > 📚 **Documentation set | دستاویزات:**
 > - `README.md` — this complete technical + user documentation (English + Urdu)
@@ -18,25 +34,57 @@
 
 ---
 
+<a id="downloads"></a>
+
+## 📥 Download & Install | ڈاؤن لوڈ اور انسٹال
+
+**Latest release | تازہ ترین ریلیز:** [github.com/yasinULLAH/fatawa-and-fiqh/releases/latest](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest)
+
+| Platform | Direct download | What you get |
+|---|---|---|
+| 🤖 **Android APK** | **[⬇️ Maktabatullah-Android.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk)** | Fullscreen installable app, Android 6.0+, offline index bundled |
+| 🪟 **Windows 10/11** | **[⬇️ Maktabatullah-Windows-Portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe)** | Single portable EXE, no install, no admin rights, starts fullscreen |
+| 🌐 **Web / PWA** | [yasinullah.github.io/fatawa-and-fiqh](https://yasinullah.github.io/fatawa-and-fiqh/) | Install from the browser (first load needs internet) |
+
+> Both installers are built automatically by **GitHub Actions** on every push to `main`. The version (`vX.Y.Z`) increments automatically, the Android `versionCode` is the workflow run number, and every release ships SHA-256 checksums. Build definition: [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml).
+
+**Android — install | اینڈرائیڈ:**
+1. Download the APK on your phone and open it.
+2. If Android asks, allow **Install unknown apps** for your browser or file manager.
+3. Install and open **Maktabatullah** — the 41.6 MB index is already inside the APK, so it works with **no internet** from the first second.
+
+**Windows — run | ونڈوز:**
+1. Download the portable EXE and double-click it (nothing is installed, no admin rights needed).
+2. The build is unsigned, so SmartScreen may warn: choose **More info → Run anyway**.
+3. `F11` toggles fullscreen, `Esc` leaves fullscreen.
+4. Optional offline PDFs: create a folder named `PDF` **next to the EXE** and put your book PDFs inside it (file names must match the index). The desktop app serves them automatically.
+
+**Offline & PDFs | آف لائن اور PDFs:** The complete search index (221,900 topics / 620 books) is bundled in both builds — search, books directory, bookmarks, notes, glossary and calculator work with zero internet. **The PDF books themselves are not included** for copyright reasons; page viewing needs the matching PDFs on your device (a `PDF` folder next to the EXE on Windows, or attach a local folder from Settings where the platform's folder picker supports it). YouTube-linked entries need internet.
+
+**Updates | اپ ڈیٹ:** Install the new APK over the old one (same signing key, bookmarks are kept) or replace the EXE. Every release lists its changes and direct download links.
+
+---
+
 ## 📑 Table of Contents | فہرست
 
-1. [Overview | تعارف](#sec-1)
-2. [What This App Does | یہ ایپ کیا کرتی ہے](#sec-2)
-3. [Collection & Data | مجموعہ اور ڈیٹا](#sec-3)
-4. [Feature Tour (all modules) | مکمل خصوصیات](#sec-4)
-5. [Search Reference | تلاش کی مکمل رہنمائی](#sec-5)
-6. [Operator Table | علامات کی جدول](#sec-6)
-7. [Step-by-Step Workflows | مرحلہ وار طریقے](#sec-7)
-8. [Settings Reference | سیٹنگز کی رہنمائی](#sec-8)
-9. [Keyboard Shortcuts | کی بورڈ شارٹ کٹس](#sec-9)
-10. [Files & Architecture | فائلیں اور ساخت](#sec-10)
-11. [First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن](#sec-11)
-12. [Running & Deployment | چلانا اور شائع کرنا](#sec-12)
-13. [Data, Privacy & Limits | ڈیٹا، رازداری اور حدود](#sec-13)
-14. [Troubleshooting | مسائل کا حل](#sec-14)
-15. [FAQ | اکثر پوچھے گئے سوالات](#sec-15)
-16. [Contributing & License | شراکت اور لائسنس](#sec-16)
-17. [Credits | اعترافات](#sec-17)
+1. [Download & Install (APK / EXE) | ڈاؤن لوڈ اور انسٹال](#downloads)
+2. [Overview | تعارف](#sec-1)
+3. [What This App Does | یہ ایپ کیا کرتی ہے](#sec-2)
+4. [Collection & Data | مجموعہ اور ڈیٹا](#sec-3)
+5. [Feature Tour (all modules) | مکمل خصوصیات](#sec-4)
+6. [Search Reference | تلاش کی مکمل رہنمائی](#sec-5)
+7. [Operator Table | علامات کی جدول](#sec-6)
+8. [Step-by-Step Workflows | مرحلہ وار طریقے](#sec-7)
+9. [Settings Reference | سیٹنگز کی رہنمائی](#sec-8)
+10. [Keyboard Shortcuts | کی بورڈ شارٹ کٹس](#sec-9)
+11. [Files & Architecture | فائلیں اور ساخت](#sec-10)
+12. [First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن](#sec-11)
+13. [Running & Deployment | چلانا اور شائع کرنا](#sec-12)
+14. [Data, Privacy & Limits | ڈیٹا، رازداری اور حدود](#sec-13)
+15. [Troubleshooting | مسائل کا حل](#sec-14)
+16. [FAQ | اکثر پوچھے گئے سوالات](#sec-15)
+17. [Contributing & License | شراکت اور لائسنس](#sec-16)
+18. [Credits | اعترافات](#sec-17)
 
 ---
 
@@ -597,7 +645,7 @@ fatawa-and-fiqh/
 ├── index.html              # Entire app: UI, styles, search engine, modals (single file)
 ├── help.html               # Standalone Urdu operator & shortcut guide
 ├── vid.html                # Video player for video/YouTube index entries
-├── sw.js                   # Service worker (cache maktabatullah-v4)
+├── sw.js                   # Service worker (cache maktabatullah-v5)
 ├── manifest.webmanifest    # PWA manifest
 ├── icon.png                # App icon (224×222 declared)
 ├── data.AM                 # 41.6 MB topic index (221,900 records, 620 books)
@@ -609,9 +657,18 @@ fatawa-and-fiqh/
 ├── README.md               # This documentation (English + Urdu)
 ├── CLIENT-README.md        # Plain-Urdu client handbook
 ├── FEATURES.md             # Detailed feature report
+├── .github/
+│   └── workflows/
+│       └── build-release.yml   # CI: builds APK + portable EXE, publishes releases
+├── build/
+│   ├── scripts/stage-web.js    # Copies the runtime files into a clean staging dir
+│   ├── android/                # Capacitor project (APK), version/signing/fullscreen patch
+│   └── electron/               # Electron project (portable EXE), loopback static server
 └── PDF/
     └── some.txt            # Placeholder; real PDFs are not distributed
 ```
+
+**Packaging | پیکیجنگ:** `build/android` wraps the exact web build in Capacitor and produces a signed, immersive-fullscreen APK with `data.AM` inside the APK assets. `build/electron` wraps the same files in Electron, serves them from a loopback-only HTTP server (so `XMLHttpRequest`, the service worker and PDF iframes behave exactly like the website), and packages a single portable EXE. Neither build needs a backend, and both are produced only on GitHub Actions.
 
 **Runtime flow | رن ٹائم بہاؤ**
 
@@ -670,6 +727,24 @@ Any page can be linked with `index.html?q=YOUR_QUERY` (URL-encode Urdu). The app
 2. Open the app online; the new service worker installs, claims clients, and the page reloads.
 3. If a stale version persists, use Settings → **ایپ کیش صاف کر کے تازہ لوڈ کریں**.
 4. New data: replace `data.AM`; users can force a refresh with **data.AM دوبارہ لوڈ کریں**, or the app fetches it if the cache flag is cleared.
+
+### 12.5 Prebuilt APK / EXE (GitHub Actions) | تیار APK اور EXE
+
+The repository ships a CI pipeline (`.github/workflows/build-release.yml`) that runs on **every push to `main`**:
+
+1. **Version** — the next `vMAJOR.MINOR.PATCH` is computed from the latest Git tag (or supplied with `workflow_dispatch`). The Android `versionCode` is the workflow run number.
+2. **Android job** (Ubuntu) — installs JDK 21 + Android SDK, stages the runtime files, generates the Capacitor project, injects the version and release signing key, patches immersive fullscreen, builds and verifies the APK, and confirms `assets/public/data.AM` is inside it.
+3. **Windows job** (`windows-latest`) — stages the same files, wraps them in Electron, and builds a single portable EXE with `data.AM` bundled as an extra resource.
+4. **Release job** — downloads both artifacts, writes `SHA256SUMS.txt`, generates bilingual release notes (download table, changelog since the previous tag, install steps), and publishes a GitHub Release with both installers.
+
+Download links always point at the latest release, so the README and client handbook never need editing for a new version:
+
+- APK → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk`
+- EXE → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe`
+
+Signing: the release APK is signed with a keystore stored only in repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Keeping the same key means new APKs install over old ones without uninstalling. If the secrets are absent, the workflow falls back to a debug APK so the build still succeeds.
+
+> Nothing is compiled on your own computer — GitHub's runners do all the work, which keeps the local disk and CPU free.
 
 ---
 
@@ -808,7 +883,7 @@ Contributions, issues and feature requests are welcome. Fork the repository, cre
 
 شراکتیں، مسائل اور تجاویز خوش آئند ہیں۔ ریپوزٹری فورک کریں، فیچر برانچ بنائیں، تبدیلیاں کمٹ کریں، پش کریں اور پل ریکوئسٹ کھولیں۔ ڈیٹا فارمیٹ مطابق رکھیں اور اردو و انگریزی دونوں تلاش آزمائیں۔
 
-Distributed under the **MIT License**. See the `LICENSE` file if present. | **MIT لائسنس** کے تحت تقسیم۔
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE). | **MIT لائسنس** کے تحت تقسیم۔
 
 ---
 
