@@ -2307,7 +2307,7 @@ body.modal-open {
 
     <div class="search-input-wrap">
       <div class="search-input-group">
-        <input type="text" id="txt" dir="auto" autofocus autocomplete="off" aria-label="تلاش کی عبارت" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
+        <input type="text" id="txt" dir="rtl" autofocus autocomplete="off" aria-label="تلاش کی عبارت" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
         <div class="input-actions">
           <button type="button" id="clearTxtBtn" class="icon-btn" title="تلاش کا خانہ صاف کریں" aria-label="تلاش صاف کریں">×</button>
           <button type="button" id="toggleOpsBtn" class="icon-btn" title="پیچیدہ تلاش کے لیے خصوصی ریجیکس علامات (۔ ، ' ؎ ؟ ؛ ٓ : ٪ ٭ / &amp; -) کی پٹی کھولیں یا بند کریں">علامات ⌄</button>
@@ -2372,7 +2372,7 @@ body.modal-open {
     </div>
     <div class="results-tools">
       <div class="filter-input-wrap">
-        <input type="text" id="txtR" dir="auto" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()" title="اوپر والے نتائج میں سے مزید مخصوص لفظ فلٹر کریں (Alt+F)">
+        <input type="text" id="txtR" dir="rtl" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()" title="اوپر والے نتائج میں سے مزید مخصوص لفظ فلٹر کریں (Alt+F)">
         <button type="button" id="clearFilterBtn" class="filter-clear-btn" title="نتائج کا فلٹر صاف کریں">×</button>
       </div>
       <select id="sortSelect" class="ctrl-select" title="نتائج کو بہترین مطابقت، اصل ترتیب، کتاب کے نام، صفحہ نمبر یا مختصر عنوان کے لحاظ سے ترتیب دیں">
@@ -2454,7 +2454,7 @@ body.modal-open {
       </div>
       <div class="books-split">
         <div class="books-list-pane">
-          <input type="text" id="bookDirSearch" class="form-input" dir="auto" placeholder="کتاب کا نام یا PDF تلاش کریں...">
+          <input type="text" id="bookDirSearch" class="form-input" dir="rtl" placeholder="کتاب کا نام یا PDF تلاش کریں...">
           <div class="books-scroll" id="booksDirList"></div>
         </div>
         <div class="toc-pane">
@@ -2465,7 +2465,7 @@ body.modal-open {
             </div>
             <button type="button" class="btn btn-sm primary" id="filterToBookBtn" style="display:none;" title="مرکزی سرچ کو صرف اسی منتخب کتاب تک محدود کریں">صرف اس کتاب میں تلاش</button>
           </div>
-          <input type="text" id="tocSearchInput" class="form-input" dir="auto" placeholder="اس کتاب کے عنوانات میں تلاش کریں...">
+          <input type="text" id="tocSearchInput" class="form-input" dir="rtl" placeholder="اس کتاب کے عنوانات میں تلاش کریں...">
           <div class="toc-list" id="tocEntriesList"></div>
         </div>
       </div>
@@ -2496,7 +2496,7 @@ body.modal-open {
       </div>
       <div id="bmSavedPane">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <input type="text" id="bookmarkSearchInput" class="form-input" dir="auto" placeholder="بک مارکس اور نوٹس میں تلاش کریں..." style="flex:1;min-width:180px;">
+          <input type="text" id="bookmarkSearchInput" class="form-input" dir="rtl" placeholder="بک مارکس اور نوٹس میں تلاش کریں..." style="flex:1;min-width:180px;">
           <select id="bookmarkCatFilter" class="ctrl-select" title="بک مارکس کو موضوع کے زمرے کے لحاظ سے فلٹر کریں">
             <option value="all">تمام زمروں</option>
             <option value="عام">عام</option>
@@ -2527,7 +2527,7 @@ body.modal-open {
       <button type="button" class="btn btn-sm" data-close="bookBreakdownModal" title="ونڈو بند کریں (Esc)">× بند</button>
     </div>
     <div class="modal-body">
-      <input type="text" id="breakdownSearchInput" class="form-input" dir="auto" placeholder="کتاب کا نام تلاش کریں..." style="margin-bottom:10px;">
+      <input type="text" id="breakdownSearchInput" class="form-input" dir="rtl" placeholder="کتاب کا نام تلاش کریں..." style="margin-bottom:10px;">
       <div id="bookBreakdownList"></div>
     </div>
   </div>
@@ -2551,11 +2551,11 @@ body.modal-open {
         <button type="button" class="modal-tab-btn" data-tools-tab="islamic" title="عشر، فدیہ/کفارہ/فطرانہ، ہجری تاریخ و حول اور فقہ حنفی میراث کیلکولیٹر">عشر، فدیہ، حول و میراث</button>
       </div>
       <div id="toolsSynPane">
-        <input type="text" id="synExplorerSearch" class="form-input" dir="auto" placeholder="مترادف لفظ تلاش کریں (مثلاً نماز، نکاح، سود)..." style="margin-bottom:10px;">
+        <input type="text" id="synExplorerSearch" class="form-input" dir="rtl" placeholder="مترادف لفظ تلاش کریں (مثلاً نماز، نکاح، سود)..." style="margin-bottom:10px;">
         <div id="synExplorerList"></div>
       </div>
       <div id="toolsEngPane" style="display:none;">
-        <input type="text" id="engExplorerSearch" class="form-input" dir="auto" placeholder="انگریزی یا اردو اصطلاح تلاش کریں (مثلاً zakat, divorce, riba)..." style="margin-bottom:10px;">
+        <input type="text" id="engExplorerSearch" class="form-input" dir="rtl" placeholder="انگریزی یا اردو اصطلاح تلاش کریں (مثلاً zakat, divorce, riba)..." style="margin-bottom:10px;">
         <div id="engExplorerList"></div>
       </div>
       <div id="toolsZakatPane" style="display:none;">
@@ -8124,6 +8124,63 @@ body.modal-open {
     });
   }
 
+  function detectTextDirection(value) {
+    var s = String(value == null ? "" : value);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x41) continue;
+      if (c >= 0x0590 && c <= 0x08FF) return "rtl";
+      if (c >= 0x0900 && c <= 0x0DFF) return "ltr";
+      if (c >= 0x0E00 && c <= 0x0EFF) return "ltr";
+      if (c >= 0x00C0 && c <= 0x024F) return "ltr";
+      if ((c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A)) return "ltr";
+    }
+    return "rtl";
+  }
+
+  function isDirectionalInput(el) {
+    if (!el) return false;
+    var tag = el.tagName;
+    if (tag === "TEXTAREA") return true;
+    if (tag !== "INPUT") return false;
+    var t = (el.type || "text").toLowerCase();
+    return t === "text" || t === "search" || t === "url" || t === "tel" || t === "email";
+  }
+
+  function syncInputDirection(el) {
+    if (!isDirectionalInput(el)) return;
+    if (el.getAttribute("data-dir-locked")) return;
+    var dir = detectTextDirection(el.value);
+    if (el.dir !== dir) el.dir = dir;
+  }
+
+  function initInputDirections() {
+    var els = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!isDirectionalInput(el)) continue;
+      if ((el.getAttribute("dir") || "").toLowerCase() === "ltr") {
+        el.setAttribute("data-dir-locked", "1");
+        continue;
+      }
+      syncInputDirection(el);
+    }
+    document.addEventListener("focusin", function (ev) {
+      syncInputDirection(ev.target);
+    }, false);
+    document.addEventListener("input", function (ev) {
+      syncInputDirection(ev.target);
+    }, false);
+    document.addEventListener("change", function (ev) {
+      syncInputDirection(ev.target);
+    }, false);
+    document.addEventListener("click", function () {
+      var active = document.activeElement;
+      if (!isDirectionalInput(active)) return;
+      setTimeout(function () { syncInputDirection(active); }, 0);
+    }, false);
+  }
+
   window.firstME = function () {
     syncCheckboxStyles();
   };
@@ -8997,6 +9054,7 @@ body.modal-open {
     initDictionaries();
     firstME();
     bindEvents();
+    initInputDirections();
     updateAppFullscreenUi();
     updateToolsFullscreenUi();
     var topInstallBtn = document.getElementById("installPwaBtn");
