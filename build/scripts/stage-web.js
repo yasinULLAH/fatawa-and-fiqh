@@ -29,6 +29,7 @@ const RUNTIME_FILES = [
   'fatawa.js',
   'fatawa_eng.js',
   'eng_ur_db.js',
+  'drive_pages_map.js',
   'data.AM',
   'icon.png',
   'icon-192.png',

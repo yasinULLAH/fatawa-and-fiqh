@@ -1,0 +1,2337 @@
+{
+  "total_books": 620,
+  "done_books": 186,
+  "not_done_books": 434,
+  "reasons": {
+    "folder_not_public": "Folder link exists in metadata, but the Drive folder is not public (needs Anyone with the link).",
+    "missing_folder_link": "Book is in the metadata, but the metadata has no shared_folder_link.",
+    "not_in_metadata": "No entry for this PDF in pdfchatbot_metadata.json or pdfrendering_detailed_summary.json."
+  },
+  "books": [
+    {
+      "pdf_filename": "AGHLAT_UL_AWAAM.PDF",
+      "book_title": "اغلاط العوام یعنی عوام کے غلط مسائل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "AL_KALAAM_UL_HAAVI.PDF",
+      "book_title": "الکلام الحاوی فی تحقیق عبارۃ الطحاوی",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "AL_KALAM_UL_HAVI.PDF",
+      "book_title": "الکلام الحاوی فی تحقیق عبارۃ الطحاوی",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "BAHISHTI_ZEVAR.PDF",
+      "book_title": "بہشتی زیور مکمل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "BEHISHTI_GOHAR.PDF",
+      "book_title": "بہشتی گوہر",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "BEHSHTI_ZIWAR.PDF",
+      "book_title": "بہشتی زیور مکمل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "DARHI_KI_SHAREI_HASIYAT.pdf",
+      "book_title": "DARHI KI SHAREI HASIYAT",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1S1-hqnaRmBuofdveKkYfE3L7m3OL92xw"
+    },
+    {
+      "pdf_filename": "DARHI_MUNDANA_GUNAH_E_KABEERA_AUR_IS_KA_MAZAK_URANA_KUFR.PDF",
+      "book_title": "داڑھی منڈانا گناہ کبیرہ ہے اور اس کا مذاق اڑانا کفر ہے",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "DARI_AUR_MONCHO_KA_HUKAM.pdf",
+      "book_title": "DARI AUR MONCHO KA HUKAM",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1wAWp-FwTrKVBNNh1Gn27XdCCSOXKrlzO"
+    },
+    {
+      "pdf_filename": "DARSI_BAHISHTI_ZAIWAR.pdf",
+      "book_title": "DARSI BAHISHTI ZAIWAR",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1luYvLpU6kkTcSIfW8jFZDEnazNFqG4Yj"
+    },
+    {
+      "pdf_filename": "DARSI_BAHISHTI_ZEWAR.pdf",
+      "book_title": "DARSI BAHISHTI ZEWAR",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1RDD2BTiBP2Dg4dHJ6CjiwMJsoTmtDdDb"
+    },
+    {
+      "pdf_filename": "DASTOORUL_TALABA.pdf",
+      "book_title": "DASTOORUL TALABA",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1uUanvx7f6YGDP3WSTE6b9am42vyV1sNb"
+    },
+    {
+      "pdf_filename": "DEEN_WA_SHARIEAT_KI_BUNYADAIN_AUR_FIQHI_USLOOL_WA_ZAABTAY.pdf",
+      "book_title": "DEEN WA SHARIEAT KI BUNYADAIN AUR FIQHI USLOOL WA ZAABTAY",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/14G-MQvGXpfpU-AycBTD952TkD10CzBAs"
+    },
+    {
+      "pdf_filename": "DIFA_AUR_SHADAT_KE_AQSAM_O_AHKAM.pdf",
+      "book_title": "DIFA AUR SHADAT KE AQSAM O AHKAM",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1G9-Ozk2J3NuupGlijtE6_ncpAFOfGIgL"
+    },
+    {
+      "pdf_filename": "DIGITAL_TASWEER_AUR_TV_K_ZAREY_TABLEEGH.pdf",
+      "book_title": "DIGITAL TASWEER AUR TV K ZAREY TABLEEGH",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1g-g4PTywYHaipXLUt0-_A6fSU0yFotke"
+    },
+    {
+      "pdf_filename": "DIGITAL_TASWER_OR_CD_KY_SHARE_AHKAM.pdf",
+      "book_title": "DIGITAL TASWER OR CD KY SHARE AHKAM",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1t5wwwW70YVCX3eMESh5WehUfb47FvQ1q"
+    },
+    {
+      "pdf_filename": "DIJITAL_TASWEER_FANNI_WA_SHAREI_TAJZIYA.pdf",
+      "book_title": "DIJITAL TASWEER FANNI WA SHAREI TAJZIYA",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1EzQBc6E4qZ0q7Mrhp7x0TsnzYfMm8COf"
+    },
+    {
+      "pdf_filename": "EIDAIN_MEIN_MUBARAKBADI.pdf",
+      "book_title": "EIDAIN MEIN MUBARAKBADI",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1rv_zMasVpbr2rq1ex3fpo417pA9nfW8s"
+    },
+    {
+      "pdf_filename": "EID_UL_AZHA_KA_PAIGHAM_UMMAT_E_MUSLIMA_K_NAAM.pdf",
+      "book_title": "EID UL AZHA KA PAIGHAM UMMAT E MUSLIMA K NAAM",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1AzqK_NScg0egrA9mmAxfB4-q7OuoIGK0"
+    },
+    {
+      "pdf_filename": "EISAL_E_SAWAB_PAR_AIK_TAHQIQI_NAZAR.pdf",
+      "book_title": "EISAL E SAWAB PAR AIK TAHQIQI NAZAR",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1EednrxGbN2WZMpt1x8dRn8mOyQFgxaGA"
+    },
+    {
+      "pdf_filename": "ELECTRONIC_KARUBAR_K_SHAREI_ZAWABIT_WA_AHKAM.pdf",
+      "book_title": "ELECTRONIC KARUBAR K SHAREI ZAWABIT WA AHKAM",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1csYZQetR71paxm3wcPttt9B5yATgnoD7"
+    },
+    {
+      "pdf_filename": "EMAMAH_KI_AZMAT_WA_AHMIYAT.pdf",
+      "book_title": "EMAMAH KI AZMAT WA AHMIYAT",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1gFn56YmSJcMlG4bTUQLbmAvxg7SHEzZK"
+    },
+    {
+      "pdf_filename": "FAHM_E_DEEN_COURSE_ISLAMI_AQAEID_THIRD_EDITION_2016.pdf",
+      "book_title": "FAHM E DEEN COURSE ISLAMI AQAEID THIRD EDITION 2016",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1WgPYH8b5KkfGVt_7kMBSjtrgxQE4CJ3P"
+    },
+    {
+      "pdf_filename": "FAHM_E_HADEES_VOL_02.pdf",
+      "book_title": "FAHM E HADEES VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/16KsbYhj7UWrATFhFBbgEPgUSVz_UZ0gb"
+    },
+    {
+      "pdf_filename": "FAHM_E_HADEES_VOL_03.pdf",
+      "book_title": "FAHM E HADEES VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1gEhYzkTynHKxayMsMEi6dAOJguKwD9FI"
+    },
+    {
+      "pdf_filename": "FAHM_E_MIRAS_KI_AASAN_RAHEN.pdf",
+      "book_title": "FAHM E MIRAS KI AASAN RAHEN",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/17DgQ5Lg2sYBu34MvR8z9w6reCoNlf-Bx"
+    },
+    {
+      "pdf_filename": "FAJAR_KI_JAMAT_K_WAQAT_SUNNAT.pdf",
+      "book_title": "FAJAR KI JAMAT K WAQAT SUNNAT",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1-sGkFSPaeHWQkH3hfGui0Sm3jClUt1Up"
+    },
+    {
+      "pdf_filename": "FALSAFA_E_HAJJ_O_QURBANI.PDF",
+      "book_title": "فلسفہ حج و قربانی",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "FARZ_NAMAZON_KAY_BAD_IJTEMAI_DUA.pdf",
+      "book_title": "FARZ NAMAZON KAY BAD IJTEMAI DUA",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Iqx2f4j1GFyxq2Y0bUdkJWTHE1WPH6z6"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_01.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1m9wItnx8d4x-bWHcSoUi6NU5ZogVY8Mc"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_02.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1EvkF4pUhZ8wmmLPZ8xJZ-Qa4nnqghY4N"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_03.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/10NptP5PQH_gzHmSAuh5LJbaSFa-WSTSI"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_04.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1oPQ6D3GueYHBTKlHsmhcpulVlbqVTe2g"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_05.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1oVP-dDOa8PY_i6NNxImk89U29YsxKiAx"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_06.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1I3kH-SWiSa9esQzxAEENjQJfeT1lgJ2P"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_07.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1lOYWlSDUcOwoqYF86cZsd8Or7-m3zZlb"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_08.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1G99N_nb_sCFZOAGGymukRoYGKOH0lJUE"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_09.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1znowVFJneTvXYh7iW9n6T48e6kjv2Vwj"
+    },
+    {
+      "pdf_filename": "FATAWA_ALAMGEERI_VOL_10.pdf",
+      "book_title": "FATAWA ALAMGEERI VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1oyi42pLBUNui7zqJAyP42YdJnOKh3MQ6"
+    },
+    {
+      "pdf_filename": "FATAWA_BAIYINAAT_VOL_1.pdf",
+      "book_title": "FATAWA BAIYINAAT VOL 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1owO-mecBV4FAoux0J3yFrMG6uQ6HumSs"
+    },
+    {
+      "pdf_filename": "FATAWA_BAIYINAAT_VOL_2.pdf",
+      "book_title": "FATAWA BAIYINAAT VOL 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1S6Ywd3hvSAUtyFFEQYcTOSvoEgb9Sdqr"
+    },
+    {
+      "pdf_filename": "FATAWA_BAIYINAAT_VOL_3.pdf",
+      "book_title": "FATAWA BAIYINAAT VOL 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1B5frxAFLnpd9BSaWBpAJEsz4wP-LtXmV"
+    },
+    {
+      "pdf_filename": "FATAWA_BAIYINAAT_VOL_4.pdf",
+      "book_title": "FATAWA BAIYINAAT VOL 4",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1TY3hVX6Pp_zmd0YP7moVDMTsMrU6HmFn"
+    },
+    {
+      "pdf_filename": "FATAWA_DARUL_ULOOM_ZAKARIYAH_UNICODE_VOL_01.pdf",
+      "book_title": "FATAWA DARUL ULOOM ZAKARIYAH UNICODE VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Uf1987i4mA9nmySahwEBjQjCw8Rwrcwj"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_01.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/13iifQYLEegaDC-KgKOhcHJMiHC4vvE1V"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_02.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Qlpuxxwvx5-HV0b7UT_hLVu7hlBtiOrp"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_03.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1mLermKbObapy-Xx61JKQXa5yvuL64_ms"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_04.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1KGNOWd-N-mMkzsIXBZm3CVInXOARB8Ej"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_05.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1lTWe42dFdS6S7GuYaFN186ZeNiWDz1WH"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_06.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/11kmRtq5RRUyRqD5hmxMBadxrxJwLVq9T"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_07.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1SmOEs6r81K1YoeBcC_NixM9XqBEcRKyh"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_08.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1QvaJeIRRy9Qs6_bvHlK65_Dl8-nrZH1Y"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_09.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1pFpJ3gTE3saY1GG-t41zU17BewHJWCVm"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_10.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1BPwcE636yPkSGP8yUn1ubA3XpIRixVh_"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_11.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 11",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1MrxxjmLEdsfiHOdek_4MiRtsY_1SQcKR"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_12.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 12",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/16RATNMoHLCFXytkyH-Z2y5Vq01jMcjRt"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_13.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 13",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Uu6oeRdjqX1UkoYnlWn2F1NQCqe-DCU1"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_DEOBAND_VOL_14.pdf",
+      "book_title": "FATAWA DAR UL ULOOM DEOBAND VOL 14",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1EWDZlZGHvI0OD3usWrUzTqgsNuCJArYU"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_1.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1iqhq_inEdvIQCMRoph2vhgdUzS0ut548"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_2.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1fA3s4hwbZVRaND61UQZqhadRZiYjTZt5"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_3.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/16qBei0i283c1Ok5Xw78eZSFFtu0YeNfy"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_4.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 4",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Yy7Vf3IGwEwmXjvvxVUsOX7mYG6Nq7f6"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_5.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 5",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1GGfv-NXiicf8HRXmZ4pef2kwASv7zVQD"
+    },
+    {
+      "pdf_filename": "FATAWA_DAR_UL_ULOOM_ZAKARIYA_VOL_6.pdf",
+      "book_title": "FATAWA DAR UL ULOOM ZAKARIYA VOL 6",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1MlO95Zgdlw-e-GfpefSSI_cZ2UHQrta3"
+    },
+    {
+      "pdf_filename": "FATAWA_DENIYAH_VOL_01.pdf",
+      "book_title": "FATAWA DENIYAH VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1nwdiodhKeDrt0Fqs7HrFMBW-fsrUvKWX"
+    },
+    {
+      "pdf_filename": "FATAWA_DENIYAH_VOL_03.pdf",
+      "book_title": "FATAWA DENIYAH VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1TC5SvLJ8doYULy2D7gkTySIleCYQ_hfS"
+    },
+    {
+      "pdf_filename": "FATAWA_DENIYAH_VOL_04.pdf",
+      "book_title": "FATAWA DENIYAH VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1pijA7QB-om8ATPF_i2luAGnXscC8BZca"
+    },
+    {
+      "pdf_filename": "FATAWA_DENIYAH_VOL_05.pdf",
+      "book_title": "FATAWA DENIYAH VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1SXLSZ16GnOXGOLvFoLeGJoyIaf7JJN19"
+    },
+    {
+      "pdf_filename": "FATAWA_FALAHIYA_VOL_01.pdf",
+      "book_title": "FATAWA FALAHIYA VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1wR9Za37xGEqhpObTQF5m_UzRyajl1tw2"
+    },
+    {
+      "pdf_filename": "FATAWA_FALAHIYA_VOL_02.pdf",
+      "book_title": "FATAWA FALAHIYA VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1wg_U1hlPNYhZbBU3gdeRHh5k3COIvvAM"
+    },
+    {
+      "pdf_filename": "FATAWA_FALAHIYA_VOL_03.pdf",
+      "book_title": "FATAWA FALAHIYA VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/15t5e0oBCqQCTSxkISaPR84SQIy2hCC6h"
+    },
+    {
+      "pdf_filename": "FATAWA_FALAHIYA_VOL_04.pdf",
+      "book_title": "FATAWA FALAHIYA VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/17SVgnEGcUSm5dYfRFviRdfKEL1hN4JXY"
+    },
+    {
+      "pdf_filename": "FATAWA_FAREDIYAH_VOL_1.pdf",
+      "book_title": "FATAWA FAREDIYAH VOL 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1D39xF9EDFnY1ClX9cTeAZCc4_q5DuOkx"
+    },
+    {
+      "pdf_filename": "FATAWA_FAREDIYAH_VOL_2.pdf",
+      "book_title": "FATAWA FAREDIYAH VOL 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1fTPmSqxKS9IVAVDutVdMA4fk_NXXrm7y"
+    },
+    {
+      "pdf_filename": "FATAWA_FAREDIYAH_VOL_3.pdf",
+      "book_title": "FATAWA FAREDIYAH VOL 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1h-8t0KlYswaQyhA3KwIhQ0AbdU4yGEnZ"
+    },
+    {
+      "pdf_filename": "FATAWA_FAREDIYAH_VOL_4.pdf",
+      "book_title": "FATAWA FAREDIYAH VOL 4",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1SrKN18-du_DlICKdnyfkHMyw8VA-bPdb"
+    },
+    {
+      "pdf_filename": "FATAWA_FAREDIYAH_VOL_5.pdf",
+      "book_title": "FATAWA FAREDIYAH VOL 5",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1yEyoC1fVwwV9abjgvLjqnQu6MPsuB56t"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_1.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1jYoTMTzIqha9X4TRypVz5hb_YBMkxGxr"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_2.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1J2XURXja3SpzZWLVu0Gn-YNLroF1w3By"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_3.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1YVFYL9Tf9eR2DFWnt3DxLVdxhzS9nG4h"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_4.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 4",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1VS85eS8mMGmAuRLwjSr4iaFikA3Q9ypc"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_5.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 5",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ntSgQh_y7zldpIbIDGBSdxfQzWQWw9x-"
+    },
+    {
+      "pdf_filename": "FATAWA_HAQQANIYAH_VOL_6.pdf",
+      "book_title": "FATAWA HAQQANIYAH VOL 6",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/13SvxptSyzs6hrSFDJX5NiS7MbZDdHL1V"
+    },
+    {
+      "pdf_filename": "FATAWA_KN_1.pdf",
+      "book_title": "FATAWA KN 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1GQMV7FCrblsyfphNPtbyLEg5Lf6srIH9"
+    },
+    {
+      "pdf_filename": "FATAWA_KN_2.pdf",
+      "book_title": "FATAWA KN 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1twBaUksSEAuDo-LbAq-OAhwdoNmSR8sM"
+    },
+    {
+      "pdf_filename": "FATAWA_KN_3.pdf",
+      "book_title": "FATAWA KN 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1PMTm-FrbJDvV1rpz2WkuMLPeDeY_YLG6"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_01.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1IOdlTkDTnliZBrIVzCNl3yH9EPxzIaGP"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_02.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/10x4MaW4YvAkYDUL5qNqMzDd6ChzJKHPY"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_03.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1XSQpOzJ9wV3ypTmIGiKlOXDg7M3VJxOS"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_04.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1T-lVB7bJZVOP-9ZlQdesMa8yV2ZnjbCq"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_05.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1mg4_gvXePy0lPSV1EXiDQ3N73phgJkkf"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_06.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1YbhO-sWTaQSLDoXJP5znskLNKnS9QQ1a"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_07.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1pmHJPUCUHYb82Ckv1jMLAMVKwlF3LnwN"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_08.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1zsyfc8XDN2HYq8CtlUUUvEFBfch9_Lsx"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_09.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1dSHzjzCzjxMdzYfv8Cv7MyiD7PToJbkZ"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_10.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1nV6CaC20BlrnRP9JdwgrwCYR4m26ofko"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_11.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 11",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1_gA1I2N0HM6KrfXo9vgqDDigMSlpAyfK"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_12.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 12",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1WLjefLyQPKv98yugnLnkaUxV3VN6vhGU"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_13.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 13",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1hs8WJ8OYQzVNkmVk7UHKd6-DdZ60HOi9"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_14.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 14",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1BUVtXcZgx5ND7-TjmNMtn5BnOZqE0T-3"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_15.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 15",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1A0cf3-V-npqnT8sOy7zqDkM-bgF6ttA6"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_16.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 16",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/13JbQtsoVw8TsYd_X7niQerjhhJqURbFx"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_17.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 17",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/100UBS0b5_zvoZLwDugSW0g5dgfXXKNlP"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_18.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 18",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1d4AOYFgIhOYtrJxCqPreAcDHZbD1T-q_"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_19.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 19",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1G6eU0F34cLN-d0pgHMYrLi928BCOjNrR"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_20.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 20",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1-Dbj_xjNu1t5BmOi6Nr2GUjKEQvhb09U"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_21.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 21",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1XRoY5pwPwsQs9ZQNRLgJLG0mGwkyHovj"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_22.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 22",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1qYnL5YyVUEJQFRCinI2I4HcHgYJHbb_E"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_23.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 23",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Mf84QgPzlLXU2efyPH1DvMNA8sSE3cu_"
+    },
+    {
+      "pdf_filename": "FATAWA_MAHMOODIAH_VOL_24.pdf",
+      "book_title": "FATAWA MAHMOODIAH VOL 24",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ZkUOi84CCijN5_MdmCnUxWSEIIkaj1Yl"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_01.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1g3uOBFkunzXhhPtSCDc9eKtvZWRCySqT"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_02.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1XoJRlv1a8BtgMmWsho9FlGObTsUemCJq"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_03.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1-lkSWtQPWdCK5-aKrQjhiCppdUYI53Pr"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_04.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1O-eqbg3-iBar3Uq0MYa_cZoUjowTnAsj"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_05.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/120WUcvNLMfY4olvQ7HHwwjbOBjr5sEjk"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_06.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1I5QeLjgnnH9TWnUj2IfISY3RNjlHDgRU"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_07.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1oVaARO-7RuletH3fRqbflVwjk8y4DzX-"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_08.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1zF0XyKwtH74jBW62iT6HE49mWr0-57iA"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_09.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1HtTafTYuTuVsOl8GvqRq9vDre_cn6o_L"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_10.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/14nEsO1u1huPTf4vlfa1Kv3sUemhOC75f"
+    },
+    {
+      "pdf_filename": "FATAWA_MUFTI_MAHMOOD_VOL_11.pdf",
+      "book_title": "FATAWA MUFTI MAHMOOD VOL 11",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ZvUoZRlXwg3v_gRkKeP4-uFxGD_uqWV7"
+    },
+    {
+      "pdf_filename": "FATAWA_O_TAREEQA_MILAD_SHAREEF.PDF",
+      "book_title": "فتاوی میلاد شریف مع طریقہ میلاد شریف",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_01.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ZsZM8BgaQKZROifw6hLFqS_ouUo7l0da"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_02.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1dyk0gRFf9xTUcKTZ1GNz3lt1_6eN_-h2"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_03.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ql6WyOVzGV5Y2UsNHNbkbZGjEg3TYUQ9"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_04.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1KAga8sz7qqsuDleSsy7n0MAC5YrpGWrI"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_05.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ZHbgghb0FV2OMn0j5rFBNdEAApcU-MLx"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_06.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1b9EUzPuRJgQKodaqDmm-qoa9eBr19Iw5"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_07.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1KH23sq23IYIiy7wYhKSGRfHtI8LV5Bek"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_08.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Y35KRnoArlkHbVNssuLnYzBfNVNx2wUe"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_09.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1wvmMAStZDS6jJlu6-5PzB0e7y-R6rKrC"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_10.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1wmJzc3ifA5MtWdMhv3rZY4tUsgaAsvvM"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_11.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 11",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1HSsS0gZEC5SZkqCTIA309V7dJiN-dW0Q"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_12.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 12",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1sncQKz60Qj44rR3qnuNJdtz3yfCN1LlQ"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_13.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 13",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1-Fr9CtLTHI4hU5M20C5yVewfjGORuNIb"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_14.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 14",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1pXPYgLD6KC0ziJ4KUgRxs9-p9ITnlfMH"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_15.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 15",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1yC6i9_R96IWEZPeYtG2ZAzDGgvxx5ByW"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_16.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 16",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1XJVxuvU46iM2FUf3TkfyQBnpVaPHhrgu"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_17.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 17",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1JyE_nWoaaOIJ_BT4cef6oXKaTzguIp7j"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_18.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 18",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1TdSd5bBRajQ35y7BjwjYY5il4GzGxfup"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_19.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 19",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1XG7hNqLI0eCWSXSd3TEeM3UaSLVGaomk"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_20.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 20",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1d7eKzGcsrSpzYYHAKZOaaACbaLfLzM7v"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_21.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 21",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1dHxaGWFccRiH2Amab3yuM0lZAgq0ikT0"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_22.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 22",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/16oezU0xhFFtESsxiu9yT2OFxffC_7xQK"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_23.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 23",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Hia3yV75aI1_cHjF_T7PXFLL6LJyXLpi"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_24.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 24",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1rTGlBTa0Y7XBP0mKfRodKTisBl5vYWBe"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_25.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 25",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1fwJkgfbjBxHD_KQqLLWQxwRofYkY0UST"
+    },
+    {
+      "pdf_filename": "FATAWA_QASMIYAH_VOL_26.pdf",
+      "book_title": "FATAWA QASMIYAH VOL 26",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1nIoY_5prvH-otkTJstbr765mucw1B2HB"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_01.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 01",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1jIhpEh_5nkBazJXM6FaUsebG0Y4d8car"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_02.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 02",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ovYxpw97C1shbxoBvuWgqprlUhWyGd6D"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_03.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 03",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1Z5E2YAWKfccx0zsxVn-h-UPh8cGfBr1i"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_04.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 04",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1h8sU92YJ2rHqJGhEDc2TzbzhGxjrtK19"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_05.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 05",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1ITEvBSnfthdtmt0-Xqk2b1O_4upbHACv"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_06.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 06",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1YtQ2ajcFqgo96c-IVQd-dnjnOS-S_ggL"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_07.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 07",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1IpYSx3lyXJQ2jAGFTxsBnyqpmX2tWAaO"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_08.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 08",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1IwwcE0FaQzLA-Gz8QYkgugdHVtJgpc22"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_09.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 09",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1cyJrJaPjXgN9GMa9JcsNyOthfCDgmy2p"
+    },
+    {
+      "pdf_filename": "FATAWA_RAHEMIAH_VOL_10.pdf",
+      "book_title": "FATAWA RAHEMIAH VOL 10",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1bkJBi3pNXuxf75rCPc83jxU51QUfvQYO"
+    },
+    {
+      "pdf_filename": "FATAWA_USMANI_VOL_1.pdf",
+      "book_title": "FATAWA USMANI VOL 1",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1LDe9cTlzCaxG-mkbGDb_E4s2JOYFdjBJ"
+    },
+    {
+      "pdf_filename": "FATAWA_USMANI_VOL_2.pdf",
+      "book_title": "FATAWA USMANI VOL 2",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1F5KH9w7p6dOqf7yebWIyHf78ZkybXkia"
+    },
+    {
+      "pdf_filename": "FATAWA_USMANI_VOL_3.pdf",
+      "book_title": "FATAWA USMANI VOL 3",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1-FZ5Lm-AWsKmK_lmH2grlGV3ARsD7dw4"
+    },
+    {
+      "pdf_filename": "FATAWA_USMANI_VOL_4.pdf",
+      "book_title": "FATAWA USMANI VOL 4",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1fqtI5g01Hh7iTWzwFo0tunwYVaJ5n6IT"
+    },
+    {
+      "pdf_filename": "GANA_BAJANA_HAQ_AS_SAMA.PDF",
+      "book_title": "حق السماع",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "GHAIR_SOODI_BANKARI.PDF",
+      "book_title": "غیر سودی بینکاری",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "HAKEEM_UL_UMMAT_KE_SYASI_AFKAR.PDF",
+      "book_title": "حکیم الامت کے سیاسی افکار",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "HAMARA_MAASHI_NIZAM.PDF",
+      "book_title": "ہمارا معاشی نظام",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "HUDOOD_ORDINANCE_AIK_ILMI_JAIZA.PDF",
+      "book_title": "حدود آرڈیننس ایک علمی جائزہ",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "IJTEHAD_O_TAQLEED_KA_AAKHRI_FAISLA.PDF",
+      "book_title": "اجتہاد و تقلید کا آخری فیصلہ",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "ISLAM_MEIN_KHULA_KI_HAQEEQAT.PDF",
+      "book_title": "اسلام میں خلع کی حقیقت",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "ISLAM_MEIN_PARDA_KI_AHMIAT.PDF",
+      "book_title": "اسلام میں پردہ کی اہمیت",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "ISTIKHARA_KA_MASNOON_TARIQA.PDF",
+      "book_title": "استخارہ کا مسنون طریقہ",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_24.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 24",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1YQ4sNyaOJ5YcOQjn6kwK1JIup6B0f30t"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_25_A.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 25 A",
+      "reason": "folder_not_public",
+      "shared_folder_link": "https://drive.google.com/drive/folders/1IxMkeQVLJ5Jx7_yta7bA9bZnJrB-BlFr"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_25_B.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 25 B",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_26.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 26",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_27.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 27",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_28.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 28",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_29_A.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 29 A",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_29_B.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 29 B",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_30.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 30",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MABAHIS_VOL_31.pdf",
+      "book_title": "JADEED FIQHI MABAHIS VOL 31",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MASAIL_VOL_1.pdf",
+      "book_title": "JADEED FIQHI MASAIL VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MASAIL_VOL_2.pdf",
+      "book_title": "JADEED FIQHI MASAIL VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MASAIL_VOL_3.pdf",
+      "book_title": "JADEED FIQHI MASAIL VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MASAIL_VOL_4.pdf",
+      "book_title": "JADEED FIQHI MASAIL VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_FIQHI_MASAIL_VOL_5.pdf",
+      "book_title": "JADEED FIQHI MASAIL VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_MOEASHI_MASAEIL_KI_ISLAMIZATION_KA_SHAREI_JAIZA.pdf",
+      "book_title": "JADEED MOEASHI MASAEIL KI ISLAMIZATION KA SHAREI JAIZA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_MUAMLAAT_KAY_SHARE_AHKAAM_VOL_1.pdf",
+      "book_title": "JADEED MUAMLAAT KAY SHARE AHKAAM VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_MUAMLAAT_KAY_SHARE_AHKAAM_VOL_2.pdf",
+      "book_title": "JADEED MUAMLAAT KAY SHARE AHKAAM VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JADEED_MUAMLAAT_KAY_SHARE_AHKAAM_VOL_3.pdf",
+      "book_title": "JADEED MUAMLAAT KAY SHARE AHKAAM VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_01.pdf",
+      "book_title": "JAME UL FATAWA VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_02.pdf",
+      "book_title": "JAME UL FATAWA VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_03.pdf",
+      "book_title": "JAME UL FATAWA VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_04.pdf",
+      "book_title": "JAME UL FATAWA VOL 04",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_05.pdf",
+      "book_title": "JAME UL FATAWA VOL 05",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_06.pdf",
+      "book_title": "JAME UL FATAWA VOL 06",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_07.pdf",
+      "book_title": "JAME UL FATAWA VOL 07",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_08.pdf",
+      "book_title": "JAME UL FATAWA VOL 08",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_09.pdf",
+      "book_title": "JAME UL FATAWA VOL 09",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_10.pdf",
+      "book_title": "JAME UL FATAWA VOL 10",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAME_UL_FATAWA_VOL_11.pdf",
+      "book_title": "JAME UL FATAWA VOL 11",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAMIUL_FATAWA_VOL_06_MUDALLAL.pdf",
+      "book_title": "JAMIUL FATAWA VOL 06 MUDALLAL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JANWARON_KAY_HUQOOQ_O_AHKAM.pdf",
+      "book_title": "JANWARON KAY HUQOOQ O AHKAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_1.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_2.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_3.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_4.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_6.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 6",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "JAWAHIR_UL_FIQAH_VOL_7.pdf",
+      "book_title": "JAWAHIR UL FIQAH VOL 7",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KAPRAY_MOR_KAR_TAKHNY_KHULAY_RAKHNY_KA_HUKAM.pdf",
+      "book_title": "KAPRAY MOR KAR TAKHNY KHULAY RAKHNY KA HUKAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_1.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_2.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_3.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_4.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_5.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAIR_UL_FATAWA_VOL_6.pdf",
+      "book_title": "KHAIR UL FATAWA VOL 6",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHANAY_SAY_PEHLAY_BISMILLAH_YA_BISMILLAH_WA_ALA_BARAKATILLAH.pdf",
+      "book_title": "KHANAY SAY PEHLAY BISMILLAH YA BISMILLAH WA ALA BARAKATILLAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHARUL_KALAAM_FI_MASEALATIL_QIYAAM.pdf",
+      "book_title": "KHARUL KALAAM FI MASEALATIL QIYAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAWABUN_KI_TABIR_VOL_02.pdf",
+      "book_title": "KHAWABUN KI TABIR VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAWATEEN_KA_DINI_MUALLIM.pdf",
+      "book_title": "KHAWATEEN KA DINI MUALLIM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAWATEEN_KI_NAMAZ_KA_SUNNAT_TARIQA.pdf",
+      "book_title": "KHAWATEEN KI NAMAZ KA SUNNAT TARIQA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAWATEEN_KI_ZAIB_O_ZENAK_KAY_SHARI_AHKAM_OR_UNKI_SCIENCEI_HIKMATEN.pdf",
+      "book_title": "KHAWATEEN KI ZAIB O ZENAK KAY SHARI AHKAM OR UNKI SCIENCEI HIKMATEN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAZINATUL_FIQH_VOL_01.pdf",
+      "book_title": "KHAZINATUL FIQH VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAZINATUL_FIQH_VOL_02.pdf",
+      "book_title": "KHAZINATUL FIQH VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHAZINATUL_FIQH_VOL_03.pdf",
+      "book_title": "KHAZINATUL FIQH VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KHUWAB_KI_SHARI_HESIYYAT.pdf",
+      "book_title": "KHUWAB KI SHARI HESIYYAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_1.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_2.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_3.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_4.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_5.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_6.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 6",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_7.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 7",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_8.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 8",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIFAYAT_UL_MUFTI_VOL_9.pdf",
+      "book_title": "KIFAYAT UL MUFTI VOL 9",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_HAMMAAM.pdf",
+      "book_title": "KITABUL HAMMAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_MASAIL_VOL_1.pdf",
+      "book_title": "KITABUL MASAIL VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_MASAIL_VOL_2.pdf",
+      "book_title": "KITABUL MASAIL VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_MASAIL_VOL_3.pdf",
+      "book_title": "KITABUL MASAIL VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_MASAIL_VOL_4.pdf",
+      "book_title": "KITABUL MASAIL VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_MASAIL_VOL_5.pdf",
+      "book_title": "KITABUL MASAIL VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_01.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_02.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_03.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_04.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 04",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_05.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 05",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_06.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 06",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_07.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 07",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_08.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 08",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_09.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 09",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_10.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 10",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_11.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 11",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_12.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 12",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_13.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 13",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_14.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 14",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_15.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 15",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_16.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 16",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_17.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 17",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_18.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 18",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITABUL_NAWAZIL_VOL_19.pdf",
+      "book_title": "KITABUL NAWAZIL VOL 19",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_1.pdf",
+      "book_title": "KITAB UL FATAWA VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_2.pdf",
+      "book_title": "KITAB UL FATAWA VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_3.pdf",
+      "book_title": "KITAB UL FATAWA VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_4.pdf",
+      "book_title": "KITAB UL FATAWA VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_5.pdf",
+      "book_title": "KITAB UL FATAWA VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KITAB_UL_FATAWA_VOL_6.pdf",
+      "book_title": "KITAB UL FATAWA VOL 6",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIYA_KSIS_MUJTAHID_KI_PERWI.pdf",
+      "book_title": "KIYA KSIS MUJTAHID KI PERWI",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KIYA_ZIKR_E_JAHRI_HARAAM_YA_MAKROOH_HAY.pdf",
+      "book_title": "KIYA ZIKR E JAHRI HARAAM YA MAKROOH HAY",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "KURSI_PER_NAMAAZ_KA_JAWAAZ_W_ADM_E_JAWAAZ.pdf",
+      "book_title": "KURSI PER NAMAAZ KA JAWAAZ W ADM E JAWAAZ",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "LIBAAS_KE_SHAREE_USOOL.PDF",
+      "book_title": "لباس کے شرعی اصول",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "MAGHRIBI_MUMALIK_KE_JADEED_FIQHI_MASAIL_AUR_UN_KA_HAL.PDF",
+      "book_title": "مغربی ممالک کے چند جدید فقہی مسائل اور ان کا حل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "MAGHRIBI_MUMALIK_K_CHAND_FIQHI_MASAIL.PDF",
+      "book_title": "مغربی ممالک کے چند جدید فقہی مسائل اور ان کا حل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "MAH_E_MUHARRAM_UL_HARAM.pdf",
+      "book_title": "MAH E MUHARRAM UL HARAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MANASIK_E_HAJ_O_UMRA.pdf",
+      "book_title": "MANASIK E HAJ O UMRA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MANGNI_SHADI_KE_MSAIL_KA_HAL.pdf",
+      "book_title": "MANGNI SHADI KE MSAIL KA HAL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAQALA_HURMAT_MUSAHARAT_SAY_MUTAEALLIQ_CHAND_SAWALOON_K_JAWABAAT.pdf",
+      "book_title": "MAQALA HURMAT MUSAHARAT SAY MUTAEALLIQ CHAND SAWALOON K JAWABAAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MARD_OR_URAT_K_SAJDEY_MEIN_FARAQ.pdf",
+      "book_title": "MARD OR URAT K SAJDEY MEIN FARAQ",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MARD_W_AURAD_KI_NAMAZ_KA_FARAQ_AHADEES_W_FIQH_KI_ROSHNI_MAIN.pdf",
+      "book_title": "MARD W AURAD KI NAMAZ KA FARAQ AHADEES W FIQH KI ROSHNI MAIN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAREEZ_AUR_MOEALIG_KAY_ISLAMI_AHKAAM.pdf",
+      "book_title": "MAREEZ AUR MOEALIG KAY ISLAMI AHKAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAAL_E_SAFAAR.pdf",
+      "book_title": "MASAAL E SAFAAR",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAEIL_E_BAHISHTI_ZEWAR_VOL_01.pdf",
+      "book_title": "MASAEIL E BAHISHTI ZEWAR VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAEIL_E_BAHISHTI_ZEWAR_VOL_02.pdf",
+      "book_title": "MASAEIL E BAHISHTI ZEWAR VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_QURBANI_MUHAQQAQ_W_MUDALLAL.pdf",
+      "book_title": "MASAIL E QURBANI MUHAQQAQ W MUDALLAL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RAMAZAN.pdf",
+      "book_title": "MASAIL E RAMAZAN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_01.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_02.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_03.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_04.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 04",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_05.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 05",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_06.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 06",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_07.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 07",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_08.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 08",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_09.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 09",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_10.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 10",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_11.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 11",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_12.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 12",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_13.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 13",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_14.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 14",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_16.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 16",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_17.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 17",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASAIL_E_RIFAT_QASMI_VOL_18.pdf",
+      "book_title": "MASAIL E RIFAT QASMI VOL 18",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MASALA_QURBANI_WITH_SAIF_E_YAZDANI.PDF",
+      "book_title": "مسئلہ قربانی مع رسالہ سیف یزدانی",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "MASNOON_UMRAN_QADAM_BA_QADAM.pdf",
+      "book_title": "MASNOON UMRAN QADAM BA QADAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_01.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_02.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_03.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_04.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 04",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_05.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 05",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_06.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 06",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_07.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 07",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_08.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 08",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_09.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 09",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_10.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 10",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_11.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 11",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_12.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 12",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_13.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 13",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_14.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 14",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_15.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 15",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_16.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 16",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_17.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 17",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_18.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 18",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_19.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 19",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_20.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 20",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_21.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 21",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_22.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 22",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_23.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 23",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_24.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 24",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_25.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 25",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_26.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 26",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_27.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 27",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_28.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 28",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_29.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 29",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_30.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 30",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_31.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 31",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_32.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 32",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_33.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 33",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_34.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 34",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_35.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 35",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_36.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 36",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_37.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 37",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_38.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 38",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_39.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 39",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_40.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 40",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_41.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 41",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_42.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 42",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_43.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 43",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_44.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 44",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MAUSUA_FIQHIYYAH_MUTARJAM_URDU_VOL_45.pdf",
+      "book_title": "MAUSUA FIQHIYYAH MUTARJAM URDU VOL 45",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MIFTAHUL_AUWZAAN.pdf",
+      "book_title": "MIFTAHUL AUWZAAN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MIFTAH_US_SALAT.pdf",
+      "book_title": "MIFTAH US SALAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MUHAQQAQ_W_MUDALLAL_JADEED_MASAIL_VOL_01.pdf",
+      "book_title": "MUHAQQAQ W MUDALLAL JADEED MASAIL VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MUHAQQAQ_W_MUDALLAL_JADEED_MASAIL_VOL_02.pdf",
+      "book_title": "MUHAQQAQ W MUDALLAL JADEED MASAIL VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MUKAMMAL_WA_MUDALLAL_MASAEIL_E_MUZARAEAT.pdf",
+      "book_title": "MUKAMMAL WA MUDALLAL MASAEIL E MUZARAEAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MUKHTASAR_MASNOON_HAJJ_WA_UMRAH.pdf",
+      "book_title": "MUKHTASAR MASNOON HAJJ WA UMRAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MURAWAJA_ISLAMI_COMPINIES_AUR_ISLAMI_MUSHARKAT_WA_MUDARBAT.pdf",
+      "book_title": "MURAWAJA ISLAMI COMPINIES AUR ISLAMI MUSHARKAT WA MUDARBAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MURAWWAJAH_MOZON_SOCKS_PER_MASAH_KA_MASLA.PDF",
+      "book_title": "مروجہ موزوں پر مسح کا مسئلہ",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "MURAWWAJAH_TAKAFUL_KA_FIQHI_JAIZAH.pdf",
+      "book_title": "MURAWWAJAH TAKAFUL KA FIQHI JAIZAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MURAWWAJA_JALSEY.pdf",
+      "book_title": "MURAWWAJA JALSEY",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "MUSALMAN_TAJIR.pdf",
+      "book_title": "MUSALMAN TAJIR",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAFAEIS_UL_FIQH_VOL_01.pdf",
+      "book_title": "NAFAEIS UL FIQH VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAFAEIS_UL_FIQH_VOL_02.pdf",
+      "book_title": "NAFAEIS UL FIQH VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAFAEIS_UL_FIQH_VOL_03.pdf",
+      "book_title": "NAFAEIS UL FIQH VOL 03",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAFAEIS_UL_FIQH_VOL_04.pdf",
+      "book_title": "NAFAEIS UL FIQH VOL 04",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAFAEIS_UL_FIQH_VOL_05.pdf",
+      "book_title": "NAFAEIS UL FIQH VOL 05",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAJM_UL_FATAWA_VOL_1.pdf",
+      "book_title": "NAJM UL FATAWA VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAJM_UL_FATAWA_VOL_2.pdf",
+      "book_title": "NAJM UL FATAWA VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAAZ_K_MUFSIDAAT.pdf",
+      "book_title": "NAMAAZ K MUFSIDAAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAAZ_SUNNAT_K_MUTABIQ_PARHANAY_KA_TAREEQA.pdf",
+      "book_title": "NAMAAZ SUNNAT K MUTABIQ PARHANAY KA TAREEQA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZAIN_SUNNAT_KE_MUTABIQ_PARHIYE.PDF",
+      "book_title": "نماز سنت کے مطابق پڑہیں",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "NAMAZ_E_JUMA_KI_SUNNAT_NAMAZ_OR_US_KI_RAKAT_TADAD.pdf",
+      "book_title": "NAMAZ E JUMA KI SUNNAT NAMAZ OR US KI RAKAT TADAD",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZ_KAY_MASAIL_KA_INSICLOPIDIA_VOL_1.pdf",
+      "book_title": "NAMAZ KAY MASAIL KA INSICLOPIDIA VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZ_KAY_MASAIL_KA_INSICLOPIDIA_VOL_2.pdf",
+      "book_title": "NAMAZ KAY MASAIL KA INSICLOPIDIA VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZ_KAY_MASAIL_KA_INSICLOPIDIA_VOL_3.pdf",
+      "book_title": "NAMAZ KAY MASAIL KA INSICLOPIDIA VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZ_KAY_MASAIL_KA_INSICLOPIDIA_VOL_4.pdf",
+      "book_title": "NAMAZ KAY MASAIL KA INSICLOPIDIA VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAMAZ_K_LIYE_BACHOIN_KO_SATH_LANEY_KA_SHARI_HUKAM.pdf",
+      "book_title": "NAMAZ K LIYE BACHOIN KO SATH LANEY KA SHARI HUKAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NAYA_SAAL_MAGHRIB_AUR_ISLAM_KA-NUQTA_E_NAZAR.pdf",
+      "book_title": "NAYA SAAL MAGHRIB AUR ISLAM KA-NUQTA E NAZAR",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NIFAAZ_E_SHARIAT_K_MASAAIL.PDF",
+      "book_title": "نفاذ شریعت کے مسائل",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "NIZAAM_E_NIZAMAT.pdf",
+      "book_title": "NIZAAM E NIZAMAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NOTE_KI_HAQIQAT.pdf",
+      "book_title": "NOTE KI HAQIQAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "NO_MOLOOD_SAY_MUTAEALLIQ_SHARAEI_AHKAAM.pdf",
+      "book_title": "NO MOLOOD SAY MUTAEALLIQ SHARAEI AHKAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAMOOS_UL_FIQAH_VOL_1.pdf",
+      "book_title": "QAMOOS UL FIQAH VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAMOOS_UL_FIQAH_VOL_2.pdf",
+      "book_title": "QAMOOS UL FIQAH VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAMOOS_UL_FIQAH_VOL_3.pdf",
+      "book_title": "QAMOOS UL FIQAH VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAMOOS_UL_FIQAH_VOL_4.pdf",
+      "book_title": "QAMOOS UL FIQAH VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAMOOS_UL_FIQAH_VOL_5.pdf",
+      "book_title": "QAMOOS UL FIQAH VOL 5",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QATL_E_NA_HAQ.pdf",
+      "book_title": "QATL E NA HAQ",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOl_01.pdf",
+      "book_title": "QAWANEEN ALAM MAIN ISLAMI QANOON KA IMTEYAZ VOl 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOl_02.pdf",
+      "book_title": "QAWANEEN ALAM MAIN ISLAMI QANOON KA IMTEYAZ VOl 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QURBANI_E_KAAMIL.PDF",
+      "book_title": "تکمیل الانعام فی صورۃ ذبح الانعام ۔ قربانی کامل انعام الہی ہے",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "QURBANI_K_FAZAIL_WA_MASAIL.pdf",
+      "book_title": "QURBANI K FAZAIL WA MASAIL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "QURBANI_SHARIYAT_K_MUTABIQ_KIJIYE.pdf",
+      "book_title": "QURBANI SHARIYAT K MUTABIQ KIJIYE",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "RAHNUMA_E_HAJ_O_UMRA.pdf",
+      "book_title": "RAHNUMA E HAJ O UMRA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "RAMADAN_AUR_JADEED_MASAEIL_JADEED_MUHAQQAQ_WA_EZAFA_SHUDA_EDITION.pdf",
+      "book_title": "RAMADAN AUR JADEED MASAEIL JADEED MUHAQQAQ WA EZAFA SHUDA EDITION",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "RAMZAN_OR_JADID_MSAIL.pdf",
+      "book_title": "RAMZAN OR JADID MSAIL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "ROZEY_K_MASAIL.pdf",
+      "book_title": "ROZEY K MASAIL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SAAL_BHAR_KE_MASNOON_AAMAAL.PDF",
+      "book_title": "سال بھر کے مسنون اعمال",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "SAWAL_O_JAWAB_VOL_1.pdf",
+      "book_title": "SAWAL O JAWAB VOL 1",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SAWAL_O_JAWAB_VOL_2.pdf",
+      "book_title": "SAWAL O JAWAB VOL 2",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SAWAL_O_JAWAB_VOL_3.pdf",
+      "book_title": "SAWAL O JAWAB VOL 3",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SAWAL_O_JAWAB_VOL_4.pdf",
+      "book_title": "SAWAL O JAWAB VOL 4",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SEHRI_K_FAZAIL_O_AHKAM.pdf",
+      "book_title": "SEHRI K FAZAIL O AHKAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SHAB_E_BARAAT_KA_PAIGHAM_UMMAT_E_MUSLIMA_K_NAAM.pdf",
+      "book_title": "SHAB E BARAAT KA PAIGHAM UMMAT E MUSLIMA K NAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SHAB_E_QADAR_KA_PAIGHAM_UMMAT_E_MUSLIMA_K_NAAM.pdf",
+      "book_title": "SHAB E QADAR KA PAIGHAM UMMAT E MUSLIMA K NAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SHAB_E_QADAR_KI_AHMIYAT_AUR_US_K_HUSOOL_KA_TAREEQA.pdf",
+      "book_title": "SHAB E QADAR KI AHMIYAT AUR US K HUSOOL KA TAREEQA",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "SUBH_E_SADIQ_MAIN_AADALUL_AYYAM_BEHTAR_HAY.pdf",
+      "book_title": "SUBH E SADIQ MAIN AADALUL AYYAM BEHTAR HAY",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TABLEEGH_E_ISLAM.pdf",
+      "book_title": "TABLEEGH E ISLAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TADWEEN_FIQH_WA_USOOL_E_FIQH.pdf",
+      "book_title": "TADWEEN FIQH WA USOOL E FIQH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TAFAZUL_IL_AAMAL.PDF",
+      "book_title": "تفاضل اعمال یعنی اعمال کی ایک دوسرے پر فضیلت",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "TAFHEEM_UL_FIQAH.pdf",
+      "book_title": "TAFHEEM UL FIQAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TALBIYAH_FAZAIL_WA_MASAIL.pdf",
+      "book_title": "TALBIYAH FAZAIL WA MASAIL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TAMBAKU_AUR_ISLAM.pdf",
+      "book_title": "TAMBAKU AUR ISLAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TARIQA_E_HAJJ_WA_UMRAH_WA_ZIARAT_E_MADINAH.pdf",
+      "book_title": "TARIQA E HAJJ WA UMRAH WA ZIARAT E MADINAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TASHEEL_E_BEHISHTI_ZEWAR_VOL_01.pdf",
+      "book_title": "TASHEEL E BEHISHTI ZEWAR VOL 01",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TASHEEL_E_BEHISHTI_ZEWAR_VOL_02.pdf",
+      "book_title": "TASHEEL E BEHISHTI ZEWAR VOL 02",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TASHEEL_UL_ISLAH.PDF",
+      "book_title": "تسہیل الاصلاح ۔ اصلاح اعمال کی آسان ترکیب",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "TASVEER_KI_MOMANIET_WAEEDAIN_MURAWWAJA_SHAKLAIN_AUR_US_SAY_BACHNAY_KA_TAREEQA_KAR.pdf",
+      "book_title": "TASVEER KI MOMANIET WAEEDAIN MURAWWAJA SHAKLAIN AUR US SAY BACHNAY KA TAREEQA KAR",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TAWIZAT_O_AMLIYAT.pdf",
+      "book_title": "TAWIZAT O AMLIYAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TELEVISION_ISLAMI_NUQTA_E_NAZAR_SAY.pdf",
+      "book_title": "TELEVISION ISLAMI NUQTA E NAZAR SAY",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TOHFATUL_MUFTI_AHL_E_ELM_WA_ARBAAB_E_IFTA_WA_QAZA_K_LIYA_AHAM_HIDAYAAT.pdf",
+      "book_title": "TOHFATUL MUFTI AHL E ELM WA ARBAAB E IFTA WA QAZA K LIYA AHAM HIDAYAAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TOHFA_E_RAMADHAN_FAZAIL_O_MASAIL.pdf",
+      "book_title": "TOHFA E RAMADHAN FAZAIL O MASAIL",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TOKAN_DAY_KAR_ZAMEEN_KI_KHAREED_W_FAROOKTH_AUR_TIJARATI_ENAMI_ISKEMAIN.pdf",
+      "book_title": "TOKAN DAY KAR ZAMEEN KI KHAREED W FAROOKTH AUR TIJARATI ENAMI ISKEMAIN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TUHFA_E_AZAN_O_MUAZZINEEN.pdf",
+      "book_title": "TUHFA E AZAN O MUAZZINEEN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "TUHFA_TUL_MUSLIMEEN.pdf",
+      "book_title": "TUHFA TUL MUSLIMEEN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "ULAAD_K_SATH_KAROBARI_SHIRKAT.pdf",
+      "book_title": "ULAAD K SATH KAROBARI SHIRKAT",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "UMDATUL_FIQH_VOL_1.PDF",
+      "book_title": "عمدۃ الفقہ جلد 1",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "UMDATUL_FIQH_VOL_2.PDF",
+      "book_title": "عمدۃ الفقہ جلد 2",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "UMDATUL_FIQH_VOL_3.PDF",
+      "book_title": "عمدۃ الفقہ جلد 3",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "UMDATUL_FIQH_VOL_4.PDF",
+      "book_title": "عمدۃ الفقہ جلد 4",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "UMRAAH_KA_MASNOON_AUR_AASAAN_TAREEQAH.pdf",
+      "book_title": "UMRAAH KA MASNOON AUR AASAAN TAREEQAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "VALENTINE_DAY_TAREEKH_K_EAEINAY_MAIN.pdf",
+      "book_title": "VALENTINE DAY TAREEKH K EAEINAY MAIN",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "WIRASAT_WA_WASIYYAT_KAY_SHARAEI_AHKAAM.pdf",
+      "book_title": "WIRASAT WA WASIYYAT KAY SHARAEI AHKAAM",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "WUZU_AUR_GHUSAL_KA_MASNOON_TAREEQAH.pdf",
+      "book_title": "WUZU AUR GHUSAL KA MASNOON TAREEQAH",
+      "reason": "missing_folder_link"
+    },
+    {
+      "pdf_filename": "ZAKAT_KIS_TARAH_ADA_KARAIN.PDF",
+      "book_title": "زکوۃ کس طرح ادا کریں",
+      "reason": "not_in_metadata"
+    },
+    {
+      "pdf_filename": "ZUHOOR_E_MAHDI_KAB_KAHAAN_AUR_KIS_TARAH.pdf",
+      "book_title": "ZUHOOR E MAHDI KAB KAHAAN AUR KIS TARAH",
+      "reason": "missing_folder_link"
+    }
+  ]
+}

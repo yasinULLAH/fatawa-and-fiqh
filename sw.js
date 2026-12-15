@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabatullah-v5';
+const CACHE_NAME = 'maktabatullah-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './fatawa.js',
   './fatawa_eng.js',
   './eng_ur_db.js',
+  './drive_pages_map.js',
   './icon.png',
   './icon-192.png',
   './icon-512.png',
