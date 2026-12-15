@@ -241,6 +241,24 @@ body {
   color: var(--primary-text);
 }
 
+.btn.nav-btn.is-fullscreen {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+}
+
+.btn.nav-btn .nav-fs-icon-collapse {
+  display: none;
+}
+
+.btn.nav-btn.is-fullscreen .nav-fs-icon {
+  display: none;
+}
+
+.btn.nav-btn.is-fullscreen .nav-fs-icon-collapse {
+  display: block;
+}
+
 .btn.primary {
   background: var(--primary);
   border-color: var(--primary);
@@ -1126,10 +1144,11 @@ select.ctrl-select:focus {
   min-height: 0;
   overflow: auto;
   background: var(--surface-subtle);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  display: block;
   padding: 8px;
+  text-align: center;
+  direction: ltr;
+  -webkit-overflow-scrolling: touch;
 }
 
 .pdf-image-viewer[hidden] {
@@ -1138,16 +1157,78 @@ select.ctrl-select:focus {
 
 .pdf-image-viewer img {
   display: block;
+  margin: 0 auto;
   max-width: 100%;
   height: auto;
   background: #ffffff;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
 }
 
+.pdf-zoom-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.pdf-zoom-nav .btn {
+  border-color: transparent;
+  background: transparent;
+  padding: 3px 8px;
+  min-width: 30px;
+}
+
+.pdf-zoom-nav .btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
+.pdf-zoom-nav .pdf-zoom-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: center;
+  direction: ltr;
+  color: var(--primary-text);
+}
+
+.btn.pdf-zoom-active {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary-border) !important;
+  color: var(--primary-text) !important;
+}
+
+.nav-fs-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+  .nav-fs-label {
+    display: none;
+  }
+  .pdf-zoom-nav {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
 .pdf-image-loading {
   padding: 28px 16px;
   color: var(--muted);
   font-size: 0.95rem;
+  direction: rtl;
 }
 
 #pdfModal {
@@ -1235,11 +1316,10 @@ select.ctrl-select:focus {
 }
 
 #toolsModal .modal-tabs {
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  position: static;
+  z-index: auto;
   background: var(--surface);
-  padding: 6px 0 10px;
+  padding: 4px 0 10px;
   margin-bottom: 10px;
 }
 
@@ -1252,7 +1332,7 @@ select.ctrl-select:focus {
     padding: 10px 10px 20px;
   }
   #toolsModal .modal-tabs {
-    top: 0;
+    position: static;
   }
   #toolsModal .modal-tab-btn {
     flex: 1 1 auto;
@@ -2198,6 +2278,11 @@ body.modal-open {
       <button type="button" class="btn nav-btn" id="openToolsBtn" title="اردو مترادفات، انگریزی-اردو فقہی لغت، زکوٰۃ، عشر، فدیہ، میراث اور شرعی اوزان (Alt+T)">لغت و اوزان</button>
       <button type="button" class="btn nav-btn nav-desktop-only" id="openSettingsBtn" title="PDF فولڈر پاتھ، تھیم، فونٹ سائز، ڈیٹابیس کیش اور بیک اپ سیٹنگز کھولیں">سیٹنگز</button>
       <button type="button" class="btn nav-btn" id="openHelpBtn" title="تلاش کی خصوصی علامات (ریجیکس)، مثالیں اور کی بورڈ شارٹ کٹس دیکھیں">رہنمائی</button>
+      <button type="button" class="btn nav-btn" id="appFullscreenBtn" title="ایپ کو مکمل اسکرین (Fullscreen) میں دیکھیں یا باہر نکلیں" aria-label="مکمل اسکرین">
+        <svg class="nav-fs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path></svg>
+        <svg class="nav-fs-icon nav-fs-icon-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg>
+        <span class="nav-fs-label">فل اسکرین</span>
+      </button>
       <button type="button" class="btn nav-btn" id="themeToggleBtn" title="روشن (Light)، مطالعہ (Sepia) اور تاریک (Dark) تھیم تبدیل کریں">تھیم</button>
       <button type="button" class="btn primary" id="installPwaBtn" style="display:none;" title="ایپ کو آف لائن استعمال کے لیے اپنے کمپیوٹر یا موبائل پر انسٹال کریں">ایپ انسٹال کریں</button>
     </nav>
@@ -2443,7 +2528,10 @@ body.modal-open {
     <span class="sheet-handle"></span>
     <div class="modal-header">
       <h3>فقہی لغت، مترادفات و شرعی کیلکولیٹرز</h3>
-      <button type="button" class="btn btn-sm" data-close="toolsModal" title="ٹولز ونڈو بند کریں (Esc)">× بند</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="toolsFullscreenBtn" title="لغت و اوزان کو مکمل اسکرین (Fullscreen) میں دکھائیں یا باہر نکلیں">⛶ فل اسکرین</button>
+        <button type="button" class="btn btn-sm" data-close="toolsModal" title="ٹولز ونڈو بند کریں (Esc)">× بند</button>
+      </div>
     </div>
     <div class="modal-body">
       <div class="modal-tabs">
@@ -3052,6 +3140,13 @@ body.modal-open {
           <input type="number" min="1" id="pdfPageInput" class="pdf-page-input" value="1" title="مطلوبہ صفحہ نمبر لکھ کر Enter دبائیں">
           <button type="button" class="btn btn-sm" id="pdfNextPageBtn" title="کتاب کے اگلے صفحے پر جائیں">▶</button>
         </div>
+        <div class="pdf-zoom-nav" id="pdfZoomNav">
+          <button type="button" class="btn btn-sm" id="pdfZoomOutBtn" title="زوم آؤٹ کریں (چھوٹا دکھائیں)" aria-label="زوم آؤٹ">−</button>
+          <button type="button" class="btn btn-sm pdf-zoom-label" id="pdfZoomLabelBtn" title="زوم ری سیٹ کریں (اصل سائز 100%)">100%</button>
+          <button type="button" class="btn btn-sm" id="pdfZoomInBtn" title="زوم ان کریں (بڑا دکھائیں)" aria-label="زوم ان">+</button>
+          <button type="button" class="btn btn-sm" id="pdfFitWidthBtn" title="صفحے کو دستیاب چوڑائی کے مطابق دکھائیں" aria-label="چوڑائی کے مطابق">↔ چوڑائی</button>
+          <button type="button" class="btn btn-sm" id="pdfFitPageBtn" title="پورا صفحہ اسکرین میں فٹ کریں" aria-label="صفحہ فٹ کریں">⤢ صفحہ</button>
+        </div>
         <button type="button" class="btn btn-sm" id="pdfBookmarkBtn" title="اس مسئلے اور صفحے کو بک مارک میں محفوظ کریں یا ہٹائیں">☆ بک مارک</button>
         <button type="button" class="btn btn-sm" id="pdfToggleTopicsBtn" title="موجودہ صفحے اور اس کے آس پاس کے فتاویٰ و عنوانات کا پینل کھولیں/بند کریں">صفحے کے مسائل</button>
         <button type="button" class="btn btn-sm" id="pdfNativeFsBtn" title="PDF ویور کو پوری اسکرین (Fullscreen) پر دیکھیں">⛶ فل اسکرین</button>
@@ -3224,7 +3319,10 @@ body.modal-open {
       rec: null,
       bookIdx: -1,
       page: 1,
-      href: ""
+      href: "",
+      zoom: 1,
+      zoomMode: "fit-width",
+      mode: "pdf"
     }
   };
 
@@ -4656,6 +4754,7 @@ body.modal-open {
     frame.src = "about:blank";
     frame.style.display = "none";
     imageViewer.hidden = false;
+    state.pdfViewer.mode = "image";
     document.getElementById("pdfModalTitle").textContent = (book ? book.title : "PDF") + (page ? " — صفحہ " + page : "");
     document.getElementById("pdfPageInput").value = String(page || 1);
     img.onload = null;
@@ -4674,6 +4773,7 @@ body.modal-open {
 
     var url = getDriveImageUrl(fileId, 1600);
     img.style.display = "none";
+    img.style.width = "";
     loadingEl.style.display = "";
     newTabBtn.href = url;
     if (noticeText) noticeText.textContent = "گوگل ڈرائیو سے صفحہ " + page + " کی تصویر لوڈ ہو رہی ہے (کل " + maxPage + " صفحات)۔";
@@ -4684,6 +4784,7 @@ body.modal-open {
       loadingEl.style.display = "none";
       img.style.display = "block";
       preloadDrivePages(driveRec, page);
+      applyPdfZoom();
     };
     img.onerror = function () {
       if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
@@ -4695,10 +4796,12 @@ body.modal-open {
   }
 
   function loadPdfIframe(href, book, page) {
-    var resolved = getPdfUrl(buildHrefForPage(href, page));
+    var baseUrl = getPdfUrl(buildHrefForPage(href, page));
+    var resolved = applyPdfZoomParams(baseUrl);
     var frame = document.getElementById("pdfFrame");
     var imageViewer = document.getElementById("pdfImageViewer");
     imageViewer.hidden = true;
+    state.pdfViewer.mode = "pdf";
     frame.style.display = "";
     var missingOverlay = document.getElementById("pdfMissingOverlay");
     missingOverlay.classList.remove("visible");
@@ -4713,11 +4816,25 @@ body.modal-open {
     var hasLocal = book && state.localPdfFiles[(book.pdf || "").toLowerCase()];
     var msg = hasLocal
       ? "لوکل منسلک PDF فولڈر سے لوڈ ہو رہا ہے۔"
-      : "پاتھ: " + resolved + " — اگر PDF دستیاب نہ ہو تو لوکل فولڈر منتخب کریں یا 'صفحے کے مسائل' دیکھیں۔";
+      : "پاتھ: " + baseUrl.split("#")[0] + " — اگر PDF دستیاب نہ ہو تو لوکل فولڈر منتخب کریں یا 'صفحے کے مسائل' دیکھیں۔";
     if (noticeText) noticeText.textContent = msg;
     notice.classList.add("visible");
 
-    frame.src = resolved;
+    var prevSrc = frame.getAttribute("src") || "";
+    var prevFull = prevSrc && prevSrc !== "about:blank" ? prevSrc : "";
+    var sameBase = prevFull && prevFull.split("#")[0] === resolved.split("#")[0];
+    if (sameBase && extractPdfZoomKey(prevFull) !== extractPdfZoomKey(resolved)) {
+      frame.src = "about:blank";
+      setTimeout(function () {
+        if (!document.getElementById("pdfModal").classList.contains("open")) return;
+        if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
+        frame.src = resolved;
+      }, 0);
+    } else {
+      frame.src = resolved;
+    }
+
+    setPdfZoomLabel(0, state.pdfViewer.zoomMode);
 
     if (!hasLocal && resolved && /^https?:\/\//i.test(window.location.href) && resolved.indexOf("blob:") !== 0) {
       var headTarget = resolved.split("#")[0];
@@ -4788,6 +4905,167 @@ body.modal-open {
     syncResultBookmarkButtons();
   }
 
+  var PDF_ZOOM_MIN = 0.25;
+  var PDF_ZOOM_MAX = 6;
+
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+  }
+
+  function requestElementFullscreen(el) {
+    if (!el) return;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!fn) return;
+    try {
+      var p = fn.call(el);
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function exitAnyFullscreen() {
+    if (!getFullscreenElement()) return;
+    var fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (!fn) return;
+    try {
+      var p = fn.call(document);
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function toggleElementFullscreen(el) {
+    if (getFullscreenElement()) exitAnyFullscreen();
+    else requestElementFullscreen(el || document.documentElement);
+  }
+
+  function updateAppFullscreenUi() {
+    var btn = document.getElementById("appFullscreenBtn");
+    if (!btn) return;
+    var on = Boolean(getFullscreenElement());
+    btn.classList.toggle("is-fullscreen", on);
+    btn.title = on ? "مکمل اسکرین سے باہر نکلیں (Esc)" : "ایپ کو مکمل اسکرین (Fullscreen) میں دیکھیں";
+    var label = btn.querySelector(".nav-fs-label");
+    if (label) label.textContent = on ? "فل اسکرین بند" : "فل اسکرین";
+  }
+
+  function updateToolsFullscreenUi() {
+    var btn = document.getElementById("toolsFullscreenBtn");
+    if (!btn) return;
+    var modal = document.getElementById("toolsModal");
+    var on = Boolean(modal) && getFullscreenElement() === modal;
+    btn.textContent = on ? "⛶ فل اسکرین بند" : "⛶ فل اسکرین";
+  }
+
+  function setPdfZoomLabel(pct, mode) {
+    var label = document.getElementById("pdfZoomLabelBtn");
+    if (label) {
+      if (typeof pct === "number" && pct > 0) label.textContent = Math.round(pct) + "%";
+      else if (mode === "fit-width") label.textContent = "چوڑائی";
+      else if (mode === "fit-page") label.textContent = "صفحہ";
+      else label.textContent = Math.round((state.pdfViewer.zoom || 1) * 100) + "%";
+    }
+    var fw = document.getElementById("pdfFitWidthBtn");
+    var fp = document.getElementById("pdfFitPageBtn");
+    if (fw) fw.classList.toggle("pdf-zoom-active", mode === "fit-width");
+    if (fp) fp.classList.toggle("pdf-zoom-active", mode === "fit-page");
+  }
+
+  function getPdfImageViewerMetrics() {
+    var viewer = document.getElementById("pdfImageViewer");
+    if (!viewer) return { w: 0, h: 0 };
+    return {
+      w: Math.max(0, viewer.clientWidth - 16),
+      h: Math.max(0, viewer.clientHeight - 16)
+    };
+  }
+
+  function isPdfImageActive() {
+    var viewer = document.getElementById("pdfImageViewer");
+    var img = document.getElementById("pdfPageImage");
+    return Boolean(viewer && !viewer.hidden && img && img.getAttribute("src") && img.style.display !== "none");
+  }
+
+  function applyPdfZoom() {
+    var img = document.getElementById("pdfPageImage");
+    if (!isPdfImageActive() || !img) {
+      setPdfZoomLabel(0, state.pdfViewer.zoomMode);
+      return;
+    }
+    var natW = img.naturalWidth || 0;
+    var natH = img.naturalHeight || 0;
+    if (!natW || !natH) return;
+    var box = getPdfImageViewerMetrics();
+    if (!box.w || !box.h) return;
+    var mode = state.pdfViewer.zoomMode || "fit-width";
+    var dispW;
+    if (mode === "fit-page") {
+      dispW = natW * Math.min(box.w / natW, box.h / natH);
+    } else if (mode === "fit-width") {
+      dispW = box.w;
+    } else {
+      dispW = natW * (state.pdfViewer.zoom || 1);
+    }
+    dispW = Math.max(40, Math.round(dispW));
+    img.style.width = dispW + "px";
+    img.style.height = "auto";
+    img.style.maxWidth = "none";
+    setPdfZoomLabel((dispW / natW) * 100, mode);
+  }
+
+  function currentPdfZoomRatio() {
+    var img = document.getElementById("pdfPageImage");
+    if (isPdfImageActive() && img && img.naturalWidth) {
+      var box = getPdfImageViewerMetrics();
+      var mode = state.pdfViewer.zoomMode || "fit-width";
+      if (mode === "fit-page") return Math.min(box.w / img.naturalWidth, box.h / img.naturalHeight);
+      if (mode === "fit-width") return box.w / img.naturalWidth;
+    }
+    return state.pdfViewer.zoom || 1;
+  }
+
+  function reloadPdfViewerForZoom() {
+    setPdfZoomLabel(0, state.pdfViewer.zoomMode);
+    if (state.pdfViewer.mode === "image") {
+      if (isPdfImageActive()) applyPdfZoom();
+      return;
+    }
+    if (!state.pdfViewer.href) return;
+    var book = state.pdfViewer.bookIdx >= 0 ? state.books[state.pdfViewer.bookIdx] : null;
+    loadPdfIframe(state.pdfViewer.href, book, state.pdfViewer.page);
+  }
+
+  function setPdfZoom(mode, zoom) {
+    var nextZoom = state.pdfViewer.zoom || 1;
+    if (typeof zoom === "number" && isFinite(zoom) && zoom > 0) {
+      nextZoom = Math.max(PDF_ZOOM_MIN, Math.min(PDF_ZOOM_MAX, zoom));
+    }
+    state.pdfViewer.zoomMode = mode;
+    state.pdfViewer.zoom = nextZoom;
+    reloadPdfViewerForZoom();
+  }
+
+  function applyPdfZoomParams(url) {
+    if (!url) return url;
+    var mode = state.pdfViewer.zoomMode || "fit-width";
+    var extra = "";
+    if (mode === "fit-page") extra = "view=Fit";
+    else if (mode === "fit-width") extra = "view=FitH";
+    else extra = "zoom=" + Math.round((state.pdfViewer.zoom || 1) * 100);
+    if (!extra) return url;
+    return url.indexOf("#") === -1 ? (url + "#" + extra) : (url + "&" + extra);
+  }
+
+  function extractPdfZoomKey(url) {
+    var hashPos = (url || "").indexOf("#");
+    if (hashPos === -1) return "";
+    var parts = url.slice(hashPos + 1).split("&");
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var key = parts[i].split("=")[0];
+      if (key === "zoom" || key === "view") out.push(parts[i]);
+    }
+    return out.join("&");
+  }
+
   function openResourceViewer(rec) {
     recordRecentView(rec);
     var href = rec.href || "";
@@ -4808,7 +5086,10 @@ body.modal-open {
       rec: rec,
       bookIdx: bIdx,
       page: pageNum,
-      href: href
+      href: href,
+      zoom: 1,
+      zoomMode: "fit-width",
+      mode: "pdf"
     };
 
     document.getElementById("pdfBookTocBtn").onclick = function () {
@@ -4824,6 +5105,12 @@ body.modal-open {
     loadPdfFrameForViewer(href, book, pageNum);
     syncResultBookmarkButtons();
     openModal("pdfModal");
+    setTimeout(function () {
+      if (state.pdfViewer.href !== href) return;
+      if (state.pdfViewer.mode !== "image" || !isPdfImageActive()) return;
+      var mode = state.pdfViewer.zoomMode;
+      if (mode === "fit-width" || mode === "fit-page") applyPdfZoom();
+    }, 90);
   }
 
   function renderResultsPage(reset) {
@@ -5570,13 +5857,16 @@ body.modal-open {
         pageImg.onerror = null;
         pageImg.removeAttribute("src");
         pageImg.style.display = "none";
+        pageImg.style.width = "";
+        pageImg.style.maxWidth = "";
       }
       var imageViewer = document.getElementById("pdfImageViewer");
       if (imageViewer) imageViewer.hidden = true;
       document.getElementById("pdfMissingOverlay").classList.remove("visible");
-      if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(function () {});
-      }
+      if (getFullscreenElement() === el) exitAnyFullscreen();
+    }
+    if (id === "toolsModal" && getFullscreenElement() === el) {
+      exitAnyFullscreen();
     }
     syncBodyModalState();
     if (document.querySelectorAll(".modal-backdrop.open").length === 0) {
@@ -7533,6 +7823,10 @@ body.modal-open {
       initHijriToolDefaults();
       updateMirasLiveHelpers();
       openModal("toolsModal");
+      if (!getFullscreenElement()) {
+        requestElementFullscreen(document.getElementById("toolsModal"));
+      }
+      updateToolsFullscreenUi();
     }
 
     document.getElementById("openToolsBtn").addEventListener("click", openToolsModal);
@@ -7761,14 +8055,52 @@ body.modal-open {
     });
 
     document.getElementById("pdfNativeFsBtn").addEventListener("click", function () {
-      var modalEl = document.getElementById("pdfModal");
-      if (!document.fullscreenElement) {
-        if (modalEl.requestFullscreen) {
-          modalEl.requestFullscreen().catch(function () {});
+      toggleElementFullscreen(document.getElementById("pdfModal"));
+    });
+
+    document.getElementById("pdfZoomInBtn").addEventListener("click", function () {
+      setPdfZoom("custom", currentPdfZoomRatio() * 1.25);
+    });
+    document.getElementById("pdfZoomOutBtn").addEventListener("click", function () {
+      setPdfZoom("custom", currentPdfZoomRatio() / 1.25);
+    });
+    document.getElementById("pdfFitWidthBtn").addEventListener("click", function () {
+      setPdfZoom("fit-width");
+    });
+    document.getElementById("pdfFitPageBtn").addEventListener("click", function () {
+      setPdfZoom("fit-page");
+    });
+    document.getElementById("pdfZoomLabelBtn").addEventListener("click", function () {
+      setPdfZoom("custom", 1);
+    });
+
+    document.getElementById("appFullscreenBtn").addEventListener("click", function () {
+      toggleElementFullscreen(document.documentElement);
+    });
+    document.getElementById("toolsFullscreenBtn").addEventListener("click", function () {
+      toggleElementFullscreen(document.getElementById("toolsModal"));
+    });
+
+    var pdfZoomResizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(pdfZoomResizeTimer);
+      pdfZoomResizeTimer = setTimeout(function () {
+        var modal = document.getElementById("pdfModal");
+        if (!modal || !modal.classList.contains("open")) return;
+        if (!isPdfImageActive()) return;
+        var mode = state.pdfViewer.zoomMode;
+        if (mode === "fit-width" || mode === "fit-page") applyPdfZoom();
+      }, 160);
+    });
+
+    ["fullscreenchange", "webkitfullscreenchange", "msfullscreenchange"].forEach(function (evtName) {
+      document.addEventListener(evtName, function () {
+        updateAppFullscreenUi();
+        updateToolsFullscreenUi();
+        if (isPdfImageActive()) {
+          setTimeout(applyPdfZoom, 120);
         }
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(function () {});
-      }
+      });
     });
 
     document.getElementById("tabSearchBtn").addEventListener("click", function () {
@@ -8143,6 +8475,8 @@ body.modal-open {
     initDictionaries();
     firstME();
     bindEvents();
+    updateAppFullscreenUi();
+    updateToolsFullscreenUi();
     var topInstallBtn = document.getElementById("installPwaBtn");
     if (topInstallBtn) topInstallBtn.addEventListener("click", triggerPwaInstall);
     var setInstallBtn = document.getElementById("settingsInstallPwaBtn");
