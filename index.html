@@ -1233,11 +1233,65 @@ select.ctrl-select:focus {
   }
 }
 
+.pdf-image-viewer {
+  position: relative;
+}
+
 .pdf-image-loading {
-  padding: 28px 16px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  min-width: 230px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
   color: var(--muted);
   font-size: 0.95rem;
   direction: rtl;
+  text-align: center;
+}
+
+.pdf-image-loading .pil-spinner {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary, #0f766e);
+  border-radius: 50%;
+  animation: pilSpin 0.8s linear infinite;
+}
+
+.pdf-image-loading .pil-bar {
+  position: relative;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.pdf-image-loading .pil-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border-radius: 99px;
+  background: var(--primary, #0f766e);
+  animation: pilSlide 1.1s ease-in-out infinite;
+}
+
+@keyframes pilSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pilSlide {
+  0% { left: -40%; }
+  100% { left: 100%; }
 }
 
 #pdfModal {
@@ -3185,7 +3239,7 @@ body.modal-open {
             </div>
           </div>
           <div id="pdfImageViewer" class="pdf-image-viewer" hidden>
-            <div id="pdfImageLoading" class="pdf-image-loading">صفحہ لوڈ ہو رہا ہے…</div>
+            <div id="pdfImageLoading" class="pdf-image-loading" style="display:none;"><div class="pil-spinner"></div><div id="pdfImageLoadingText">صفحہ لوڈ ہو رہا ہے…</div><div class="pil-bar"></div></div>
             <img id="pdfPageImage" alt="PDF صفحہ" style="display:none;">
           </div>
           <iframe id="pdfFrame" class="pdf-frame" allowfullscreen title="PDF Viewer"></iframe>
@@ -5263,8 +5317,10 @@ body.modal-open {
     img.style.width = "";
     loadingEl.style.display = "";
     newTabBtn.href = url;
-    if (noticeText) noticeText.textContent = "گوگل ڈرائیو سے صفحہ " + page + " کی تصویر لوڈ ہو رہی ہے (کل " + maxPage + " صفحات)۔";
-    notice.classList.add("visible");
+    var loadingText = document.getElementById("pdfImageLoadingText");
+    if (loadingText) loadingText.textContent = "صفحہ " + page + " / " + maxPage + " لوڈ ہو رہا ہے…";
+    notice.classList.remove("visible");
+    imageViewer.scrollTop = 0;
 
     img.onload = function () {
       if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
