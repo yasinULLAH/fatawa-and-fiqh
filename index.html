@@ -4817,7 +4817,7 @@ body.modal-open {
     if (driveMapState === "loading" || driveMapState === "failed") return;
     driveMapState = "loading";
     var s = document.createElement("script");
-    s.src = "drive_pages_map.js?v=1";
+    s.src = "drive_pages_map.js?v=2";
     s.onload = function () {
       driveMapState = window.MAKTAB_DRIVE_PAGES ? "ready" : "failed";
       var ok = driveMapState === "ready";
