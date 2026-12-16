@@ -4871,7 +4871,7 @@ body.modal-open {
     if (driveMapState === "loading" || driveMapState === "failed") return;
     driveMapState = "loading";
     var s = document.createElement("script");
-    s.src = "drive_pages_map.js?v=2";
+    s.src = "drive_pages_map.js?v=3";
     s.onload = function () {
       driveMapState = window.MAKTAB_DRIVE_PAGES ? "ready" : "failed";
       var ok = driveMapState === "ready";
@@ -5305,7 +5305,7 @@ body.modal-open {
       img.style.display = "none";
       img.removeAttribute("src");
       loadingEl.style.display = "none";
-      newTabBtn.href = "https://drive.google.com/drive/folders/" + driveRec.f;
+      newTabBtn.href = driveRec.f ? ("https://drive.google.com/drive/folders/" + driveRec.f) : "#";
       if (noticeText) noticeText.textContent = "اس صفحے (" + page + ") کی تصویر گوگل ڈرائیو فولڈر میں موجود نہیں۔ کتاب میں کل " + maxPage + " صفحات ہیں۔";
       notice.classList.add("visible");
       showPdfMissing("صفحے کی تصویر دستیاب نہیں", "اس صفحے (" + page + ") کی تصویر گوگل ڈرائیو میں موجود نہیں۔ کتاب میں کل " + maxPage + " صفحات ہیں۔ آپ 'صفحے کے مسائل' یا 'فہرستِ کتاب' سے دوسرا صفحہ کھول سکتے ہیں۔");
@@ -9128,7 +9128,7 @@ body.modal-open {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=5", { scope: "./" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=6", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }
