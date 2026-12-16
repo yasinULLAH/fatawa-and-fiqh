@@ -1243,16 +1243,24 @@ select.ctrl-select:focus {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 3;
-  min-width: 230px;
+  min-width: 260px;
+  max-width: min(380px, 90%);
   padding: 18px 22px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface, #fff);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.95rem;
   direction: rtl;
   text-align: center;
+}
+
+.pdf-image-loading .pil-sub {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .pdf-image-loading .pil-spinner {
@@ -3230,6 +3238,7 @@ body.modal-open {
             <h3 id="pdfMissingTitle" style="margin:0;">PDF فائل اس پاتھ پر دستیاب نہیں</h3>
             <p id="pdfMissingDesc" style="margin:0;color:var(--muted);max-width:520px;"></p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn primary" id="pdfMissingRetryBtn" style="display:none;" title="گوگل ڈرائیو سے صفحے کی تصویر دوبارہ لوڈ کرنے کی کوشش کریں">دوبارہ کوشش کریں</button>
               <label class="btn primary" style="cursor:pointer;" title="اپنے کمپیوٹر سے وہ فولڈر منتخب کریں جس میں کتابوں کی PDF فائلیں موجود ہیں">
                 لوکل PDF فولڈر منسلک کریں
                 <input type="file" id="pdfModalAttachDir" webkitdirectory multiple style="display:none;">
@@ -3239,7 +3248,7 @@ body.modal-open {
             </div>
           </div>
           <div id="pdfImageViewer" class="pdf-image-viewer" hidden>
-            <div id="pdfImageLoading" class="pdf-image-loading" style="display:none;"><div class="pil-spinner"></div><div id="pdfImageLoadingText">صفحہ لوڈ ہو رہا ہے…</div><div class="pil-bar"></div></div>
+            <div id="pdfImageLoading" class="pdf-image-loading" style="display:none;"><div class="pil-spinner"></div><div id="pdfImageLoadingText">صفحہ لوڈ ہو رہا ہے…</div><div id="pdfImageLoadingSub" class="pil-sub" style="display:none;"></div><div class="pil-bar"></div></div>
             <img id="pdfPageImage" alt="PDF صفحہ" style="display:none;">
           </div>
           <iframe id="pdfFrame" class="pdf-frame" allowfullscreen title="PDF Viewer"></iframe>
@@ -4857,6 +4866,8 @@ body.modal-open {
 
   var driveMapState = "idle";
   var driveMapWaiters = [];
+  var driveImageLoadSeq = 0;
+  var drivePreloadTimer = null;
 
   function driveImagesEnabled() {
     return localStorage.getItem("maktab_drive_images") !== "0";
@@ -4868,10 +4879,13 @@ body.modal-open {
       return;
     }
     if (cb) driveMapWaiters.push(cb);
-    if (driveMapState === "loading" || driveMapState === "failed") return;
+    if (driveMapState === "loading") return;
     driveMapState = "loading";
+    var oldScript = document.getElementById("drivePagesMapScript");
+    if (oldScript && oldScript.parentNode) oldScript.parentNode.removeChild(oldScript);
     var s = document.createElement("script");
-    s.src = "drive_pages_map.js?v=3";
+    s.id = "drivePagesMapScript";
+    s.src = "drive_pages_map.js?v=4";
     s.onload = function () {
       driveMapState = window.MAKTAB_DRIVE_PAGES ? "ready" : "failed";
       var ok = driveMapState === "ready";
@@ -4918,6 +4932,16 @@ body.modal-open {
     return max;
   }
 
+  function getDriveImageUrls(fileId) {
+    var id = encodeURIComponent(fileId);
+    return [
+      "https://lh3.googleusercontent.com/d/" + id + "=w1600",
+      "https://drive.google.com/thumbnail?id=" + id + "&sz=w1600",
+      "https://lh3.googleusercontent.com/d/" + id + "=w1200",
+      "https://drive.google.com/uc?export=view&id=" + id
+    ];
+  }
+
   function getDriveImageUrl(fileId, width) {
     return "https://lh3.googleusercontent.com/d/" + encodeURIComponent(fileId) + "=w" + (width || 1600);
   }
@@ -4929,16 +4953,29 @@ body.modal-open {
   }
 
   function preloadDrivePages(rec, page) {
-    var next = getDrivePageId(rec, page + 1);
-    if (next) {
-      var imNext = new Image();
-      imNext.src = getDriveImageUrl(next, 1600);
+    if (drivePreloadTimer) {
+      clearTimeout(drivePreloadTimer);
+      drivePreloadTimer = null;
     }
-    var prev = getDrivePageId(rec, page - 1);
-    if (prev) {
-      var imPrev = new Image();
-      imPrev.src = getDriveImageUrl(prev, 1600);
-    }
+    var seq = driveImageLoadSeq;
+    drivePreloadTimer = setTimeout(function () {
+      if (seq !== driveImageLoadSeq) return;
+      var next = getDrivePageId(rec, page + 1);
+      if (next) {
+        var imNext = new Image();
+        imNext.referrerPolicy = "no-referrer";
+        imNext.src = getDriveImageUrl(next, 1600);
+      }
+      var prev = getDrivePageId(rec, page - 1);
+      if (prev) {
+        setTimeout(function () {
+          if (seq !== driveImageLoadSeq) return;
+          var imPrev = new Image();
+          imPrev.referrerPolicy = "no-referrer";
+          imPrev.src = getDriveImageUrl(prev, 1600);
+        }, 250);
+      }
+    }, 220);
   }
 
   function getPdfUrl(href) {
@@ -5273,9 +5310,33 @@ body.modal-open {
     listEl.appendChild(frag);
   }
 
-  function showPdfMissing(title, desc) {
+  function setPdfImageLoading(visible, title, sub) {
+    var loadingEl = document.getElementById("pdfImageLoading");
+    var loadingText = document.getElementById("pdfImageLoadingText");
+    var loadingSub = document.getElementById("pdfImageLoadingSub");
+    if (!loadingEl) return;
+    if (!visible) {
+      loadingEl.style.display = "none";
+      return;
+    }
+    if (loadingText && title !== undefined) loadingText.textContent = title;
+    if (loadingSub) {
+      if (sub) {
+        loadingSub.textContent = sub;
+        loadingSub.style.display = "";
+      } else {
+        loadingSub.textContent = "";
+        loadingSub.style.display = "none";
+      }
+    }
+    loadingEl.style.display = "";
+  }
+
+  function showPdfMissing(title, desc, showRetry) {
     document.getElementById("pdfMissingTitle").textContent = title;
     document.getElementById("pdfMissingDesc").textContent = desc;
+    var retryBtn = document.getElementById("pdfMissingRetryBtn");
+    if (retryBtn) retryBtn.style.display = showRetry ? "" : "none";
     document.getElementById("pdfMissingOverlay").classList.add("visible");
   }
 
@@ -5283,13 +5344,18 @@ body.modal-open {
     var frame = document.getElementById("pdfFrame");
     var imageViewer = document.getElementById("pdfImageViewer");
     var img = document.getElementById("pdfPageImage");
-    var loadingEl = document.getElementById("pdfImageLoading");
     var missingOverlay = document.getElementById("pdfMissingOverlay");
     var notice = document.getElementById("pdfModalNotice");
     var noticeText = document.getElementById("pdfModalNoticeText");
     var newTabBtn = document.getElementById("pdfOpenNewTabBtn");
     var maxPage = getDriveMaxPage(driveRec);
     var fileId = getDrivePageId(driveRec, page);
+    var loadSeq = ++driveImageLoadSeq;
+
+    if (drivePreloadTimer) {
+      clearTimeout(drivePreloadTimer);
+      drivePreloadTimer = null;
+    }
 
     missingOverlay.classList.remove("visible");
     frame.src = "about:blank";
@@ -5304,38 +5370,59 @@ body.modal-open {
     if (!fileId) {
       img.style.display = "none";
       img.removeAttribute("src");
-      loadingEl.style.display = "none";
+      setPdfImageLoading(false);
       newTabBtn.href = driveRec.f ? ("https://drive.google.com/drive/folders/" + driveRec.f) : "#";
       if (noticeText) noticeText.textContent = "اس صفحے (" + page + ") کی تصویر گوگل ڈرائیو فولڈر میں موجود نہیں۔ کتاب میں کل " + maxPage + " صفحات ہیں۔";
       notice.classList.add("visible");
-      showPdfMissing("صفحے کی تصویر دستیاب نہیں", "اس صفحے (" + page + ") کی تصویر گوگل ڈرائیو میں موجود نہیں۔ کتاب میں کل " + maxPage + " صفحات ہیں۔ آپ 'صفحے کے مسائل' یا 'فہرستِ کتاب' سے دوسرا صفحہ کھول سکتے ہیں۔");
+      showPdfMissing("صفحے کی تصویر دستیاب نہیں", "اس صفحے (" + page + ") کی تصویر گوگل ڈرائیو میں موجود نہیں۔ کتاب میں کل " + maxPage + " صفحات ہیں۔ آپ 'صفحے کے مسائل' یا 'فہرستِ کتاب' سے دوسرا صفحہ کھول سکتے ہیں۔", false);
       return;
     }
 
-    var url = getDriveImageUrl(fileId, 1600);
+    var urls = getDriveImageUrls(fileId);
+    var attemptIdx = 0;
+
     img.style.display = "none";
     img.style.width = "";
-    loadingEl.style.display = "";
-    newTabBtn.href = url;
-    var loadingText = document.getElementById("pdfImageLoadingText");
-    if (loadingText) loadingText.textContent = "صفحہ " + page + " / " + maxPage + " لوڈ ہو رہا ہے…";
+    img.referrerPolicy = "no-referrer";
+    newTabBtn.href = urls[0];
+    setPdfImageLoading(true, "صفحہ " + page + " / " + maxPage + " لوڈ ہو رہا ہے…", "گوگل ڈرائیو سے صفحے کی تصویر حاصل کی جا رہی ہے…");
     notice.classList.remove("visible");
     imageViewer.scrollTop = 0;
 
-    img.onload = function () {
-      if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
-      loadingEl.style.display = "none";
-      img.style.display = "block";
-      preloadDrivePages(driveRec, page);
-      applyPdfZoom();
-    };
-    img.onerror = function () {
-      if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
-      loadingEl.style.display = "none";
-      img.style.display = "none";
-      showPdfMissing("تصویر لوڈ نہیں ہو سکی", "صفحہ " + page + " کی تصویر گوگل ڈرائیو سے لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں، یا اس بات کو یقینی بنائیں کہ فولڈر 'Anyone with the link' پر عوامی شیئر ہو۔");
-    };
-    img.src = url;
+    function startAttempt(idx) {
+      if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
+      var url = urls[idx];
+      newTabBtn.href = url;
+      if (idx > 0) {
+        setPdfImageLoading(
+          true,
+          "صفحہ " + page + " / " + maxPage + " — متبادل لنک (" + (idx + 1) + "/" + urls.length + ")…",
+          "پہلے سرور پر تاخیر یا عارضی رکاوٹ کی وجہ سے دوسرے گوگل ڈرائیو لنک سے لوڈ کیا جا رہا ہے…"
+        );
+      }
+      img.onload = function () {
+        if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
+        setPdfImageLoading(false);
+        img.style.display = "block";
+        preloadDrivePages(driveRec, page);
+        applyPdfZoom();
+      };
+      img.onerror = function () {
+        if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
+        attemptIdx++;
+        if (attemptIdx < urls.length) {
+          var delay = attemptIdx >= 2 ? 350 : 50;
+          setTimeout(function () { startAttempt(attemptIdx); }, delay);
+          return;
+        }
+        setPdfImageLoading(false);
+        img.style.display = "none";
+        showPdfMissing("تصویر لوڈ نہیں ہو سکی", "صفحہ " + page + " کی تصویر گوگل ڈرائیو سے تمام متبادل لنکس پر لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں اور 'دوبارہ کوشش کریں' پر کلک کریں، یا فولڈر 'Anyone with the link' پر عوامی شیئر ہونا یقینی بنائیں۔", true);
+      };
+      img.src = url;
+    }
+
+    startAttempt(0);
   }
 
   function loadPdfIframe(href, book, page) {
@@ -5343,11 +5430,14 @@ body.modal-open {
     var resolved = applyPdfZoomParams(baseUrl);
     var frame = document.getElementById("pdfFrame");
     var imageViewer = document.getElementById("pdfImageViewer");
+    setPdfImageLoading(false);
     imageViewer.hidden = true;
     state.pdfViewer.mode = "pdf";
     frame.style.display = "";
     var missingOverlay = document.getElementById("pdfMissingOverlay");
     missingOverlay.classList.remove("visible");
+    var retryBtn = document.getElementById("pdfMissingRetryBtn");
+    if (retryBtn) retryBtn.style.display = "none";
     document.getElementById("pdfMissingTitle").textContent = "PDF فائل اس پاتھ پر دستیاب نہیں";
 
     document.getElementById("pdfModalTitle").textContent = (book ? book.title : "PDF") + (page ? " — صفحہ " + page : "");
@@ -5404,23 +5494,36 @@ body.modal-open {
       return;
     }
 
-    if (!window.MAKTAB_DRIVE_PAGES && driveMapState !== "failed") {
+    if (!window.MAKTAB_DRIVE_PAGES) {
       var imageViewer = document.getElementById("pdfImageViewer");
       var frame = document.getElementById("pdfFrame");
-      imageViewer.hidden = true;
-      frame.style.display = "";
+      var img = document.getElementById("pdfPageImage");
+      if (img) {
+        img.onload = null;
+        img.onerror = null;
+        img.style.display = "none";
+      }
       frame.src = "about:blank";
+      frame.style.display = "none";
+      imageViewer.hidden = false;
+      state.pdfViewer.mode = "image";
       document.getElementById("pdfMissingOverlay").classList.remove("visible");
+      document.getElementById("pdfModalNotice").classList.remove("visible");
       document.getElementById("pdfModalTitle").textContent = (book ? book.title : "PDF") + (page ? " — صفحہ " + page : "");
       document.getElementById("pdfPageInput").value = String(page || 1);
-      var noticeText = document.getElementById("pdfModalNoticeText");
-      if (noticeText) noticeText.textContent = "صفحے کی تصویر تلاش کی جا رہی ہے…";
-      document.getElementById("pdfModalNotice").classList.add("visible");
+      setPdfImageLoading(
+        true,
+        "صفحے کی تصویر تلاش کی جا رہی ہے…",
+        "کتب کی تصویری فہرست (8 MB) پہلی بار لوڈ ہو رہی ہے — چند سیکنڈ لگ سکتے ہیں، اس کے بعد صفحات فوراً کھلیں گے۔"
+      );
       loadDrivePagesMap(function (ok) {
         if (state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
         if (!document.getElementById("pdfModal").classList.contains("open")) return;
         if (ok) loadPdfFrameForViewer(href, book, page);
-        else loadPdfIframe(href, book, page);
+        else {
+          setPdfImageLoading(false);
+          loadPdfIframe(href, book, page);
+        }
       });
       return;
     }
@@ -6370,6 +6473,9 @@ body.modal-open {
     } else {
       theRand();
     }
+    if (driveImagesEnabled()) {
+      setTimeout(function () { loadDrivePagesMap(); }, 600);
+    }
   }
 
   function initData() {
@@ -6428,6 +6534,12 @@ body.modal-open {
     var el = document.getElementById(id);
     if (el) el.classList.remove("open");
     if (id === "pdfModal") {
+      driveImageLoadSeq++;
+      if (drivePreloadTimer) {
+        clearTimeout(drivePreloadTimer);
+        drivePreloadTimer = null;
+      }
+      setPdfImageLoading(false);
       document.getElementById("pdfFrame").src = "about:blank";
       var pageImg = document.getElementById("pdfPageImage");
       if (pageImg) {
@@ -8677,6 +8789,12 @@ body.modal-open {
     document.getElementById("pdfCloseTopicsBtn").addEventListener("click", function () {
       document.getElementById("pdfTopicsPanel").classList.remove("open");
     });
+    document.getElementById("pdfMissingRetryBtn").addEventListener("click", function () {
+      if (state.pdfViewer.href) {
+        var book = state.pdfViewer.bookIdx >= 0 ? state.books[state.pdfViewer.bookIdx] : null;
+        loadPdfFrameForViewer(state.pdfViewer.href, book, state.pdfViewer.page);
+      }
+    });
     document.getElementById("pdfMissingShowTopicsBtn").addEventListener("click", function () {
       document.getElementById("pdfTopicsPanel").classList.add("open");
     });
@@ -9128,7 +9246,7 @@ body.modal-open {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=6", { scope: "./" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=7", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }
