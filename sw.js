@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabatullah-v9';
+const CACHE_NAME = 'maktabatullah-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -48,7 +48,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname.toLowerCase();
-  if (pathname.endsWith('.am') || pathname.endsWith('.pdf')) {
+  if (pathname.endsWith('.am') || pathname.endsWith('.pdf') || pathname.indexOf('/fatawa_fiqh_viewer/data/') !== -1) {
     return;
   }
 
