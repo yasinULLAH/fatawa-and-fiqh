@@ -19,6 +19,39 @@
     --primary-border: #86efac;
     --border: #cbd6cf;
   }
+  html[data-theme="sepia"] {
+    --bg: #e9dec8;
+    --surface: #fdf9f0;
+    --surface-subtle: #f3ead7;
+    --text: #1c1208;
+    --text-secondary: #382614;
+    --muted: #5a422b;
+    --primary: #7c3f0d;
+    --primary-hover: #5c2d07;
+    --primary-soft: #f5e3c6;
+    --primary-border: #d9b882;
+    --border: #d2c1a0;
+  }
+  html[data-theme="dark"] {
+    --bg: #080d0a;
+    --surface: #111915;
+    --surface-subtle: #18231d;
+    --text: #f3f7f4;
+    --text-secondary: #d4e0d8;
+    --muted: #9eb3a6;
+    --primary: #047857;
+    --primary-hover: #065f46;
+    --primary-soft: rgba(52, 211, 153, 0.14);
+    --primary-border: rgba(52, 211, 153, 0.45);
+    --border: #27372e;
+  }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 640px) {
+    body { padding: 10px 8px; }
+    .container { padding: 14px; border-radius: 14px; }
+    table { font-size: 0.92rem; }
+    th, td { padding: 8px; }
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -160,7 +193,7 @@
     </div>
   </div>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th width="10%">علامت</th>
@@ -250,7 +283,7 @@
         <td><code>!QAMOOS</code> یا <code>!DNA</code> لکھنے سے براہِ راست انگریزی سرچ آن ہو جاتی ہے۔ <a class="try-link" href="index.html?q=!QAMOOS">آزمائیں: !QAMOOS</a></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="tips">
     <div class="tip-card">
@@ -284,6 +317,22 @@
     noto: "\"Noto Nastaliq Urdu\", \"Traditional Arabic\", system-ui, sans-serif",
     calibri: "Calibri, \"Segoe UI\", Tahoma, sans-serif",
     system: "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif"
+  };
+  var savedFont = localStorage.getItem("maktab_font_family");
+  if (savedFont && fontFamilies[savedFont]) {
+    document.body.style.fontFamily = fontFamilies[savedFont];
+  }
+})();
+</script>
+<script>
+(function () {
+  var savedTheme = localStorage.getItem("maktab_theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  var fontFamilies = {
+    jameel: '"Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", system-ui, sans-serif',
+    noto: '"Noto Nastaliq Urdu", "Traditional Arabic", system-ui, sans-serif',
+    calibri: 'Calibri, "Segoe UI", Tahoma, sans-serif',
+    system: 'system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif'
   };
   var savedFont = localStorage.getItem("maktab_font_family");
   if (savedFont && fontFamilies[savedFont]) {

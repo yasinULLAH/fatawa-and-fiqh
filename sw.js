@@ -1,5 +1,5 @@
-const CACHE_NAME = 'maktabatullah-v10';
-const CORE_ASSETS = [
+const CACHE_NAME = 'maktabatullah-v11';
+const REQUIRED_CORE_ASSETS = [
   './',
   './index.html',
   './help.html',
@@ -9,7 +9,6 @@ const CORE_ASSETS = [
   './fatawa.js',
   './fatawa_eng.js',
   './eng_ur_db.js',
-  './drive_pages_map.js',
   './icon.png',
   './icon-192.png',
   './icon-512.png',
@@ -17,10 +16,26 @@ const CORE_ASSETS = [
   './manifest.webmanifest'
 ];
 
+const OPTIONAL_ASSETS = [
+  './drive_pages_map.js'
+];
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(CORE_ASSETS);
+      return cache.addAll(REQUIRED_CORE_ASSETS).then(function () {
+        return Promise.all(
+          OPTIONAL_ASSETS.map(function (asset) {
+            return fetch(asset).then(function (resp) {
+              if (resp && resp.status === 200) {
+                return cache.put(asset, resp);
+              }
+            }).catch(function () {
+              // Optional large asset (e.g. drive_pages_map.js) may not be deployed
+            });
+          })
+        );
+      });
     })
   );
   self.skipWaiting();

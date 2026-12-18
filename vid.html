@@ -176,7 +176,7 @@
 </div>
 <script>
 (function () {
-  var savedTheme = localStorage.getItem("maktab_theme") || "dark";
+  var savedTheme = localStorage.getItem("maktab_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
   var fontFamilies = {
     jameel: "\"Jameel Noori Nastaleeq\", \"Noto Nastaliq Urdu\", system-ui, sans-serif",
@@ -294,14 +294,18 @@
     } else if (ev.key === "ArrowLeft") {
       player.currentTime = Math.max(0, player.currentTime - 5);
     } else if (ev.key === "ArrowRight") {
-      player.currentTime = Math.min(player.duration || player.currentTime + 5, player.currentTime + 5);
+      player.currentTime = Number.isFinite(player.duration) ? Math.min(player.duration, player.currentTime + 5) : (player.currentTime + 5);
     } else if (ev.key.toLowerCase() === "f") {
       if (!document.fullscreenElement && player.requestFullscreen) player.requestFullscreen().catch(function () {});
       else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     }
   });
 
-  loadVideo(defaultBase);
+  if (/^https?:$/i.test(window.location.protocol) && /^file:/i.test(defaultBase) && ytId) {
+    ytEmbedBtn.click();
+  } else {
+    loadVideo(defaultBase);
+  }
 })();
 </script>
 </body>

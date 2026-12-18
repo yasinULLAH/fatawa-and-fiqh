@@ -2759,6 +2759,375 @@ body.modal-open {
   }
 }
 
+/* === PRODUCTION MOBILE-FIRST (REACT NATIVE / MATERIAL 3) UPGRADE === */
+:root {
+  --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rn-shadow-sm: 0 1px 3px rgba(6, 95, 56, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --rn-shadow-md: 0 6px 20px rgba(6, 95, 56, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --rn-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+html[data-theme="dark"] {
+  --rn-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --rn-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --rn-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+}
+
+/* Offline / Online Real-Time Status Pill */
+.net-status-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  white-space: nowrap;
+}
+.net-status-pill.offline {
+  display: inline-flex;
+}
+.net-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Voice Search & Urdu Keyboard Buttons */
+.voice-btn.listening {
+  background: var(--danger-soft) !important;
+  color: var(--danger) !important;
+  border-color: var(--danger) !important;
+  animation: micPulse 1.15s ease-in-out infinite;
+}
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(185, 28, 28, 0); }
+}
+
+.urdu-kbd-drawer {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  box-shadow: var(--rn-shadow-sm);
+  user-select: none;
+}
+.urdu-kbd-drawer.open {
+  display: block;
+  animation: kbdSlideIn 0.2s var(--rn-ease);
+}
+@keyframes kbdSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.urdu-kbd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.urdu-kbd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  direction: rtl;
+}
+.urdu-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.ukey {
+  min-width: 34px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 1.18rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 0 var(--border);
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.ukey:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+}
+.ukey:active {
+  transform: scale(0.93);
+  background: var(--primary);
+  color: #fff;
+}
+.ukey.ukey-wide {
+  min-width: 68px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.ukey.ukey-space {
+  flex: 1;
+  max-width: 220px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Continue Reading Native Banner on Home */
+.continue-reading-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  margin: 0 0 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 100%);
+  border: 1px solid var(--primary-border);
+  box-shadow: var(--rn-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.18s var(--rn-ease), box-shadow 0.18s var(--rn-ease);
+}
+.continue-reading-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--rn-shadow-md);
+}
+.continue-reading-card:active {
+  transform: scale(0.985);
+}
+.cr-meta {
+  min-width: 0;
+  flex: 1;
+}
+.cr-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cr-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cr-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Night-Invert Mode for Scanned PDF/Drive Book Pages */
+#pdfImageViewer.night-invert {
+  background: #0d120f;
+}
+#pdfImageViewer.night-invert #pdfPageImage {
+  filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
+}
+#pdfFrame.night-invert {
+  filter: invert(0.91) hue-rotate(180deg);
+}
+
+/* Reading Progress Bar in Q&A / Unicode Book Reader */
+.reader-progress-track {
+  height: 3px;
+  width: 100%;
+  background: var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.reader-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.25s var(--rn-ease);
+}
+
+/* Custom Bookmark Folder Row */
+.bm-add-cat-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bm-add-cat-row input {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Calculator Share/Copy Toolbar */
+.calc-share-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Shariah Weights Converter Grid */
+.weights-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.weight-tile {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.weight-tile-val {
+  font-family: var(--font-ui);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--primary-text);
+  direction: ltr;
+  text-align: right;
+}
+.weight-tile-lbl {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.weight-tile-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Mobile-First React Native App-Like Polish */
+@media (max-width: 780px) {
+  .search-box-wrap {
+    border-radius: 18px !important;
+    box-shadow: var(--rn-shadow-md) !important;
+  }
+  .search-input-group {
+    border-radius: 14px !important;
+    min-height: 50px;
+  }
+  .toggles-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 6px !important;
+  }
+  .toggles-group::-webkit-scrollbar { display: none; }
+  .toggles-group .chkbb {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border-radius: 999px !important;
+    padding: 6px 12px !important;
+    min-height: 36px;
+  }
+  .result-row {
+    border-radius: 16px !important;
+    box-shadow: var(--rn-shadow-sm);
+    margin-bottom: 10px !important;
+    border: 1px solid var(--border) !important;
+    transition: transform 0.14s var(--rn-ease), background 0.14s ease;
+  }
+  .result-row:active {
+    transform: scale(0.99);
+  }
+  .row-action-btn {
+    min-height: 36px !important;
+    padding: 5px 11px !important;
+    border-radius: 10px !important;
+  }
+  /* 5-Tab React Native Bottom Bar with Material 3 Pill Indicator */
+  .mobile-tabbar {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 2px !important;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) !important;
+    background: color-mix(in srgb, var(--surface) 95%, transparent) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    border-top: 1px solid var(--border) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+  }
+  .mobile-tabbar .tab-item {
+    position: relative;
+    min-height: 52px;
+    border-radius: 14px;
+    padding: 5px 2px !important;
+    gap: 3px !important;
+    transition: transform 0.16s var(--rn-ease), color 0.18s ease, background 0.18s ease;
+  }
+  .mobile-tabbar .tab-item:active {
+    transform: scale(0.92);
+  }
+  .mobile-tabbar .tab-item.active {
+    background: var(--primary-soft) !important;
+    color: var(--primary-text) !important;
+  }
+  .mobile-tabbar .tab-item.active svg {
+    transform: translateY(-1px) scale(1.08);
+    transition: transform 0.2s var(--rn-ease);
+  }
+  .mobile-tabbar .tab-item span {
+    font-size: 0.72rem !important;
+    font-weight: 700;
+  }
+  /* Native Bottom-Sheet Feel on Modals */
+  .modal-backdrop .modal-box {
+    border-top-left-radius: 22px !important;
+    border-top-right-radius: 22px !important;
+    box-shadow: var(--rn-shadow-lg) !important;
+    transition: transform 0.24s var(--rn-ease);
+  }
+  .sheet-handle {
+    width: 44px !important;
+    height: 5px !important;
+    border-radius: 999px !important;
+    background: var(--border-strong) !important;
+    margin: 9px auto 4px !important;
+    cursor: grab;
+  }
+  /* Hide Desktop-Redundant Tools button from topbar on mobile since it's in the 5-tab bar */
+  #openToolsBtn {
+    display: none !important;
+  }
+  /* Compact floating page nav inside PDF Image Viewer on mobile */
+  .ukey {
+    min-width: 28px;
+    height: 36px;
+    font-size: 1.08rem;
+    padding: 0 5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2773,6 +3142,7 @@ body.modal-open {
         <div class="brand-meta">
           <span id="corpusStatsBadge">لوڈ ہو رہا ہے...</span>
           <span id="qaLoadPill" class="qa-load-pill" style="display:none;"></span>
+          <span id="netStatusPill" class="net-status-pill" aria-live="polite">آف لائن موڈ</span>
         </div>
       </div>
     </div>
@@ -2825,6 +3195,8 @@ body.modal-open {
         <input type="text" id="txt" dir="rtl" autofocus autocomplete="off" aria-label="تلاش کی عبارت" placeholder="لوڈ ہو رہا ہے، صرف چند سیکنڈ انتظار فرمائیں...">
         <div class="input-actions">
           <button type="button" id="clearTxtBtn" class="icon-btn" title="تلاش کا خانہ صاف کریں" aria-label="تلاش صاف کریں">×</button>
+          <button type="button" id="voiceSearchBtn" class="icon-btn voice-btn" title="آواز سے اردو یا انگریزی تلاش کریں (Voice Search)" aria-label="آواز سے تلاش">🎤</button>
+          <button type="button" id="urduKbdBtn" class="icon-btn" title="اسکرین اردو کی بورڈ کھولیں یا بند کریں" aria-label="اردو کی بورڈ">⌨</button>
           <button type="button" id="toggleOpsBtn" class="icon-btn" title="پیچیدہ تلاش کے لیے خصوصی ریجیکس علامات (۔ ، ' ؎ ؟ ؛ ٓ : ٪ ٭ / &amp; -) کی پٹی کھولیں یا بند کریں">علامات ⌄</button>
           <button type="button" id="searchRunBtn" class="search-submit-btn" title="درج شدہ عبارت کے مطابق فتاویٰ و فقہ میں تلاش شروع کریں (Enter)">تلاش</button>
         </div>
@@ -2864,6 +3236,17 @@ body.modal-open {
       <button type="button" class="op-chip" data-insert='""' title='متصل جملہ ("...") — تمام الفاظ بالکل اسی ترتیب اور تسلسل سے آئیں'>"</button>
       <button type="button" class="op-chip" data-insert="()" title="گروپ بندی (...) — متعدد الفاظ یا شرائط کو یکجا کرنے کے لیے">( )</button>
       <button type="button" class="op-chip" data-insert="!" title="انگریزی سرچ شارٹ کٹ — شروع میں ! لگانے سے انگریزی اصطلاح یا PDF نام تلاش ہوتا ہے">!</button>
+    </div>
+
+    <div class="urdu-kbd-drawer" id="urduKeyboardDrawer" aria-label="اردو کی بورڈ">
+      <div class="urdu-kbd-head">
+        <span><strong>اردو فونیٹک کی بورڈ</strong> — حروف پر کلک کریں</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-sm" id="urduKbdSearchBtn">تلاش کریں</button>
+          <button type="button" class="btn btn-sm" id="urduKbdCloseBtn" aria-label="کی بورڈ بند کریں">×</button>
+        </div>
+      </div>
+      <div class="urdu-kbd-rows" id="urduKbdRows"></div>
     </div>
 
     <div class="history-row" id="historyBar">
@@ -2959,6 +3342,10 @@ body.modal-open {
     <span class="tab-badge" id="mobileBmBadge">0</span>
     <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
     <span>محفوظ</span>
+  </button>
+  <button type="button" class="tab-item" data-tab="tools" id="tabToolsBtn" title="فقہی لغت، مترادفات، زکوٰۃ، عشر، میراث اور شرعی اوزان کھولیں">
+    <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+    <span>ٹولز</span>
   </button>
   <button type="button" class="tab-item" data-tab="settings" id="tabSettingsBtn" title="ایپ سیٹنگز، تھیم، فونٹ اور بیک اپ کھولیں">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.13H21a2 2 0 1 1 0 4h-.09c-.63.11-1.14.53-1.51 1.13z"></path></svg>
@@ -3058,6 +3445,10 @@ body.modal-open {
             <option value="نکاح و طلاق">نکاح و طلاق</option>
             <option value="تحقیق">تحقیق</option>
           </select>
+        </div>
+        <div class="bm-add-cat-row">
+          <input type="text" id="newBmCatInput" class="form-input" dir="rtl" placeholder="نیا فولڈر / زمرہ شامل کریں (مثلاً: جدید مسائل، رمضان)...">
+          <button type="button" class="btn btn-sm primary" id="addBmCatBtn">+ فولڈر شامل کریں</button>
         </div>
         <div id="bookmarksList"></div>
       </div>
@@ -3282,6 +3673,7 @@ body.modal-open {
           <button type="button" class="sub-tool-btn" data-subtool="fk" title="روزے کا فدیہ، کفارہ روزہ و قسم اور صدقہ فطر کا حساب لگائیں">فدیہ، کفارہ و فطرانہ</button>
           <button type="button" class="sub-tool-btn" data-subtool="hijri" title="ہجری عمر، عیسوی تا ہجری تاریخ کی تبدیلی اور زکوٰۃ حول کی تاریخ معلوم کریں">ہجری تاریخ و حول</button>
           <button type="button" class="sub-tool-btn" data-subtool="miras" title="فقہ حنفی کے عول، رد اور حجب کے اصولوں کے مطابق وراثت کے شرعی حصے نکالیں">میراث (فقہ حنفی)</button>
+          <button type="button" class="sub-tool-btn" data-subtool="weights" title="درہم، مثقال، تولہ، گرام، صاع، مد اور شرعی مسافت سفر کی فوری تبدیلی">شرعی اوزان و مسافت</button>
         </div>
 
         <div id="subToolUshr">
@@ -3606,6 +3998,50 @@ body.modal-open {
             <div id="mirasCalcOutput" class="calc-result-box" style="display:none;"></div>
           </div>
         </div>
+
+        <div id="subToolWeights" style="display:none;">
+          <div class="settings-card">
+            <h4>شرعی اوزان، پیمانے اور مسافتِ سفر کنورٹر (فقہ حنفی)</h4>
+            <p style="font-size:0.86rem;color:var(--muted);margin:0 0 12px;">کوئی بھی مقدار درج کریں اور تمام شرعی و جدید اکائیوں میں فوری نتیجہ دیکھیں۔</p>
+            <div class="calc-grid">
+              <div class="form-field">
+                <label>مقدار (Value)</label>
+                <input type="number" min="0" step="any" id="swInputVal" class="form-input" dir="ltr" value="1">
+              </div>
+              <div class="form-field">
+                <label>اکائی منتخب کریں (Unit)</label>
+                <select id="swInputUnit" class="ctrl-select" style="width:100%;">
+                  <optgroup label="اوزان (Weights)">
+                    <option value="gram">گرام (Gram)</option>
+                    <option value="kg">کلوگرام (Kilogram)</option>
+                    <option value="tola" selected>تولہ (11.6638g)</option>
+                    <option value="masha">ماشہ (0.972g)</option>
+                    <option value="dirham">شرعی درہم (3.0618g)</option>
+                    <option value="mithqal">شرعی مثقال (4.374g)</option>
+                    <option value="saa">صاع حنفی (3.266 kg)</option>
+                    <option value="mudd">مد حنفی (816.5 g)</option>
+                    <option value="oz">ٹرائے اونس (31.1035g)</option>
+                  </optgroup>
+                  <optgroup label="شرعی مسافت (Distances)">
+                    <option value="km">کلومیٹر (km)</option>
+                    <option value="mile">میل (Miles)</option>
+                    <option value="farsakh">فرسخ (4.828 km)</option>
+                    <option value="safar">شرعی مسافتِ سفر (77.25 km / 48 میل)</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip sw-preset" data-swval="7.5" data-swunit="tola">نصابِ سونا (7.5 تولے)</button>
+              <button type="button" class="preset-chip sw-preset" data-swval="52.5" data-swunit="tola">نصابِ چاندی (52.5 تولے)</button>
+              <button type="button" class="preset-chip sw-preset" data-swval="10" data-swunit="dirham">کم از کم مہر (10 درہم)</button>
+              <button type="button" class="preset-chip sw-preset" data-swval="0.5" data-swunit="saa">نصف صاع گندم (فطرانہ)</button>
+              <button type="button" class="preset-chip sw-preset" data-swval="1" data-swunit="safar">مسافتِ قصر (1 سفر شرعی)</button>
+            </div>
+            <div id="swOutputGrid" class="weights-result-grid"></div>
+            <div class="shariah-note">مفتی بہ حنفی اوزان (مفتی محمد شفیعؒ، جواہر الفقہ): 1 تولہ = 11.6638 گرام، 1 درہم = 3.0618 گرام، 1 مثقال = 4.374 گرام، 1 صاع = 3.266 کلوگرام، شرعی مسافتِ سفر (قصر) = 48 میل (تقریباً 77.25 کلومیٹر)۔</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3736,6 +4172,8 @@ body.modal-open {
           <button type="button" class="btn btn-sm" id="pdfFitPageBtn" title="پورا صفحہ اسکرین میں فٹ کریں" aria-label="صفحہ فٹ کریں">⤢ صفحہ</button>
         </div>
         <button type="button" class="btn btn-sm" id="pdfBookmarkBtn" title="اس مسئلے اور صفحے کو بک مارک میں محفوظ کریں یا ہٹائیں">☆ بک مارک</button>
+        <button type="button" class="btn btn-sm" id="pdfShareBtn" title="اس صفحے کا حوالہ شیئر یا کاپی کریں">شیئر</button>
+        <button type="button" class="btn btn-sm" id="pdfNightInvertBtn" title="رات کے مطالعہ کے لیے سفید صفحے کے رنگ الٹیں (Night Invert)">🌙 رات</button>
         <button type="button" class="btn btn-sm" id="pdfOpenUnicodeBtn" style="display:none;" title="اس صفحے کا یونیکوڈ ٹیکسٹ پڑھیں">یونیکوڈ متن</button>
         <button type="button" class="btn btn-sm" id="pdfToggleTopicsBtn" title="موجودہ صفحے اور اس کے آس پاس کے فتاویٰ و عنوانات کا پینل کھولیں/بند کریں">صفحے کے مسائل</button>
         <button type="button" class="btn btn-sm" id="pdfNativeFsBtn" title="PDF ویور کو پوری اسکرین (Fullscreen) پر دیکھیں">⛶ فل اسکرین</button>
@@ -3796,12 +4234,16 @@ body.modal-open {
           <button type="button" class="unit-pill-btn" data-qamode="book" id="qaModeBookBtn">یونیکوڈ کتاب</button>
         </div>
         <button type="button" class="btn btn-sm" id="qaOpenPdfBtn" style="display:none;" title="متعلقہ PDF صفحہ یا گوگل ڈرائیو تصویر کھولیں">PDF صفحہ دیکھیں</button>
+        <button type="button" class="btn btn-sm" id="qaFontDecBtn" title="مطالعہ کا فونٹ چھوٹا کریں">A−</button>
+        <button type="button" class="btn btn-sm" id="qaFontIncBtn" title="مطالعہ کا فونٹ بڑا کریں">A+</button>
+        <button type="button" class="btn btn-sm" id="qaShareBtn" title="سوال و جواب یا صفحہ شیئر کریں">شیئر</button>
         <button type="button" class="btn btn-sm" id="qaBookmarkBtn" title="اس سوال و جواب کو بک مارک کریں">☆ بک مارک</button>
         <button type="button" class="btn btn-sm" id="qaBookTocBtn" title="اس کتاب کی فہرستِ ابواب دیکھیں">فہرستِ کتاب</button>
         <button type="button" class="btn btn-sm" id="qaFullscreenBtn" title="مکمل اسکرین">⛶ فل اسکرین</button>
         <button type="button" class="btn btn-sm" data-close="qaModal" title="بند کریں (Esc)">× بند</button>
       </div>
     </div>
+    <div class="reader-progress-track" id="qaReaderProgressTrack" style="display:none;"><div class="reader-progress-fill" id="qaReaderProgressFill"></div></div>
     <div class="modal-body">
       <div id="qaPairPane" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="qa-reader-toolbar">
@@ -4047,6 +4489,63 @@ body.modal-open {
 
   function escapeRegex(str) {
     return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function safeStorageSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      if (e && (e.name === "QuotaExceededError" || e.code === 22)) {
+        showToast("براؤزر اسٹوریج بھر گیا ہے — پرانا ڈیٹا صاف کریں");
+      }
+      return false;
+    }
+  }
+
+  function copyTextReliable(text, successMsg) {
+    var str = String(text || "");
+    if (!str) return;
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = str;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? (successMsg || "کاپی ہو گیا") : "کاپی کرنے میں رکاوٹ پیش آئی");
+      } catch (e) {
+        showToast("کاپی کرنے میں رکاوٹ پیش آئی");
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(str).then(function () {
+        showToast(successMsg || "کاپی ہو گیا");
+      }).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
+  function shareTextNativeOrWhatsApp(title, text, url) {
+    var fullText = String(text || "").trim();
+    if (url) fullText += (fullText ? "\n" : "") + url;
+    if (navigator.share) {
+      var sharePayload = { title: title || "Maktabatullah", text: String(text || "") };
+      if (url) sharePayload.url = url;
+      navigator.share(sharePayload).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyTextReliable(fullText, "شیئر متن کاپی ہو گیا");
+      });
+      return;
+    }
+    copyTextReliable(fullText, "حوالہ کاپی ہو گیا (واٹس ایپ میں پیسٹ کریں)");
   }
 
   function stripDiacritics(str) {
@@ -6264,9 +6763,13 @@ body.modal-open {
     return localStorage.getItem("maktab_drive_images") !== "0";
   }
 
-  function loadDrivePagesMap(cb) {
+  function loadDrivePagesMap(cb, forceRetry) {
     if (window.MAKTAB_DRIVE_PAGES) {
       if (cb) cb(true);
+      return;
+    }
+    if (driveMapState === "failed" && !forceRetry) {
+      if (cb) cb(false);
       return;
     }
     if (cb) driveMapWaiters.push(cb);
@@ -6571,12 +7074,8 @@ body.modal-open {
   }
 
   function copyCitation(rec, displayBookTitle) {
-    var cite = (rec.topic || rec.raw) + (displayBookTitle ? " — " + displayBookTitle : "") + (rec.page ? "، صفحہ " + rec.page : "");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cite).then(function () { showToast("حوالہ کاپی ہو گیا"); }).catch(function () { showToast(cite); });
-    } else {
-      showToast(cite);
-    }
+    var cite = rec.topic + " — " + (displayBookTitle || rec.bookTitle || "") + (rec.page ? (" (صفحہ " + rec.page + ")") : "");
+    copyTextReliable(cite, "حوالہ کاپی ہو گیا");
   }
 
   function createResultRow(matchItem, displayNumber) {
@@ -6706,6 +7205,17 @@ body.modal-open {
       copyCitation(rec, displayBookTitle);
     });
     actions.appendChild(copyBtn);
+
+    var shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "row-action-btn";
+    shareBtn.textContent = "شیئر";
+    shareBtn.title = "اس مسئلے کا حوالہ واٹس ایپ یا دیگر ایپس پر شیئر کریں";
+    shareBtn.addEventListener("click", function () {
+      var cite = "📖 " + rec.topic + "\n📚 " + (displayBookTitle || rec.bookTitle || "") + (rec.page ? (" — صفحہ " + rec.page) : "");
+      shareTextNativeOrWhatsApp(rec.topic, cite, "");
+    });
+    actions.appendChild(shareBtn);
 
     var bmBtn = document.createElement("button");
     bmBtn.type = "button";
@@ -6863,7 +7373,26 @@ body.modal-open {
           "پہلے سرور پر تاخیر یا عارضی رکاوٹ کی وجہ سے دوسرے گوگل ڈرائیو لنک سے لوڈ کیا جا رہا ہے…"
         );
       }
+      var attemptDone = false;
+      var attemptTimer = setTimeout(function () {
+        if (attemptDone) return;
+        attemptDone = true;
+        if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
+        img.onload = null;
+        img.onerror = null;
+        attemptIdx++;
+        if (attemptIdx < urls.length) {
+          startAttempt(attemptIdx);
+        } else {
+          setPdfImageLoading(false);
+          img.style.display = "none";
+          showPdfMissing("تصویر لوڈ ہونے میں تاخیر", "صفحہ " + page + " کی تصویر مقررہ وقت میں لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔", true);
+        }
+      }, 12000);
       img.onload = function () {
+        if (attemptDone) return;
+        attemptDone = true;
+        clearTimeout(attemptTimer);
         if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
         setPdfImageLoading(false);
         img.style.display = "block";
@@ -6871,6 +7400,9 @@ body.modal-open {
         applyPdfZoom();
       };
       img.onerror = function () {
+        if (attemptDone) return;
+        attemptDone = true;
+        clearTimeout(attemptTimer);
         if (loadSeq !== driveImageLoadSeq || state.pdfViewer.href !== href || state.pdfViewer.page !== page) return;
         attemptIdx++;
         if (attemptIdx < urls.length) {
@@ -6999,6 +7531,48 @@ body.modal-open {
     loadPdfIframe(href, book, page);
   }
 
+  function getCurrentPdfViewerRecord() {
+    var pv = state.pdfViewer;
+    var book = pv.bookIdx >= 0 ? state.books[pv.bookIdx] : null;
+    if (pv.rec && (parseInt(pv.rec.page, 10) || 0) === pv.page) {
+      return pv.rec;
+    }
+    if (book && book.recordIds) {
+      for (var i = 0; i < book.recordIds.length; i++) {
+        var r = state.corpus[book.recordIds[i]];
+        if (r && r.page === pv.page) return r;
+      }
+    }
+    var baseHref = buildHrefForPage(pv.href || (pv.rec && pv.rec.href) || "", pv.page);
+    var bTitle = book ? book.title : ((pv.rec && pv.rec.bookTitle) || "PDF");
+    return {
+      id: "pdf:" + ((book && book.pdf) || baseHref) + ":" + pv.page,
+      kind: "am",
+      raw: '<a href="' + baseHref + '">' + bTitle + ' صفحہ: ' + pv.page + '</a>',
+      topic: bTitle + " — صفحہ " + pv.page,
+      bookTitle: bTitle,
+      bookIdx: pv.bookIdx,
+      pdf: (book && book.pdf) || (pv.rec && pv.rec.pdf) || "",
+      page: pv.page,
+      href: baseHref
+    };
+  }
+
+  function saveLastReadState(entry) {
+    if (!entry) return;
+    entry.savedAt = new Date().toISOString();
+    safeStorageSet("maktab_last_read_v1", JSON.stringify(entry));
+  }
+
+  function loadLastReadState() {
+    try {
+      var raw = localStorage.getItem("maktab_last_read_v1");
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function navigatePdfPage(targetPage, optionalRec) {
     var p = Math.max(1, parseInt(targetPage, 10) || 1);
     if (optionalRec) state.pdfViewer.rec = optionalRec;
@@ -7009,6 +7583,15 @@ body.modal-open {
       if (maxPage > 0 && p > maxPage) p = maxPage;
     }
     state.pdfViewer.page = p;
+    state.pdfViewer.rec = getCurrentPdfViewerRecord();
+    saveLastReadState({
+      mode: "pdf",
+      title: (book ? book.title : (state.pdfViewer.rec && state.pdfViewer.rec.bookTitle) || "PDF"),
+      topic: (state.pdfViewer.rec && state.pdfViewer.rec.topic) || "",
+      page: p,
+      href: buildHrefForPage(state.pdfViewer.href, p),
+      pdf: (book && book.pdf) || ""
+    });
     loadPdfFrameForViewer(state.pdfViewer.href, book, p);
     renderPdfSamePageTopics(state.pdfViewer.bookIdx, p);
     syncResultBookmarkButtons();
@@ -7462,9 +8045,7 @@ body.modal-open {
     document.getElementById("qaCopyFullBtn").onclick = function () {
       var textOut = heading + "\n" + bookTitle + (qPage ? " (صفحہ " + qPage + ")" : "") +
         "\n\nسوال:\n" + qText + "\n\nجواب:\n" + aText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textOut).then(function () { showToast("مکمل سوال و جواب کاپی ہو گیا"); }).catch(function () {});
-      }
+      copyTextReliable(textOut, "مکمل سوال و جواب کاپی ہو گیا");
     };
     document.getElementById("qaCopyCiteBtn").onclick = function () {
       copyCitation({ topic: heading, raw: heading, page: qPage }, bookTitle + (author ? " (" + author + ")" : ""));
@@ -7649,6 +8230,19 @@ body.modal-open {
         "</div></div>";
     }
 
+    var progTrack = document.getElementById("qaReaderProgressTrack");
+    var progFill = document.getElementById("qaReaderProgressFill");
+    if (progTrack && progFill && pages.length > 0) {
+      progTrack.style.display = "block";
+      progFill.style.width = Math.min(100, Math.max(2, Math.round((actualPage / pages.length) * 100))) + "%";
+    }
+    saveLastReadState({
+      mode: "mjb",
+      mjbBookId: state.qaModalState.bookId,
+      title: bookObj.title || "یونیکوڈ کتاب",
+      topic: "صفحہ " + actualPage + " از " + pages.length,
+      page: actualPage
+    });
     var bodyEl = document.getElementById("mjbPageBody");
     bodyEl.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);\">" +
       "<strong>" + escapeHtml(bookObj.title || "") + "</strong>" +
@@ -7666,9 +8260,7 @@ body.modal-open {
     document.getElementById("mjbCopyPageBtn").onclick = function () {
       var plain = cleanMjbBookText(pageObj.text || "");
       var out = (bookObj.title || "") + " — صفحہ " + actualPage + "\n\n" + plain;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(out).then(function () { showToast("صفحہ کاپی ہو گیا"); }).catch(function () {});
-      }
+      copyTextReliable(out, "صفحہ کاپی ہو گیا");
     };
     document.getElementById("mjbDownloadTxtBtn").onclick = function () {
       var allText = (bookObj.title || "") + "\n" + (bookObj.author ? bookObj.author + "\n" : "") + "\n" +
@@ -7735,7 +8327,8 @@ body.modal-open {
           "<div style=\"font-size:0.86rem;\">" + highlightRawText(h.snippet, hlRegs, null, ignoreDia) + "</div>" +
           "<span class=\"count-tag\">ص " + h.page + "</span></div>";
       }).join("");
-    document.getElementById("mjbCloseInBookHits").onclick = function () { resBox.style.display = "none"; };
+    var closeHitsBtn = document.getElementById("mjbCloseInBookHits");
+    if (closeHitsBtn) closeHitsBtn.onclick = function () { resBox.style.display = "none"; };
     resBox.querySelectorAll("[data-hit-page]").forEach(function (el) {
       el.addEventListener("click", function () {
         renderMjbBookPage(parseInt(this.getAttribute("data-hit-page"), 10) || 1);
@@ -8426,6 +9019,42 @@ body.modal-open {
     }
     container.appendChild(stats);
 
+    var lastRead = loadLastReadState();
+    if (lastRead && lastRead.title) {
+      var crCard = document.createElement("div");
+      crCard.className = "continue-reading-card";
+      crCard.setAttribute("role", "button");
+      crCard.setAttribute("tabindex", "0");
+      crCard.innerHTML =
+        '<div class="cr-meta">' +
+          '<div class="cr-kicker">📖 مطالعہ جاری رکھیں</div>' +
+          '<div class="cr-title">' + escapeHtml(lastRead.title) + '</div>' +
+          '<div class="cr-sub">' + escapeHtml(lastRead.topic || ("صفحہ " + (lastRead.page || 1))) + '</div>' +
+        '</div>' +
+        '<span class="btn btn-sm primary">جاری رکھیں ◀</span>';
+      var resumeFn = function () {
+        if (lastRead.mode === "mjb" && lastRead.mjbBookId) {
+          openMjbBookReader(lastRead.mjbBookId, lastRead.page || 1, []);
+        } else if (lastRead.href) {
+          openPdfModalForRecord({
+            id: "resume:" + lastRead.href,
+            kind: "am",
+            href: lastRead.href,
+            pdf: lastRead.pdf || "",
+            bookTitle: lastRead.title,
+            topic: lastRead.topic || lastRead.title,
+            page: lastRead.page || 1,
+            raw: '<a href="' + lastRead.href + '">' + lastRead.title + '</a>'
+          });
+        }
+      };
+      crCard.addEventListener("click", resumeFn);
+      crCard.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); resumeFn(); }
+      });
+      container.appendChild(crCard);
+    }
+
     var topBox = document.createElement("div");
     topBox.className = "empty-state";
     topBox.innerHTML = "<div style=\"font-weight:700;color:var(--text);font-size:1.05rem;\">مقبول فقہی موضوعات سے فوری تلاش</div>";
@@ -8868,33 +9497,53 @@ body.modal-open {
     document.body.classList.toggle("modal-open", hasOpen);
   }
 
+  var modalHistoryDepth = 0;
+  var closingFromPopstate = false;
+
   function openModal(id) {
     document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
-      if (m.id !== id) closeModal(m.id);
+      if (m.id !== id) closeModal(m.id, true);
     });
     var el = document.getElementById(id);
-    if (el) el.classList.add("open");
+    if (!el) return;
+    var wasOpen = el.classList.contains("open");
+    el.classList.add("open");
+    var box = el.querySelector(".modal-box");
+    if (box) box.style.transform = "";
     syncBodyModalState();
+    if (!wasOpen && window.history && window.history.pushState) {
+      try {
+        window.history.pushState({ maktabModal: id }, "");
+        modalHistoryDepth++;
+      } catch (e) {}
+    }
     if (id === "booksModal") {
       setActiveMobileTab("books");
       setTimeout(function () {
         var bSearch = document.getElementById("bookDirSearch");
-        if (bSearch) bSearch.focus();
+        if (bSearch && window.innerWidth > 780) bSearch.focus();
       }, 40);
     } else if (id === "bookmarksModal") {
       setActiveMobileTab("bookmarks");
       setTimeout(function () {
         var bmSearch = document.getElementById("bookmarkSearchInput");
-        if (bmSearch && document.getElementById("bmSavedPane").style.display !== "none") bmSearch.focus();
+        if (bmSearch && window.innerWidth > 780 && document.getElementById("bmSavedPane").style.display !== "none") bmSearch.focus();
       }, 40);
+    } else if (id === "toolsModal") {
+      setActiveMobileTab("tools");
     } else if (id === "settingsModal") {
       setActiveMobileTab("settings");
     }
   }
 
-  function closeModal(id) {
+  function closeModal(id, silentHistory) {
     var el = document.getElementById(id);
+    var wasOpen = el && el.classList.contains("open");
     if (el) el.classList.remove("open");
+    if (wasOpen && !silentHistory && !closingFromPopstate && modalHistoryDepth > 0 && window.history && window.history.back) {
+      modalHistoryDepth--;
+      try { window.history.back(); } catch (e) {}
+    }
     if (id === "pdfModal") {
       driveImageLoadSeq++;
       if (drivePreloadTimer) {
@@ -9224,7 +9873,7 @@ body.modal-open {
         var meta = document.createElement("div");
         meta.className = "bm-meta-row";
         if (item.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(item.book) + "</span>";
-        if (item.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + item.page + "</span>";
+        if (item.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + escapeHtml(item.page) + "</span>";
         if (item.viewedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(item.viewedAt).toLocaleDateString("ur-PK")) + "</span>";
         body.appendChild(meta);
 
@@ -9313,7 +9962,7 @@ body.modal-open {
         var meta = document.createElement("div");
         meta.className = "bm-meta-row";
         if (bm.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(bm.book) + "</span>";
-        if (bm.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + bm.page + "</span>";
+        if (bm.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + escapeHtml(bm.page) + "</span>";
         if (bm.savedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(bm.savedAt).toLocaleDateString("ur-PK")) + "</span>";
         body.appendChild(meta);
 
@@ -11095,15 +11744,7 @@ body.modal-open {
       if (!q) return;
       var baseUrl = window.location.href.split("?")[0].split("#")[0];
       var shareUrl = baseUrl + "?q=" + encodeURIComponent(q);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(function () {
-          showToast("تلاش کا لنک کاپی ہو گیا");
-        }).catch(function () {
-          showToast(shareUrl);
-        });
-      } else {
-        showToast(shareUrl);
-      }
+      shareTextNativeOrWhatsApp("فتاویٰ تلاش: " + q, "فتاویٰ و فقہ سرچ: " + q, shareUrl);
     });
 
     document.getElementById("openBooksBtn").addEventListener("click", function () {
@@ -11178,9 +11819,6 @@ body.modal-open {
       initHijriToolDefaults();
       updateMirasLiveHelpers();
       openModal("toolsModal");
-      if (!getFullscreenElement()) {
-        requestElementFullscreen(document.getElementById("toolsModal"));
-      }
       updateToolsFullscreenUi();
     }
 
@@ -11209,6 +11847,9 @@ body.modal-open {
         document.getElementById("subToolFk").style.display = sub === "fk" ? "block" : "none";
         document.getElementById("subToolHijri").style.display = sub === "hijri" ? "block" : "none";
         document.getElementById("subToolMiras").style.display = sub === "miras" ? "block" : "none";
+        var swPane = document.getElementById("subToolWeights");
+        if (swPane) swPane.style.display = sub === "weights" ? "block" : "none";
+        if (sub === "weights" && typeof updateShariahWeightsConverter === "function") updateShariahWeightsConverter();
       });
     });
     document.getElementById("synExplorerSearch").addEventListener("input", renderSynExplorer);
@@ -11425,7 +12066,23 @@ body.modal-open {
       navigatePdfPage(this.value);
     });
     document.getElementById("pdfBookmarkBtn").addEventListener("click", function () {
-      if (state.pdfViewer.rec) toggleBookmark(state.pdfViewer.rec);
+      var curRec = getCurrentPdfViewerRecord();
+      if (curRec) toggleBookmark(curRec);
+    });
+    document.getElementById("pdfShareBtn").addEventListener("click", function () {
+      var curRec = getCurrentPdfViewerRecord();
+      if (!curRec) return;
+      var cite = "📖 " + (curRec.topic || "") + "\n📚 " + (curRec.bookTitle || "") + (curRec.page ? (" — صفحہ " + curRec.page) : "");
+      shareTextNativeOrWhatsApp(curRec.bookTitle || "Maktabatullah", cite, "");
+    });
+    document.getElementById("pdfNightInvertBtn").addEventListener("click", function () {
+      var iv = document.getElementById("pdfImageViewer");
+      var fr = document.getElementById("pdfFrame");
+      var active = !iv.classList.contains("night-invert");
+      iv.classList.toggle("night-invert", active);
+      if (fr) fr.classList.toggle("night-invert", active);
+      this.classList.toggle("primary", active);
+      showToast(active ? "رات کا مطالعہ موڈ فعال" : "عام مطالعہ موڈ بحال");
     });
     document.getElementById("pdfToggleTopicsBtn").addEventListener("click", function () {
       document.getElementById("pdfTopicsPanel").classList.toggle("open");
@@ -11436,6 +12093,12 @@ body.modal-open {
     document.getElementById("pdfMissingRetryBtn").addEventListener("click", function () {
       if (state.pdfViewer.href) {
         var book = state.pdfViewer.bookIdx >= 0 ? state.books[state.pdfViewer.bookIdx] : null;
+        if (driveImagesEnabled() && !window.MAKTAB_DRIVE_PAGES) {
+          loadDrivePagesMap(function () {
+            loadPdfFrameForViewer(state.pdfViewer.href, book, state.pdfViewer.page);
+          }, true);
+          return;
+        }
         loadPdfFrameForViewer(state.pdfViewer.href, book, state.pdfViewer.page);
       }
     });
@@ -11494,6 +12157,15 @@ body.modal-open {
       document.addEventListener(evtName, function () {
         updateAppFullscreenUi();
         updateToolsFullscreenUi();
+        var toastEl = document.getElementById("toastBox");
+        var fsEl = getFullscreenElement();
+        if (toastEl) {
+          if (fsEl && fsEl !== document.documentElement && fsEl.appendChild) {
+            fsEl.appendChild(toastEl);
+          } else if (toastEl.parentNode !== document.body) {
+            document.body.appendChild(toastEl);
+          }
+        }
         if (isPdfImageActive()) {
           setTimeout(applyPdfZoom, 120);
         }
@@ -11668,7 +12340,14 @@ body.modal-open {
           driveImages: localStorage.getItem("maktab_drive_images") || "1",
           qaEnabled: localStorage.getItem("maktab_qa_enabled") || "1",
           videoBase: localStorage.getItem("maktab_video_base") || "",
-          pageSize: state.pageBatchSize
+          pageSize: state.pageBatchSize,
+          zGoldRate: localStorage.getItem("maktab_z_gold_rate") || "",
+          zSilverRate: localStorage.getItem("maktab_z_silver_rate") || "",
+          zUnit: localStorage.getItem("maktab_z_unit") || "tola",
+          zMethod: localStorage.getItem("maktab_z_method") || "",
+          zNisabStd: localStorage.getItem("maktab_z_nisab_std") || "",
+          customBmCats: localStorage.getItem("maktab_custom_bm_cats") || "[]",
+          lastRead: loadLastReadState()
         }
       };
       downloadBlob(JSON.stringify(payload, null, 2), "application/json;charset=utf-8", "fatawa-backup.json");
@@ -11734,6 +12413,18 @@ body.modal-open {
               localStorage.setItem("maktab_page_size", String(data.settings.pageSize));
               loadPageBatchSize();
             }
+            if (data.settings.zGoldRate) safeStorageSet("maktab_z_gold_rate", String(data.settings.zGoldRate));
+            if (data.settings.zSilverRate) safeStorageSet("maktab_z_silver_rate", String(data.settings.zSilverRate));
+            if (data.settings.zUnit) safeStorageSet("maktab_z_unit", String(data.settings.zUnit));
+            if (data.settings.zMethod) safeStorageSet("maktab_z_method", String(data.settings.zMethod));
+            if (data.settings.zNisabStd) safeStorageSet("maktab_z_nisab_std", String(data.settings.zNisabStd));
+            if (data.settings.customBmCats) {
+              safeStorageSet("maktab_custom_bm_cats", typeof data.settings.customBmCats === "string" ? data.settings.customBmCats : JSON.stringify(data.settings.customBmCats));
+              if (typeof loadCustomBookmarkCategories === "function") loadCustomBookmarkCategories();
+            }
+            if (data.settings.lastRead && typeof data.settings.lastRead === "object") {
+              saveLastReadState(data.settings.lastRead);
+            }
             applyTypography();
             restoredAny = true;
           }
@@ -11792,7 +12483,9 @@ body.modal-open {
 
     function applyChromeOffsets() {
       scrollTicking = false;
-      var curY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var rawY = window.scrollY || window.pageYOffset || 0;
+      var curY = Math.max(0, Math.min(maxScroll, rawY));
       var delta = curY - lastScrollY;
       lastScrollY = curY;
 
@@ -11817,7 +12510,7 @@ body.modal-open {
         backToTopBtn.classList.toggle("visible", curY > 450 && !document.querySelector(".modal-backdrop.open"));
       }
 
-      if ((window.innerHeight + curY) >= (document.documentElement.scrollHeight - 250)) {
+      if (!document.querySelector(".modal-backdrop.open") && (window.innerHeight + curY) >= (document.documentElement.scrollHeight - 250)) {
         var moreBtn = document.getElementById("more");
         if (moreBtn) moreBtn.click();
       }
@@ -11919,6 +12612,512 @@ body.modal-open {
     showToast("ایپ کامیابی سے انسٹال ہو گئی");
   });
 
+
+  /* ==========================================================================
+     PRODUCTION MODULES: Virtual Urdu Keyboard, Voice Search, Mobile Gestures,
+     Shariah Weights Converter, Custom Bookmark Folders, Calculator Share,
+     Network Status & PWA Shortcut Router
+     ========================================================================== */
+
+  function loadCustomBookmarkCategories() {
+    try {
+      var raw = localStorage.getItem("maktab_custom_bm_cats");
+      var arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) {
+        arr.forEach(function (c) {
+          var clean = String(c || "").trim();
+          if (clean && BOOKMARK_CATEGORIES.indexOf(clean) === -1) {
+            BOOKMARK_CATEGORIES.push(clean);
+          }
+        });
+      }
+    } catch (e) {}
+    syncBookmarkCategorySelect();
+  }
+
+  function syncBookmarkCategorySelect() {
+    var sel = document.getElementById("bookmarkCatFilter");
+    if (!sel) return;
+    var curVal = sel.value || "all";
+    var htmlOpts = '<option value="all">سب زمرے</option>';
+    for (var i = 0; i < BOOKMARK_CATEGORIES.length; i++) {
+      htmlOpts += '<option value="' + escapeHtml(BOOKMARK_CATEGORIES[i]) + '">' + escapeHtml(BOOKMARK_CATEGORIES[i]) + '</option>';
+    }
+    sel.innerHTML = htmlOpts;
+    sel.value = curVal;
+  }
+
+  function updateShariahWeightsConverter() {
+    var valEl = document.getElementById("swInputVal");
+    var unitEl = document.getElementById("swInputUnit");
+    var outEl = document.getElementById("swOutputGrid");
+    if (!valEl || !unitEl || !outEl) return;
+    var val = parseFloat(valEl.value);
+    if (!Number.isFinite(val) || val < 0) val = 0;
+    var unit = unitEl.value;
+
+    var weightGrams = {
+      gram: 1,
+      kg: 1000,
+      tola: 11.6638,
+      masha: 0.97198,
+      dirham: 3.0618,
+      mithqal: 4.374,
+      saa: 3266,
+      mudd: 816.5,
+      oz: 31.1035
+    };
+    var distKm = {
+      km: 1,
+      mile: 1.609344,
+      farsakh: 4.828032,
+      safar: 77.2485
+    };
+
+    function fmtW(n) {
+      if (n === 0) return "0";
+      if (n >= 100) return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      if (n >= 1) return n.toLocaleString("en-US", { maximumFractionDigits: 3 });
+      return n.toLocaleString("en-US", { maximumFractionDigits: 4 });
+    }
+
+    var tiles = [];
+    if (weightGrams[unit]) {
+      var g = val * weightGrams[unit];
+      tiles = [
+        { v: fmtW(g) + " g", l: "گرام (Gram)", n: "بنیادی اعشاری اکائی" },
+        { v: fmtW(g / 1000) + " kg", l: "کلوگرام (Kilogram)", n: "1000 گرام" },
+        { v: fmtW(g / 11.6638) + " تولہ", l: "تولہ (Tola)", n: "1 تولہ = 11.6638 گرام" },
+        { v: fmtW(g / 0.97198) + " ماشہ", l: "ماشہ (Masha)", n: "12 ماشہ = 1 تولہ" },
+        { v: fmtW(g / 3.0618) + " درہم", l: "شرعی درہم (Dirham)", n: "200 درہم = نصابِ چاندی" },
+        { v: fmtW(g / 4.374) + " مثقال", l: "شرعی مثقال (Mithqal)", n: "20 مثقال = نصابِ سونا" },
+        { v: fmtW(g / 3266) + " صاع", l: "صاع حنفی (Sa')", n: "≈ 3.266 کلوگرام" },
+        { v: fmtW(g / 816.5) + " مد", l: "مد حنفی (Mudd)", n: "1/4 صاع (≈ 816.5g)" },
+        { v: fmtW(g / 31.1035) + " oz", l: "ٹرائے اونس (Troy Oz)", n: "عالمی بلین اکائی" }
+      ];
+    } else if (distKm[unit]) {
+      var km = val * distKm[unit];
+      tiles = [
+        { v: fmtW(km) + " km", l: "کلومیٹر (Kilometers)", n: "اعشاری مسافت" },
+        { v: fmtW(km / 1.609344) + " mi", l: "میل (Miles)", n: "48 میل = مسافتِ قصر" },
+        { v: fmtW(km / 4.828032) + " فرسخ", l: "فرسخ (Farsakh)", n: "1 فرسخ = 3 میل (≈ 4.83 km)" },
+        { v: fmtW(km / 77.2485) + " سفر", l: "شرعی مسافتِ سفر", n: km >= 77.2485 ? "قصر نماز واجب ✓" : "قصر سے کم (" + fmtW(Math.max(0, 77.2485 - km)) + " km باقی)" }
+      ];
+    }
+    outEl.innerHTML = tiles.map(function (t) {
+      return '<div class="weight-tile"><div class="weight-tile-val">' + escapeHtml(t.v) + '</div><div class="weight-tile-lbl">' + escapeHtml(t.l) + '</div><div class="weight-tile-note">' + escapeHtml(t.n) + '</div></div>';
+    }).join("");
+  }
+
+  function initUrduVirtualKeyboard() {
+    var rowsEl = document.getElementById("urduKbdRows");
+    var drawer = document.getElementById("urduKeyboardDrawer");
+    var toggleBtn = document.getElementById("urduKbdBtn");
+    var closeBtn = document.getElementById("urduKbdCloseBtn");
+    var searchBtn = document.getElementById("urduKbdSearchBtn");
+    var txtEl = document.getElementById("txt");
+    if (!rowsEl || !drawer || !toggleBtn || !txtEl) return;
+
+    var layout = [
+      ["ا", "آ", "ب", "پ", "ت", "ٹ", "ث", "ج", "چ", "ح", "خ", "د", "ڈ", "ذ"],
+      ["ر", "ڑ", "ز", "ژ", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق"],
+      ["ک", "گ", "ل", "م", "ن", "ں", "و", "ؤ", "ہ", "ھ", "ۃ", "ء", "ی", "ے"],
+      ["َ", "ِ", "ُ", "ّ", "ٰ", "؟", "،", "۔", "/", "-"]
+    ];
+
+    var frag = document.createDocumentFragment();
+    layout.forEach(function (keys) {
+      var row = document.createElement("div");
+      row.className = "urdu-kbd-row";
+      keys.forEach(function (ch) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ukey";
+        b.textContent = ch;
+        b.addEventListener("click", function () {
+          insertAtCursor(txtEl, ch);
+          if (document.getElementById("liveSearch") && document.getElementById("liveSearch").checked) {
+            rns2();
+          }
+        });
+        row.appendChild(b);
+      });
+      frag.appendChild(row);
+    });
+
+    var ctrlRow = document.createElement("div");
+    ctrlRow.className = "urdu-kbd-row";
+    var bksp = document.createElement("button");
+    bksp.type = "button";
+    bksp.className = "ukey ukey-wide";
+    bksp.textContent = "⌫ مٹائیں";
+    bksp.addEventListener("click", function () {
+      var start = txtEl.selectionStart || 0;
+      var end = txtEl.selectionEnd || 0;
+      if (start !== end) {
+        txtEl.value = txtEl.value.slice(0, start) + txtEl.value.slice(end);
+        txtEl.selectionStart = txtEl.selectionEnd = start;
+      } else if (start > 0) {
+        txtEl.value = txtEl.value.slice(0, start - 1) + txtEl.value.slice(start);
+        txtEl.selectionStart = txtEl.selectionEnd = start - 1;
+      }
+      txtEl.focus();
+      txtEl.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    var space = document.createElement("button");
+    space.type = "button";
+    space.className = "ukey ukey-space";
+    space.textContent = "اسپیس (Space)";
+    space.addEventListener("click", function () { insertAtCursor(txtEl, " "); });
+    var clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "ukey ukey-wide";
+    clr.textContent = "صاف";
+    clr.addEventListener("click", function () {
+      txtEl.value = "";
+      txtEl.focus();
+      txtEl.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    ctrlRow.appendChild(bksp);
+    ctrlRow.appendChild(space);
+    ctrlRow.appendChild(clr);
+    frag.appendChild(ctrlRow);
+    rowsEl.appendChild(frag);
+
+    toggleBtn.addEventListener("click", function () {
+      var isOpen = drawer.classList.toggle("open");
+      toggleBtn.classList.toggle("primary", isOpen);
+      if (isOpen) txtEl.focus();
+    });
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        drawer.classList.remove("open");
+        toggleBtn.classList.remove("primary");
+      });
+    }
+    if (searchBtn) {
+      searchBtn.addEventListener("click", function () {
+        drawer.classList.remove("open");
+        toggleBtn.classList.remove("primary");
+        rns2();
+        searchTT();
+      });
+    }
+  }
+
+  function initVoiceSearch() {
+    var btn = document.getElementById("voiceSearchBtn");
+    var txtEl = document.getElementById("txt");
+    if (!btn || !txtEl) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      btn.style.display = "none";
+      return;
+    }
+    var recognition = null;
+    var listening = false;
+    btn.addEventListener("click", function () {
+      if (listening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+        return;
+      }
+      try {
+        recognition = new SR();
+        var engMode = document.getElementById("engsrch") && document.getElementById("engsrch").checked;
+        recognition.lang = engMode ? "en-US" : "ur-PK";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        listening = true;
+        btn.classList.add("listening");
+        showToast(engMode ? "بولیں (انگریزی)..." : "بولیں (اردو)...");
+        recognition.onresult = function (ev) {
+          var transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          if (transcript) {
+            txtEl.value = transcript.trim();
+            txtEl.dispatchEvent(new Event("input", { bubbles: true }));
+            rns2();
+            searchTT();
+          }
+        };
+        recognition.onerror = function (ev) {
+          if (ev && ev.error !== "no-speech" && ev.error !== "aborted") {
+            showToast("مائیکروفون تک رسائی نہیں مل سکی");
+          }
+        };
+        recognition.onend = function () {
+          listening = false;
+          btn.classList.remove("listening");
+        };
+        recognition.start();
+      } catch (e) {
+        listening = false;
+        btn.classList.remove("listening");
+        showToast("وائس سرچ دستیاب نہیں");
+      }
+    });
+  }
+
+  function initMobileGesturesAndBackButton() {
+    // 1. Hardware Back button closes topmost open modal
+    window.addEventListener("popstate", function () {
+      var openModals = document.querySelectorAll(".modal-backdrop.open");
+      if (openModals.length > 0) {
+        closingFromPopstate = true;
+        modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
+        closeModal(openModals[openModals.length - 1].id, true);
+        closingFromPopstate = false;
+      }
+    });
+
+    // 2. Swipe-down to dismiss bottom sheets on mobile
+    document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+      var box = backdrop.querySelector(".modal-box");
+      var handle = backdrop.querySelector(".sheet-handle") || backdrop.querySelector(".modal-header");
+      if (!box || !handle) return;
+      var startY = 0;
+      var curDelta = 0;
+      var dragging = false;
+      handle.addEventListener("touchstart", function (ev) {
+        if (window.innerWidth > 780 || ev.touches.length !== 1) return;
+        startY = ev.touches[0].clientY;
+        curDelta = 0;
+        dragging = true;
+        box.style.transition = "none";
+      }, { passive: true });
+      handle.addEventListener("touchmove", function (ev) {
+        if (!dragging) return;
+        var dy = ev.touches[0].clientY - startY;
+        if (dy > 0) {
+          curDelta = dy;
+          box.style.transform = "translate3d(0, " + Math.min(dy, 360) + "px, 0)";
+        }
+      }, { passive: true });
+      handle.addEventListener("touchend", function () {
+        if (!dragging) return;
+        dragging = false;
+        box.style.transition = "";
+        if (curDelta > 95) {
+          box.style.transform = "";
+          closeModal(backdrop.id);
+        } else {
+          box.style.transform = "";
+        }
+      }, { passive: true });
+    });
+
+    // 3. PDF / Drive Image Viewer: Swipe left/right to turn page + Double-tap to zoom
+    var imgViewer = document.getElementById("pdfImageViewer");
+    if (imgViewer) {
+      var sx = 0, sy = 0, lastTap = 0;
+      imgViewer.addEventListener("touchstart", function (ev) {
+        if (ev.touches.length !== 1) return;
+        sx = ev.touches[0].clientX;
+        sy = ev.touches[0].clientY;
+      }, { passive: true });
+      imgViewer.addEventListener("touchend", function (ev) {
+        if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+        var dx = ev.changedTouches[0].clientX - sx;
+        var dy = ev.changedTouches[0].clientY - sy;
+        var now = Date.now();
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+          if (now - lastTap < 300) {
+            if (state.pdfViewer.zoomMode === "custom" && state.pdfViewer.zoom > 1.2) {
+              setPdfZoom("fit-width");
+            } else {
+              setPdfZoom("custom", 1.75);
+            }
+            lastTap = 0;
+          } else {
+            lastTap = now;
+          }
+          return;
+        }
+        // Only turn pages on horizontal swipe when not zoomed-in horizontally
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5 && state.pdfViewer.zoomMode !== "custom") {
+          // RTL book: swipe right -> next page, swipe left -> prev page
+          if (dx > 0) {
+            navigatePdfPage(state.pdfViewer.page + 1);
+          } else if (state.pdfViewer.page > 1) {
+            navigatePdfPage(state.pdfViewer.page - 1);
+          }
+        }
+      }, { passive: true });
+    }
+
+    // 4. Unicode Book Reader: Swipe left/right to turn page
+    var mjbMain = document.getElementById("mjbPageMain");
+    if (mjbMain) {
+      var msx = 0, msy = 0;
+      mjbMain.addEventListener("touchstart", function (ev) {
+        if (ev.touches.length !== 1) return;
+        msx = ev.touches[0].clientX;
+        msy = ev.touches[0].clientY;
+      }, { passive: true });
+      mjbMain.addEventListener("touchend", function (ev) {
+        if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+        var dx = ev.changedTouches[0].clientX - msx;
+        var dy = ev.changedTouches[0].clientY - msy;
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6 && state.qaModalState.mode === "book") {
+          if (dx > 0) {
+            renderMjbBookPage((state.qaModalState.page || 1) + 1);
+          } else if ((state.qaModalState.page || 1) > 1) {
+            renderMjbBookPage((state.qaModalState.page || 1) - 1);
+          }
+        }
+      }, { passive: true });
+    }
+  }
+
+  function initCalculatorShareButtons() {
+    var targets = [
+      { id: "zakatCalcOutput", title: "حسابِ زکوٰۃ (Maktabatullah)" },
+      { id: "ushrCalcOutput", title: "حسابِ عشر (Maktabatullah)" },
+      { id: "fkCalcOutput", title: "حسابِ فدیہ و کفارہ (Maktabatullah)" },
+      { id: "mirasCalcOutput", title: "تقسیمِ میراث (Maktabatullah)" }
+    ];
+    targets.forEach(function (t) {
+      var box = document.getElementById(t.id);
+      if (!box) return;
+      var obs = new MutationObserver(function () {
+        if (box.querySelector(".calc-share-row") || !box.textContent.trim()) return;
+        var row = document.createElement("div");
+        row.className = "calc-share-row";
+        var copyB = document.createElement("button");
+        copyB.type = "button";
+        copyB.className = "btn btn-sm";
+        copyB.textContent = "📋 نتیجہ کاپی کریں";
+        copyB.addEventListener("click", function () {
+          var clone = box.cloneNode(true);
+          var sr = clone.querySelector(".calc-share-row");
+          if (sr) sr.remove();
+          copyTextReliable(t.title + "\n" + clone.innerText.trim(), "حساب کا نتیجہ کاپی ہو گیا");
+        });
+        var shareB = document.createElement("button");
+        shareB.type = "button";
+        shareB.className = "btn btn-sm primary";
+        shareB.textContent = "شیئر / واٹس ایپ";
+        shareB.addEventListener("click", function () {
+          var clone = box.cloneNode(true);
+          var sr = clone.querySelector(".calc-share-row");
+          if (sr) sr.remove();
+          shareTextNativeOrWhatsApp(t.title, t.title + "\n" + clone.innerText.trim(), "");
+        });
+        row.appendChild(copyB);
+        row.appendChild(shareB);
+        box.appendChild(row);
+      });
+      obs.observe(box, { childList: true });
+    });
+  }
+
+  function initProductionEnhancements() {
+    loadCustomBookmarkCategories();
+    initUrduVirtualKeyboard();
+    initVoiceSearch();
+    initMobileGesturesAndBackButton();
+    initCalculatorShareButtons();
+
+    // 5th Mobile Tab (Tools)
+    var tabToolsBtn = document.getElementById("tabToolsBtn");
+    if (tabToolsBtn) {
+      tabToolsBtn.addEventListener("click", function () {
+        document.getElementById("openToolsBtn").click();
+      });
+    }
+
+    // Custom Bookmark Category Creator
+    var addCatBtn = document.getElementById("addBmCatBtn");
+    var newCatInp = document.getElementById("newBmCatInput");
+    if (addCatBtn && newCatInp) {
+      addCatBtn.addEventListener("click", function () {
+        var name = newCatInp.value.trim();
+        if (!name) return;
+        if (BOOKMARK_CATEGORIES.indexOf(name) === -1) {
+          BOOKMARK_CATEGORIES.push(name);
+          var customOnly = BOOKMARK_CATEGORIES.slice(5);
+          safeStorageSet("maktab_custom_bm_cats", JSON.stringify(customOnly));
+          syncBookmarkCategorySelect();
+          renderBookmarksModal();
+          showToast("نیا زمرہ '" + name + "' شامل ہو گیا");
+        } else {
+          showToast("یہ زمرہ پہلے سے موجود ہے");
+        }
+        newCatInp.value = "";
+      });
+    }
+
+    // Shariah Weights Converter bindings
+    var swVal = document.getElementById("swInputVal");
+    var swUnit = document.getElementById("swInputUnit");
+    if (swVal) swVal.addEventListener("input", updateShariahWeightsConverter);
+    if (swUnit) swUnit.addEventListener("change", updateShariahWeightsConverter);
+    document.querySelectorAll(".sw-preset").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        if (swVal) swVal.value = this.getAttribute("data-swval") || "1";
+        if (swUnit) swUnit.value = this.getAttribute("data-swunit") || "tola";
+        updateShariahWeightsConverter();
+      });
+    });
+    updateShariahWeightsConverter();
+
+    // Q&A / Unicode Modal Font A-/A+ and Share
+    function adjustReaderFont(delta) {
+      var cur = parseInt(localStorage.getItem("maktab_font_size") || "20", 10) || 20;
+      var next = Math.max(15, Math.min(28, cur + delta));
+      safeStorageSet("maktab_font_size", String(next));
+      applyTypography();
+      showToast("فونٹ سائز: " + next + "px");
+    }
+    var qaDec = document.getElementById("qaFontDecBtn");
+    var qaInc = document.getElementById("qaFontIncBtn");
+    var qaShare = document.getElementById("qaShareBtn");
+    if (qaDec) qaDec.addEventListener("click", function () { adjustReaderFont(-2); });
+    if (qaInc) qaInc.addEventListener("click", function () { adjustReaderFont(2); });
+    if (qaShare) {
+      qaShare.addEventListener("click", function () {
+        var st = state.qaModalState;
+        if (st.mode === "qa" && st.fullRec) {
+          var out = "سوال: " + (st.fullRec.q || st.fullRec.question || "") + "\n\nجواب: " + (st.fullRec.a || st.fullRec.answer || "");
+          shareTextNativeOrWhatsApp(document.getElementById("qaModalTitle").textContent, out, "");
+        } else {
+          var bodyEl = document.getElementById("mjbPageBody");
+          var txt = bodyEl ? bodyEl.innerText.trim() : "";
+          shareTextNativeOrWhatsApp(document.getElementById("qaModalTitle").textContent, txt, "");
+        }
+      });
+    }
+
+    // Online / Offline Real-Time Indicator
+    var netPill = document.getElementById("netStatusPill");
+    function syncNetworkPill() {
+      if (!netPill) return;
+      var isOff = navigator.onLine === false;
+      netPill.classList.toggle("offline", isOff);
+    }
+    window.addEventListener("online", function () {
+      syncNetworkPill();
+      showToast("انٹرنیٹ بحال ہو گیا");
+    });
+    window.addEventListener("offline", function () {
+      syncNetworkPill();
+      showToast("آف لائن موڈ — مقامی تلاش مکمل فعال ہے");
+    });
+    syncNetworkPill();
+
+    // Handle PWA manifest ?tab= shortcuts
+    var sp = new URLSearchParams(window.location.search);
+    var tabParam = (sp.get("tab") || "").toLowerCase();
+    if (tabParam === "books") {
+      setTimeout(function () { document.getElementById("openBooksBtn").click(); }, 250);
+    } else if (tabParam === "bookmarks") {
+      setTimeout(function () { document.getElementById("openBookmarksBtn").click(); }, 250);
+    } else if (tabParam === "tools") {
+      setTimeout(function () { document.getElementById("openToolsBtn").click(); }, 250);
+    } else if (tabParam === "settings") {
+      setTimeout(function () { document.getElementById("openSettingsBtn").click(); }, 250);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(localStorage.getItem("maktab_theme") || "light");
     applyTypography();
@@ -11931,6 +13130,7 @@ body.modal-open {
     initDictionaries();
     firstME();
     bindEvents();
+    initProductionEnhancements();
     initInputDirections();
     updateAppFullscreenUi();
     updateToolsFullscreenUi();
@@ -11942,14 +13142,15 @@ body.modal-open {
     initData();
 
     if ((window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && "serviceWorker" in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
       var reloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (!reloaded) {
+        if (hadController && !reloaded) {
           reloaded = true;
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=8", { scope: "./" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=11", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }
