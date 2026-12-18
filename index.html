@@ -3108,6 +3108,14 @@ body.modal-open {
         <div id="synExplorerList"></div>
       </div>
       <div id="toolsEngPane" style="display:none;">
+        <div class="settings-card" style="margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;">انگریزی تا اردو مترجم</h4>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <input type="text" id="engTranslateInput" class="form-input" dir="ltr" placeholder="انگریزی لفظ یا جملہ لکھیں (مثلاً zakat on gold)" style="flex:1;min-width:200px;">
+            <button type="button" class="btn primary btn-sm" id="engTranslateSearchBtn" title="ترجمہ دیکھیں اور اسی عبارت سے فتاویٰ تلاش کریں">ترجمہ و تلاش</button>
+          </div>
+          <div id="engTranslateOutput" class="tool-info-strip" style="line-height:1.85;"></div>
+        </div>
         <input type="text" id="engExplorerSearch" class="form-input" dir="rtl" placeholder="انگریزی یا اردو اصطلاح تلاش کریں (مثلاً zakat, divorce, riba)..." style="margin-bottom:10px;">
         <div id="engExplorerList"></div>
       </div>
@@ -3943,6 +3951,7 @@ body.modal-open {
   var state = {
     corpus: [],
     rawLines: [],
+    rawDataText: "",
     indexCursor: 0,
     indexDone: true,
     indexTimer: null,
@@ -3965,6 +3974,7 @@ body.modal-open {
     engPhrases: [],
     engRawPairs: [],
     fatawaEngEntries: [],
+    engAllEntries: [],
     allMatches: [],
     filteredMatches: [],
     renderedCount: 0,
@@ -4208,69 +4218,121 @@ body.modal-open {
     state.engRawPairs = rawPairs;
     state.fatawaEngEntries = fatawaEngEntries;
 
+    var allEngEntries = [];
+    var seenEng = Object.create(null);
+    function pushEngEntry(engText, urText, badge) {
+      var engClean = String(engText || "").trim();
+      if (!engClean) return;
+      var engKey = engClean.toLowerCase();
+      if (seenEng[engKey]) return;
+      seenEng[engKey] = true;
+      var urClean = String(urText || "");
+      allEngEntries.push({
+        eng: engClean,
+        ur: urClean,
+        badge: badge,
+        engLower: engKey,
+        urNorm: normalizeText(urClean, true)
+      });
+    }
+    for (var fe = 0; fe < fatawaEngEntries.length; fe++) {
+      pushEngEntry(fatawaEngEntries[fe].eng, fatawaEngEntries[fe].ur, "فقہی اصطلاح");
+    }
+    for (var pi = 0; pi < phrases.length; pi++) {
+      pushEngEntry(phrases[pi].eng, phrases[pi].ur, "عبارت");
+    }
+    var singleKeys = Object.keys(singleMap).sort();
+    for (var sk = 0; sk < singleKeys.length; sk++) {
+      pushEngEntry(singleKeys[sk], singleMap[singleKeys[sk]], "لغت");
+    }
+    state.engAllEntries = allEngEntries;
+
     state.synNormGroups = state.synonymGroups.map(function (grp) {
       return grp.map(function (term) {
         var clean = term.replace(/٪/g, "");
         return { text: clean, norm: normalizeText(clean, true) };
       });
     });
-    state.engNormEntries = fatawaEngEntries.map(function (entry) {
-      return { text: entry.eng, tag: entry.ur, norm: normalizeText(entry.eng.toLowerCase(), true) };
+    state.engNormEntries = allEngEntries.map(function (entry) {
+      return { text: entry.eng, tag: entry.ur, norm: normalizeText(entry.engLower, true) };
     });
   }
 
-  function translateEnglishToUrdu(query) {
-    if (!/[a-zA-Z]/.test(query)) return query;
-    var out = query;
+  function lookupEnglishWord(low) {
+    if (!low) return "";
+    var direct = state.engSingleMap[low];
+    if (direct) return direct;
+    var base = "";
+    if (/['’]s$/.test(low)) {
+      base = low.replace(/['’]s$/, "");
+      if (state.engSingleMap[base]) return state.engSingleMap[base];
+    }
+    if (/ies$/.test(low)) {
+      base = low.slice(0, -3) + "y";
+      if (state.engSingleMap[base]) return state.engSingleMap[base];
+    }
+    if (/es$/.test(low)) {
+      base = low.slice(0, -2);
+      if (state.engSingleMap[base]) return state.engSingleMap[base];
+    }
+    if (/s$/.test(low)) {
+      base = low.slice(0, -1);
+      if (state.engSingleMap[base]) return state.engSingleMap[base];
+    }
+    return "";
+  }
+
+  function translateEnglishQuery(query) {
+    var original = String(query || "").replace(/’/g, "'");
+    if (!/[a-zA-Z]/.test(original)) {
+      return { text: original, unknown: [], hadEnglish: false, translated: false };
+    }
+    var hasUrdu = /[\u0600-\u06FF]/.test(original);
+    var source = original;
+    if (!hasUrdu) {
+      source = source.replace(/[^A-Za-z\s']/g, " ");
+    }
+    var out = source;
+    var nonStopCount = 0;
+    var unknown = [];
+    var seenUnknown = Object.create(null);
+
     for (var i = 0; i < state.engPhrases.length; i++) {
       var ph = state.engPhrases[i];
+      if (!ph || !ph.eng) continue;
       var rePh = new RegExp("\\b" + escapeRegex(ph.eng) + "\\b", "gi");
       if (rePh.test(out)) {
-        out = out.replace(rePh, " " + ph.ur + " ");
-      }
-    }
-
-    var words = out.trim().split(/\s+/);
-    var translatedWords = [];
-    var nonStopCount = 0;
-    for (var w = 0; w < words.length; w++) {
-      var token = words[w];
-      if (!/[a-zA-Z]/.test(token)) {
-        translatedWords.push(token);
+        out = out.replace(rePh, function () { return " " + ph.ur + " "; });
         nonStopCount++;
-        continue;
-      }
-      if (/^[a-zA-Z]+[.,?!;:]*$/.test(token)) {
-        var alpha = token.replace(/[.,?!;:]+$/, "");
-        var low = alpha.toLowerCase();
-        if (STOPWORDS[low]) {
-          translatedWords.push({ stopword: low });
-        } else if (state.engSingleMap[low]) {
-          translatedWords.push(state.engSingleMap[low]);
-          nonStopCount++;
-        }
-      } else {
-        var replaced = token.replace(/[a-zA-Z]+/g, function (m) {
-          var ml = m.toLowerCase();
-          return state.engSingleMap[ml] ? state.engSingleMap[ml] : "";
-        }).replace(/^[?!.,;:]+|[?!.,;:]+$/g, "");
-        if (replaced) {
-          translatedWords.push(replaced);
-          nonStopCount++;
-        }
       }
     }
 
-    var finalTokens = [];
-    for (var j = 0; j < translatedWords.length; j++) {
-      var item = translatedWords[j];
-      if (typeof item === "string") {
-        finalTokens.push(item);
-      } else if (nonStopCount === 0 && state.engSingleMap[item.stopword]) {
-        finalTokens.push(state.engSingleMap[item.stopword]);
+    out = out.replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g, function (word) {
+      var w = word.toLowerCase().replace(/’/g, "'");
+      if (STOPWORDS[w]) return " ";
+      var tr = lookupEnglishWord(w);
+      if (tr) {
+        nonStopCount++;
+        return " " + tr + " ";
       }
-    }
-    return finalTokens.join(" ").replace(/\s+/g, " ").trim();
+      if (seenUnknown[w] === undefined) {
+        seenUnknown[w] = true;
+        unknown.push(word);
+      }
+      return " ";
+    });
+
+    var text = out.replace(/\s+/g, " ").trim();
+    return {
+      text: text,
+      unknown: unknown,
+      hadEnglish: true,
+      translated: nonStopCount > 0
+    };
+  }
+
+  function translateEnglishToUrdu(query) {
+    return translateEnglishQuery(query).text;
   }
 
   function buildSynonymAltRegex(alt, normalizeLetters) {
@@ -4285,32 +4347,43 @@ body.modal-open {
     return cleaned;
   }
 
+  function synonymTermMatches(cleanTok, termNorm, wholeWordOnly) {
+    if (!cleanTok || !termNorm) return false;
+    if (cleanTok === termNorm) return true;
+    if (wholeWordOnly) return false;
+    if (termNorm.length < 3) return false;
+    if (cleanTok.indexOf(termNorm) === 0) {
+      var extra = cleanTok.length - termNorm.length;
+      if (extra > 0 && extra <= 2) return true;
+    }
+    return false;
+  }
+
   function expandTokenWithSynonyms(token, normalizeLetters) {
+    if (!/[\u0600-\u06FF]/.test(token)) return null;
     var cleanTok = normalizeText(token, true);
     if (!cleanTok) return null;
     var matchedAlts = null;
+    var seenAlts = Object.create(null);
     for (var g = 0; g < state.synonymGroups.length; g++) {
       var grp = state.synonymGroups[g];
       var hit = false;
       for (var k = 0; k < grp.length; k++) {
         var termNorm = normalizeText(grp[k].replace(/٪/g, ""), true);
         if (!termNorm) continue;
-        if (termNorm.length <= 2 || grp[k].indexOf("٪") !== -1) {
-          if (cleanTok === termNorm) {
-            hit = true;
-            break;
-          }
-        } else {
-          if (cleanTok === termNorm || cleanTok.indexOf(termNorm) !== -1) {
-            hit = true;
-            break;
-          }
+        var wholeOnly = grp[k].indexOf("٪") !== -1 || termNorm.length <= 2;
+        if (synonymTermMatches(cleanTok, termNorm, wholeOnly)) {
+          hit = true;
+          break;
         }
       }
       if (hit) {
         if (!matchedAlts) matchedAlts = [];
         for (var m = 0; m < grp.length; m++) {
-          matchedAlts.push(buildSynonymAltRegex(grp[m], normalizeLetters));
+          var altPat = buildSynonymAltRegex(grp[m], normalizeLetters);
+          if (!altPat || seenAlts[altPat]) continue;
+          seenAlts[altPat] = true;
+          matchedAlts.push(altPat);
         }
       }
     }
@@ -4324,6 +4397,8 @@ body.modal-open {
     var subParts = token.split("/");
     var compiledSubs = [];
     var compiledHSubs = [];
+    var seenSubPatterns = Object.create(null);
+    var seenHPatterns = Object.create(null);
 
     for (var s = 0; s < subParts.length; s++) {
       var part = subParts[s].trim();
@@ -4387,8 +4462,15 @@ body.modal-open {
         basePat = "(?:" + dedup.join("|") + ")";
       }
 
-      compiledHSubs.push(basePat);
-      compiledSubs.push(isOptional ? "(?:" + basePat + "){0,1}" : basePat);
+      var subPat = isOptional ? "(?:" + basePat + "){0,1}" : basePat;
+      if (!seenSubPatterns[subPat]) {
+        seenSubPatterns[subPat] = true;
+        compiledSubs.push(subPat);
+      }
+      if (!seenHPatterns[basePat]) {
+        seenHPatterns[basePat] = true;
+        compiledHSubs.push(basePat);
+      }
     }
 
     if (compiledSubs.length === 0) return null;
@@ -4563,7 +4645,7 @@ body.modal-open {
         }
       }
 
-      if (posItems.length === 0 && negItems.length === 0) continue;
+      if (posItems.length === 0) continue;
 
       var orderedRe = null;
       if (!opts.anyOrder && allLeafOnly && seqPatterns.length > 1) {
@@ -4673,17 +4755,38 @@ body.modal-open {
         exactMode: exactMode,
         usedBangShortcut: usedBangShortcut,
         translatedFrom: "",
+        untranslatedWords: [],
+        noTranslation: false,
+        matchNone: false,
         effectiveQuery: query,
         probe: normalizeText(query.replace(/\s+/g, " ").trim(), true, false)
       };
     }
 
     var translatedFrom = "";
+    var untranslatedWords = [];
     if (!useEnglishDirect && /[a-zA-Z]/.test(query)) {
       var beforeTrans = query;
-      query = translateEnglishToUrdu(query);
-      query = query.replace(/[a-zA-Z]+/g, " ").replace(/\s+/g, " ").trim();
-      if (!query) return null;
+      var transInfo = translateEnglishQuery(query);
+      untranslatedWords = transInfo.unknown || [];
+      query = transInfo.text.replace(/[a-zA-Z]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!query) {
+        return {
+          clauses: [],
+          ignoreDiacritics: ignoreDiacritics,
+          useEnglishDirect: useEnglishDirect,
+          useSynonyms: useSynonyms,
+          anyOrder: anyOrder,
+          exactMode: exactMode,
+          usedBangShortcut: usedBangShortcut,
+          translatedFrom: "",
+          untranslatedWords: untranslatedWords,
+          noTranslation: true,
+          matchNone: true,
+          effectiveQuery: beforeTrans,
+          probe: ""
+        };
+      }
       if (query !== beforeTrans) translatedFrom = query;
     }
 
@@ -4708,6 +4811,9 @@ body.modal-open {
       exactMode: exactMode,
       usedBangShortcut: usedBangShortcut,
       translatedFrom: translatedFrom,
+      untranslatedWords: untranslatedWords,
+      noTranslation: false,
+      matchNone: false,
       effectiveQuery: query,
       probe: /^[\u0600-\u06FF\sA-Za-z0-9]+$/.test(query)
         ? normalizeText(query.replace(/\s+/g, " ").trim(), true, false)
@@ -4880,6 +4986,7 @@ body.modal-open {
   }
 
   function executeSearchScan(spec, bookFilter) {
+    if (!spec || spec.matchNone) return [];
     if (!spec.literals) spec.literals = collectSpecLiterals(spec);
     var corpus = state.corpus;
     var matches = [];
@@ -5071,7 +5178,7 @@ body.modal-open {
   }
 
   function buildDidYouMeanSuggestions(spec) {
-    if (!spec || spec.useEnglishDirect) return [];
+    if (!spec || spec.useEnglishDirect || spec.matchNone || spec.noTranslation) return [];
     var clauses = spec.clauses || [];
     if (clauses.length !== 1) return [];
     var cl = clauses[0];
@@ -5341,7 +5448,7 @@ body.modal-open {
       }
     }
 
-    if (state.mjbIndexData) {
+    if (state.mjbIndexData && qaDatasetEnabled()) {
       enrichBooksFromMjbIndex(state.mjbIndexData);
     }
 
@@ -5358,7 +5465,7 @@ body.modal-open {
       state.pendingSearch = false;
       runSearchCore();
     }
-    if (state.qaIndexData && !state.qaMerged) {
+    if (qaDatasetEnabled() && state.qaIndexData && !state.qaMerged) {
       mergeQaIndexIntoCorpus(state.qaIndexData);
     }
   }
@@ -5411,7 +5518,15 @@ body.modal-open {
     state.books = [];
     state.bookByPdf = Object.create(null);
     state.bookByMjbId = Object.create(null);
+    state.rawDataText = rawData;
     state.qaMerged = false;
+    state.activeBookIdx = -1;
+    state.activeTocBookIdx = -1;
+    state.allMatches = [];
+    state.filteredMatches = [];
+    state.lastQueryMeta = null;
+    state.lastFilterRegs = null;
+    if (typeof renderActiveFiltersBar === "function") renderActiveFiltersBar();
     state.fuzzyVocab = null;
     state.fuzzyVocabCursor = 0;
     state.dymCache = Object.create(null);
@@ -5551,10 +5666,24 @@ body.modal-open {
   function fetchTextWithProgress(url, fallbackTotal, onProgress) {
     return new Promise(function (resolve, reject) {
       var xhr = new window.XMLHttpRequest();
+      var settled = false;
+      var timeoutId = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { xhr.abort(); } catch (e) {}
+        reject(new Error("Request timeout"));
+      }, 120000);
+      function finish(err, text) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        if (err) reject(err);
+        else resolve(text);
+      }
       xhr.open("GET", url, true);
       if (xhr.overrideMimeType) xhr.overrideMimeType("text/plain; charset=utf-8");
       xhr.addEventListener("progress", function (evt) {
-        if (!onProgress) return;
+        if (!onProgress || settled) return;
         var loaded = evt.loaded || 0;
         var total = (evt.lengthComputable && evt.total > 0) ? evt.total : (fallbackTotal || 0);
         if (total > 0) {
@@ -5563,13 +5692,16 @@ body.modal-open {
       });
       xhr.addEventListener("load", function () {
         if ((xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.responseText)) {
-          resolve(xhr.responseText);
+          finish(null, xhr.responseText);
         } else {
-          reject(new Error("HTTP " + xhr.status));
+          finish(new Error("HTTP " + xhr.status));
         }
       });
       xhr.addEventListener("error", function () {
-        reject(new Error("Network error"));
+        finish(new Error("Network error"));
+      });
+      xhr.addEventListener("abort", function () {
+        finish(new Error("Request aborted"));
       });
       xhr.send();
     });
@@ -5795,7 +5927,9 @@ body.modal-open {
           if (document.getElementById("booksModal").classList.contains("open")) {
             renderBooksDirectory();
           }
-          if (!document.getElementById("txt").value.trim() && state.activeBookIdx < 0) {
+          if (document.getElementById("txt").value.trim() || state.activeBookIdx >= 0) {
+            runSearchCore();
+          } else {
             theRand();
           }
           resolve();
@@ -5817,10 +5951,10 @@ body.modal-open {
 
     mjbQaLoadPromise = resolveMjbBases().then(function (bases) {
       var booksIdxPromise = (!forceRefresh && mjbBookStore)
-        ? mjbBookStore.getItem("mjb_books_idx_v1")
+        ? mjbBookStore.getItem("mjb_books_idx_v1").catch(function () { return null; })
         : Promise.resolve(null);
       var qaIdxPromise = (!forceRefresh && mjbBookStore)
-        ? mjbBookStore.getItem("mjb_qa_idx_v1")
+        ? mjbBookStore.getItem("mjb_qa_idx_v1").catch(function () { return null; })
         : Promise.resolve(null);
 
       return Promise.all([booksIdxPromise, qaIdxPromise]).then(function (cachedPair) {
@@ -7767,6 +7901,10 @@ body.modal-open {
       return;
     }
     if (!spec) return;
+    if (spec.matchNone) {
+      showToast("انگریزی الفاظ کا اردو ترجمہ نہیں ملا؛ 'انگریزی سرچ' آن کریں یا اردو میں تلاش کریں");
+      return;
+    }
     if (!spec.literals) spec.literals = collectSpecLiterals(spec);
 
     var targetBookIds = [];
@@ -7931,6 +8069,36 @@ body.modal-open {
 
     var total = state.filteredMatches.length;
     if (total === 0) {
+      var emptyMeta = state.lastQueryMeta || {};
+      if (emptyMeta.matchNone) {
+        var noTransWords = emptyMeta.untranslatedWords || [];
+        container.innerHTML = "<div class=\"empty-state\">" +
+          "<p style=\"margin:0;font-size:1.2rem;font-weight:700;\">انگریزی الفاظ کا اردو ترجمہ نہیں ملا</p>" +
+          (noTransWords.length
+            ? "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">یہ الفاظ لغت میں نہیں ملے: <span dir=\"ltr\">" + escapeHtml(noTransWords.join(", ")) + "</span></p>"
+            : "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">اس عبارت میں کوئی قابلِ تلاش انگریزی لفظ نہیں ملا۔</p>") +
+          "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">آپ 'انگریزی سرچ' آن کر کے براہِ راست انگریزی الفاظ یا PDF نام تلاش کر سکتے ہیں، یا اردو میں تلاش کریں۔</p>" +
+          "<button type=\"button\" class=\"btn primary btn-sm\" id=\"enableEngSearchFromEmpty\" style=\"margin-top:10px;\">انگریزی سرچ آن کر کے دوبارہ تلاش کریں</button>" +
+          "</div>";
+        var enableEngBtn = container.querySelector("#enableEngSearchFromEmpty");
+        if (enableEngBtn) {
+          enableEngBtn.addEventListener("click", function () {
+            var engEl = document.getElementById("engsrch");
+            var synEl = document.getElementById("dpsrch");
+            if (engEl) engEl.checked = true;
+            if (synEl) synEl.checked = false;
+            saveTogglesState();
+            syncCheckboxStyles();
+            rns2();
+            searchTT();
+          });
+        }
+        return;
+      }
+      if (emptyMeta.emptyNote) {
+        container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">" + escapeHtml(emptyMeta.emptyNote) + "</p></div>";
+        return;
+      }
       container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p></div>";
       return;
     }
@@ -8057,7 +8225,7 @@ body.modal-open {
     }
 
     if (!spec) {
-      if (state.activeBookIdx >= 0 && state.books[state.activeBookIdx]) {
+      if (!rawInput.trim() && state.activeBookIdx >= 0 && state.books[state.activeBookIdx]) {
         var bookEntries = state.books[state.activeBookIdx].entries.filter(function (r) {
           return matchesSourceFilter(r, state.sourceFilter || "all");
         }).sort(function (a, b) {
@@ -8083,15 +8251,21 @@ body.modal-open {
 
       state.allMatches = [];
       state.filteredMatches = [];
-      state.lastQueryMeta = null;
       state.lastFilterRegs = null;
       document.getElementById("cnt").textContent = "Total Result: 0";
-      document.getElementById("queryMeta").textContent = "";
       document.getElementById("txtR").disabled = true;
       document.getElementById("txtR").value = "";
       document.getElementById("clearFilterBtn").classList.remove("visible");
       updateResultToolbarButtons(false, false);
-      theRand();
+      if (rawInput.trim()) {
+        state.lastQueryMeta = { emptyNote: "تلاش کی عبارت میں کوئی قابلِ تلاش لفظ نہیں۔ براہ کرم الفاظ یا درست علامات استعمال کریں۔" };
+        document.getElementById("queryMeta").textContent = "کوئی قابلِ تلاش لفظ نہیں";
+        renderResultsPage(true);
+      } else {
+        state.lastQueryMeta = null;
+        document.getElementById("queryMeta").textContent = "";
+        theRand();
+      }
       return;
     }
 
@@ -8119,12 +8293,24 @@ body.modal-open {
     if (spec.translatedFrom) {
       metaText += " • ترجمہ: " + spec.translatedFrom;
     }
+    if (spec.untranslatedWords && spec.untranslatedWords.length) {
+      metaText += " • ترجمہ نہیں ہوا: " + spec.untranslatedWords.join(", ");
+    }
+    if (spec.matchNone) {
+      metaText = "انگریزی الفاظ کا اردو ترجمہ نہیں ملا" +
+        (spec.untranslatedWords && spec.untranslatedWords.length ? (": " + spec.untranslatedWords.join(", ")) : "") +
+        " — 'انگریزی سرچ' آن کریں یا اردو میں تلاش کریں";
+    }
 
     var filterInput = document.getElementById("txtR");
     filterInput.disabled = matches.length === 0;
     if (matches.length === 0) filterInput.value = "";
     document.getElementById("clearFilterBtn").classList.toggle("visible", filterInput.value.length > 0);
     updateResultToolbarButtons(matches.length > 0, true);
+    if (spec.matchNone) {
+      var deepBtnNone = document.getElementById("deepQaSearchBtn");
+      if (deepBtnNone) deepBtnNone.style.display = "none";
+    }
 
     if (matches.length === 0) {
       renderDidYouMean(spec, metaText);
@@ -8305,7 +8491,7 @@ body.modal-open {
     function addSug(text, tag) {
       if (out.length >= 8) return;
       var k = text.toLowerCase();
-      if (seen[k] || k === q.toLowerCase()) return;
+      if (seen[k]) return;
       seen[k] = true;
       out.push({ text: text, tag: tag });
     }
@@ -8324,9 +8510,13 @@ body.modal-open {
 
     if (/[a-zA-Z]/.test(q)) {
       var engEntries = state.engNormEntries || [];
-      for (var e = 0; e < engEntries.length && out.length < 8; e++) {
-        var entry = engEntries[e];
-        if (entry.norm.indexOf(normQ) !== -1) {
+      for (var pass = 0; pass < 2 && out.length < 8; pass++) {
+        for (var e = 0; e < engEntries.length && out.length < 8; e++) {
+          var entry = engEntries[e];
+          var at = entry.norm.indexOf(normQ);
+          if (at === -1) continue;
+          if (pass === 0 && at !== 0) continue;
+          if (pass === 1 && at === 0) continue;
           addSug(entry.text, entry.tag);
         }
       }
@@ -8892,7 +9082,7 @@ body.modal-open {
       var entry = sorted[i];
       if (tocTypeFilter === "am" && entry.kind === "qa") continue;
       if (tocTypeFilter === "qa" && entry.kind !== "qa") continue;
-      if (tocFilter && entry.norm.indexOf(tocFilter) === -1) continue;
+      if (tocFilter && (entry.topicNorm || entry.norm || "").indexOf(tocFilter) === -1) continue;
       (function (rec) {
         var row = document.createElement("div");
         row.className = "toc-row" + (highlightPage && rec.page === highlightPage ? " highlight-page" : "");
@@ -9093,7 +9283,8 @@ body.modal-open {
     });
 
     if (filtered.length === 0) {
-      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی بک مارک موجود نہیں۔</div>";
+      var bmEmptyMsg = state.bookmarks.length === 0 ? "کوئی بک مارک موجود نہیں۔" : "اس تلاش یا زمرے سے کوئی بک مارک نہیں ملا۔";
+      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">" + bmEmptyMsg + "</div>";
       return;
     }
 
@@ -9146,6 +9337,7 @@ body.modal-open {
           bm.category = catSelect.value;
           saveBookmarks();
           showToast("زمرہ محفوظ ہو گیا");
+          if (document.getElementById("bookmarkCatFilter").value !== "all") renderBookmarksModal();
         });
 
         var noteInput = document.createElement("input");
@@ -9266,16 +9458,30 @@ body.modal-open {
   }
 
   function renderSynExplorer() {
-    var query = normalizeText(document.getElementById("synExplorerSearch").value.trim(), true);
+    var rawQuery = document.getElementById("synExplorerSearch").value.trim();
+    var query = normalizeText(rawQuery, true);
     var listEl = document.getElementById("synExplorerList");
     listEl.innerHTML = "";
     var frag = document.createDocumentFragment();
     var count = 0;
+    var totalTerms = 0;
+
+    var summary = document.createElement("div");
+    summary.className = "tool-info-strip";
+    summary.style.marginBottom = "10px";
+    summary.id = "synExplorerSummary";
 
     for (var i = 0; i < state.synonymGroups.length; i++) {
       var grp = state.synonymGroups[i];
-      var joined = grp.join(" ");
-      if (query && normalizeText(joined, true).indexOf(query) === -1) continue;
+      totalTerms += grp.length;
+      var hit = !query;
+      if (query) {
+        for (var q = 0; q < grp.length; q++) {
+          var normTerm = normalizeText(grp[q].replace(/٪/g, ""), true);
+          if (normTerm.indexOf(query) !== -1) { hit = true; break; }
+        }
+      }
+      if (!hit) continue;
       count++;
       var card = document.createElement("div");
       card.className = "toc-row";
@@ -9288,14 +9494,17 @@ body.modal-open {
       chips.style.gap = "5px";
       for (var k = 0; k < grp.length; k++) {
         (function (term) {
-          var cleanTerm = term.replace(/٪/g, "");
+          var hasWhole = term.indexOf("٪") !== -1 || term.indexOf("%") !== -1;
+          var cleanTerm = term.replace(/[٪%]/g, "");
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "starter-chip";
           btn.style.fontSize = "0.86rem";
           btn.style.padding = "2px 10px";
           btn.textContent = cleanTerm;
-          btn.title = "اس مترادف لفظ کو مرکزی سرچ میں تلاش کریں";
+          btn.title = hasWhole
+            ? "مکمل لفظ کے طور پر مرکزی سرچ میں تلاش کریں"
+            : "اس مترادف لفظ کو مرکزی سرچ میں تلاش کریں";
           btn.addEventListener("click", function () {
             document.getElementById("txt").value = cleanTerm;
             closeModal("toolsModal");
@@ -9309,8 +9518,17 @@ body.modal-open {
       frag.appendChild(card);
     }
 
+    summary.textContent = query
+      ? ("تلاش: " + count.toLocaleString() + " گروپ ملے (کل " + state.synonymGroups.length.toLocaleString() + " گروپس، " + totalTerms.toLocaleString() + " الفاظ)")
+      : ("کل " + state.synonymGroups.length.toLocaleString() + " مترادف گروپس • " + totalTerms.toLocaleString() + " الفاظ — کسی لفظ پر کلک کر کے سرچ کریں");
+    listEl.appendChild(summary);
+
     if (count === 0) {
-      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی مترادف گروپ نہیں ملا</div>";
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.style.color = "var(--muted)";
+      empty.textContent = "کوئی مترادف گروپ نہیں ملا";
+      listEl.appendChild(empty);
     } else {
       listEl.appendChild(frag);
     }
@@ -9321,25 +9539,34 @@ body.modal-open {
     var qNorm = normalizeText(qRaw, true);
     var listEl = document.getElementById("engExplorerList");
     listEl.innerHTML = "";
-
+    var allEntries = state.engAllEntries || [];
+    var LIMIT = 300;
     var matches = [];
-    for (var i = 0; i < state.fatawaEngEntries.length; i++) {
-      var fe = state.fatawaEngEntries[i];
-      if (!qRaw || fe.eng.toLowerCase().indexOf(qRaw) !== -1 || normalizeText(fe.ur, true).indexOf(qNorm) !== -1) {
-        matches.push({ eng: fe.eng, ur: fe.ur, badge: "فقہی اصطلاح" });
-      }
+    var totalMatches = 0;
+
+    for (var i = 0; i < allEntries.length; i++) {
+      var en = allEntries[i];
+      var ok = !qRaw || en.engLower.indexOf(qRaw) !== -1 || (en.urNorm || normalizeText(en.ur, true)).indexOf(qNorm) !== -1;
+      if (!ok) continue;
+      totalMatches++;
+      if (matches.length < LIMIT) matches.push(en);
     }
-    if (qRaw) {
-      for (var j = 0; j < state.engRawPairs.length && matches.length < 80; j++) {
-        var rp = state.engRawPairs[j];
-        if (rp.eng.toLowerCase().indexOf(qRaw) !== -1 || normalizeText(rp.ur, true).indexOf(qNorm) !== -1) {
-          matches.push({ eng: rp.eng, ur: rp.ur, badge: "لغت" });
-        }
-      }
-    }
+
+    var summary = document.createElement("div");
+    summary.className = "tool-info-strip";
+    summary.style.marginBottom = "10px";
+    summary.id = "engExplorerSummary";
+    summary.textContent = qRaw
+      ? ("نتیجہ: " + totalMatches.toLocaleString() + " اندراج" + (totalMatches > matches.length ? (" — پہلے " + matches.length + " دکھائے گئے") : "") + " (کل " + allEntries.length.toLocaleString() + ")")
+      : ("کل " + allEntries.length.toLocaleString() + " انگریزی تا اردو اندراجات — تلاش کے لیے انگریزی یا اردو لفظ لکھیں");
+    listEl.appendChild(summary);
 
     if (matches.length === 0) {
-      listEl.innerHTML = "<div class=\"empty-state\" style=\"color:var(--muted);\">کوئی اصطلاح نہیں ملی</div>";
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.style.color = "var(--muted)";
+      empty.textContent = "کوئی اصطلاح نہیں ملی";
+      listEl.appendChild(empty);
       return;
     }
 
@@ -9362,6 +9589,7 @@ body.modal-open {
           document.getElementById("engsrch").checked = false;
           document.getElementById("dpsrch").checked = true;
           saveTogglesState();
+          syncCheckboxStyles();
           document.getElementById("txt").value = item.eng;
           closeModal("toolsModal");
           rns2();
@@ -9374,6 +9602,59 @@ body.modal-open {
       })(matches[m]);
     }
     listEl.appendChild(frag);
+  }
+
+  function renderEngTranslator() {
+    var input = document.getElementById("engTranslateInput");
+    var out = document.getElementById("engTranslateOutput");
+    if (!input || !out) return;
+    var q = input.value.trim();
+    var allEntries = state.engAllEntries || [];
+    if (!q) {
+      out.innerHTML = "کل " + allEntries.length.toLocaleString() + " انگریزی تا اردو اندراجات دستیاب ہیں۔ انگریزی لفظ یا جملہ لکھیں؛ اردو ترجمہ اور سرچ میں استعمال ہونے والی عبارت یہاں نظر آئے گی۔ اردو لکھیں تو متعلقہ انگریزی اصطلاحات بھی دکھائی جائیں گی۔";
+      return;
+    }
+    if (/[a-zA-Z]/.test(q)) {
+      var info = translateEnglishQuery(q);
+      var html = "";
+      if (info.text) {
+        html += "<div><strong>اردو ترجمہ:</strong> <span style=\"color:var(--primary-text);font-weight:700;\">" + escapeHtml(info.text) + "</span></div>";
+        html += "<div style=\"color:var(--muted);font-size:0.84rem;\">یہی عبارت 'تلاش کریں' دبانے پر مرکزی سرچ میں استعمال ہوگی۔</div>";
+      } else {
+        html += "<div style=\"color:var(--danger);\">اس انگریزی عبارت کا اردو ترجمہ لغت میں نہیں ملا۔ 'انگریزی سرچ' آن کر کے براہِ راست انگریزی تلاش کریں۔</div>";
+      }
+      if (info.unknown && info.unknown.length) {
+        html += "<div style=\"color:var(--muted);font-size:0.84rem;\">ترجمہ نہیں ہوا: <span dir=\"ltr\">" + escapeHtml(info.unknown.slice(0, 12).join(", ")) + (info.unknown.length > 12 ? " …" : "") + "</span></div>";
+      }
+      out.innerHTML = html;
+      return;
+    }
+    var qNorm = normalizeText(q, true);
+    var found = [];
+    var seenFound = Object.create(null);
+    for (var i = 0; i < allEntries.length && found.length < 24; i++) {
+      var en = allEntries[i];
+      if (seenFound[en.engLower]) continue;
+      if ((en.urNorm || normalizeText(en.ur, true)).indexOf(qNorm) === -1) continue;
+      seenFound[en.engLower] = true;
+      found.push(en);
+    }
+    if (found.length === 0) {
+      out.innerHTML = "اس اردو لفظ کے لیے لغت میں کوئی انگریزی اصطلاح نہیں ملی۔";
+      return;
+    }
+    var htmlOut = "<div><strong>متعلقہ انگریزی اصطلاحات:</strong> <span style=\"color:var(--muted);font-size:0.84rem;\">کسی اصطلاح پر کلک کریں</span></div><div style=\"display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;\">";
+    for (var f = 0; f < found.length; f++) {
+      htmlOut += "<button type=\"button\" class=\"starter-chip eng-pick-chip\" data-eng-pick=\"" + escapeHtml(found[f].eng) + "\" style=\"font-size:0.84rem;padding:2px 9px;\"><span dir=\"ltr\">" + escapeHtml(found[f].eng) + "</span></button>";
+    }
+    htmlOut += "</div>";
+    out.innerHTML = htmlOut;
+    out.querySelectorAll("[data-eng-pick]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        input.value = btn.getAttribute("data-eng-pick") || "";
+        renderEngTranslator();
+      });
+    });
   }
 
   var GRAMS_PER_TOLA = 11.6638038;
@@ -10887,6 +11168,7 @@ body.modal-open {
     function openToolsModal() {
       renderSynExplorer();
       renderEngExplorer();
+      renderEngTranslator();
       loadZakatRatesFromStorage();
       applyZWeightUnitUI();
       renderZKaratRows();
@@ -10911,6 +11193,12 @@ body.modal-open {
         document.getElementById("toolsEngPane").style.display = tab === "eng" ? "block" : "none";
         document.getElementById("toolsZakatPane").style.display = tab === "zakat" ? "block" : "none";
         document.getElementById("toolsIslamicPane").style.display = tab === "islamic" ? "block" : "none";
+        if (tab === "synonyms") {
+          renderSynExplorer();
+        } else if (tab === "eng") {
+          renderEngExplorer();
+          renderEngTranslator();
+        }
       });
     });
     document.querySelectorAll("[data-subtool]").forEach(function (btn) {
@@ -10925,6 +11213,35 @@ body.modal-open {
     });
     document.getElementById("synExplorerSearch").addEventListener("input", renderSynExplorer);
     document.getElementById("engExplorerSearch").addEventListener("input", renderEngExplorer);
+    document.getElementById("engTranslateInput").addEventListener("input", renderEngTranslator);
+    document.getElementById("engTranslateInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runEngTranslateSearch();
+      }
+    });
+    document.getElementById("engTranslateSearchBtn").addEventListener("click", runEngTranslateSearch);
+
+    function runEngTranslateSearch() {
+      var input = document.getElementById("engTranslateInput");
+      var val = input.value.trim();
+      renderEngTranslator();
+      if (!val) return;
+      var engEl = document.getElementById("engsrch");
+      var synEl = document.getElementById("dpsrch");
+      if (/[a-zA-Z]/.test(val)) {
+        if (engEl) engEl.checked = false;
+        if (synEl) synEl.checked = true;
+      } else {
+        if (engEl) engEl.checked = false;
+      }
+      saveTogglesState();
+      syncCheckboxStyles();
+      document.getElementById("txt").value = val;
+      closeModal("toolsModal");
+      rns2();
+      searchTT();
+    }
 
     document.querySelectorAll("#zUnitGroup .unit-pill-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -11283,11 +11600,20 @@ body.modal-open {
         initMjbDataset(false);
         showToast("سوال و جواب و یونیکوڈ ڈیٹابیس فعال ہو گیا");
       } else {
+        if (state.deepQaSearch.running) cancelDeepQaSearch();
         mjbQaLoadPromise = null;
+        state.qaIndexData = null;
         state.qaMerged = false;
         state.mjbStatus = "disabled";
         updateQaLoadPill("", "");
-        buildCorpusIndex(state.rawLines.join("\n"), true);
+        var deepBtnDisable = document.getElementById("deepQaSearchBtn");
+        if (deepBtnDisable) deepBtnDisable.style.display = "none";
+        buildCorpusIndex(state.rawDataText || state.rawLines.join("\n"), true);
+        if (document.getElementById("txt").value.trim() || state.activeBookIdx >= 0) {
+          requestSearchWhenIndexed();
+        } else {
+          theRand();
+        }
         showToast("سوال و جواب ڈیٹا بند کر دیا گیا");
       }
     });
