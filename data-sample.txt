@@ -1,0 +1,87 @@
+DATA SAMPLE (not the full data).
+
+1) data.AM - 41.6 MB, 221,900 records, 620 books. One record per line:
+   <a href="../PDF/BOOK_NAME.pdf#page=N">topic : book name page: N</a>
+   First 60 lines:
+-----
+<a href="../PDF/ASLI_ZEENAT.pdf#page=2">فہرست : اصلی زینت صفحہ: 2</a>
+<a href="../PDF/ASLI_ZEENAT.pdf#page=2">مقدمہ : اصلی زینت صفحہ: 2</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=1">فہرست : قتل ناحق صفحہ: 1</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=7">تعارف : قتل ناحق صفحہ: 7</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=5">تمہید : قتل ناحق صفحہ: 5</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=50">سنت : آج کا سبق صفحہ: 50</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=1">فہرست : آج کا سبق صفحہ: 1</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=42"> دیت : قتل ناحق صفحہ: 42</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=5">انتباہ : آج کا سبق صفحہ: 5</a>
+<a href="../PDF/FIQHI_LATAIF.pdf#page=1">فہرست : فقہی لطائف صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=355">قبر : آج کا سبق صفحہ: 355</a>
+<a href="../PDF/ANWAR_E_SALAT.pdf#page=1">فہرست : انوار صلاۃ صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=59">عقیدہ : آج کا سبق صفحہ: 59</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=167">سنت : آج کا سبق صفحہ: 167</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=1">فہرست : احکام میت صفحہ: 1</a>
+<a href="../PDF/AHKAM_E_ZAKAT.pdf#page=1">فہرست : احکام زکوۃ صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=87">د شمنی : آج کا سبق صفحہ: 87</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=261">جھوٹ : آج کا سبق صفحہ: 261</a>
+<a href="../PDF/BAHISHTI_GUHAR.pdf#page=1">فہرست : بہشتی گوہر صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=355">غیبت : آج کا سبق صفحہ: 355</a>
+<a href="../PDF/MASAAL_E_SAFAAR.pdf#page=1">فہرست : مسائل سفر صفحہ: 1</a>
+<a href="../PDF/AHKAM_E_ZAKAT.pdf#page=2">انتساب : احکام زکوۃ صفحہ: 2</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=93">پٹکا : احکام میت صفحہ: 93</a>
+<a href="../PDF/BEHISHTI_GOHAR.PDF#page=1">فہرست : بہشتی گوہر صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=2">آج کا سبق : آج کا سبق صفحہ: 2</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=4">آج کا سبق : آج کا سبق صفحہ: 4</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=38">خود کشی : قتل ناحق صفحہ: 38</a>
+<a href="../PDF/MUSALMAN_TAJIR.pdf#page=1">فہرست : مسلمان تاجر صفحہ: 1</a>
+<a href="../PDF/MUSALMAN_TAJIR.pdf#page=3">تمہید : مسلمان تاجر صفحہ: 3</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=56">فرض عین : آج کا سبق صفحہ: 56</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=10">حرف اول : قتل ناحق صفحہ: 10</a>
+<a href="../PDF/AHKAM_E_ETKAF.pdf#page=1">فہرست : احکام اعتکاف صفحہ: 1</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=59">حرف اخر : قتل ناحق صفحہ: 59</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=88">ریاکاری : آج کا سبق صفحہ: 88</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=93">دامنی : احکام میت صفحہ: 93</a>
+<a href="../PDF/FIQHI_MAZAMEEN.pdf#page=1">فہرست : فقہی مضامین صفحہ: 1</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=43">قتل عام : قتل ناحق صفحہ: 43</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=71">صبح بخیر : آج کا سبق صفحہ: 71</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=92">ہدایات : احکام میت صفحہ: 92</a>
+<a href="../PDF/TABLEEGH_E_ISLAM.pdf#page=1">ناشر : تبلیغ اسلام صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=56">غیرمؤکدہ : آج کا سبق صفحہ: 56</a>
+<a href="../PDF/KITABUL_HAMMAAM.pdf#page=1">فہرست : کتاب الحمام صفحہ: 1</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=44">خدمت خلق : آج کا سبق صفحہ: 44</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=443">مسدس : احکام میت صفحہ: 443</a>
+<a href="../PDF/MASAAL_E_SAFAAR.pdf#page=13">مقدمہ : مسائل سفر صفحہ: 13</a>
+<a href="../PDF/NIZAAM_E_NIZAMAT.pdf#page=4">فہرست : نظام نظامت صفحہ: 4</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=50">ہوس جاہ  : قتل ناحق صفحہ: 50</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=433">ختم شد : آج کا سبق صفحہ: 433</a>
+<a href="../PDF/NIZAAM_E_NIZAMAT.pdf#page=1">فہرست : نظام نظامت صفحہ: 1</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=93">بچھونا : احکام میت صفحہ: 93</a>
+<a href="../PDF/ANWAR_E_SALAT.pdf#page=3">حرف آغاز : انوار صلاۃ صفحہ: 3</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=51">صبر وضبط : قتل ناحق صفحہ: 51</a>
+<a href="../PDF/FIQHI_MAZAMEEN.pdf#page=97">جواب : فقہی مضامین صفحہ: 97</a>
+<a href="../PDF/ASHRAF_UL_JAWAB.pdf#page=1">فہرست : اشرف الجواب صفحہ: 1</a>
+<a href="../PDF/QATL_E_NA_HAQ.pdf#page=13">قتل ناحق : قتل ناحق صفحہ: 13</a>
+<a href="../PDF/AAJ_KA_SABAQ.pdf#page=29">اچھی نیت : آج کا سبق صفحہ: 29</a>
+<a href="../PDF/TABLEEGH_E_ISLAM.pdf#page=1">تالیف : تبلیغ اسلام صفحہ: 1</a>
+<a href="../PDF/AHKAM_E_MAYYAT.pdf#page=69">باب سوم : احکام میت صفحہ: 69</a>
+<a href="../PDF/FIQHI_MAZAMEEN.pdf#page=96">اشکال : فقہی مضامین صفحہ: 96</a>
+<a href="../PDF/FIQHI_MAZAMEEN.pdf#page=22">کہانت : فقہی مضامین صفحہ: 22</a>
+-----
+
+2) drive_pages_map.js - 8.2 MB. Shape: book PDF name -> Drive folder id + page image Drive ids.
+   First 400 characters:
+-----
+window.MAKTAB_DRIVE_PAGES = {"4_masail_20_20_say_zayid_dalail.pdf":{"f":"17QK5EQ4VuQHQoGxGtc41IGT3-F2mYy2H","p":["1lNx8Qy6cTKqVW010lo__Tg0euVuI2wKE","1j7ixWyKC2UmJhlMC3HAanAyE7xe2SSrW","1WzUI0n8wHpECCMyvDT7m_ApIa3agUXGW","1hmD9wGEz38HyQzxa3OWzSDCP8V58jnhm","1GTGFsm2CLqJFinOOLwwo44Gl5dcWafl_","158CMvIw-GVcwkWpaAZ-cQIRlsb8VdBPH","1uh5uoSFFK9cRR3K6FFh-PyMsdyO4aM_A","1pfMXPaRWllvjXGph4Z9Dcj-PZkd9M_jk"
+-----
+
+3) metadata/pdfchatbot_metadata.json - one entry per book (4985 books). First entry:
+-----
+{
+    "00567_LATAIF_E_ILMIYA": {
+        "book_title": "00567 LATAIF E ILMIYA",
+        "pdf_filename": "00567_LATAIF_E_ILMIYA.pdf",
+        "access_pattern": "rendered_pages/00567_LATAIF_E_ILMIYA/page_{page_number}.jpg",
+        "example_page_1": "rendered_pages/00567_LATAIF_E_ILMIYA/page_1.jpg",
+        "shared_folder_link": "https://drive.google.com/drive/folders/17MwRrFHPIN71qjgy9RwpVhCHn-472hO5",
+        "instruction": "To display images, use the public folder: https://drive.google.com/drive/folders/17MwRrFHPIN71qjgy9RwpVhCHn-472hO5"
+    },
+    "1000WAQIAT": {
+-----
