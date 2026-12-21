@@ -148,6 +148,7 @@ jobs:
           TAG: ${{ inputs.tag }}
           FORMAT: ${{ inputs.format }}
           FORCE: ${{ inputs.force }}
+          SHARD: ${{ matrix.shard }}
         run: |
           set -euo pipefail
           mkdir -p work assets
