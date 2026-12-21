@@ -285,6 +285,13 @@
       "finalize job builds manifest.json from the uploaded release assets and uploads it (--clobber)"
     ],
     "app_impact": "none; index.html still uses drive_pages_map.js + Google Drive URLs",
+    "progress_reporting": {
+      "monitor_job": "runs in parallel with the shards; every 45 s reads the release asset list, prints a live ::notice:: with count/total, %, total size, books per minute, ETA and an ASCII progress bar [$BAR], and rewrites the job step summary",
+      "shard_notices": "each shard prints a notice after every uploaded book: book N/M for that shard, remaining, and shard-level ETA",
+      "final_summary": "finalize writes a summary table: books with assets, missing assets, total size, duration, release and manifest links",
+      "live_view": "open the run in the browser and click the 'Progress monitor' job to see live lines; notices also appear on the run summary page",
+      "concurrency_note": "monitor consumes 1 of the 20 concurrent job slots, so with 10 shards there are 11 jobs (safe)"
+    },
     "next_steps": [
       "1. Add repository secret RCLONE_CONFIG_B64: PowerShell command [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $env:APPDATA 'rclone\\rclone.conf')))",
       "2. Commit and push .github/workflows/backup-images-release.yml and docs/drive-images-findings.json",

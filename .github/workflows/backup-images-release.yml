@@ -151,6 +151,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work assets
+          TOTAL_BOOKS=$(wc -l < books.txt | tr -d ' ')
+          IDX=0
+          SHARD_START=$SECONDS
           if [ "$FORCE" != "true" ]; then
             gh release view "$TAG" --json assets -q '.assets[].name' > existing.txt || true
           else
@@ -180,9 +183,95 @@ jobs:
             fi
             (cd work && zip -0 -q -r "../assets/$ASSET" "$BOOK")
             gh release upload "$TAG" "assets/$ASSET" --clobber
-            echo "uploaded $ASSET ($COUNT pages, $(du -h "assets/$ASSET" | cut -f1))"
+            IDX=$((IDX + 1))
+            REMAIN=$((TOTAL_BOOKS - IDX))
+            SHARD_ELAPSED=$((SECONDS - SHARD_START))
+            SHARD_ETA=$(awk -v r="$REMAIN" -v e="$SHARD_ELAPSED" -v d="$IDX" 'BEGIN{ if (d > 0) printf "%d", r*e/d/60; else print 0 }')
+            echo "::notice title=Shard $SHARD progress::book $IDX/$TOTAL_BOOKS uploaded ($REMAIN left, shard ETA ~${SHARD_ETA} min) - $ASSET $(du -h "assets/$ASSET" | cut -f1)"
             rm -rf "work/$BOOK" "assets/$ASSET"
           done < books.txt
+          {
+            echo "### Shard $SHARD complete"
+            echo ""
+            echo "- Books uploaded: $IDX / $TOTAL_BOOKS"
+            echo "- Elapsed: $((SECONDS / 60)) min"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  monitor:
+    name: Progress monitor
+    needs: prepare
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Report progress and ETA
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TOTAL=$(node -e 'const fs=require("fs");const s=fs.readFileSync("drive_pages_map.js","utf8");const o=JSON.parse(s.match(/window\.MAKTAB_DRIVE_PAGES\s*=\s*(\{[\s\S]*\})\s*;?\s*$/)[1]);console.log(Object.keys(o).length);')
+          START_TS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q '.run_started_at')
+          START=$(date -u -d "$START_TS" +%s)
+          LAST=-1
+          STALL=0
+          while true; do
+            gh release view "$TAG" --json assets -q '.assets[] | select(.name | endswith(".zip")) | [.name, .size] | @tsv' > assets.tsv || true
+            COUNT=$(wc -l < assets.tsv | tr -d ' ')
+            BYTES=$(awk -F'\t' '{s+=$2} END{printf "%d", s+0}' assets.tsv)
+            NOW=$(date -u +%s)
+            ELAPSED=$((NOW - START))
+            [ "$ELAPSED" -lt 1 ] && ELAPSED=1
+            MIN=$((ELAPSED / 60))
+            if [ "$COUNT" -gt 0 ]; then
+              RATE=$(awk -v c="$COUNT" -v e="$ELAPSED" 'BEGIN{printf "%.2f", c/(e/60)}')
+              ETA=$(awk -v c="$COUNT" -v t="$TOTAL" -v e="$ELAPSED" 'BEGIN{printf "%d", (t-c)*e/c/60}')
+              PCT=$(awk -v c="$COUNT" -v t="$TOTAL" 'BEGIN{printf "%.1f", c*100/t}')
+            else
+              RATE="0.00"
+              ETA="?"
+              PCT="0.0"
+            fi
+            BAR=$(awk -v c="$COUNT" -v t="$TOTAL" 'BEGIN{n=int(c*20/t); for(i=0;i<n;i++)printf "#"; for(i=n;i<20;i++)printf "-"}')
+            HUMAN=$(numfmt --to=iec --suffix=B "$BYTES")
+            echo "::notice title=Image backup progress::$COUNT/$TOTAL books ($PCT%) | $HUMAN | rate $RATE books/min | ETA ~$ETA min | [$BAR]"
+            {
+              echo "### Page image backup progress"
+              echo ""
+              echo "**$COUNT / $TOTAL books** ($PCT%) — $HUMAN"
+              echo ""
+              echo '```'
+              echo "[$BAR]"
+              echo '```'
+              echo ""
+              echo "| Metric | Value |"
+              echo "|---|---|"
+              echo "| Elapsed | $MIN min |"
+              echo "| Rate | $RATE books/min |"
+              echo "| ETA | ~$ETA min |"
+              echo "| Release | [$TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG) |"
+              echo ""
+              echo "_Updated $(date -u +%H:%M:%SZ)_"
+            } > "$GITHUB_STEP_SUMMARY"
+            if [ "$COUNT" -ge "$TOTAL" ]; then
+              echo "All $TOTAL books uploaded"
+              break
+            fi
+            if [ "$COUNT" -eq "$LAST" ]; then
+              STALL=$((STALL + 1))
+            else
+              STALL=0
+            fi
+            if [ "$STALL" -ge 20 ]; then
+              echo "No new assets for 20 minutes; monitor stopping"
+              break
+            fi
+            LAST=$COUNT
+            sleep 45
+          done
 
   finalize:
     name: Build manifest and publish
@@ -249,3 +338,19 @@ jobs:
             console.log("books:", manifest.total_books, "assets:", manifest.books_with_assets, "missing:", missing.length);
           '
           gh release upload "$TAG" manifest.json --clobber
+          read -r BOOKS ASSETS MISSING BYTES < <(node -e 'const m=require("./manifest.json");const b=Object.values(m.books);console.log(m.total_books, m.books_with_assets, m.missing_assets.length, b.reduce((a,x)=>a+(x.size_bytes||0),0));')
+          START_TS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q '.run_started_at')
+          START=$(date -u -d "$START_TS" +%s)
+          NOW=$(date -u +%s)
+          {
+            echo "### Page image backup finished"
+            echo ""
+            echo "| Metric | Value |"
+            echo "|---|---|"
+            echo "| Books with assets | $ASSETS / $BOOKS |"
+            echo "| Missing assets | $MISSING |"
+            echo "| Total size | $(numfmt --to=iec --suffix=B "$BYTES") |"
+            echo "| Duration | $(( (NOW - START) / 60 )) min |"
+            echo "| Release | [$TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG) |"
+            echo "| Manifest | [manifest.json](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/manifest.json) |"
+          } >> "$GITHUB_STEP_SUMMARY"
