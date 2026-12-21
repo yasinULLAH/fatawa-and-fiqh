@@ -219,23 +219,25 @@ jobs:
           START=$(date -u -d "$START_TS" +%s)
           LAST=-1
           STALL=0
+          BASE=""
           while true; do
             gh release view "$TAG" --json assets -q '.assets[] | select(.name | endswith(".zip")) | [.name, .size] | @tsv' > assets.tsv || true
             COUNT=$(wc -l < assets.tsv | tr -d ' ')
             BYTES=$(awk -F'\t' '{s+=$2} END{printf "%d", s+0}' assets.tsv)
+            if [ -z "$BASE" ]; then BASE=$COUNT; fi
+            NEW=$((COUNT - BASE))
             NOW=$(date -u +%s)
             ELAPSED=$((NOW - START))
             [ "$ELAPSED" -lt 1 ] && ELAPSED=1
             MIN=$((ELAPSED / 60))
-            if [ "$COUNT" -gt 0 ]; then
-              RATE=$(awk -v c="$COUNT" -v e="$ELAPSED" 'BEGIN{printf "%.2f", c/(e/60)}')
-              ETA=$(awk -v c="$COUNT" -v t="$TOTAL" -v e="$ELAPSED" 'BEGIN{printf "%d", (t-c)*e/c/60}')
-              PCT=$(awk -v c="$COUNT" -v t="$TOTAL" 'BEGIN{printf "%.1f", c*100/t}')
+            if [ "$NEW" -gt 0 ]; then
+              RATE=$(awk -v n="$NEW" -v e="$ELAPSED" 'BEGIN{printf "%.2f", n/(e/60)}')
+              ETA=$(awk -v c="$COUNT" -v t="$TOTAL" -v n="$NEW" -v e="$ELAPSED" 'BEGIN{printf "%d", (t-c)*e/n/60}')
             else
               RATE="0.00"
               ETA="?"
-              PCT="0.0"
             fi
+            PCT=$(awk -v c="$COUNT" -v t="$TOTAL" 'BEGIN{printf "%.1f", c*100/t}')
             BAR=$(awk -v c="$COUNT" -v t="$TOTAL" 'BEGIN{n=int(c*20/t); for(i=0;i<n;i++)printf "#"; for(i=n;i<20;i++)printf "-"}')
             HUMAN=$(numfmt --to=iec --suffix=B "$BYTES")
             echo "::notice title=Image backup progress::$COUNT/$TOTAL books ($PCT%) | $HUMAN | rate $RATE books/min | ETA ~$ETA min | [$BAR]"
@@ -251,6 +253,7 @@ jobs:
               echo "| Metric | Value |"
               echo "|---|---|"
               echo "| Elapsed | $MIN min |"
+              echo "| New this run | $NEW books |"
               echo "| Rate | $RATE books/min |"
               echo "| ETA | ~$ETA min |"
               echo "| Release | [$TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG) |"
