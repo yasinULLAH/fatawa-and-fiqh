@@ -9,7 +9,7 @@
 [![Latest release](https://img.shields.io/github/v/release/yasinULLAH/fatawa-and-fiqh?style=flat-square&label=release)](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest)
 [![Build APK & EXE](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml/badge.svg)](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml)
 
-> **Maktabatullah** is a fast, offline-first research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 topics from 620 classical volumes** and finds them in milliseconds with Urdu regex-style operators, automatic synonym expansion, diacritic-insensitive matching and English → Urdu query translation — plus a complete book directory, PDF page jumping, bookmarks with notes, and export/print.
+> **Maktabatullah** is a fast, offline-first research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 topics from 620 classical volumes** and finds them in milliseconds with Urdu regex-style operators, automatic synonym expansion (including inflections and shared synonym chains), diacritic-insensitive matching, English/Roman-Urdu query translation with typo correction, and smart "did you mean" alternatives when results are few - plus a complete book directory, PDF page jumping, bookmarks with notes, and export/print.
 >
 > It is a single-page, backend-free application, shipped as an **installable PWA**, a **fullscreen Android APK** and a **portable Windows EXE** that all work entirely offline.
 >
@@ -19,7 +19,7 @@
 
 - 🔍 **221,900 topics · 620 books** indexed locally — no server, accounts, analytics or tracking.
 - ⚡ **Urdu operator language** — roots, optional letters, word distance, alternatives, exclusion, exact phrases and nested groups.
-- 🌐 **Bilingual search** — ~10,000 English → Urdu terms plus an Islamic phrase map.
+- 🌐 **Bilingual search** — ~9,900 English → Urdu terms, curated Roman Urdu spellings, Islamic phrase map, inflections and typo correction.
 - 📚 **Research workspace** — books directory with TOCs, PDF page jumping, bookmarks with categories/notes, recently viewed, and export (TXT/CSV/HTML/print).
 - 🧮 **Fiqh companion** — glossary, synonym explorer, Zakat and Shar'i measures calculator.
 - 📴 **Truly offline** — the full index is bundled inside the APK/EXE; the PWA caches it after the first load.
@@ -106,8 +106,8 @@ The whole interface is Urdu-first and right-to-left, with English search support
 |---|---|---|
 | Indexed topics | **221,900** records | **2,21,900** اندراجات |
 | Books referenced | **620** PDF volumes | **620** کتب |
-| Synonym groups | **265** unique fiqhi Urdu groups (271 active definitions) | **265** فقہی مترادف گروپ |
-| English → Urdu terms | **~10,000** entries + phrase map | **تقریباً 10,000** اصطلاحات |
+| Synonym groups | **334** unique fiqhi Urdu groups (341 definitions, 793 linked terms) | **334** فقہی مترادف گروپ |
+| English → Urdu terms | **~9,900** entries + Roman Urdu map + phrase map | **تقریباً 9,900** اصطلاحات |
 | Data file | `data.AM` — 41,601,935 bytes | `data.AM` — تقریباً 41.6 MB |
 | Interface | Urdu RTL, optional English search | اردو RTL، اختیاری انگریزی تلاش |
 | Works offline | Yes, after first load | جی ہاں، پہلی لوڈنگ کے بعد |
@@ -124,7 +124,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 
 - Searches a 221,899-entry topic index in milliseconds and highlights every matched word.
 - Understands a family of Urdu punctuation symbols that behave like regular expressions, so you can search roots, partial spellings, optional letters, word distance, alternatives and whole words.
-- Expands Urdu fiqhi terms with synonyms automatically (e.g. `نماز` also finds `صلوۃ`, `صلاۃ`; `حیض` also finds `ماہواری`).
+- Expands Urdu fiqhi terms with synonyms automatically across the full shared-synonym graph (e.g. `نماز` also finds `صلوۃ`, `صلاۃ`; `جنت` also finds `بہشت`, `فردوس`; `روزوں` also finds `روزہ`, `صوم`, `صیام`), with Urdu inflection and Arabic article prefix handling.
 - Converts English queries to Urdu when English mode is off (e.g. `zakat on gold` → Urdu terms), and searches English/PDF file names directly when English mode is on.
 - Ignores Arabic/Urdu diacritics and unifies letter variants (`ي/ی`, `ہ/ۃ/ھ/ه`, `ك/ک`, `آ/أ/إ/ٱ/ا`, `ؤ/و`) so spelling differences do not hide results.
 - Lets you search words in any order, or force exact adjacency by turning "ترتیب نظرانداز" off.
@@ -136,7 +136,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 - Provides a searchable directory of all 620 books with a per-book table of contents, page numbers, and a "search only this book" filter.
 - Opens the referenced PDF page inside the app (iframe), in a new tab, in fullscreen, or via the book's TOC. You can attach a local PDF folder so copyrighted files never leave your computer.
 - Saves bookmarks with categories and personal notes, tracks recently viewed rulings, searches them, deletes them, exports them as JSON/TXT/HTML, and backs up/restores everything as one versioned JSON file (`version: 3`).
-- Includes a Fiqh Glossary, Synonym Explorer & interactive Zakat / Shar'i Measures calculator (`Alt+T`), live search suggestions, and a Results-by-Book breakdown modal.
+- Includes a Fiqh Glossary, Synonym Explorer & interactive Zakat / Shar'i Measures calculator (`Alt+T`), live search suggestions, Results-by-Book breakdown, and Google-like "کیا آپ یہ چاہتے تھے؟ / یہ تلاش بھی آزمائیں" alternatives for few- or zero-result searches.
 - Supports light, sepia and dark themes, adjustable font size (15–28 px), configurable batch sizes (25/50/100/200), persisted search toggles, and four Urdu/UI font families (`Jameel Noori Nastaleeq`, `Noto Nastaliq Urdu`, `Calibri`, `System UI`).
 - Works as an installable PWA with an offline app shell; the data file is excluded from the service-worker cache and handled separately through localForage.
 - Includes a dedicated help page (`help.html`) and an in-app operator/shortcut sheet, plus an upgraded video player (`vid.html`) with local video file picker and inline YouTube embed support.
@@ -146,8 +146,8 @@ The whole interface is Urdu-first and right-to-left, with English search support
 
 - 2,21,899 اندراجات کے اشاریہ کو ملی سیکنڈوں میں تلاش کرتی ہے اور ہر ملے ہوئے لفظ کو نمایاں کرتی ہے۔
 - اردو رموزِ اوقاف کی ایسی علامات سمجھتی ہے جو ریگولر ایکسپریشن کی طرح کام کرتی ہیں، یعنی آپ جڑ، ادھوری ہجے، اختیاری حرف، حروف کا فاصلہ، متبادل الفاظ اور مکمل لفظ تلاش کر سکتے ہیں۔
-- اردو فقہی اصطلاحات کے مترادفات خود بخود شامل کرتی ہے (مثلاً `نماز` سے `صلوۃ`، `صلاۃ` بھی؛ `حیض` سے `ماہواری` بھی)۔
-- انگریزی موڈ بند ہونے پر انگریزی سوال کو اردو میں بدلتی ہے (مثلاً `zakat on gold`)، اور انگریزی موڈ آن ہونے پر انگریزی الفاظ اور PDF فائل نام براہِ راست تلاش کرتی ہے۔
+- اردو فقہی اصطلاحات کے مترادفات خود بخود شامل کرتی ہے (مثلاً `نماز` سے `صلوۃ`، `صلاۃ`؛ `جنت` سے `بہشت`، `فردوس`؛ `روزوں` سے `روزہ`، `صوم`، `صیام`)، اور اردو صرفی تبدیلیوں / الفاظ کے سابقے بھی سمجھتی ہے۔
+- انگریزی موڈ بند ہونے پر انگریزی/رومن اردو سوال کو اردو میں بدلتی ہے (مثلاً `zakat on gold`، `fajar ki namaz`، `wdu ka treqa`)، معمولی املا کی غلطیاں درست کرتی ہے، اور انگریزی موڈ آن ہونے پر انگریزی الفاظ اور PDF فائل نام براہِ راست تلاش کرتی ہے۔
 - اعراب نظرانداز کرتی ہے اور حروف کی مختلف شکلیں (`ي/ی`، `ہ/ۃ/ھ/ه`، `ك/ک`، `آ/أ/إ/ٱ/ا`، `ؤ/و`) یکساں کرتی ہے تاکہ ہجے کا فرق نتائج چھپا نہ دے۔
 - الفاظ کی ترتیب سے آزاد تلاش کرتی ہے، یا "ترتیب نظرانداز" بند کر کے بالکل متصل الفاظ تلاش کرتی ہے۔
 - بالکل ویسا ہی متن ڈھونڈنے کے لیے "حرف بہ حرف" موڈ اور رُک کر تلاش کرنے والا "فوری تلاش" موڈ موجود ہے۔
@@ -158,7 +158,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 - تمام 620 کتب کی تلاش کے قابل ڈائریکٹری، ہر کتاب کی فہرستِ مضامین، صفحہ نمبر اور "صرف اسی کتاب میں تلاش" فلٹر دیتی ہے۔
 - متعلقہ PDF صفحہ ایپ کے اندر، نئے ٹیب میں، فل اسکرین میں یا کتاب کی فہرست کے ذریعے کھولتی ہے۔ آپ اپنا لوکل PDF فولڈر منسلک کر سکتے ہیں تاکہ کاپی رائٹ والی فائلیں کمپیوٹر سے باہر نہ جائیں۔
 - بک مارکس مع زمرہ جات اور ذاتی نوٹس، حالیہ مطالعہ (Recently Viewed)، تلاش، حذف، JSON/TXT/HTML ایکسپورٹ اور مکمل بیک اپ/بحالی (`version: 3`) کی سہولت دیتی ہے۔
-- فقہی لغت، 265 مترادفات ڈائریکٹری، حسابِ زکوۃ و شرعی اوزان (`Alt+T`)، خودکار تلاش تجاویز، اور نتائج بلحاظ کتب کی سہولت فراہم کرتی ہے۔
+- فقہی لغت، 334 مترادفات ڈائریکٹری، حسابِ زکوۃ و شرعی اوزان (`Alt+T`)، خودکار تلاش تجاویز، نتائج بلحاظ کتب کی سہولت، اور کم/بغیر نتائج پر **"کیا آپ یہ چاہتے تھے؟ / یہ تلاش بھی آزمائیں"** تجاویز فراہم کرتی ہے۔
 - روشن، مطالعہ (Sepia) اور تاریک تھیم، فونٹ سائز (15–28 px)، فی صفحہ نتائج کی تعداد (25/50/100/200)، محفوظ رہنے والے سرچ ٹوگلز اور چار فونٹ فیملیاں (`Jameel Noori Nastaleeq`، `Noto Nastaliq Urdu`، `Calibri`، `System UI`) فراہم کرتی ہے۔
 - انسٹال ہونے والی PWA کی طرح آف لائن شیل کے ساتھ کام کرتی ہے؛ ڈیٹا فائل سروس ورکر کیش سے الگ رکھی جاتی ہے اور localForage سے سنبھالی جاتی ہے۔
 - الگ رہنمائی صفحہ (`help.html`)، ایپ کے اندر علامات/شارٹ کٹ شیٹ، اور یوٹیوب ایمبیڈ و لوکل ویڈیو فائل چننے والے ویڈیو پلیئر (`vid.html`) شامل ہے۔
@@ -386,23 +386,23 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ### 4.18 Offline / PWA | آف لائن / PWA
 
-**English.** `manifest.webmanifest` declares `lang: "ur"`, `dir: "rtl"`, the name, short name, description, `start_url: ./index.html`, `display: standalone`, theme `#065f38`, background `#f4f7f4`, and a `224×222` icon. `sw.js` (cache `maktabatullah-v4`) precaches the app shell: `/`, `index.html`, `help.html`, `vid.html`, `jquery.min.js`, `localforage.js`, `fatawa.js`, `fatawa_eng.js`, `eng_ur_db.js`, `icon.png`, `manifest.webmanifest`. Fetch strategy:
+**English.** `manifest.webmanifest` declares `lang: "ur"`, `dir: "rtl"`, the name, short name, description, `start_url: ./index.html`, `display: standalone`, theme `#065f38`, background `#f4f7f4`, and a `224×222` icon. `sw.js` (cache `maktabatullah-v12`) precaches the app shell: `/`, `index.html`, `help.html`, `vid.html`, `jquery.min.js`, `localforage.js`, `fatawa.js`, `fatawa_eng.js`, `eng_ur_db.js`, `icon.png`, `manifest.webmanifest`. Fetch strategy:
 - Only same-origin `GET` requests are handled.
 - `.am` and `.pdf` requests are deliberately skipped (they are large / user-supplied).
 - App shell requests (navigations, `.html`, `.js`, `.webmanifest`, `/`) use **network-first** with `{ ignoreSearch: true }` cache fallback and refresh the cache on success.
 - Other same-origin assets use **cache-first** with runtime caching.
 - On activate, old caches are deleted; `skipWaiting` + `clients.claim` apply updates quickly; the page reloads once on `controllerchange`.
-- Registration happens only on `https:`, `localhost` or `127.0.0.1` and requests `sw.js?v=4`.
+- Registration happens only on `https:`, `localhost` or `127.0.0.1` and requests `sw.js?v=12`.
 
 `localforage` stores the full 41.6 MB text under the key `QuranData`; `localStorage.db = "3"` marks the cache as current. On the next visit the app reads localForage first and only downloads `data.AM` if the flag or value is missing. The first-load overlay shows percentage plus MB loaded / total, with **دوبارہ کوشش** and **data.AM فائل منتخب کریں** fallbacks. A local `.AM` file can also be loaded from Settings.
 
-**اردو۔** `manifest.webmanifest` میں `lang: "ur"`، `dir: "rtl"`، نام، مختصر نام، تفصیل، `start_url: ./index.html`، `display: standalone`، تھیم `#065f38`، پس منظر `#f4f7f4` اور `224×222` آئیکن درج ہے۔ `sw.js` (کیش `maktabatullah-v4`) ایپ شیل پہلے سے محفوظ کرتا ہے: `/`، `index.html`، `help.html`، `vid.html`، `jquery.min.js`، `localforage.js`، `fatawa.js`، `fatawa_eng.js`، `eng_ur_db.js`، `icon.png`، `manifest.webmanifest`۔ حکمتِ عملی:
+**اردو۔** `manifest.webmanifest` میں `lang: "ur"`، `dir: "rtl"`، نام، مختصر نام، تفصیل، `start_url: ./index.html`، `display: standalone`، تھیم `#065f38`، پس منظر `#f4f7f4` اور `224×222` آئیکن درج ہے۔ `sw.js` (کیش `maktabatullah-v12`) ایپ شیل پہلے سے محفوظ کرتا ہے: `/`، `index.html`، `help.html`، `vid.html`، `jquery.min.js`، `localforage.js`، `fatawa.js`، `fatawa_eng.js`، `eng_ur_db.js`، `icon.png`، `manifest.webmanifest`۔ حکمتِ عملی:
 - صرف اسی origin کی `GET` درخواستیں سنبھالی جاتی ہیں۔
 - `.am` اور `.pdf` جان بوجھ کر چھوڑ دی جاتی ہیں (بڑی / صارف کی فراہم کردہ)۔
 - ایپ شیل (نیویگیشن، `.html`، `.js`، `.webmanifest`، `/`) **پہلے نیٹ ورک** پھر `{ ignoreSearch: true }` کیش؛ کامیابی پر کیش تازہ۔
 - باقی اسی origin کے اثاثے **پہلے کیش** پھر نیٹ ورک، رن ٹائم کیشنگ کے ساتھ۔
 - فعال ہونے پر پرانے کیش حذف؛ `skipWaiting` + `clients.claim` سے اپ ڈیٹ فوراً؛ `controllerchange` پر صفحہ ایک بار ری لوڈ۔
-- رجسٹریشن صرف `https:`، `localhost` یا `127.0.0.1` پر اور `sw.js?v=4` کے ساتھ۔
+- رجسٹریشن صرف `https:`، `localhost` یا `127.0.0.1` پر اور `sw.js?v=12` کے ساتھ۔
 
 `localforage` پوری 41.6 MB متن `QuranData` کلید میں رکھتا ہے؛ `localStorage.db = "3"` کیش کے تازہ ہونے کا نشان ہے۔ اگلی بار ایپ پہلے localForage پڑھتی ہے اور صرف جھنڈا/قدر نہ ملنے پر `data.AM` ڈاؤن لوڈ کرتی ہے۔ پہلی لوڈنگ اوورلے فیصد اور MB (لوڈ شدہ / کل) دکھاتا ہے، **دوبارہ کوشش** اور **data.AM فائل منتخب کریں** کے متبادل کے ساتھ۔ سیٹنگز سے لوکل `.AM` فائل بھی لوڈ ہو سکتی ہے۔
 
@@ -415,12 +415,12 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 ### 4.20 Fiqh Glossary, Synonym Explorer & Zakat Calculator | فقہی لغت، مترادفات اور حسابِ زکوۃ
 
 **English.** **لغت و اوزان** (`Alt+T`) opens a three-tab research companion:
-- **اردو مترادفات:** searchable directory of all 265 Urdu fiqhi synonym groups; click any term to run a search immediately.
-- **انگریزی تا اردو لغت:** searchable directory of `FATAWA_ENG_MAP` Islamic phrases and the ~9,973-pair `eng_ur_db.js` dictionary with one-click search.
+- **اردو مترادفات:** searchable directory of all 334 Urdu fiqhi synonym groups (including linked multi-synonym chains); click any term to run a search immediately.
+- **انگریزی تا اردو لغت:** searchable directory of `FATAWA_ENG_MAP` Islamic phrases, the ~9,900-pair `eng_ur_db.js` dictionary and curated Roman Urdu entries with one-click search.
 - **شرعی اوزان و زکوۃ حساب:** live 2.5% Zakat calculator across gold, silver, cash, trade goods and deductible debts with Nisab comparison, plus a reference table of Hanafi Shar'i measures (gold/silver Nisab, Qasr distance ~77.24 km, Sadaqah al-Fitr, Mahr Fatimi).
 
 **اردو۔** **لغت و اوزان** (`Alt+T`) تین حصوں والا تحقیقی مددگار کھولتا ہے:
-- **اردو مترادفات:** تمام 265 فقہی مترادف گروپس کی تلاش کے قابل فہرست؛ کسی بھی لفظ پر کلک کر کے فوراً تلاش چلائیں۔
+- **اردو مترادفات:** تمام 334 فقہی مترادف گروپس (بشمول جڑے ہوئے کثیر المترادف سلسلے) کی تلاش کے قابل فہرست؛ کسی بھی لفظ پر کلک کر کے فوراً تلاش چلائیں۔
 - **انگریزی تا اردو لغت:** اسلامی انگریزی اصطلاحات اور تقریباً 10 ہزار الفاظ کی لغت میں تلاش اور فوری سرچ۔
 - **شرعی اوزان و زکوۃ حساب:** سونا، چاندی، نقدی، مالِ تجارت اور قرض منہا کر کے خودکار 2.5% زکوۃ و نصاب کا حساب، اور مستند فقہی اوزان و مسافتِ قصر کی جدول۔
 
@@ -435,7 +435,7 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 **English.**
 1. The raw input is trimmed, `&amp;` is decoded, and `!` (outside exact mode) switches English-direct mode on and synonyms off.
 2. In exact mode the whole query becomes one escaped literal pattern and is searched as-is.
-3. Otherwise, when English-direct is off, English phrases are replaced using the longest phrase map first, single words are looked up in the ~10,000-term map, stopwords are dropped if any content word was translated, and leftover Latin letters are removed. If nothing translatable remains, the search ends with zero results.
+3. Otherwise, when English-direct is off, English and Roman-Urdu phrases are replaced using the longest phrase map first, single words are looked up in the ~9,900-term map (with English inflections, Roman Urdu spellings and typo correction), stopwords are dropped if any content word was translated, and leftover Latin letters are removed. If nothing translatable remains, the search ends with zero results.
 4. Clauses are split on `&` or `|` at parenthesis depth 0. Each clause is split on spaces into tokens. Each token is compiled:
    - `ٓ` → `.?` between every letter;
    - synonym alternatives are added only when the token has no other operator and synonyms are enabled;
@@ -449,7 +449,7 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 **اردو۔**
 1. خام سوال تراشا جاتا ہے، `&amp;` ڈی کوڈ ہوتا ہے، اور `!` (حرف بہ حرف کے علاوہ) انگریزی ڈائریکٹ موڈ آن اور مترادفات بند کر دیتا ہے۔
 2. حرف بہ حرف موڈ میں پورا سوال ایک escaped لٹرل پیٹرن بن کر ویسا ہی تلاش ہوتا ہے۔
-3. ورنہ، انگریزی ڈائریکٹ بند ہو تو پہلے لمبے فقروں کا نقشہ، پھر تقریباً 10,000 اصطلاحات کا نقشہ، پھر stopwords (اگر کوئی بامعنی لفظ ترجمہ ہوا ہو) ہٹائے جاتے ہیں، اور بچے لاطینی حروف صاف ہوتے ہیں۔ کچھ ترجمہ نہ ہو تو تلاش صفر نتائج پر ختم ہوتی ہے۔
+3. ورنہ، انگریزی ڈائریکٹ بند ہو تو پہلے انگریزی/رومن اردو فقروں کا سب سے لمبا نقشہ، پھر تقریباً 9,900 اصطلاحات کا نقشہ (انگریزی صرفی شکلوں، رومن اردو ہجوں اور املا کی اصلاح کے ساتھ)، پھر stopwords (اگر کوئی بامعنی لفظ ترجمہ ہوا ہو) ہٹائے جاتے ہیں، اور بچے لاطینی حروف صاف ہوتے ہیں۔ کچھ ترجمہ نہ ہو تو تلاش صفر نتائج پر ختم ہوتی ہے۔
 4. جملے `&` یا `|` پر، قوسین کی گہرائی 0 پر تقسیم ہوتے ہیں۔ ہر جملہ خالی جگہوں پر ٹوکن میں بٹتا ہے۔ ہر ٹوکن کمپائل ہوتا ہے:
    - `ٓ` → ہر حرف کے درمیان `.?`؛
    - مترادف متبادل صرف اسی صورت جب ٹوکن میں کوئی اور علامت نہ ہو اور مترادفات آن ہوں؛
@@ -462,15 +462,19 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 
 ### 5.2 Synonym expansion | مترادفات
 
-**English.** `fatawa.js` defines **272** `inp.rp("…")` groups. Each group is a `-`-separated list of equivalent terms, e.g. `نماز-صلوۃ-صلاۃ`, `حیض-ماہ واری-ناپاکی`, `زکات-زکوۃ-زکاۃ`, `طلاق`, `وراثت`. On startup the app temporarily wraps `String.prototype.rp` to capture these groups, de-duplicates them, and keeps each alternative. A token matches a group if the normalized token equals or contains a group term (short terms of 2 letters or fewer, and terms ending in `٪`, require an exact match). Matching tokens are compiled into `(?:typed|synonym1|synonym2|…)`. Groups with repeated concepts are de-duplicated so the same alternative is not added twice. Synonyms are disabled automatically in English-direct mode and ignored in exact mode.
+**English.** `fatawa.js` defines **341** `inp.rp("…")` groups (**334** unique after de-duplication; **793** linked terms). Each group is a `-`-separated list of genuine equivalent words/variants, e.g. `نماز-نمازیں-صلوۃ-صلاۃ`, `روزہ-روزے-صوم-صیام-امساک`, `زکات-زکوۃ-زکاۃ`, `جنت-بہشت-فردوس-خلد`. On startup the app captures these groups and builds a union-find synonym graph, so overlapping groups are joined transitively (for example `نکاح` links `رشتہ-نکاح-شادی-زوجیت-ازدواج`) without infinite loops. A normalized token is matched directly, through Urdu inflection suffixes/prefixes and Arabic article prefixes, or via its stem; all linked alternatives are compiled into one deduplicated regex alternation with safe whole-word guards. Synonyms are disabled automatically in English-direct mode and ignored in exact mode.
 
-**اردو۔** `fatawa.js` میں **272** گروپ `inp.rp("…")` کی صورت میں ہیں۔ ہر گروپ `-` سے الگ مساوی الفاظ کی فہرست ہے، مثلاً `نماز-صلوۃ-صلاۃ`، `حیض-ماہ واری-ناپاکی`، `زکات-زکوۃ-زکاۃ`۔ شروع پر ایپ عارضی طور پر `String.prototype.rp` لپیٹ کر یہ گروپ جمع کرتی ہے، دہرائے گئے گروپ ہٹاتی ہے اور ہر متبادل رکھتی ہے۔ ٹوکن گروپ سے ملتا ہے اگر نارمل ٹوکن کسی رکن کے برابر ہو یا اسے contain کرے (دو حرف یا کم، اور `٪` والے ارکان کے لیے بالکل برابر ہونا ضروری)۔ ملنے والے ٹوکن `(?:لکھا|مترادف1|مترادف2|…)` بنتے ہیں۔ انگریزی ڈائریکٹ موڈ میں مترادفات خود بند اور حرف بہ حرف میں نظرانداز ہوتے ہیں۔
+**اردو۔** `fatawa.js` میں **341** گروپ `inp.rp("…")` کی صورت میں ہیں (دہرائے گئے گروپ ہٹانے کے بعد **334** منفرد، کل **793** جڑے الفاظ)۔ ہر گروپ حقیقی ہم معنی الفاظ/شکلوں کی `-` سے الگ فہرست ہے، مثلاً `نماز-نمازیں-صلوۃ-صلاۃ`، `روزہ-روزے-صوم-صیام-امساک`، `زکات-زکوۃ-زکاۃ`، `جنت-بہشت-فردوس-خلد`۔ شروع پر ایپ یہ گروپ جمع کر کے union-find مترادف گراف بناتی ہے، اس لیے ملتے جلتے گروپ آپس میں جڑ جاتے ہیں (مثلاً `نکاح` سے `رشتہ-نکاح-شادی-زوجیت-ازدواج`) اور کوئی لوپ نہیں بنتا۔ ٹوکن براہِ راست، اردو صرفی لاحقوں/سابقوں اور عربی حرفِ تعریف کے ذریعے، یا اس کی جڑ کے ذریعے ملتا ہے؛ تمام جڑے متبادل ایک محفوظ، غیر مکرر ریجیکس میں بدل جاتے ہیں۔ انگریزی ڈائریکٹ موڈ میں مترادفات خود بند اور حرف بہ حرف میں نظرانداز ہوتے ہیں۔
 
 ### 5.3 English → Urdu translation | انگریزی سے اردو
 
-**English.** Two sources feed the translator: `fatawa_eng.js` (`window.FATAWA_ENG_MAP`, phrase-level Islamic terms such as `how to pray`, `sajdah sahw`, `islamic banking`, `organ donation`) and `eng_ur_db.js` (a global `a` string of ~9,973 `english-urdu` pairs, including multi-word keys and alternative senses separated by `/`). Entries with a space become phrases sorted longest-first; single words go into a lookup map (first translation wins). The translator replaces known phrases, translates single words, drops common English stopwords when at least one content word was translated, removes untranslated Latin text, and joins the Urdu result. Example: `how to pray` → `نماز کس/کیس/طریق`, `zakat` → `زکوۃ/زکاۃ/زکات`, `inheritance` → `وراثت/میراث/ترکہ`. With English-direct on, no translation occurs and the query searches English text and PDF names.
+**English.** Two sources feed the translator: `fatawa_eng.js` (`window.FATAWA_ENG_MAP`, phrase-level Islamic terms such as `how to pray`, `sajdah sahw`, `islamic banking`, `organ donation`), `eng_ur_db.js` (a global `a` string of ~9,900 `english-urdu` pairs, including multi-word keys and alternative senses separated by `/`), and a curated **Roman Urdu map** (for example `namaz`, `wudu`, `wdu`, `fajar`, `treqa`, `ki`, `ka`). Greedy longest-phrase matching runs first; single words are looked up with English inflection forms (`prayers` → `prayer`, `fasting` → `fast`) and fuzzy typo correction (`qurbanii` → `qurbani`, `namz` → `namaz`). Common English stopwords are dropped, untranslated Latin text is removed, and the Urdu result is joined. With English-direct on, no translation occurs and the query searches English text and PDF names.
 
-**اردو۔** ترجمہ دو ماخذوں سے: `fatawa_eng.js` (`window.FATAWA_ENG_MAP`، فقری سطح کی اسلامی اصطلاحات جیسے `how to pray`، `sajdah sahw`، `islamic banking`، `organ donation`) اور `eng_ur_db.js` (عالمی `a` متن میں تقریباً 9,973 `english-urdu` جوڑے، کئی الفاظ والی کلیدیں اور `/` سے الگ معانی سمیت)۔ خالی جگہ والے اندراج فقرے بن کر لمبے پہلے ترتیب پاتے ہیں؛ اکیلے الفاظ نقشے میں جاتے ہیں (پہلا ترجمہ). مترجم معلوم فقرے بدلتا، اکیلے الفاظ ترجمہ کرتا، کم از کم ایک بامعنی لفظ ترجمہ ہونے پر عام انگریزی stopwords ہٹاتا، نہ ترجمہ شدہ لاطینی متن صاف کرتا اور اردو نتیجہ جوڑتا ہے۔ مثال: `how to pray` → `نماز کس/کیس/طریق`، `zakat` → `زکوۃ/زکاۃ/زکات`۔ انگریزی ڈائریکٹ آن ہو تو ترجمہ نہیں ہوتا اور سوال انگریزی متن/PDF نام میں تلاش کرتا ہے۔
+When a search returns few (≤ 8) or zero results, a verified **alternatives engine** offers up to four actionable suggestions: typo corrections, English/Roman-Urdu corrections, Urdu translations, synonym fixes, broadened single-word searches and toggle changes. Each candidate is re-counted against the local corpus and only shown if it returns more matches; a bounded history prevents loops.
+
+**اردو۔** ترجمہ تین ماخذوں سے: `fatawa_eng.js` (`window.FATAWA_ENG_MAP`، فقری سطح کی اسلامی اصطلاحات جیسے `how to pray`، `sajdah sahw`، `islamic banking`، `organ donation`) اور `eng_ur_db.js` (عالمی `a` متن میں تقریباً 9,900 `english-urdu` جوڑے، کئی الفاظ والی کلیدیں اور `/` سے الگ معانی سمیت)، اور منتخب **رومن اردو نقشہ** (مثلاً `namaz`، `wudu`، `wdu`، `fajar`، `treqa`، `ki`، `ka`)۔ پہلے سب سے لمبے فقرے کا مماثل بدلا جاتا ہے؛ اکیلے الفاظ انگریزی صرفی شکلوں (`prayers` → `prayer`، `fasting` → `fast`) اور معمولی املا کی اصلاح (`qurbanii` → `qurbani`، `namz` → `namaz`) کے ساتھ تلاش ہوتے ہیں۔ عام انگریزی stopwords ہٹائے جاتے ہیں، نہ ترجمہ شدہ لاطینی متن صاف ہوتا ہے اور اردو نتیجہ جوڑا جاتا ہے۔ انگریزی ڈائریکٹ آن ہو تو ترجمہ نہیں ہوتا اور سوال انگریزی متن/PDF نام میں تلاش کرتا ہے۔
+
+جب نتائج کم (8 یا اس سے کم) یا صفر ہوں تو **متبادل تجاویز انجن** چار تک قابلِ عمل تجاویز دیتا ہے: املا کی اصلاح، انگریزی/رومن اردو الفاظ کی درستی، اردو ترجمہ، مترادف لفظ، ایک لفظ ہٹا کر وسیع تلاش، یا ٹوگل تبدیلی۔ ہر تجویز مقامی ڈیٹا پر دوبارہ گنی جاتی ہے اور صرف اس صورت دکھائی جاتی ہے جب اس سے زیادہ نتائج ملیں؛ محدود تاریخ لوپ سے روکتی ہے۔
 
 ### 5.4 Diacritics & letter normalization | اعراب اور حروف کی یکسانی
 
@@ -645,13 +649,13 @@ fatawa-and-fiqh/
 ├── index.html              # Entire app: UI, styles, search engine, modals (single file)
 ├── help.html               # Standalone Urdu operator & shortcut guide
 ├── vid.html                # Video player for video/YouTube index entries
-├── sw.js                   # Service worker (cache maktabatullah-v5)
+├── sw.js                   # Service worker (cache maktabatullah-v12)
 ├── manifest.webmanifest    # PWA manifest
 ├── icon.png                # App icon (224×222 declared)
 ├── data.AM                 # 41.6 MB topic index (221,900 records, 620 books)
-├── eng_ur_db.js            # ~9,973 English→Urdu term pairs (global `a`)
+├── eng_ur_db.js            # ~9,900 English→Urdu term pairs (global `a`)
 ├── fatawa_eng.js           # window.FATAWA_ENG_MAP phrase dictionary
-├── fatawa.js               # 272 Urdu synonym groups (inp.rp format)
+├── fatawa.js               # 334 unique synonym groups / 341 definitions (inp.rp format)
 ├── jquery.min.js           # jQuery (loaded with the shell)
 ├── localforage.js          # IndexedDB/WebSQL/localStorage wrapper for the big cache
 ├── README.md               # This documentation (English + Urdu)

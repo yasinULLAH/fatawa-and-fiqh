@@ -22,9 +22,9 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
 </script>
 <script src="jquery.min.js"></script>
 <script src="localforage.js"></script>
-<script src="eng_ur_db.js?v=3"></script>
-<script src="fatawa.js?v=3"></script>
-<script src="fatawa_eng.js?v=3"></script>
+<script src="eng_ur_db.js?v=4"></script>
+<script src="fatawa.js?v=4"></script>
+<script src="fatawa_eng.js?v=4"></script>
 <style>
 :root {
   --bg: #edf2ef;
@@ -697,6 +697,73 @@ body {
   background: var(--surface);
   border-color: var(--primary-border);
   color: var(--primary-text);
+}
+
+.dym-panel {
+  margin: 12px auto 4px;
+  padding: 10px 12px;
+  max-width: 820px;
+  border: 1px solid var(--primary-border);
+  border-radius: 10px;
+  background: var(--primary-soft);
+  text-align: right;
+}
+
+.dym-primary,
+.dym-rest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.dym-rest {
+  margin-top: 8px;
+}
+
+.dym-lead {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.dym-primary-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.dym-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--surface);
+  color: var(--primary-text);
+  font-family: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.dym-chip:hover,
+.dym-primary-btn:hover {
+  opacity: 0.82;
+}
+
+.dym-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  padding: 1px 6px;
 }
 
 .results-tools {
@@ -4389,6 +4456,91 @@ html[data-theme="dark"] {
   };
   var STARTER_TOPICS = ["نماز", "زکوۃ", "طلاق", "وراثت", "قربانی", "اعتکاف", "بینکاری", "وضو", "حج", "جنازہ"];
   var BOOKMARK_CATEGORIES = ["عام", "عبادات", "معاملات", "نکاح و طلاق", "تحقیق"];
+  var ALTERNATIVES_FEW_THRESHOLD = 8;
+  var SYNONYM_MAX_ALTERNATIVES = 56;
+  var SYNONYM_MAX_COMPONENT_TERMS = 64;
+  var URDU_INFLECTION_SUFFIXES = [
+    "اتوں", "ئیوں", "ئیں", "یاں", "یوں", "وں", "یں", "ات", "ین", "ان",
+    "ے", "ی", "و", "ہ"
+  ];
+  var URDU_PREFIXES = ["بال", "وال", "ال"];
+  var ROMAN_URDU_MAP = {
+    namaz: "نماز", namaaz: "نماز", namazain: "نمازیں", salat: "نماز", salah: "نماز",
+    "namaz e janaza": "نماز جنازہ", "janaza namaz": "نماز جنازہ", "namaz ka tareeqa": "نماز کا طریقہ",
+    roza: "روزہ", roja: "روزہ", rozay: "روزے", roze: "روزے", sawm: "روزہ", siyam: "روزہ", fasting: "روزہ",
+    iftar: "افطار", aftar: "افطار", sehri: "سحری", suhoor: "سحری",
+    zakat: "زکوۃ", zakaat: "زکوۃ", zakath: "زکوۃ", "zakat ka nisab": "زکوۃ کا نصاب",
+    fitra: "فطرہ", fitrana: "فطرانہ", fitrah: "فطرہ", "sadaqat ul fitr": "صدقۃ الفطر",
+    sadaqa: "صدقہ", sadqa: "صدقہ", sadaqah: "صدقہ", khairat: "خیرات", charity: "صدقہ",
+    wudu: "وضو", wuzu: "وضو", wudhu: "وضو", wuzoo: "وضو", wdu: "وضو", wazoo: "وضو", "wudu ka tareeqa": "وضو کا طریقہ",
+    fajar: "فجر", fajr: "فجر", "fajr ki namaz": "فجر کی نماز", "fajar ki namaz": "فجر کی نماز",
+    tareeqa: "طریقہ", tariqa: "طریقہ", tareqa: "طریقہ", treqa: "طریقہ", tariqah: "طریقہ", tareeqah: "طریقہ",
+    ki: "کی", ka: "کا", ke: "کے", ko: "کو", aur: "اور", ya: "یا", mein: "میں",
+    ghusl: "غسل", ghusal: "غسل", nahana: "نہانا", bath: "غسل",
+    tayammum: "تیمم", tayamum: "تیمم",
+    istinja: "استنجا", istibra: "استبرا", "bait ul khala": "بیت الخلاء",
+    najis: "نجس", najasat: "نجاست", napaak: "ناپاک", napak: "ناپاک", paak: "پاک", pak: "پاک",
+    haiz: "حیض", mahwari: "ماہواری", menstruation: "حیض", periods: "حیض", menses: "حیض",
+    nifas: "نفاس", zchagi: "زچگی", "postnatal bleeding": "نفاس",
+    iddat: "عدت", iddah: "عدت", idda: "عدت",
+    nikah: "نکاح", nikkah: "نکاح", shadi: "شادی", shaadi: "شادی", marriage: "نکاح", aqd: "عقد",
+    talaq: "طلاق", talak: "طلاق", divorce: "طلاق", talaaq: "طلاق",
+    khula: "خلع", khulah: "خلع", faskh: "فسخ",
+    mehr: "مہر", mahr: "مہر", "haq mehr": "حق مہر", "haq e mehr": "حق مہر", dowry: "جہیز", jahez: "جہیز",
+    zina: "زنا", adultery: "زنا", fornication: "زنا", "zina bil jabar": "زنا بالجبر",
+    liwatat: "لواطت", qazf: "قذف", "tuhmat": "تہمت",
+    hadd: "حد", hudood: "حدود", hudud: "حدود", tazeer: "تعزیر", tazir: "تعزیر",
+    qisas: "قصاص", qisaas: "قصاص", diyat: "دیت", diyyat: "دیت", "blood money": "دیت",
+    wirasat: "وراثت", warasat: "وراثت", mirath: "میراث", meeras: "میراث", inheritance: "وراثت", tarka: "ترکہ",
+    wasiyat: "وصیت", wasiyatnama: "وصیت نامہ", will: "وصیت",
+    hiba: "ہبہ", gift: "ہبہ", tohfa: "تحفہ", waqf: "وقف", endowment: "وقف",
+    qarz: "قرض", qarza: "قرض", loan: "قرض", udhar: "ادھار", dayn: "دین",
+    sood: "سود", riba: "ربا", ribwa: "ربا", interest: "سود", usury: "ربا",
+    bai: "بیع", baiya: "بیع", sale: "بیع", khareed: "خرید", farokht: "فروخت", "buying and selling": "خرید و فروخت",
+    ijara: "اجارہ", kiraya: "کرایہ", rent: "کرایہ", muzaribat: "مضاربت", musharaka: "مشارکت", shirkat: "شرکت",
+    rahn: "رہن", girvi: "گروی", mortgage: "رہن", wakalat: "وکالت", hawala: "حوالہ",
+    ghasab: "غصب", qabza: "قبضہ", shufa: "شفعہ", zamin: "زمین", land: "زمین", jaidad: "جائیداد", property: "جائیداد",
+    qurbani: "قربانی", qurban: "قربانی", sacrifice: "قربانی", udhiya: "اضحیہ", azhiya: "اضحیہ",
+    aqiqa: "عقیقہ", zibah: "ذبح", zabiha: "ذبیحہ", slaughter: "ذبح",
+    halal: "حلال", haram: "حرام", shikar: "شکار", hunting: "شکار",
+    janaza: "جنازہ", janazah: "جنازہ", funeral: "جنازہ", mayyat: "میت", "dead body": "میت",
+    qabar: "قبر", qabr: "قبر", grave: "قبر", mazar: "مزار",
+    hajj: "حج", haj: "حج", pilgrimage: "حج", umra: "عمرہ", umrah: "عمرہ",
+    tawaf: "طواف", tawaaf: "طواف", sai: "سعی", saee: "سعی", ihram: "احرام", ehram: "احرام",
+    rami: "رمی", kankari: "رمی", stoning: "رمی", "qasr namaz": "قصر نماز",
+    fidya: "فدیہ", fidyah: "فدیہ", kaffara: "کفارہ", kaffarah: "کفارہ", expiation: "کفارہ",
+    imam: "امام", imamat: "امامت", jamaat: "جماعت", congregation: "جماعت",
+    azan: "اذان", azaan: "اذان", adhan: "اذان", "call to prayer": "اذان",
+    iqamat: "اقامت", iqamah: "اقامت", qibla: "قبلہ", qiblah: "قبلہ",
+    sutra: "ستر", satr: "ستر", hijab: "حجاب", parda: "پردہ", veil: "پردہ",
+    namazi: "نمازی", musalla: "مصلی", masjid: "مسجد", mosque: "مسجد",
+    dua: "دعا", duain: "دعائیں", supplication: "دعا", zikr: "ذکر", dhikr: "ذکر", zikrullah: "ذکر",
+    tilawat: "تلاوت", recitation: "تلاوت", quran: "قرآن", hadees: "حدیث", hadith: "حدیث",
+    sunnah: "سنت", sunnat: "سنت", fiqh: "فقہ", fatwa: "فتوی", fatwaa: "فتوی", masla: "مسئلہ", masail: "مسائل",
+    farz: "فرض", fard: "فرض", wajib: "واجب", mustahab: "مستحب", makrooh: "مکروہ", makruh: "مکروہ",
+    bidat: "بدعت", biddat: "بدعت", shirk: "شرک", kufr: "کفر",
+    tawba: "توبہ", repentance: "توبہ", istighfar: "استغفار", sawab: "ثواب", reward: "ثواب",
+    gunah: "گناہ", sin: "گناہ", jannat: "جنت", paradise: "جنت", dozakh: "دوزخ", jahannam: "جہنم", hell: "جہنم",
+    akhirat: "آخرت", qayamat: "قیامت", resurrection: "قیامت", mout: "موت", death: "موت",
+    qatal: "قتل", murder: "قتل", khoon: "خون", blood: "خون", rooh: "روح", soul: "روح",
+    farishta: "فرشتہ", angel: "فرشتہ", shaitan: "شیطان", devil: "شیطان", jinn: "جن",
+    jadu: "جادو", magic: "جادو", nazar: "نظر", "evil eye": "نظر بد", taweez: "تعویذ", amulet: "تعویذ",
+    shifa: "شفا", healing: "شفا", bimari: "بیماری", illness: "بیماری", ilaaj: "علاج", treatment: "علاج",
+    dawa: "دوا", medicine: "دوا", doctor: "ڈاکٹر", hospital: "ہسپتال",
+    karobar: "کاروبار", business: "کاروبار", tijarat: "تجارت", trade: "تجارت",
+    tankhwah: "تنخواہ", salary: "تنخواہ", mulazmat: "ملازمت", job: "ملازمت",
+    kisan: "کسان", farmer: "کسان", ziraat: "زراعت", agriculture: "زراعت",
+    ushr: "عشر", khiraj: "خراج", jizya: "جزیہ", ghanimat: "غنیمت", khums: "خمس",
+    hissa: "حصہ", share: "حصہ", walid: "والد", father: "والد", walida: "والدہ", mother: "والدہ",
+    beta: "بیٹا", son: "بیٹا", beti: "بیٹی", daughter: "بیٹی", bhai: "بھائی", brother: "بھائی",
+    behan: "بہن", sister: "بہن", biwi: "بیوی", wife: "بیوی", shohar: "شوہر", husband: "شوہر",
+    bap: "باپ", maa: "ماں", bacha: "بچہ", bachay: "بچے", child: "بچہ", children: "بچے",
+    yateem: "یتیم", orphan: "یتیم", dada: "دادا", dadi: "دادی", nana: "نانا", nani: "نانی",
+    chacha: "چچا", mamoo: "ماموں", phuphi: "پھوپھی", khala: "خالہ",
+    roohani: "روحانی", taweezat: "تعویذات", istikhara: "استخارہ", wazifa: "وظیفہ",
+    mubarak: "مبارک", walima: "ولیمہ", mehndi: "مہندی", rukhsati: "رخصتی",
+    aqeeqah: "عقیقہ", chehlum: "چہلم", fateha: "فاتحہ", soyem: "سویم", teesra: "تیسرا", daswan: "دسواں"
+  };
 
   var state = {
     corpus: [],
@@ -4437,6 +4589,14 @@ html[data-theme="dark"] {
     fuzzyVocabCursor: 0,
     fuzzyWarmTimer: null,
     dymCache: Object.create(null),
+    suggestHistory: [],
+    synonymIndex: null,
+    engPhraseMap: null,
+    engMaxPhraseWords: 1,
+    engVocabKeys: null,
+    romanEntries: [],
+    lastAlternatives: [],
+    lastAlternativesKey: "",
     pendingSearch: false,
     synNormGroups: null,
     engNormEntries: null,
@@ -4602,6 +4762,157 @@ html[data-theme="dark"] {
     return "(?:^|[\\s:،۔()\\[\\]/\"'])" + pattern + "(?=[\\s:،۔()\\[\\]/\"']|$)";
   }
 
+  function buildSynonymIndex() {
+    var normToId = Object.create(null);
+    var terms = [];
+    var parent = [];
+    function find(x) {
+      while (parent[x] !== x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+      }
+      return x;
+    }
+    function union(a, b) {
+      var ra = find(a);
+      var rb = find(b);
+      if (ra !== rb) parent[rb] = ra;
+    }
+    function termId(raw) {
+      var whole = String(raw).indexOf("٪") !== -1;
+      var clean = String(raw).replace(/٪/g, "").replace(/\s+/g, " ").trim();
+      if (!clean) return -1;
+      var norm = normalizeText(clean, true);
+      if (!norm) return -1;
+      var existing = normToId[norm];
+      if (existing !== undefined) {
+        if (whole) terms[existing].whole = true;
+        return existing;
+      }
+      var id = terms.length;
+      normToId[norm] = id;
+      terms.push({ text: clean, norm: norm, whole: whole || norm.length <= 2 });
+      parent.push(id);
+      return id;
+    }
+    var groups = state.synonymGroups || [];
+    for (var g = 0; g < groups.length; g++) {
+      var first = -1;
+      for (var t = 0; t < groups[g].length; t++) {
+        var id = termId(groups[g][t]);
+        if (id < 0) continue;
+        if (first < 0) first = id;
+        else union(first, id);
+      }
+    }
+    var rootComp = Object.create(null);
+    var comps = [];
+    var termComp = [];
+    for (var i = 0; i < terms.length; i++) {
+      var root = find(i);
+      if (rootComp[root] === undefined) {
+        rootComp[root] = comps.length;
+        comps.push([]);
+      }
+      var ci = rootComp[root];
+      termComp[i] = ci;
+      comps[ci].push(i);
+    }
+    state.synonymIndex = { normToId: normToId, terms: terms, termComp: termComp, comps: comps };
+  }
+
+  function urduStemKeys(normTok) {
+    var out = [];
+    if (!normTok) return out;
+    var seen = Object.create(null);
+    function add(value, minLen) {
+      if (!value || value.length < minLen || value === normTok || seen[value]) return;
+      seen[value] = true;
+      out.push(value);
+    }
+    for (var p = 0; p < URDU_PREFIXES.length; p++) {
+      var pre = URDU_PREFIXES[p];
+      if (normTok.indexOf(pre) === 0 && normTok.length - pre.length >= 3) {
+        add(normTok.slice(pre.length), 3);
+      }
+    }
+    for (var s = 0; s < URDU_INFLECTION_SUFFIXES.length; s++) {
+      var suf = URDU_INFLECTION_SUFFIXES[s];
+      var minLen = suf.length === 1 ? 4 : 3;
+      if (normTok.length - suf.length >= minLen && normTok.slice(-suf.length) === suf) {
+        var stem = normTok.slice(0, -suf.length);
+        if (suf !== "ے" && suf !== "وں" && suf !== "یوں") {
+          add(stem, minLen);
+        } else if (state.synonymIndex && state.synonymIndex.normToId && state.synonymIndex.normToId[stem + "ہ"] !== undefined) {
+          add(stem + "ہ", minLen);
+        } else {
+          add(stem, minLen);
+        }
+      }
+    }
+    return out;
+  }
+
+  function synonymComponentIds(normTok) {
+    var idx = state.synonymIndex;
+    if (!idx || !normTok) return null;
+    var out = null;
+    function probe(key) {
+      var id = idx.normToId[key];
+      if (id === undefined) return false;
+      if (!out) out = Object.create(null);
+      out[idx.termComp[id]] = true;
+      return true;
+    }
+    if (probe(normTok)) return out;
+    for (var cut = 1; cut <= 2; cut++) {
+      if (normTok.length - cut >= 3) {
+        var cutStem = normTok.slice(0, -cut);
+        var hasHBase = (normTok.slice(-1) === "ے" || normTok.slice(-2) === "وں" || normTok.slice(-3) === "یوں") && idx.normToId[cutStem + "ہ"] !== undefined;
+        if (!hasHBase) probe(cutStem);
+      }
+    }
+    var stems = urduStemKeys(normTok);
+    for (var s = 0; s < stems.length; s++) {
+      probe(stems[s]);
+      if (stems[s].slice(-1) !== "ہ") {
+        for (var cut2 = 1; cut2 <= 2; cut2++) {
+          if (stems[s].length - cut2 >= 3) probe(stems[s].slice(0, -cut2));
+        }
+      }
+    }
+    return out;
+  }
+
+  function expandTokenWithSynonyms(token, normalizeLetters) {
+    if (!/[\u0600-\u06FF]/.test(token)) return null;
+    var cleanTok = normalizeText(token, true);
+    if (!cleanTok) return null;
+    var compIds = synonymComponentIds(cleanTok);
+    if (!compIds) return null;
+    var idx = state.synonymIndex;
+    var alts = [];
+    var seenAlt = Object.create(null);
+    for (var cid in compIds) {
+      var ids = idx.comps[cid] || [];
+      if (ids.length > SYNONYM_MAX_COMPONENT_TERMS) {
+        ids = ids.slice().sort(function (x, y) {
+          return Math.abs(idx.terms[x].norm.length - cleanTok.length) - Math.abs(idx.terms[y].norm.length - cleanTok.length);
+        }).slice(0, SYNONYM_MAX_COMPONENT_TERMS);
+      }
+      for (var i = 0; i < ids.length; i++) {
+        var term = idx.terms[ids[i]];
+        if (!term) continue;
+        var altPat = buildSynonymAltRegex(term.whole ? (term.text + "٪") : term.text, normalizeLetters);
+        if (!altPat || seenAlt[altPat]) continue;
+        seenAlt[altPat] = true;
+        alts.push(altPat);
+        if (alts.length >= SYNONYM_MAX_ALTERNATIVES) return alts;
+      }
+    }
+    return alts.length ? alts : null;
+  }
+
   function initDictionaries() {
     var collected = [];
     var origRp = String.prototype.rp;
@@ -4636,6 +4947,7 @@ html[data-theme="dark"] {
       uniqueGroups.push(parts);
     }
     state.synonymGroups = uniqueGroups;
+    buildSynonymIndex();
 
     var singleMap = Object.create(null);
     var phrases = [];
@@ -4709,6 +5021,13 @@ html[data-theme="dark"] {
       }
     }
 
+    var romanEntries = [];
+    Object.keys(ROMAN_URDU_MAP).forEach(function (rk) {
+      romanEntries.push({ eng: rk, ur: ROMAN_URDU_MAP[rk] });
+      registerEngEntry(rk, ROMAN_URDU_MAP[rk], false);
+    });
+    state.romanEntries = romanEntries;
+
     phrases.sort(function (x, y) {
       return y.eng.length - x.eng.length;
     });
@@ -4716,6 +5035,18 @@ html[data-theme="dark"] {
     state.engPhrases = phrases;
     state.engRawPairs = rawPairs;
     state.fatawaEngEntries = fatawaEngEntries;
+
+    var phraseMap = Object.create(null);
+    var maxPhraseWords = 1;
+    for (var pm = 0; pm < phrases.length; pm++) {
+      var pKey = phrases[pm].eng;
+      if (!pKey) continue;
+      phraseMap[pKey] = phraseMap[pKey] === undefined ? phrases[pm].ur : phraseMap[pKey];
+      var wCount = pKey.split(/\s+/).length;
+      if (wCount > maxPhraseWords) maxPhraseWords = wCount;
+    }
+    state.engPhraseMap = phraseMap;
+    state.engMaxPhraseWords = maxPhraseWords;
 
     var allEngEntries = [];
     var seenEng = Object.create(null);
@@ -4737,6 +5068,9 @@ html[data-theme="dark"] {
     for (var fe = 0; fe < fatawaEngEntries.length; fe++) {
       pushEngEntry(fatawaEngEntries[fe].eng, fatawaEngEntries[fe].ur, "فقہی اصطلاح");
     }
+    for (var re = 0; re < romanEntries.length; re++) {
+      pushEngEntry(romanEntries[re].eng, romanEntries[re].ur, "رومن اردو");
+    }
     for (var pi = 0; pi < phrases.length; pi++) {
       pushEngEntry(phrases[pi].eng, phrases[pi].ur, "عبارت");
     }
@@ -4745,6 +5079,12 @@ html[data-theme="dark"] {
       pushEngEntry(singleKeys[sk], singleMap[singleKeys[sk]], "لغت");
     }
     state.engAllEntries = allEngEntries;
+
+    var engVocabKeys = Object.keys(singleMap);
+    for (var pv = 0; pv < phrases.length; pv++) {
+      if (engVocabKeys.indexOf(phrases[pv].eng) === -1) engVocabKeys.push(phrases[pv].eng);
+    }
+    state.engVocabKeys = engVocabKeys;
 
     state.synNormGroups = state.synonymGroups.map(function (grp) {
       return grp.map(function (term) {
@@ -4757,76 +5097,172 @@ html[data-theme="dark"] {
     });
   }
 
+  function englishInflectionForms(word) {
+    var out = [];
+    function add(value) {
+      if (!value || value === word || out.indexOf(value) !== -1) return;
+      out.push(value);
+    }
+    if (/['’]s$/.test(word)) add(word.replace(/['’]s$/, ""));
+    if (/ies$/.test(word)) add(word.slice(0, -3) + "y");
+    if (/ied$/.test(word)) add(word.slice(0, -3) + "y");
+    if (/ves$/.test(word)) {
+      add(word.slice(0, -3) + "f");
+      add(word.slice(0, -3) + "fe");
+    }
+    if (/es$/.test(word)) add(word.slice(0, -2));
+    if (/s$/.test(word)) add(word.slice(0, -1));
+    if (/ing$/.test(word)) {
+      var ingBase = word.slice(0, -3);
+      add(ingBase);
+      add(ingBase + "e");
+      if (ingBase.length > 2 && ingBase.charAt(ingBase.length - 1) === ingBase.charAt(ingBase.length - 2)) {
+        add(ingBase.slice(0, -1));
+      }
+    }
+    if (/ed$/.test(word)) {
+      var edBase = word.slice(0, -2);
+      add(edBase);
+      add(edBase + "e");
+      if (edBase.length > 2 && edBase.charAt(edBase.length - 1) === edBase.charAt(edBase.length - 2)) {
+        add(edBase.slice(0, -1));
+      }
+    }
+    if (/ers$/.test(word)) {
+      add(word.slice(0, -3));
+      add(word.slice(0, -1));
+    }
+    if (/er$/.test(word)) {
+      add(word.slice(0, -2));
+      add(word.slice(0, -1));
+    }
+    if (/ly$/.test(word)) add(word.slice(0, -2));
+    if (/ness$/.test(word)) add(word.slice(0, -4));
+    if (/ment$/.test(word)) add(word.slice(0, -4));
+    if (/tion$/.test(word)) add(word.slice(0, -4) + "e");
+    return out;
+  }
+
   function lookupEnglishWord(low) {
     if (!low) return "";
     var direct = state.engSingleMap[low];
     if (direct) return direct;
-    var base = "";
-    if (/['’]s$/.test(low)) {
-      base = low.replace(/['’]s$/, "");
-      if (state.engSingleMap[base]) return state.engSingleMap[base];
-    }
-    if (/ies$/.test(low)) {
-      base = low.slice(0, -3) + "y";
-      if (state.engSingleMap[base]) return state.engSingleMap[base];
-    }
-    if (/es$/.test(low)) {
-      base = low.slice(0, -2);
-      if (state.engSingleMap[base]) return state.engSingleMap[base];
-    }
-    if (/s$/.test(low)) {
-      base = low.slice(0, -1);
-      if (state.engSingleMap[base]) return state.engSingleMap[base];
+    var forms = englishInflectionForms(low);
+    for (var i = 0; i < forms.length; i++) {
+      var hit = state.engSingleMap[forms[i]];
+      if (hit) return hit;
     }
     return "";
+  }
+
+  function fuzzyEnglishWord(word) {
+    var low = String(word || "").replace(/[^A-Za-z'’]/g, "").toLowerCase().replace(/’/g, "'");
+    if (!low || low.length < 3) return "";
+    if (!state.dymCache) state.dymCache = Object.create(null);
+    var cacheKey = "en:" + low;
+    if (state.dymCache[cacheKey] !== undefined) return state.dymCache[cacheKey];
+    var keys = state.engVocabKeys || [];
+    if (!keys.length) {
+      state.dymCache[cacheKey] = "";
+      return "";
+    }
+    var maxD = low.length >= 6 ? 2 : 1;
+    var best = null;
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (!key || key.length < 3) continue;
+      if (Math.abs(key.length - low.length) > maxD) continue;
+      if (key === low) continue;
+      var dist = boundedEditDistance(low, key, maxD);
+      if (dist > maxD) continue;
+      if (!best || dist < best.dist || (dist === best.dist && key.length > best.word.length)) {
+        best = { word: key, dist: dist };
+      }
+    }
+    var found = best ? best.word : "";
+    state.dymCache[cacheKey] = found;
+    return found;
+  }
+
+  function translateLatinRun(run, ctx) {
+    var words = String(run || "").split(/\s+/).filter(Boolean);
+    var out = [];
+    var i = 0;
+    var maxWords = state.engMaxPhraseWords || 1;
+    while (i < words.length) {
+      var matchedLen = 0;
+      if (state.engPhraseMap) {
+        var limit = Math.min(maxWords, words.length - i);
+        for (var len = limit; len >= 2; len--) {
+          var key = words.slice(i, i + len).join(" ").toLowerCase().replace(/’/g, "'");
+          var ur = state.engPhraseMap[key];
+          if (ur) {
+            out.push(ur);
+            ctx.count++;
+            matchedLen = len;
+            break;
+          }
+        }
+      }
+      if (matchedLen > 0) {
+        i += matchedLen;
+        continue;
+      }
+      var rawWord = words[i];
+      var w = rawWord.toLowerCase().replace(/’/g, "'");
+      if (STOPWORDS[w]) {
+        i++;
+        continue;
+      }
+      var tr = lookupEnglishWord(w);
+      if (!tr && w.length >= 3) {
+        var fixed = fuzzyEnglishWord(w);
+        if (fixed) {
+          tr = lookupEnglishWord(fixed);
+          if (tr) ctx.corrections.push({ from: rawWord, to: fixed });
+        }
+      }
+      if (tr) {
+        out.push(tr);
+        ctx.count++;
+      } else if (ctx.seen[w] === undefined) {
+        ctx.seen[w] = true;
+        ctx.unknown.push(rawWord);
+      }
+      i++;
+    }
+    return out.join(" ");
   }
 
   function translateEnglishQuery(query) {
     var original = String(query || "").replace(/’/g, "'");
     if (!/[a-zA-Z]/.test(original)) {
-      return { text: original, unknown: [], hadEnglish: false, translated: false };
+      return { text: original, unknown: [], corrections: [], hadEnglish: false, translated: false };
     }
     var hasUrdu = /[\u0600-\u06FF]/.test(original);
     var source = original;
     if (!hasUrdu) {
-      source = source.replace(/[^A-Za-z\s']/g, " ");
+      source = source.replace(/[^A-Za-z\s'&|()"\-]/g, " ");
     }
-    var out = source;
-    var nonStopCount = 0;
-    var unknown = [];
-    var seenUnknown = Object.create(null);
-
-    for (var i = 0; i < state.engPhrases.length; i++) {
-      var ph = state.engPhrases[i];
-      if (!ph || !ph.eng) continue;
-      var rePh = new RegExp("\\b" + escapeRegex(ph.eng) + "\\b", "gi");
-      if (rePh.test(out)) {
-        out = out.replace(rePh, function () { return " " + ph.ur + " "; });
-        nonStopCount++;
-      }
+    var ctx = { count: 0, unknown: [], corrections: [], seen: Object.create(null) };
+    var reRun = /[A-Za-z][A-Za-z'’]*(?:\s+[A-Za-z][A-Za-z'’]*)*/g;
+    var parts = [];
+    var last = 0;
+    var match;
+    while ((match = reRun.exec(source)) !== null) {
+      if (match.index > last) parts.push(source.slice(last, match.index));
+      var translated = translateLatinRun(match[0], ctx);
+      parts.push(translated ? (" " + translated + " ") : " ");
+      last = match.index + match[0].length;
     }
-
-    out = out.replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g, function (word) {
-      var w = word.toLowerCase().replace(/’/g, "'");
-      if (STOPWORDS[w]) return " ";
-      var tr = lookupEnglishWord(w);
-      if (tr) {
-        nonStopCount++;
-        return " " + tr + " ";
-      }
-      if (seenUnknown[w] === undefined) {
-        seenUnknown[w] = true;
-        unknown.push(word);
-      }
-      return " ";
-    });
-
-    var text = out.replace(/\s+/g, " ").trim();
+    if (last < source.length) parts.push(source.slice(last));
+    var text = parts.join("").replace(/\s+/g, " ").trim();
     return {
       text: text,
-      unknown: unknown,
+      unknown: ctx.unknown,
+      corrections: ctx.corrections,
       hadEnglish: true,
-      translated: nonStopCount > 0
+      translated: ctx.count > 0
     };
   }
 
@@ -4856,37 +5292,6 @@ html[data-theme="dark"] {
       if (extra > 0 && extra <= 2) return true;
     }
     return false;
-  }
-
-  function expandTokenWithSynonyms(token, normalizeLetters) {
-    if (!/[\u0600-\u06FF]/.test(token)) return null;
-    var cleanTok = normalizeText(token, true);
-    if (!cleanTok) return null;
-    var matchedAlts = null;
-    var seenAlts = Object.create(null);
-    for (var g = 0; g < state.synonymGroups.length; g++) {
-      var grp = state.synonymGroups[g];
-      var hit = false;
-      for (var k = 0; k < grp.length; k++) {
-        var termNorm = normalizeText(grp[k].replace(/٪/g, ""), true);
-        if (!termNorm) continue;
-        var wholeOnly = grp[k].indexOf("٪") !== -1 || termNorm.length <= 2;
-        if (synonymTermMatches(cleanTok, termNorm, wholeOnly)) {
-          hit = true;
-          break;
-        }
-      }
-      if (hit) {
-        if (!matchedAlts) matchedAlts = [];
-        for (var m = 0; m < grp.length; m++) {
-          var altPat = buildSynonymAltRegex(grp[m], normalizeLetters);
-          if (!altPat || seenAlts[altPat]) continue;
-          seenAlts[altPat] = true;
-          matchedAlts.push(altPat);
-        }
-      }
-    }
-    return matchedAlts;
   }
 
   function convertUrduRegexToken(rawToken, useSynonyms, normalizeLetters) {
@@ -5255,6 +5660,8 @@ html[data-theme="dark"] {
         usedBangShortcut: usedBangShortcut,
         translatedFrom: "",
         untranslatedWords: [],
+        englishCorrections: [],
+        originalQuery: String(rawInput || "").trim(),
         noTranslation: false,
         matchNone: false,
         effectiveQuery: query,
@@ -5264,10 +5671,12 @@ html[data-theme="dark"] {
 
     var translatedFrom = "";
     var untranslatedWords = [];
+    var englishCorrections = [];
     if (!useEnglishDirect && /[a-zA-Z]/.test(query)) {
       var beforeTrans = query;
       var transInfo = translateEnglishQuery(query);
       untranslatedWords = transInfo.unknown || [];
+      englishCorrections = transInfo.corrections || [];
       query = transInfo.text.replace(/[a-zA-Z]+/g, " ").replace(/\s+/g, " ").trim();
       if (!query) {
         return {
@@ -5280,6 +5689,8 @@ html[data-theme="dark"] {
           usedBangShortcut: usedBangShortcut,
           translatedFrom: "",
           untranslatedWords: untranslatedWords,
+          englishCorrections: englishCorrections,
+          originalQuery: beforeTrans,
           noTranslation: true,
           matchNone: true,
           effectiveQuery: beforeTrans,
@@ -5311,6 +5722,8 @@ html[data-theme="dark"] {
       usedBangShortcut: usedBangShortcut,
       translatedFrom: translatedFrom,
       untranslatedWords: untranslatedWords,
+      englishCorrections: englishCorrections,
+      originalQuery: String(rawInput || "").trim(),
       noTranslation: false,
       matchNone: false,
       effectiveQuery: query,
@@ -5676,85 +6089,351 @@ html[data-theme="dark"] {
     return prev[lb];
   }
 
-  function buildDidYouMeanSuggestions(spec) {
-    if (!spec || spec.useEnglishDirect || spec.matchNone || spec.noTranslation) return [];
-    var clauses = spec.clauses || [];
-    if (clauses.length !== 1) return [];
-    var cl = clauses[0];
-    if (!cl || (cl.negItems || []).length > 0 || cl.orderedRe) return [];
-    var pos = cl.posItems || [];
-    if (pos.length !== 1 || pos[0].kind !== "leaf") return [];
-    var lit = pos[0].fastLit || extractPatternLiteral(pos[0].pattern);
-    if (!lit && pos[0].fastAlts && pos[0].fastAlts.length > 0) lit = pos[0].fastAlts[0];
-    if (!lit) return [];
-    lit = normalizeText(lit, true, false);
-    if (!lit || /[A-Za-z]/.test(lit) || lit.length < 3) return [];
-    if (!state.dymCache) state.dymCache = Object.create(null);
-    if (state.dymCache[lit]) return state.dymCache[lit].slice();
-
-    var vocab = getFuzzyVocab();
-    var maxDist = lit.length >= 7 ? 2 : 1;
-    var best = [];
-    for (var tok in vocab) {
-      if (Math.abs(tok.length - lit.length) > maxDist) continue;
-      var dist = boundedEditDistance(lit, tok, maxDist);
-      if (dist <= maxDist) {
-        best.push({ text: tok, dist: dist, count: vocab[tok] });
-        if (best.length > 20000) break;
+  function countSearchMatches(spec, bookFilter, cap) {
+    if (!spec || spec.matchNone) return 0;
+    if (!spec.literals) spec.literals = collectSpecLiterals(spec);
+    var corpus = state.corpus || [];
+    var srcFilter = state.sourceFilter || "all";
+    var fast = buildLeafFastPlan(spec);
+    var limit = cap && cap > 0 ? cap : 100000000;
+    var count = 0;
+    var i;
+    if (fast) {
+      var alts = fast.alts;
+      var altCount = alts.length;
+      var useNorm = fast.useNorm;
+      for (i = 0; i < corpus.length; i++) {
+        var rec = corpus[i];
+        if (bookFilter >= 0 && rec.bookIdx !== bookFilter) continue;
+        if (!matchesSourceFilter(rec, srcFilter)) continue;
+        var target = useNorm ? rec.norm : rec.raw;
+        if (!target) continue;
+        var hit = false;
+        for (var a = 0; a < altCount; a++) {
+          if (target.indexOf(alts[a]) !== -1) {
+            hit = true;
+            break;
+          }
+        }
+        if (!hit) continue;
+        count++;
+        if (count >= limit) return count;
+      }
+      return count;
+    }
+    for (i = 0; i < corpus.length; i++) {
+      var r = corpus[i];
+      if (bookFilter >= 0 && r.bookIdx !== bookFilter) continue;
+      if (!matchesSourceFilter(r, srcFilter)) continue;
+      if (matchRecordAgainstSpec(r, spec)) {
+        count++;
+        if (count >= limit) return count;
       }
     }
-    if (best.length === 0) {
-      state.dymCache[lit] = [];
-      return [];
+    return count;
+  }
+
+  function countQueryMatches(text, options, bookFilter, cap) {
+    var spec;
+    try {
+      spec = compileSearchSpec(text, options);
+    } catch (e) {
+      return 0;
     }
-    best.sort(function (x, y) {
-      if (x.dist !== y.dist) return x.dist - y.dist;
-      if (y.count !== x.count) return y.count - x.count;
-      return x.text.length - y.text.length;
-    });
-    var out = [];
-    var seen = Object.create(null);
-    for (var i = 0; i < best.length && out.length < 3; i++) {
-      var t = best[i].text;
-      if (t === lit || seen[t]) continue;
-      if (t.indexOf(lit) === 0 || lit.indexOf(t) === 0) continue;
-      seen[t] = true;
-      out.push(t);
+    if (!spec || spec.matchNone) return 0;
+    return countSearchMatches(spec, bookFilter, cap);
+  }
+
+  function mergeSearchOptions(base, overrides) {
+    var out = {
+      synonyms: !!base.synonyms,
+      engDirect: !!base.engDirect,
+      ignoreDiacritics: !!base.ignoreDiacritics,
+      anyOrder: !!base.anyOrder,
+      exactMode: !!base.exactMode
+    };
+    if (overrides) {
+      if (overrides.synonyms !== undefined) out.synonyms = !!overrides.synonyms;
+      if (overrides.engDirect !== undefined) out.engDirect = !!overrides.engDirect;
+      if (overrides.ignoreDiacritics !== undefined) out.ignoreDiacritics = !!overrides.ignoreDiacritics;
+      if (overrides.anyOrder !== undefined) out.anyOrder = !!overrides.anyOrder;
+      if (overrides.exactMode !== undefined) out.exactMode = !!overrides.exactMode;
     }
-    var keys = Object.keys(state.dymCache);
-    if (keys.length > 120) state.dymCache = Object.create(null);
-    state.dymCache[lit] = out.slice();
+    if (out.synonyms && out.engDirect) out.engDirect = false;
     return out;
   }
 
-  function renderDidYouMean(spec, metaText) {
-    var metaEl = document.getElementById("queryMeta");
-    if (!metaEl) return;
-    var suggestions = [];
-    try {
-      suggestions = buildDidYouMeanSuggestions(spec);
-    } catch (e) {
-      suggestions = [];
+  function fuzzyCorrectUrduToken(tok, liveOnly) {
+    var norm = normalizeText(tok, true);
+    if (!norm || norm.length < 3) return "";
+    if (!state.dymCache) state.dymCache = Object.create(null);
+    var cacheKey = "u:" + norm;
+    if (state.dymCache[cacheKey] !== undefined) return state.dymCache[cacheKey];
+    if (liveOnly) {
+      var corpusLen = (state.corpus || []).length;
+      if (!state.fuzzyVocab || state.fuzzyVocabCursor < corpusLen) return "";
     }
-    if (!suggestions.length) {
-      metaEl.textContent = metaText;
-      return;
+    var vocab = getFuzzyVocab();
+    var maxDist = norm.length >= 7 ? 2 : 1;
+    var best = null;
+    for (var t in vocab) {
+      if (Math.abs(t.length - norm.length) > maxDist) continue;
+      if (t.indexOf(norm) === 0 && t.length - norm.length <= 2) {
+        state.dymCache[cacheKey] = "";
+        return "";
+      }
+      var dist = boundedEditDistance(norm, t, maxDist);
+      if (dist > maxDist) continue;
+      if (!best || dist < best.dist || (dist === best.dist && vocab[t] > best.count)) {
+        best = { text: t, dist: dist, count: vocab[t] };
+      }
     }
-    var html = escapeHtml(metaText) + " • کیا آپ یہ چاہتے تھے: ";
-    for (var i = 0; i < suggestions.length; i++) {
-      html += "<button type=\"button\" class=\"btn btn-sm dym-btn\" data-dym=\"" +
-        escapeHtml(suggestions[i]) + "\">" + escapeHtml(suggestions[i]) + "</button>";
+    var out = "";
+    if (best && best.dist > 0 && best.count >= 2) out = best.text;
+    state.dymCache[cacheKey] = out;
+    return out;
+  }
+
+  function fuzzyCorrectSynonymTerm(normTok) {
+    var idx = state.synonymIndex;
+    if (!idx || !normTok || normTok.length < 4) return "";
+    var maxDist = normTok.length >= 7 ? 2 : 1;
+    var best = null;
+    for (var i = 0; i < idx.terms.length; i++) {
+      var term = idx.terms[i];
+      if (!term || term.whole) continue;
+      if (Math.abs(term.norm.length - normTok.length) > maxDist) continue;
+      if (term.norm === normTok) return "";
+      var dist = boundedEditDistance(normTok, term.norm, maxDist);
+      if (dist > maxDist || dist === 0) continue;
+      if (!best || dist < best.dist || (dist === best.dist && term.norm.length < best.term.length)) {
+        best = { term: term.norm, dist: dist };
+      }
     }
-    metaEl.innerHTML = html;
-    var buttons = metaEl.querySelectorAll("[data-dym]");
-    for (var b = 0; b < buttons.length; b++) {
-      buttons[b].addEventListener("click", function () {
-        document.getElementById("txt").value = this.getAttribute("data-dym");
-        closeSuggestions();
-        rns2();
-        searchTT();
+    return best ? best.term : "";
+  }
+
+  function queryWordRuns(q) {
+    var runs = [];
+    var re = /[\u0600-\u06FF]{2,}|[A-Za-z][A-Za-z'’]*/g;
+    var m;
+    while ((m = re.exec(q)) !== null) {
+      runs.push({
+        text: m[0],
+        start: m.index,
+        end: m.index + m[0].length,
+        latin: /[A-Za-z]/.test(m[0])
       });
     }
+    return runs;
+  }
+
+  function suggestionKey(text) {
+    return normalizeText(String(text || "").toLowerCase(), true);
+  }
+
+  function buildSearchAlternatives(rawInput, spec, options, currentCount, bookFilter) {
+    var q = String(rawInput || "").trim();
+    if (!q) return [];
+    var results = [];
+    var seen = Object.create(null);
+    var currentKey = suggestionKey(q);
+    var history = state.suggestHistory || [];
+    function push(text, kind, label, overrides) {
+      text = String(text || "").replace(/\s+/g, " ").trim();
+      if (!text) return;
+      var key = suggestionKey(text);
+      if (!key) return;
+      if (!overrides && key === currentKey) return;
+      if (!overrides && history.indexOf(key) !== -1) return;
+      var dedupeKey = key + (overrides ? ("\u0001" + JSON.stringify(overrides)) : "");
+      if (seen[dedupeKey]) return;
+      seen[dedupeKey] = true;
+      if (results.length >= 10) return;
+      results.push({ text: text, kind: kind, label: label || "", options: overrides || null });
+    }
+
+    var runs = queryWordRuns(q);
+    var urduRuns = [];
+    var latinRuns = [];
+    for (var r = 0; r < runs.length; r++) {
+      if (runs[r].latin) latinRuns.push(runs[r]);
+      else urduRuns.push(runs[r]);
+    }
+
+    for (var u = 0; u < urduRuns.length && u < 4; u++) {
+      var fixed = fuzzyCorrectUrduToken(urduRuns[u].text);
+      if (fixed) {
+        push(q.slice(0, urduRuns[u].start) + fixed + q.slice(urduRuns[u].end), "typo", "کیا آپ یہ چاہتے تھے؟");
+      }
+    }
+
+    for (var s = 0; s < urduRuns.length && s < 4; s++) {
+      var normTok = normalizeText(urduRuns[s].text, true);
+      if (!normTok || synonymComponentIds(normTok)) continue;
+      var synFix = fuzzyCorrectSynonymTerm(normTok);
+      if (synFix) {
+        push(q.slice(0, urduRuns[s].start) + synFix + q.slice(urduRuns[s].end), "synonym", "مترادف لفظ کے ساتھ");
+      }
+    }
+
+    for (var l = 0; l < latinRuns.length && l < 4; l++) {
+      var fixedEn = fuzzyEnglishWord(latinRuns[l].text);
+      if (fixedEn) {
+        push(q.slice(0, latinRuns[l].start) + fixedEn + q.slice(latinRuns[l].end), "english", "کیا آپ نے یہ لکھنا چاہا؟");
+      }
+    }
+
+    if (latinRuns.length > 0) {
+      var trans = translateEnglishQuery(q);
+      if (trans && trans.text && /[\u0600-\u06FF]/.test(trans.text) && suggestionKey(trans.text) !== currentKey) {
+        push(trans.text, "translation", "اردو ترجمے کے ساتھ تلاش");
+      }
+      var bangText = "!" + q.replace(/!/g, "").trim();
+      var bangOpts = options.exactMode ? { exactMode: false, engDirect: true, synonyms: false } : null;
+      push(bangText, "english-direct", "انگریزی الفاظ PDF نام میں تلاش کریں", bangOpts);
+    }
+
+    if (spec && spec.translatedFrom && suggestionKey(spec.translatedFrom) !== currentKey) {
+      push(spec.translatedFrom, "translation", "اردو ترجمے کے ساتھ تلاش");
+    }
+
+    if (urduRuns.length > 1) {
+      for (var d = 0; d < urduRuns.length && d < 3; d++) {
+        var dropped = (q.slice(0, urduRuns[d].start) + " " + q.slice(urduRuns[d].end)).replace(/\s+/g, " ").trim();
+        if (dropped) push(dropped, "broad", "ایک لفظ ہٹا کر وسیع تلاش");
+      }
+    }
+
+    var clauseParts = q.split(/[&|]/);
+    if (clauseParts.length > 1) {
+      for (var cp = 0; cp < clauseParts.length && cp < 3; cp++) {
+        var clause = clauseParts[cp].trim();
+        if (clause && suggestionKey(clause) !== currentKey) push(clause, "broad", "صرف ایک حصہ تلاش کریں");
+      }
+    }
+
+    if (options.exactMode) push(q, "mode", "درست موڈ بند کر کے تلاش", { exactMode: false });
+    if (!options.synonyms) {
+      push(q, "mode", "مترادفات آن کر کے تلاش", options.engDirect ? { synonyms: true, engDirect: false } : { synonyms: true });
+    }
+    if (options.engDirect) push(q, "mode", "انگریزی سرچ بند کر کے تلاش", { engDirect: false });
+    if (!options.anyOrder) push(q, "mode", "ترتیب نظرانداز کر کے تلاش", { anyOrder: true });
+    if (!options.ignoreDiacritics) push(q, "mode", "اعراب نظرانداز کر کے تلاش", { ignoreDiacritics: true });
+    if (latinRuns.length > 0 && !options.engDirect) {
+      push(q, "mode", "انگریزی سرچ آن کر کے تلاش", options.exactMode ? { exactMode: false, engDirect: true, synonyms: false } : { engDirect: true, synonyms: false });
+    }
+
+    var verified = [];
+    var cap = currentCount > 0 ? Math.min(200, currentCount + 120) : 80;
+    for (var i = 0; i < results.length; i++) {
+      var cand = results[i];
+      var opts = mergeSearchOptions(options, cand.options);
+      var count = countQueryMatches(cand.text, opts, bookFilter, cap);
+      if (count <= 0) continue;
+      if (currentCount > 0 && count <= currentCount) continue;
+      verified.push({
+        text: cand.text,
+        kind: cand.kind,
+        label: cand.label,
+        options: cand.options,
+        count: count,
+        capped: count >= cap
+      });
+    }
+    var kindRank = { typo: 0, english: 1, translation: 2, synonym: 3, broad: 4, "english-direct": 5, mode: 6 };
+    verified.sort(function (a, b) {
+      var ra = kindRank[a.kind] === undefined ? 9 : kindRank[a.kind];
+      var rb = kindRank[b.kind] === undefined ? 9 : kindRank[b.kind];
+      if (ra !== rb) return ra - rb;
+      return b.count - a.count;
+    });
+    if (state.dymCache) {
+      var cacheKeys = Object.keys(state.dymCache);
+      if (cacheKeys.length > 200) state.dymCache = Object.create(null);
+    }
+    return verified.slice(0, 4);
+  }
+
+  function altButtonHtml(alt, cls, index) {
+    var countText = alt.count ? ("≈" + (alt.capped ? (alt.count + "+") : alt.count)) : "";
+    return "<button type=\"button\" class=\"" + cls + "\" data-alt-index=\"" + index + "\">" +
+      escapeHtml(alt.text) +
+      (countText ? "<span class=\"dym-count\">" + escapeHtml(countText) + "</span>" : "") +
+      "</button>";
+  }
+
+  function buildAlternativesHtml() {
+    var alts = state.lastAlternatives || [];
+    if (!alts.length) return "";
+    var primary = null;
+    var primaryIndex = -1;
+    var rest = [];
+    for (var i = 0; i < alts.length; i++) {
+      if (primary === null && (alts[i].kind === "typo" || alts[i].kind === "english" || alts[i].kind === "translation")) {
+        primary = alts[i];
+        primaryIndex = i;
+      } else {
+        rest.push(i);
+      }
+    }
+    if (primary === null && rest.length > 0) {
+      primaryIndex = rest.shift();
+      primary = alts[primaryIndex];
+    }
+    var html = "<div class=\"dym-panel\">";
+    if (primary) {
+      html += "<div class=\"dym-primary\"><span class=\"dym-lead\">" + escapeHtml(primary.label || "کیا آپ یہ چاہتے تھے؟") + "</span>" +
+        altButtonHtml(primary, "dym-primary-btn", primaryIndex) + "</div>";
+    }
+    if (rest.length > 0) {
+      html += "<div class=\"dym-rest\"><span class=\"dym-lead\">یہ تلاش بھی آزمائیں:</span>";
+      for (var r = 0; r < rest.length; r++) {
+        html += altButtonHtml(alts[rest[r]], "dym-chip", rest[r]);
+      }
+      html += "</div>";
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function bindAlternatives(root) {
+    if (!root) return;
+    var buttons = root.querySelectorAll("[data-alt-index]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var idx = parseInt(this.getAttribute("data-alt-index"), 10);
+        applySearchAlternative(idx);
+      });
+    }
+  }
+
+  function applySearchAlternative(index) {
+    var alts = state.lastAlternatives || [];
+    var alt = alts[index];
+    if (!alt) return;
+    var txt = document.getElementById("txt");
+    if (alt.text) txt.value = alt.text;
+    if (alt.options) {
+      var map = { synonyms: "dpsrch", engDirect: "engsrch", ignoreDiacritics: "ch", anyOrder: "od", exactMode: "exactMode" };
+      Object.keys(alt.options).forEach(function (k) {
+        var el = document.getElementById(map[k]);
+        if (el) el.checked = !!alt.options[k];
+      });
+      var engEl = document.getElementById("engsrch");
+      var synEl = document.getElementById("dpsrch");
+      if (engEl && synEl && engEl.checked && synEl.checked) engEl.checked = false;
+      saveTogglesState();
+      syncCheckboxStyles();
+    }
+    var key = suggestionKey(alt.text);
+    if (key && state.suggestHistory.indexOf(key) === -1) {
+      state.suggestHistory.push(key);
+      if (state.suggestHistory.length > 12) state.suggestHistory.shift();
+    }
+    closeSuggestions();
+    rns2();
+    searchTT();
   }
 
   function highlightRawText(rawText, highlightRegs, filterRegs, ignoreDiacritics) {
@@ -8671,8 +9350,10 @@ html[data-theme="dark"] {
             ? "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">یہ الفاظ لغت میں نہیں ملے: <span dir=\"ltr\">" + escapeHtml(noTransWords.join(", ")) + "</span></p>"
             : "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">اس عبارت میں کوئی قابلِ تلاش انگریزی لفظ نہیں ملا۔</p>") +
           "<p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">آپ 'انگریزی سرچ' آن کر کے براہِ راست انگریزی الفاظ یا PDF نام تلاش کر سکتے ہیں، یا اردو میں تلاش کریں۔</p>" +
+          buildAlternativesHtml() +
           "<button type=\"button\" class=\"btn primary btn-sm\" id=\"enableEngSearchFromEmpty\" style=\"margin-top:10px;\">انگریزی سرچ آن کر کے دوبارہ تلاش کریں</button>" +
           "</div>";
+        bindAlternatives(container);
         var enableEngBtn = container.querySelector("#enableEngSearchFromEmpty");
         if (enableEngBtn) {
           enableEngBtn.addEventListener("click", function () {
@@ -8689,11 +9370,18 @@ html[data-theme="dark"] {
         return;
       }
       if (emptyMeta.emptyNote) {
-        container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">" + escapeHtml(emptyMeta.emptyNote) + "</p></div>";
+        container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">" + escapeHtml(emptyMeta.emptyNote) + "</p>" + buildAlternativesHtml() + "</div>";
+        bindAlternatives(container);
         return;
       }
-      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p></div>";
+      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p>" + buildAlternativesHtml() + "</div>";
+      bindAlternatives(container);
       return;
+    }
+
+    if (reset && (state.lastAlternatives || []).length > 0) {
+      container.insertAdjacentHTML("afterbegin", buildAlternativesHtml());
+      bindAlternatives(container);
     }
 
     var end = Math.min(state.renderedCount + state.pageBatchSize, total);
@@ -8772,6 +9460,7 @@ html[data-theme="dark"] {
 
   function runSearchCore() {
     showError("");
+    state.lastAlternatives = [];
     if (state.isLoading || state.rawLines.length === 0) {
       if (document.getElementById("txt").value.trim() || state.activeBookIdx >= 0) {
         state.pendingSearch = true;
@@ -8905,11 +9594,20 @@ html[data-theme="dark"] {
       if (deepBtnNone) deepBtnNone.style.display = "none";
     }
 
-    if (matches.length === 0) {
-      renderDidYouMean(spec, metaText);
-    } else {
-      document.getElementById("queryMeta").textContent = metaText;
+    state.lastAlternatives = [];
+    if (matches.length <= ALTERNATIVES_FEW_THRESHOLD) {
+      try {
+        state.lastAlternatives = buildSearchAlternatives(rawInput, spec, options, matches.length, bookFilter);
+      } catch (e) {
+        state.lastAlternatives = [];
+      }
+      var historyKey = suggestionKey(rawInput);
+      if (historyKey && state.suggestHistory.indexOf(historyKey) === -1) {
+        state.suggestHistory.push(historyKey);
+        if (state.suggestHistory.length > 12) state.suggestHistory.shift();
+      }
     }
+    document.getElementById("queryMeta").textContent = metaText;
 
     if (filterInput.value.trim() && matches.length > 0) {
       rns3();
@@ -9007,7 +9705,7 @@ html[data-theme="dark"] {
     var statItems = [
       { id: "homeRecCountStat", v: totalAvailable.toLocaleString(), l: "کل فتاویٰ و مسائل" },
       { id: "homeBookCountStat", v: state.indexDone ? state.books.length.toLocaleString() : "620+", l: "مستند کتبِ فقہ" },
-      { id: "", v: state.synonymGroups.length.toLocaleString(), l: "اردو مترادف گروپس" },
+      { id: "", v: (state.synonymIndex ? state.synonymIndex.terms.length : state.synonymGroups.length).toLocaleString(), l: "اردو مترادف الفاظ" },
       { id: "", v: engCount.toLocaleString() + "+", l: "انگریزی تا اردو اصطلاحات" }
     ];
     for (var st = 0; st < statItems.length; st++) {
@@ -9120,6 +9818,7 @@ html[data-theme="dark"] {
     function addSug(text, tag) {
       if (out.length >= 8) return;
       var k = text.toLowerCase();
+      if (k === q.toLowerCase()) return;
       if (seen[k]) return;
       seen[k] = true;
       out.push({ text: text, tag: tag });
@@ -9157,6 +9856,41 @@ html[data-theme="dark"] {
           if (grp[m].norm.indexOf(normQ) !== -1) {
             addSug(grp[m].text, "مترادف");
             break;
+          }
+        }
+      }
+    }
+
+    if (out.length < 8 && q.length >= 3) {
+      if (/[a-zA-Z]/.test(q)) {
+        var trSug = translateEnglishQuery(q);
+        if (trSug && trSug.translated && trSug.text && /[\u0600-\u06FF]/.test(trSug.text)) {
+          addSug(trSug.text, "اردو ترجمہ");
+        }
+        var qRuns = queryWordRuns(q);
+        var lastLatin = null;
+        for (var qr = qRuns.length - 1; qr >= 0; qr--) {
+          if (qRuns[qr].latin) {
+            lastLatin = qRuns[qr];
+            break;
+          }
+        }
+        if (lastLatin) {
+          var enFix = fuzzyEnglishWord(lastLatin.text);
+          if (enFix) {
+            addSug(q.slice(0, lastLatin.start) + enFix + q.slice(lastLatin.end), "کیا آپ نے یہ لکھا؟");
+          }
+        }
+      } else {
+        var urduRuns = queryWordRuns(q).filter(function (run) { return !run.latin; });
+        var lastRun = urduRuns[urduRuns.length - 1];
+        if (lastRun) {
+          var urFix = fuzzyCorrectUrduToken(lastRun.text, true);
+          if (urFix) {
+            addSug(q.slice(0, lastRun.start) + urFix + q.slice(lastRun.end), "کیا آپ نے یہ لکھا؟");
+          } else {
+            var synFixLive = fuzzyCorrectSynonymTerm(normalizeText(lastRun.text, true));
+            if (synFixLive) addSug(q.slice(0, lastRun.start) + synFixLive + q.slice(lastRun.end), "قریبی لفظ");
           }
         }
       }
@@ -13150,7 +13884,7 @@ html[data-theme="dark"] {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=11", { scope: "./" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=12", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }
