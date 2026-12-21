@@ -1,0 +1,251 @@
+name: Backup Page Images to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update"
+        required: false
+        default: "images-backup-v1"
+        type: string
+      format:
+        description: "Image format to package"
+        required: false
+        default: "jpg"
+        type: choice
+        options:
+          - jpg
+          - webp
+      shards:
+        description: "Number of parallel shard jobs (1-50)"
+        required: false
+        default: "20"
+        type: string
+      force:
+        description: "Re-upload assets that already exist"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: images-backup-${{ github.event.inputs.tag || 'images-backup-v1' }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release and shards
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate inputs and create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          FORMAT: ${{ inputs.format }}
+        run: |
+          set -euo pipefail
+          case "$FORMAT" in
+            jpg|webp) ;;
+            *) echo "::error::Invalid format: $FORMAT"; exit 1 ;;
+          esac
+          if [ -z "$TAG" ]; then echo "::error::tag is required"; exit 1; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            printf '%s\n' \
+              "Pre-rendered page images for the 620 books referenced by Maktabatullah (fatawa-and-fiqh)." \
+              "" \
+              "One zip per book folder, internal paths: <BOOK_FOLDER>/Page_0001.jpg (or .webp)." \
+              "See manifest.json for the full book list, page counts, sizes and download URLs." \
+              "" \
+              "These images are a backup/public mirror of the Google Drive rendered_pages folders; the app itself loads pages from Google Drive." > notes.md
+            gh release create "$TAG" \
+              --title "Page Images Backup ($TAG)" \
+              --latest=false \
+              --notes-file notes.md
+          fi
+
+      - name: Compute shard matrix
+        id: shards
+        env:
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const n = Math.max(1, Math.min(50, parseInt(process.env.SHARDS, 10) || 20));
+            const arr = Array.from({ length: n }, (_, i) => i);
+            console.log("shards=" + JSON.stringify(arr));
+          ' >> "$GITHUB_OUTPUT"
+
+  backup:
+    name: Backup shard ${{ matrix.shard }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJson(needs.prepare.outputs.shards) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install rclone and zip
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone zip
+
+      - name: Configure rclone
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RCLONE_CONFIG_B64:-}" ]; then
+            echo "::error::Missing repository secret RCLONE_CONFIG_B64 (base64 of rclone.conf)"
+            exit 1
+          fi
+          mkdir -p "$HOME/.config/rclone"
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 -d > "$HOME/.config/rclone/rclone.conf"
+          chmod 600 "$HOME/.config/rclone/rclone.conf"
+          rclone lsd gdrive: --max-depth 1 >/dev/null
+
+      - name: Compute shard book list
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ inputs.shards }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("fs");
+            const s = fs.readFileSync("drive_pages_map.js", "utf8");
+            const o = JSON.parse(s.match(/window\.MAKTAB_DRIVE_PAGES\s*=\s*(\{[\s\S]*\})\s*;?\s*$/)[1]);
+            const entries = Object.keys(o).map(k => ({
+              folder: k.replace(/\.pdf$/i, "").toUpperCase(),
+              pages: (o[k].p || []).length
+            })).sort((a, b) => a.folder.localeCompare(b.folder));
+            const shard = Number(process.env.SHARD);
+            const total = Math.max(1, Number(process.env.TOTAL) || 20);
+            const mine = entries.filter((_, i) => i % total === shard);
+            fs.writeFileSync("books.txt", mine.map(e => e.folder + "\t" + e.pages).join("\n") + (mine.length ? "\n" : ""));
+            console.log("shard", shard, "books", mine.length);
+          '
+
+      - name: Download, zip and upload books
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          FORMAT: ${{ inputs.format }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          mkdir -p work assets
+          if [ "$FORCE" != "true" ]; then
+            gh release view "$TAG" --json assets -q '.assets[].name' > existing.txt || true
+          else
+            : > existing.txt
+          fi
+          while IFS=$'\t' read -r BOOK PAGES; do
+            [ -z "${BOOK:-}" ] && continue
+            ASSET="${BOOK}.zip"
+            if grep -qxF "$ASSET" existing.txt; then
+              echo "skip $BOOK (asset exists)"
+              continue
+            fi
+            rm -rf "work/$BOOK" "assets/$ASSET"
+            mkdir -p "work/$BOOK"
+            rclone copy "gdrive:maktaba_jibreel_pdfs/rendered_pages/$BOOK" "work/$BOOK" \
+              --include "*.$FORMAT" \
+              --max-depth 1 \
+              --transfers 16 \
+              --checkers 16 \
+              --retries 5 \
+              --low-level-retries 10
+            COUNT=$(find "work/$BOOK" -type f | wc -l)
+            if [ "$COUNT" -eq 0 ] || [ "$COUNT" -lt "$PAGES" ]; then
+              echo "::warning::Skipping $BOOK: found $COUNT of $PAGES $FORMAT pages"
+              rm -rf "work/$BOOK"
+              continue
+            fi
+            (cd work && zip -0 -q -r "../assets/$ASSET" "$BOOK")
+            gh release upload "$TAG" "assets/$ASSET" --clobber
+            echo "uploaded $ASSET ($COUNT pages, $(du -h "assets/$ASSET" | cut -f1))"
+            rm -rf "work/$BOOK" "assets/$ASSET"
+          done < books.txt
+
+  finalize:
+    name: Build manifest and publish
+    needs: [prepare, backup]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and upload manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          FORMAT: ${{ inputs.format }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets -q '.assets[] | [.name, .size] | @tsv' > assets.tsv
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.TAG;
+            const format = process.env.FORMAT;
+            const repo = process.env.GITHUB_REPOSITORY;
+            const server = process.env.GITHUB_SERVER_URL || "https://github.com";
+            const s = fs.readFileSync("drive_pages_map.js", "utf8");
+            const o = JSON.parse(s.match(/window\.MAKTAB_DRIVE_PAGES\s*=\s*(\{[\s\S]*\})\s*;?\s*$/)[1]);
+            const byFolder = {};
+            for (const k of Object.keys(o)) {
+              const folder = k.replace(/\.pdf$/i, "").toUpperCase();
+              byFolder[folder] = { pdf: k, pages: (o[k].p || []).length };
+            }
+            const assets = {};
+            for (const line of fs.readFileSync("assets.tsv", "utf8").split(/\r?\n/)) {
+              if (!line.trim()) continue;
+              const [name, size] = line.split("\t");
+              if (!name.endsWith(".zip")) continue;
+              const folder = name.slice(0, -4);
+              assets[folder] = { size_bytes: Number(size), download_url: `${server}/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(name)}` };
+            }
+            const books = {};
+            const missing = [];
+            for (const folder of Object.keys(byFolder).sort()) {
+              const meta = byFolder[folder];
+              const asset = assets[folder] || null;
+              if (!asset) missing.push(folder);
+              books[folder] = {
+                pdf: meta.pdf,
+                pages: meta.pages,
+                asset: asset ? folder + ".zip" : null,
+                size_bytes: asset ? asset.size_bytes : null,
+                download_url: asset ? asset.download_url : null
+              };
+            }
+            const manifest = {
+              release_tag: tag,
+              format: format,
+              generated_at: new Date().toISOString(),
+              repo: `${server}/${repo}`,
+              total_books: Object.keys(byFolder).length,
+              books_with_assets: Object.values(books).filter(b => b.asset).length,
+              missing_assets: missing,
+              books: books
+            };
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2));
+            console.log("books:", manifest.total_books, "assets:", manifest.books_with_assets, "missing:", missing.length);
+          '
+          gh release upload "$TAG" manifest.json --clobber

@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "title": "Drive rendered page-images audit + GitHub Release backup plan",
+    "generated_at": "2026-12-21",
+    "project": "Maktabatullah / fatawa-and-fiqh",
+    "repo": "https://github.com/yasinULLAH/fatawa-and-fiqh",
+    "local_path": "C:\\phpserver\\www\\fatawa-and-fiqh",
+    "rclone_remote": "gdrive:",
+    "drive_root_measured": "gdrive:maktaba_jibreel_pdfs",
+    "purpose": "Reference for this project and reusable facts/limits for any other project that needs to move Drive image folders to GitHub."
+  },
+  "app_requirements": {
+    "books_referenced_by_app": 620,
+    "page_map_file": "drive_pages_map.js",
+    "page_map_file_size_bytes": 8500000,
+    "page_map_structure": "window.MAKTAB_DRIVE_PAGES = { \"<book>.pdf\": { \"f\": \"<Drive folder id>\", \"p\": [\"<Drive page file id>\", ...] } }",
+    "pages_in_full_map": 234992,
+    "records_in_data_am": 221900,
+    "unique_book_pages_referenced_in_data_am": 136353,
+    "unique_pages_covered_by_map": 135294,
+    "unique_pages_missing_from_map": 1059,
+    "books_with_missing_map_entries": 84,
+    "sample_missing_books": [
+      "ahkam_e_mayyat.pdf",
+      "behishti_gohar.pdf",
+      "behshti_ziwar.pdf",
+      "bahishti_zevar.pdf",
+      "gana_bajana_haq_as_sama.pdf",
+      "fatawa_kn_3.pdf",
+      "fatawa_kn_1.pdf",
+      "fatawa_kn_2.pdf",
+      "umdatul_fiqh_vol_2.pdf",
+      "umdatul_fiqh_vol_3.pdf"
+    ],
+    "app_books_not_in_map": 0,
+    "map_books_not_in_data_am": 0,
+    "book_page_stats": {
+      "total_pages": 234992,
+      "avg_pages_per_book": 379,
+      "min_pages": 2,
+      "min_pages_book": "HAJJ_KA_MUKHTASAR_AUR_ASAN_TARIQA",
+      "max_pages": 1129,
+      "max_pages_book": "TUHFA_TUL_MUSLIMEEN",
+      "books_over_1000_pages": 1,
+      "top_5_largest_books": [
+        { "book": "TUHFA_TUL_MUSLIMEEN", "pages": 1129 },
+        { "book": "FATAWA_MUFTI_MAHMOOD_VOL_01", "pages": 925 },
+        { "book": "IMDAD_UL_MUFTEEN", "pages": 897 },
+        { "book": "BAWADIR_UN_NAWADIR", "pages": 865 },
+        { "book": "FATAWA_MUFTI_MAHMOOD_VOL_02", "pages": 864 }
+      ]
+    },
+    "app_current_image_loading": {
+      "mode": "Google Drive page images via file IDs in drive_pages_map.js",
+      "url_patterns": [
+        "https://lh3.googleusercontent.com/d/<fileId>=w1600",
+        "https://drive.google.com/thumbnail?id=<fileId>&sz=w1600",
+        "https://lh3.googleusercontent.com/d/<fileId>=w1200",
+        "https://drive.google.com/uc?export=view&id=<fileId>"
+      ],
+      "fallback": "PDF iframe from ../PDF/ when map disabled or missing (localStorage key maktab_drive_images = \"0\" disables Drive images)",
+      "decision": "App keeps using current Google Drive loading unchanged; GitHub Release is backup + public download only."
+    }
+  },
+  "drive_layout_and_sizes": {
+    "rendered_pages": {
+      "remote_path": "gdrive:maktaba_jibreel_pdfs/rendered_pages",
+      "total_book_folders": 5019,
+      "app_book_folders_present": 620,
+      "extra_folders_not_used_by_app": "4,399 other book folders exist (e.g. 1000WAQIAT) that are not referenced by data.AM or drive_pages_map.js; do not include them in this app's backup",
+      "naming": {
+        "folder": "<BOOK_PDF_NAME_WITHOUT_EXT_UPPERCASE>",
+        "jpg_pages": "Page_0001.jpg (4-digit zero padded, capital P)",
+        "webp_pages": "Page_0001.webp (same basename as jpg, added alongside)",
+        "marker": ".done (small marker file per book)"
+      },
+      "map_id_match": "drive_pages_map.js file IDs match the JPG files (verified sample: 4_MASAIL_20_20_SAY_ZAYID_DALAIL/Page_0001.jpg id 1lNx8Qy6cTKqVW010lo__Tg0euVuI2wKE)",
+      "app_620_books_measured": {
+        "total_objects": 372480,
+        "total_size_bytes": 55309299192,
+        "total_size_gib": 51.511,
+        "jpg": {
+          "files": 234992,
+          "size_bytes": 36736672865,
+          "size_gib": 34.21,
+          "avg_bytes_per_page": 156331,
+          "avg_kb_per_page": 152.7,
+          "complete": true
+        },
+        "webp": {
+          "files": 136868,
+          "size_bytes": 18572626327,
+          "size_gib": 17.297,
+          "avg_bytes_per_page": 135694,
+          "avg_kb_per_page": 132.5,
+          "complete": false,
+          "pages_converted_percent": 58.24,
+          "note": "Conversion in progress; webp copies are being added next to jpg files."
+        },
+        "done_markers": 620
+      },
+      "app_620_books_projections": {
+        "jpg_all_pages": { "pages": 234992, "size_gib": 34.21 },
+        "webp_all_pages": { "pages": 234992, "size_gib": 29.7, "note": "projected from current webp avg 132.5 KB/page" },
+        "webp_topic_pages_only": { "pages": 136353, "size_gib": 17.3 },
+        "jpg_topic_pages_only": { "pages": 136353, "size_gib": 19.9 },
+        "largest_single_book_zip_estimate": {
+          "book": "TUHFA_TUL_MUSLIMEEN",
+          "pages": 1129,
+          "jpg_mb": 172,
+          "webp_mb": 150,
+          "note": "well under GitHub Release 2 GiB per-asset limit"
+        }
+      }
+    },
+    "rendered_pages_webp": {
+      "remote_path": "gdrive:maktaba_jibreel_pdfs/rendered_pages_webp",
+      "book_folders": 1375,
+      "app_book_folders_present": 131,
+      "files": 327322,
+      "size_bytes": 44537263328,
+      "size_gib": 41.479,
+      "avg_kb_per_file": 135.9,
+      "naming": "page_1.webp (lowercase p, no zero padding, non-padded page number)",
+      "usable_for_this_app": false,
+      "note": "Different/larger book set; only 131 of the app's 620 books exist here. Do not use for this app's backup; use rendered_pages instead."
+    }
+  },
+  "github_platform_limits_checked_2026_12_21": {
+    "sources": {
+      "repository_limits": "https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits",
+      "git_lfs": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage",
+      "git_lfs_billing": "https://docs.github.com/en/billing/concepts/product-billing/git-lfs",
+      "releases": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+      "pages_limits": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "actions_runners": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+    },
+    "git_repository": {
+      "recommended_max_on_disk_size": "10 GB",
+      "enforced_push_size_limit": "2 GB",
+      "enforced_single_file_limit": "100 MB",
+      "recommended_single_file_limit": "1 MB",
+      "recommended_directory_width_entries": 3000,
+      "suitable_for_image_corpus": false
+    },
+    "git_lfs": {
+      "max_file_size_free": "2 GB",
+      "max_file_size_team": "4 GB",
+      "max_file_size_enterprise": "5 GB",
+      "free_storage_quota": "10 GiB",
+      "free_bandwidth_quota": "10 GiB per month (counts owner downloads)",
+      "overage": "metered billing, budget setting can block usage",
+      "pages_support": "Git LFS cannot be used with GitHub Pages",
+      "suitable_for_image_corpus": false,
+      "reason": "30 GiB exceeds free storage; every public image view consumes owner bandwidth"
+    },
+    "github_releases": {
+      "max_assets_per_release": 1000,
+      "max_size_per_asset": "2 GiB",
+      "max_total_release_size": "no limit",
+      "bandwidth_limit": "no limit",
+      "permanence": "permanent release assets (unlike Actions artifacts which expire)",
+      "suitable_for_image_corpus": true,
+      "strategy": "one zip asset per book folder (620 assets), plus manifest.json"
+    },
+    "github_pages": {
+      "recommended_source_repo_size": "1 GB",
+      "max_published_site_size": "1 GB",
+      "soft_bandwidth_limit": "100 GB per month",
+      "deploy_timeout": "10 minutes",
+      "soft_build_limit": "10 builds per hour (not applied with custom Actions workflow)",
+      "suitable_for_image_corpus": false
+    },
+    "github_actions": {
+      "public_repo_standard_runner": {
+        "label": "ubuntu-latest",
+        "cpu": 4,
+        "ram_gb": 16,
+        "ssd_gb": 14,
+        "cost": "free and unlimited minutes on public repositories"
+      },
+      "job_timeout_hours": 6,
+      "free_plan_concurrent_jobs": 20,
+      "artifact_hosting": "not permanent (default retention 90 days, max 400 days); use Releases instead",
+      "implication": "Cannot download full 30-34 GiB set to one runner; must shard across jobs and process book-by-book, deleting temp files after each upload"
+    },
+    "drive_side_limits": {
+      "download_quota_per_user_per_day": "750 GB",
+      "api_queries_per_user_per_minute": 12000,
+      "note": "30 GiB fits daily quota; keep shard concurrency moderate to avoid 403 rateLimitExceeded"
+    }
+  },
+  "options_assessment": {
+    "plain_git_repo": {
+      "feasible": false,
+      "reason": "2 GB push limit, 100 MB file limit, ~10 GB recommended repo size, 235k binary files"
+    },
+    "git_lfs": {
+      "feasible": false,
+      "reason": "10 GiB free storage/bandwidth; metered overage; bandwidth consumed by public views"
+    },
+    "github_pages": {
+      "feasible": false,
+      "reason": "1 GB site size limit"
+    },
+    "github_releases_per_book_zips": {
+      "feasible": true,
+      "recommended_if_github_only": true,
+      "pros": [
+        "no total size or bandwidth limit",
+        "free on public repos",
+        "permanent public download links",
+        "CDN served",
+        "1000 assets/release limit fits 620 books + manifest",
+        "largest asset ~172 MB (jpg) or ~150 MB (webp), far below 2 GiB"
+      ],
+      "cons": [
+        "app would need client-side zip extraction (fflate) if it ever consumes these",
+        "asset URLs are tag-based"
+      ],
+      "decision": "Implement as backup/public download; app keeps using Drive IDs unchanged"
+    },
+    "cloudflare_r2_alternative": {
+      "feasible": true,
+      "free_tier": "10 GiB storage, zero egress",
+      "cost_30_gib": "~$0.30/month (15 GiB billable x $0.015/GiB-month)",
+      "pros": ["direct per-image URLs", "no zip logic needed in app", "free egress"],
+      "cons": ["not GitHub-only", "needs R2 account + API token secret"]
+    },
+    "backblaze_b2_alternative": {
+      "feasible": true,
+      "free_tier": "10 GiB storage",
+      "cost": "~$6/TB-month after free tier, free egress up to 3x stored"
+    }
+  },
+  "time_estimates": {
+    "transfer_volume": {
+      "webp_topic_pages_only_gib": 17.3,
+      "webp_all_pages_gib": 29.7,
+      "jpg_all_pages_gib": 34.21,
+      "note": "Never transfer both formats; pick one"
+    },
+    "github_actions_sharded_workflow": {
+      "shards": "20 parallel jobs, ~31 books each, one book at a time",
+      "per_runner_disk_peak": "< 2 GB",
+      "wall_clock_topic_only": "~20-50 minutes",
+      "wall_clock_all_pages_webp": "~30-90 minutes",
+      "wall_clock_all_pages_jpg": "~30-90 minutes",
+      "single_runner_not_recommended": "14 GB disk too small for 30+ GiB; 6h job timeout risk"
+    },
+    "local_pc": "0 bytes downloaded; only Drive OAuth/rclone config secret is stored in GitHub"
+  },
+  "github_release_backup": {
+    "workflow_file": ".github/workflows/backup-images-release.yml",
+    "repo_visibility": "public (verified via GitHub API 2026-12-21), so release assets are free, unmetered and downloadable by anyone",
+    "trigger": "workflow_dispatch only (manual)",
+    "default_release_tag": "images-backup-v1",
+    "inputs": {
+      "tag": "release tag to create/update (default images-backup-v1; use a separate tag per format, e.g. images-backup-webp-v1)",
+      "format": "jpg or webp (default jpg; jpg is complete, webp is ~58% converted and incomplete books are skipped with a warning)",
+      "shards": "parallel shard jobs (default 20, max 50)",
+      "force": "true to re-upload existing assets (default false)"
+    },
+    "asset_layout": {
+      "per_book_asset": "<BOOK_FOLDER>.zip (e.g. 1000WAQIAT.zip)",
+      "zip_internal_paths": "<BOOK_FOLDER>/Page_0001.jpg ... (zip -0 store, no recompression)",
+      "manifest_asset": "manifest.json (book -> asset, page count, size, download URL)"
+    },
+    "required_github_secret": {
+      "name": "RCLONE_CONFIG_B64",
+      "value": "base64 of local rclone.conf (contains gdrive: remote with OAuth token/refresh token)",
+      "windows_command": "[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $env:APPDATA 'rclone\\rclone.conf')))",
+      "linux_mac_command": "base64 -w0 ~/.config/rclone/rclone.conf",
+      "local_rclone_conf_path_windows": "%APPDATA%\\rclone\\rclone.conf",
+      "remote_name_expected": "gdrive",
+      "alternative_auth": "Google service account JSON with drive.readonly scope shared on the maktaba_jibreel_pdfs folder, if not using owner OAuth"
+    },
+    "release_download_url_pattern": "https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/<tag>/<BOOK_FOLDER>.zip",
+    "manifest_url_pattern": "https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/<tag>/manifest.json",
+    "behavior": [
+      "prepare job creates the release immediately (published, not draft, --latest=false) if missing and computes the shard matrix",
+      "each shard job downloads its books from Drive with rclone, zips each book, uploads the asset, and deletes local files",
+      "books with fewer image files than the page-map count (e.g. partially converted webp) are skipped with a warning",
+      "existing assets are skipped unless force=true, so re-runs are resumable/idempotent",
+      "finalize job builds manifest.json from the uploaded release assets and uploads it (--clobber)"
+    ],
+    "app_impact": "none; index.html still uses drive_pages_map.js + Google Drive URLs",
+    "next_steps": [
+      "1. Add repository secret RCLONE_CONFIG_B64: PowerShell command [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $env:APPDATA 'rclone\\rclone.conf')))",
+      "2. Commit and push .github/workflows/backup-images-release.yml and docs/drive-images-findings.json",
+      "3. Actions > Backup Page Images to Release > Run workflow, keep tag images-backup-v1, format jpg, shards 20, force false",
+      "4. Re-run any time; existing assets are skipped so it resumes where it stopped (use force=true only to rebuild assets)",
+      "5. Public download page: https://github.com/yasinULLAH/fatawa-and-fiqh/releases/tag/images-backup-v1",
+      "6. After the Drive webp conversion reaches 100%, run again with a new tag (e.g. images-backup-webp-v1) and format webp",
+      "7. If Drive rate limits appear, re-run with shards=10 (fewer parallel runners, same resume behavior)"
+    ]
+  },
+  "reproducible_commands": {
+    "list_remotes": "rclone listremotes",
+    "drive_about": "rclone about gdrive:",
+    "size_folder_webp_set": "rclone size gdrive:maktaba_jibreel_pdfs/rendered_pages_webp",
+    "list_app_folders": "rclone lsf gdrive:maktaba_jibreel_pdfs/rendered_pages --dirs-only --max-depth 1",
+    "filtered_size_all": "rclone size gdrive:maktaba_jibreel_pdfs/rendered_pages --filter-from filter620.txt --checkers 16",
+    "filtered_size_webp": "rclone size gdrive:maktaba_jibreel_pdfs/rendered_pages --filter-from filter620.txt --exclude \"*.jpg\" --exclude \"*.jpeg\" --checkers 16",
+    "filter_file_format": "lines: '+ /<BOOK_FOLDER>/**' for each of 620 app books, then '- /**'",
+    "gotcha": "Using --include with --filter-from disables directory pruning and walks all 5019 folders; use --exclude instead for extension filtering",
+    "drive_folder_for_map_key": "key.replace(/\\.pdf$/i,'').toUpperCase() (all 620 matched)"
+  }
+}
