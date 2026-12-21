@@ -127,19 +127,25 @@ jobs:
           TOTAL: ${{ inputs.shards }}
         run: |
           set -euo pipefail
+          rclone lsf gdrive:maktaba_jibreel_pdfs/rendered_pages --dirs-only --max-depth 1 > drive_folders.txt
           node -e '
             const fs = require("fs");
             const s = fs.readFileSync("drive_pages_map.js", "utf8");
             const o = JSON.parse(s.match(/window\.MAKTAB_DRIVE_PAGES\s*=\s*(\{[\s\S]*\})\s*;?\s*$/)[1]);
-            const entries = Object.keys(o).map(k => ({
-              folder: k.replace(/\.pdf$/i, "").toUpperCase(),
-              pages: (o[k].p || []).length
-            })).sort((a, b) => a.folder.localeCompare(b.folder));
+            const actualByUpper = {};
+            for (const line of fs.readFileSync("drive_folders.txt", "utf8").split(/\r?\n/)) {
+              const name = line.trim().replace(/\/$/, "");
+              if (name) actualByUpper[name.toUpperCase()] = name;
+            }
+            const entries = Object.keys(o).map(k => {
+              const canonical = k.replace(/\.pdf$/i, "").toUpperCase();
+              return { canonical: canonical, actual: actualByUpper[canonical] || "", pages: (o[k].p || []).length };
+            }).sort((a, b) => a.canonical.localeCompare(b.canonical));
             const shard = Number(process.env.SHARD);
             const total = Math.max(1, Number(process.env.TOTAL) || 20);
             const mine = entries.filter((_, i) => i % total === shard);
-            fs.writeFileSync("books.txt", mine.map(e => e.folder + "\t" + e.pages).join("\n") + (mine.length ? "\n" : ""));
-            console.log("shard", shard, "books", mine.length);
+            fs.writeFileSync("books.txt", mine.map(e => e.canonical + "\t" + e.actual + "\t" + e.pages).join("\n") + (mine.length ? "\n" : ""));
+            console.log("shard", shard, "books", mine.length, "resolved", mine.filter(e => e.actual).length);
           '
 
       - name: Download, zip and upload books
@@ -160,27 +166,38 @@ jobs:
           else
             : > existing.txt
           fi
-          while IFS=$'\t' read -r BOOK PAGES; do
+          while IFS=$'\t' read -r BOOK ACTUAL PAGES; do
             [ -z "${BOOK:-}" ] && continue
             ASSET="${BOOK}.zip"
             if grep -qxF "$ASSET" existing.txt; then
               echo "skip $BOOK (asset exists)"
               continue
             fi
+            if [ -z "${ACTUAL:-}" ]; then
+              echo "::warning::Skipping $BOOK: no Drive folder matches this book"
+              continue
+            fi
             rm -rf "work/$BOOK" "assets/$ASSET"
             mkdir -p "work/$BOOK"
-            rclone copy "gdrive:maktaba_jibreel_pdfs/rendered_pages/$BOOK" "work/$BOOK" \
+            if ! rclone copy "gdrive:maktaba_jibreel_pdfs/rendered_pages/$ACTUAL" "work/$BOOK" \
               --include "*.$FORMAT" \
               --max-depth 1 \
               --transfers 16 \
               --checkers 16 \
               --retries 5 \
-              --low-level-retries 10
-            COUNT=$(find "work/$BOOK" -type f | wc -l)
-            if [ "$COUNT" -eq 0 ] || [ "$COUNT" -lt "$PAGES" ]; then
-              echo "::warning::Skipping $BOOK: found $COUNT of $PAGES $FORMAT pages"
+              --low-level-retries 10; then
+              echo "::warning::Skipping $BOOK: rclone could not copy $ACTUAL"
               rm -rf "work/$BOOK"
               continue
+            fi
+            COUNT=$(find "work/$BOOK" -type f | wc -l)
+            if [ "$COUNT" -eq 0 ]; then
+              echo "::warning::Skipping $BOOK: no $FORMAT files found"
+              rm -rf "work/$BOOK"
+              continue
+            fi
+            if [ "$COUNT" -lt "$PAGES" ]; then
+              echo "::warning::$BOOK: only $COUNT of $PAGES $FORMAT pages available"
             fi
             (cd work && zip -0 -q -r "../assets/$ASSET" "$BOOK")
             gh release upload "$TAG" "assets/$ASSET" --clobber

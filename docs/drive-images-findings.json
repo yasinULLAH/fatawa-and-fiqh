@@ -68,6 +68,20 @@
       "total_book_folders": 5019,
       "app_book_folders_present": 620,
       "extra_folders_not_used_by_app": "4,399 other book folders exist (e.g. 1000WAQIAT) that are not referenced by data.AM or drive_pages_map.js; do not include them in this app's backup",
+      "folder_case_mismatches": {
+        "count": 6,
+        "problem": "rclone's Google Drive backend resolves folder paths case-sensitively; deriving the folder name by uppercasing the map key fails for these folders (error: directory not found) and aborted whole shard jobs",
+        "pairs_canonical_to_actual": [
+          "IMDAD_UL_AHKAAM_VOL_1_PART1 -> IMDAD_UL_AHKAAM_VOL_1_Part1",
+          "IMDAD_UL_AHKAAM_VOL_1_PART2 -> IMDAD_UL_AHKAAM_VOL_1_Part2",
+          "IMDAD_UL_AHKAAM_VOL_2_PART1 -> IMDAD_UL_AHKAAM_VOL_2_Part1",
+          "IMDAD_UL_AHKAAM_VOL_2_PART2 -> IMDAD_UL_AHKAAM_VOL_2_Part2",
+          "QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOL_01 -> QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOl_01",
+          "QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOL_02 -> QAWANEEN_ALAM_MAIN_ISLAMI_QANOON_KA_IMTEYAZ_VOl_02"
+        ],
+        "solution": "the workflow lists all folder names once per job (rclone lsf --dirs-only), builds an UPPERCASE->actual-name map, and downloads from the actual name while keeping the canonical uppercase name for zip/manifest assets, so URLs stay stable",
+        "detection_gotcha": "PowerShell -ne is case-insensitive; use -cne when comparing folder names"
+      },
       "naming": {
         "folder": "<BOOK_PDF_NAME_WITHOUT_EXT_UPPERCASE>",
         "jpg_pages": "Page_0001.jpg (4-digit zero padded, capital P)",
