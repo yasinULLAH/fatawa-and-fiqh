@@ -45,6 +45,9 @@
 | 🤖 **Android APK** | **[⬇️ Maktabatullah-Android.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk)** | Fullscreen installable app, Android 6.0+, offline index bundled |
 | 🪟 **Windows 10/11** | **[⬇️ Maktabatullah-Windows-Portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe)** | Single portable EXE, no install, no admin rights, starts fullscreen |
 | 🌐 **Web / PWA** | [yasinullah.github.io/fatawa-and-fiqh](https://yasinullah.github.io/fatawa-and-fiqh/) | Install from the browser (first load needs internet) |
+| 📚 **Book page images (backup)** | **[⬇️ images-backup-v1](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/tag/images-backup-v1)** | One zip per book with the pre-rendered page JPGs — 620 books, ~34.3 GB total. Full index: [manifest.json](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/manifest.json) |
+
+> **Page image mirror | صفحہ تصاویر:** Every book's rendered pages are backed up as `BOOK_FOLDER.zip` (inside: `BOOK_FOLDER/Page_0001.jpg …`). Direct link pattern: `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/<BOOK_FOLDER>.zip` — e.g. [AAJ_KA_SABAQ.zip](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/AAJ_KA_SABAQ.zip). The app itself still loads pages from Google Drive; this release is the public backup.
 
 > Both installers are built automatically by **GitHub Actions** on every push to `main`. The version (`vX.Y.Z`) increments automatically, the Android `versionCode` is the workflow run number, and every release ships SHA-256 checksums. Build definition: [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml).
 
