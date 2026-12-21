@@ -424,6 +424,44 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 - **انگریزی تا اردو لغت:** اسلامی انگریزی اصطلاحات اور تقریباً 10 ہزار الفاظ کی لغت میں تلاش اور فوری سرچ۔
 - **شرعی اوزان و زکوۃ حساب:** سونا، چاندی، نقدی، مالِ تجارت اور قرض منہا کر کے خودکار 2.5% زکوۃ و نصاب کا حساب، اور مستند فقہی اوزان و مسافتِ قصر کی جدول۔
 
+### 4.21 Additional Modules & Recent Additions | اضافی ماڈیولز اور نئی سہولیات
+
+**English.** The current build also includes these modules and conveniences, added after the original release:
+- **Maktaba Jibreel Q&A & Unicode books (سوال و جواب):** a remote Q&A index (`kind: "qa"`) and Unicode book texts are fetched from the sister repository (jsDelivr / GitHub raw / LFS / local sibling), cached in a dedicated IndexedDB store (`MaktabatullahMjb`), and merged into the corpus. Each book record carries a `kind` (`am` or `qa`), and a Q&A reader modal (`state.qaModalState`) lets you read a full question/answer with page navigation. The dataset is togglable via `maktab_qa_enabled` (`"0"` = off) and counted in the Settings info box.
+- **Google Drive rendered page images:** when `maktab_drive_images` is not `"0"`, `drive_pages_map.js` supplies pre-rendered page JPEGs so a book page can be viewed as an image instead of a PDF. The viewer falls back to the PDF when an image is missing.
+- **Voice search:** a microphone button starts speech recognition (where supported) and fills the search box with the recognised Urdu/English text.
+- **Urdu virtual keyboard:** an on-screen Urdu keyboard for devices without an Urdu layout.
+- **Last-read resume:** the last opened ruling is saved in `maktab_last_read_v1` and can be reopened quickly.
+- **PWA shortcuts:** `?tab=books|bookmarks|tools` opens the app directly on that tab (used by the manifest shortcuts).
+- **Mobile gestures & back button:** swipe/back-button handling for bottom sheets and dialogs on phones.
+- **Network status pill:** shows online/offline state.
+- **PWA install prompt:** an in-app button to trigger `beforeinstallprompt`.
+- **Relevance ranking, result cache & typo suggestions:** results are ranked, repeated queries are served from `state.searchCache`, and "did you mean" suggestions are generated for typos.
+- **Non-blocking indexing:** corpus indexing yields to the main thread in chunks of 35,000 so the UI stays responsive.
+- **Fullscreen tools modal & app fullscreen toggle:** the Fiqh tools open in a fullscreen modal and the whole app can be toggled fullscreen.
+- **PDF viewer zoom controls:** zoom in/out buttons in addition to page navigation.
+- **Automatic RTL/LTR input switching:** `syncInputDirection` flips the search box direction based on the typed script.
+- **Additional Fiqh calculators (in `لغت و اوزان`):** Ushr (عشر) calculator, Fitrana/Fidya (فطرانہ/فدیہ) calculator, Shar'i weights converter (وزن تبدیلی), Hijri ↔ Gregorian converter, Hawl (haul) calculator, and an Inheritance/Mirath (میراث) calculator with exclusion (حجب) and awl/radd handling — alongside the existing Zakat calculator.
+- **Mobile-first topbar UI:** compact topbar layout tuned for phones, with the bottom tab bar and bottom-sheet dialogs.
+
+**اردو۔** موجودہ بلڈ میں اصل ریلیز کے بعد یہ ماڈیولز اور سہولیات بھی شامل ہیں:
+- **مکتبہ جبریل سوال و جواب اور یونیکوڈ کتب:** سوال و جواب کا ریموٹ اشاریہ (`kind: "qa"`) اور یونیکوڈ کتب کا متن بہن ریپوزٹری (jsDelivr / GitHub raw / LFS / لوکل) سے حاصل ہوتا ہے، علیحدہ IndexedDB اسٹور (`MaktabatullahMjb`) میں کیش ہوتا ہے، اور مجموعے میں ضم ہوتا ہے۔ ہر کتاب ریکارڈ کا `kind` (`am` یا `qa`) ہوتا ہے، اور Q&A ریڈر موڈل (`state.qaModalState`) پورا سوال/جواب صفحہ وار پڑھنے دیتا ہے۔ ڈیٹا سیٹ `maktab_qa_enabled` (`"0"` = بند) سے ٹوگل ہوتا ہے اور سیٹنگز کی معلوماتی باکس میں گنی جاتی ہے۔
+- **گوگل ڈرائیو پر رینڈر شدہ صفحہ تصاویر:** جب `maktab_drive_images` `"0"` نہ ہو، `drive_pages_map.js` پہلے سے رینڈر شدہ صفحہ JPEG فراہم کرتا ہے تاکہ کتاب کا صفحہ PDF کی بجائے تصویر کی طرح دیکھا جا سکے۔ تصویر نہ ملنے پر ویور PDF پر واپس آ جاتا ہے۔
+- **وائس سرچ:** مائیکروفون بٹن بول کر تلاش کرتا ہے (جہاں سپورٹ ہو) اور تلاش باکس میں تسلیم شدہ متن بھرتا ہے۔
+- **اردو ورچوئل کی بورڈ:** بغیر اردو کی بورڈ والے آلات کے لیے اسکرین پر اردو کی بورڈ۔
+- **آخری مطالعہ (Last-read resume):** آخری کھلا ہوا مسئلہ `maktab_last_read_v1` میں محفوظ اور جلد دوبارہ کھولا جا سکتا ہے۔
+- **PWA شارٹ کٹس:** `?tab=books|bookmarks|tools` ایپ کو براہِ راست اس ٹیب پر کھولتا ہے (manifest شارٹ کٹس استعمال کرتے ہیں)۔
+- **موبائل جیسچرز اور بیک بٹن:** فون پر بٹم شیٹس اور موڈلز کے لیے سوائپ/بیک بٹن ہینڈلنگ۔
+- **نیٹ ورک اسٹیٹس پل:** آن لائن/آف لائن حالت دکھاتا ہے۔
+- **PWA انسٹال پرامپٹ:** ایپ کے اندر بٹن جو `beforeinstallprompt` چلاتا ہے۔
+- **ریلیوینس رینکنگ، ریزلت کیش اور ٹائپو تجاویز:** نتائج رینک ہوتے ہیں، دہرائی گئی تلاش `state.searchCache` سے ملتی ہے، اور املا کی غلطیوں پر "کیا آپ یہ چاہتے تھے؟" تجاویز بنائی جاتی ہیں۔
+- **ناں-بلاکنگ اشاریہ سازی:** 35,000 کے بچوں میں یادداشت کو مرکزی تھریڈ کو جگہ دینے کے لیے چھوڑا جاتا ہے تاکہ UI جواب دیتا رہے۔
+- **فل اسکرین ٹولز موڈل اور ایپ فل اسکرین ٹوگل:** فقہی ٹولز فل اسکرین موڈل میں کھلتے ہیں اور پوری ایپ فل اسکرین ٹوگل ہو سکتی ہے۔
+- **PDF ویور زوم کنٹرولز:** صفحہ نیویگیشن کے علاوہ زوم ان/آؤٹ بٹن۔
+- **خودکار RTL/LTR ان پٹ سوئچنگ:** `syncInputDirection` ٹائپ شدہ رسم الخط کے مطابق سرچ باکس کی سمت بدل دیتا ہے۔
+- **اضافی فقہی کیلکولیٹرز (`لغت و اوزان` میں):** عشر (Ushr) کیلکولیٹر، فطرانہ/فدیہ کیلکولیٹر، شرعی وزن تبدیلی، ہجری ↔ گریگورین تبدیلی، حَول (Hawl) کیلکولیٹر، اور حجب اور عَول/رد کے ساتھ میراث (Mirath) کیلکولیٹر — موجودہ زکوۃ کیلکولیٹر کے علاوہ۔
+- **موبائل-فرسٹ ٹاپ بار UI:** فون کے لیے ٹیونڈ کمپیکٹ ٹاپ بار، بٹم ٹیب بار اور بٹم-شیٹ موڈلز کے ساتھ۔
+
 ---
 
 <a id="sec-5"></a>
@@ -617,7 +655,7 @@ When a search returns few (≤ 8) or zero results, a verified **alternatives eng
 | Backup export | `.json` (`version: 3`) | Bookmarks, recently viewed, history, toggles, settings, version, date | بک مارکس، حالیہ مطالعہ، سرگزشت، سیٹنگز |
 | Backup import | `.json` | Restores valid sections/settings (supports v2 & v3) | محفوظ شدہ معلومات واپس |
 
-Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_toggles_v1`, `maktab_page_size`, `maktab_pdf_base`, `maktab_video_base`, `maktab_bookmarks_v2`, `maktab_recent_v1`, `maktab_history_v2`, legacy `searchT`, `db`, and localForage key `QuranData`.
+Browser storage keys (for support): `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_toggles_v1`, `maktab_page_size`, `maktab_pdf_base`, `maktab_video_base`, `maktab_drive_images`, `maktab_qa_enabled`, `maktab_bookmarks_v2`, `maktab_custom_bm_cats`, `maktab_recent_v1`, `maktab_history_v2`, `maktab_last_read_v1`, `maktab_z_gold_rate`, `maktab_z_silver_rate`, `maktab_z_unit`, `maktab_z_method`, `maktab_z_nisab_std`, legacy `searchT`, `db`, and localForage keys `QuranData` and `MaktabatullahMjb` (store `mjb_cache`).
 
 ---
 
@@ -656,6 +694,10 @@ fatawa-and-fiqh/
 ├── eng_ur_db.js            # ~9,900 English→Urdu term pairs (global `a`)
 ├── fatawa_eng.js           # window.FATAWA_ENG_MAP phrase dictionary
 ├── fatawa.js               # 334 unique synonym groups / 341 definitions (inp.rp format)
+├── drive_pages_map.js      # Optional Google Drive rendered page-image IDs per book
+├── metadata/               # Per-book rendered-page metadata (not read at runtime)
+├── manifest.json           # Alternate PWA manifest (identical)
+├── icon-192.png / icon-512.png  # Square PWA icons
 ├── jquery.min.js           # jQuery (loaded with the shell)
 ├── localforage.js          # IndexedDB/WebSQL/localStorage wrapper for the big cache
 ├── README.md               # This documentation (English + Urdu)
@@ -680,7 +722,8 @@ fatawa-and-fiqh/
 2. Data path: `localStorage.db === "3"` → `localforage.getItem("QuranData")`; otherwise XHR `data.AM` with progress; on error offer retry/file.
 3. `buildCorpusIndex` splits records, parses each line, indexes asynchronously in batches of 35,000 (or synchronously when a `?q=` search must run immediately), then finalizes the book index and counters.
 4. Search → compile spec → scan corpus → store matches → sort/render/filter/export.
-5. Service worker serves the shell and static assets; `.AM`/`.pdf` always go to the network/filesystem.
+5. Q&A/Unicode dataset loads in the background and merges into the corpus (togglable).
+6. Service worker serves the shell and static assets; `.AM`/`.pdf` always go to the network/filesystem.
 
 ---
 

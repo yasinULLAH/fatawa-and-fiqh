@@ -92,6 +92,27 @@
 
 ---
 
+## 🆕 Additional Modules & Recent Additions
+
+| Module | Key Capabilities | Behaviour |
+|---|---|---|
+| **🧾 Maktaba Jibreel Q&A & Unicode Books**<br>✅ Remote Q&A index (`kind: "qa"`) + Unicode book texts<br>✅ jsDelivr / GitHub raw / LFS / local sibling base resolution<br>✅ Git-LFS pointer detection<br>✅ Cached in `MaktabatullahMjb` IndexedDB store<br>✅ Merged into corpus with `kind` field<br>✅ Q&A reader modal with page navigation<br>✅ Toggle via `maktab_qa_enabled` | 🌐 Extends corpus beyond the 620 AM volumes<br>📦 Offline after first fetch<br>🔍 Searchable alongside AM records<br>📖 Read full Q&A entries | 🔐 Remote fetch only; cached locally<br>👁️ Toggle in settings/info box<br>⚠️ Requires internet for first fetch |
+| **🖼️ Google Drive Rendered Page Images**<br>✅ `drive_pages_map.js` per-book page image IDs<br>✅ Viewer shows page JPEG instead of PDF<br>✅ Fallback to PDF when image missing | 📄 Read pages without hosting PDFs<br>⚡ Fast image loading<br>🔁 Seamless fallback | 🔐 Public Drive links<br>👁️ Toggle via `maktab_drive_images` |
+| **🎤 Voice Search**<br>✅ Microphone button<br>✅ Speech recognition fills search box | 🗣️ Hands-free Urdu/English input<br>📱 Mobile-friendly | ⚠️ Browser support dependent |
+| **⌨️ Urdu Virtual Keyboard**<br>✅ On-screen Urdu layout | 🔤 Type Urdu without Urdu keyboard | 🔐 Local only |
+| **📖 Last-Read Resume**<br>✅ Saves last opened ruling (`maktab_last_read_v1`) | ⚡ Quick reopen of recent reading | 💾 Per browser |
+| **📲 PWA Shortcuts**<br>✅ `?tab=books|bookmarks|tools` deep links | 🚀 Open directly on a tab | 🔐 Manifest shortcuts |
+| **📱 Mobile Gestures & Back Button**<br>✅ Swipe/back handling for sheets & dialogs | 👆 Native-like phone UX | 📱 Mobile only |
+| **🌐 Network Status Pill**<br>✅ Online/offline indicator | 📶 Connection awareness | 🔐 Client-side |
+| **⬇️ PWA Install Prompt**<br>✅ In-app install button | 🏠 One-tap install | ⚠️ Secure context required |
+| **🧠 Relevance Ranking & Result Cache**<br>✅ Ranked results<br>✅ `state.searchCache` for repeated queries<br>✅ Typo suggestions | ⚡ Faster repeat searches<br>💡 "Did you mean" fixes | 💾 In-memory |
+| **🧮 Additional Fiqh Calculators**<br>✅ Ushr, Fitrana/Fidya, Shar'i weights converter, Hijri↔Gregorian, Hawl, Inheritance/Mirath | 📏 Broader fiqh toolkit<br>🧮 Client-side math | 🔐 No data stored |
+| **🖥️ Fullscreen Tools & App Fullscreen**<br>✅ Fullscreen tools modal<br>✅ App fullscreen toggle | 🖥️ Immersive reading | 🌐 Fullscreen API |
+| **🔍 PDF Viewer Zoom**<br>✅ Zoom in/out controls | 🔎 Closer reading | 🔐 Client-side |
+| **↔️ Auto RTL/LTR Input**<br>✅ `syncInputDirection` | 🌐 Script-aware input | 🔐 Client-side |
+
+---
+
 ## 🏆 System Highlights
 
 | 🌟 Category | 🎯 Key Achievements |
@@ -133,6 +154,8 @@
 | `eng_ur_db.js` | Global `a` string with ~9,900 English–Urdu pairs |
 | `fatawa_eng.js` | `window.FATAWA_ENG_MAP` Islamic phrase dictionary |
 | `fatawa.js` | 341 `inp.rp(...)` definitions (334 unique groups / 793 linked terms) |
+| `drive_pages_map.js` | Optional Google Drive rendered page-image IDs per book |
+| `metadata/*.json` | Per-book rendered-page pipeline metadata (not read at runtime) |
 | `localforage.js` | Large client-side storage wrapper (`QuranData`) |
 | `jquery.min.js` | Loaded with the shell (legacy support) |
 | `help.html` | Standalone Urdu operator/shortcut guide with `?q=` demos & synced font preference |
@@ -142,7 +165,7 @@
 | `icon.png` | Application icon (`224×222`) |
 | `PDF/some.txt` | Placeholder — PDFs are not distributed |
 
-**Persistent keys:** `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_toggles_v1`, `maktab_page_size`, `maktab_pdf_base`, `maktab_video_base`, `maktab_bookmarks_v2`, `maktab_recent_v1`, `maktab_history_v2`, `searchT` (legacy), `db`; localForage: `QuranData`.
+**Persistent keys:** `maktab_theme`, `maktab_font_size`, `maktab_font_family`, `maktab_toggles_v1`, `maktab_page_size`, `maktab_pdf_base`, `maktab_video_base`, `maktab_drive_images`, `maktab_qa_enabled`, `maktab_bookmarks_v2`, `maktab_custom_bm_cats`, `maktab_recent_v1`, `maktab_history_v2`, `maktab_last_read_v1`, `maktab_z_gold_rate`, `maktab_z_silver_rate`, `maktab_z_unit`, `maktab_z_method`, `maktab_z_nisab_std`, `searchT` (legacy), `db`; localForage: `QuranData`, `MaktabatullahMjb` (`mjb_cache`).
 
 **Browser APIs used:** XMLHttpRequest, FileReader, Blob + object URLs, LocalStorage, IndexedDB (via localForage), Cache API, Service Worker, Clipboard API, Fullscreen API, `webkitdirectory`, URLSearchParams.
 

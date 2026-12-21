@@ -34,13 +34,13 @@ fatawa-and-fiqh/
 ├── index.html                 534 KB  ENTIRE APP: markup, CSS, all JS (search engine, UI, modals, tools)
 ├── help.html                  14 KB   Standalone Urdu operator & shortcut guide
 ├── vid.html                   10 KB   Video player page for video/YouTube index entries
-├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-v11'
+├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-v13'
 ├── manifest.json / manifest.webmanifest   identical PWA manifests (ur, rtl, standalone, theme #065f38)
 ├── data.AM                    41.6 MB MAIN DATASET: 221,900 topic records (text, UTF-8, CRLF)
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
 ├── eng_ur_db.js               225 KB  English→Urdu term pairs (~9,973), global string `a`
 ├── fatawa_eng.js              11 KB   window.FATAWA_ENG_MAP: English phrase → Urdu query map
-├── fatawa.js                  11 KB   272 Urdu synonym groups, function synonoms() using inp.rp("a-b-c")
+├── fatawa.js                  11 KB   341 definitions / 334 unique Urdu synonym groups, function synonoms() using inp.rp("a-b-c")
 ├── drive_pages_map.js         8.5 MB  window.MAKTAB_DRIVE_PAGES: per-book Google Drive page-image IDs
 ├── jquery.min.js, localforage.js      vendored libs
 ├── icon.png / icon-192.png / icon-512.png   app icons
@@ -61,7 +61,7 @@ fatawa-and-fiqh/
 └── .gitignore                 ignores build outputs, keystores/signing, node_modules, logs
 ```
 
-`index.html` script loading order: inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=3` → `fatawa.js?v=3` → `fatawa_eng.js?v=3` → inline `<style>` → body → main inline `<script>` (starts ~line 4359). `drive_pages_map.js` is loaded lazily/optionally.
+`index.html` script loading order: inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=4` → `fatawa.js?v=4` → `fatawa_eng.js?v=4` → inline `<style>` → body → main inline `<script>` (starts ~line 4359). `drive_pages_map.js` is loaded lazily/optionally.
 
 ---
 
@@ -98,7 +98,7 @@ sunnah-سنت|
 `window.FATAWA_ENG_MAP = { "how to perform wudu": "وضو کا طریق", ... }`. Merged into engPhrases/`fatawaEngEntries` (badge-labeled in explorer).
 
 ### 3.4 `fatawa.js` — Urdu synonym groups
-Function `synonoms()` with lines like `inp = inp.rp("فرج-شرمگاہ-اندام نہانی")` — each call is one group of hyphen-separated synonyms (272 groups). A trailing `٪` on a term means whole-word match only. Parsed into `state.synonymGroups` / `synNormGroups`. Note: code is parsed as text/pattern, not executed with a real `inp`.
+Function `synonoms()` with lines like `inp = inp.rp("فرج-شرمگاہ-اندام نہانی")` — each call is one group of hyphen-separated synonyms (341 definitions / 334 unique groups). A trailing `٪` on a term means whole-word match only. Parsed into `state.synonymGroups` / `synNormGroups`. Note: code is parsed as text/pattern, not executed with a real `inp`.
 
 ### 3.5 `drive_pages_map.js` (8.5 MB)
 `window.MAKTAB_DRIVE_PAGES = { "book.pdf": { "f": "<Drive folder id>", "p": ["<page1 file id>", "<page2 file id>", ...] }, ... }`.
@@ -147,7 +147,7 @@ Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`**
 Backup/Restore = JSON export (`version: 3`; imports v2 & v3) of bookmarks, recent, history, toggles, settings.
 
 ### 4.3 Caches
-- Cache API: `maktabatullah-v11` (shell + static assets). `.AM` and `.pdf` always go to network/filesystem.
+- Cache API: `maktabatullah-v13` (shell + static assets). `.AM` and `.pdf` always go to network/filesystem.
 - In-memory: `state.searchCache` (Map), fuzzy vocabulary (`fuzzyVocab`, "did you mean" `dymCache`).
 
 ---
