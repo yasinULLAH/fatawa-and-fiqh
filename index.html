@@ -4439,6 +4439,47 @@ html[data-theme="dark"] {
     "ى": "ی", "ي": "ی", "ئ": "ی",
     "ہ": "ہ", "ھ": "ہ", "ة": "ہ", "ۃ": "ہ", "ه": "ہ"
   };
+  var QA_DIACRITIC_FLAGS = new Uint8Array(0x10000);
+  var QA_NORM_CODES = new Uint16Array(0x10000);
+  (function () {
+    var i;
+    for (i = 0x0610; i <= 0x061A; i++) QA_DIACRITIC_FLAGS[i] = 1;
+    for (i = 0x064B; i <= 0x065F; i++) QA_DIACRITIC_FLAGS[i] = 1;
+    QA_DIACRITIC_FLAGS[0x0670] = 1;
+    for (i = 0x06D6; i <= 0x06ED; i++) QA_DIACRITIC_FLAGS[i] = 1;
+    for (i = 0x200B; i <= 0x200D; i++) QA_DIACRITIC_FLAGS[i] = 1;
+    QA_DIACRITIC_FLAGS[0xFEFF] = 1;
+    for (var k in NORM_MAP) {
+      var from = k.charCodeAt(0);
+      var to = NORM_MAP[k].charCodeAt(0);
+      if (from !== to) QA_NORM_CODES[from] = to;
+    }
+  })();
+
+  function normalizeQaTextFast(input) {
+    var s = String(input || "");
+    var len = s.length;
+    var out = "";
+    var start = 0;
+    for (var i = 0; i < len; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x0600 || c > 0xFEFF) continue;
+      if (QA_DIACRITIC_FLAGS[c]) {
+        if (start < i) out += s.slice(start, i);
+        start = i + 1;
+      } else {
+        var mapped = QA_NORM_CODES[c];
+        if (mapped) {
+          if (start < i) out += s.slice(start, i);
+          out += String.fromCharCode(mapped);
+          start = i + 1;
+        }
+      }
+    }
+    if (start === 0) return s;
+    if (start < len) out += s.slice(start);
+    return out;
+  }
   var SUPPORTS_LOOKBEHIND = (function () {
     try {
       new RegExp("(?<=a)b");
@@ -7033,6 +7074,29 @@ html[data-theme="dark"] {
       }
     }
 
+    var qaBookInfoCache = Object.create(null);
+    function getQaBookInfo(mjbBid) {
+      var cached = qaBookInfoCache[mjbBid];
+      if (cached) return cached;
+      var bIdx = state.bookByMjbId[mjbBid];
+      if (bIdx === undefined) bIdx = -1;
+      var bookObj = bIdx >= 0 ? state.books[bIdx] : null;
+      var mjbMeta = state.mjbBooksById[mjbBid] || qaBookTitleById[mjbBid] || null;
+      var bookTitle = bookObj ? bookObj.title : (mjbMeta ? mjbMeta.title : ("کتاب " + mjbBid));
+      var pdfName = bookObj && bookObj.pdf ? bookObj.pdf : (mjbMeta && mjbMeta.pdf_filename ? mjbMeta.pdf_filename : "");
+      var info = {
+        bookIdx: bIdx,
+        bookObj: bookObj,
+        bookTitle: bookTitle,
+        pdfName: pdfName,
+        bookKey: pdfName || ("mjb:" + mjbBid),
+        author: (bookObj && bookObj.author) || (mjbMeta && mjbMeta.author) || "",
+        normTitle: normalizeQaTextFast(bookTitle)
+      };
+      qaBookInfoCache[mjbBid] = info;
+      return info;
+    }
+
     var entries = qaIdx.entries;
     var total = entries.length;
     var cursor = 0;
@@ -7048,24 +7112,19 @@ html[data-theme="dark"] {
           var preview = String(item[2] || "");
           var qPage = parseInt(item[3], 10) || 0;
           var aPage = parseInt(item[4], 10) || qPage;
-
-          var bIdx = state.bookByMjbId[mjbBid];
-          if (bIdx === undefined) bIdx = -1;
-          var bookObj = bIdx >= 0 ? state.books[bIdx] : null;
-          var mjbMeta = state.mjbBooksById[mjbBid] || qaBookTitleById[mjbBid] || null;
-          var bookTitle = bookObj ? bookObj.title : (mjbMeta ? mjbMeta.title : ("کتاب " + mjbBid));
-          var pdfName = bookObj && bookObj.pdf ? bookObj.pdf : (mjbMeta && mjbMeta.pdf_filename ? mjbMeta.pdf_filename : "");
-          var href = pdfName ? ("../PDF/" + pdfName + "#page=" + (qPage || 1)) : "";
-          var raw = preview + " : " + bookTitle + (qPage > 0 ? " صفحہ: " + qPage : "");
-          var norm = raw.replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
-          var topicNorm = preview.replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+          var info = getQaBookInfo(mjbBid);
+          var bookObj = info.bookObj;
+          var pdfName = info.pdfName;
+          var pageSuffix = qPage > 0 ? (" صفحہ: " + qPage) : "";
+          var raw = preview + " : " + info.bookTitle + pageSuffix;
+          var topicNorm = normalizeQaTextFast(preview);
 
           var rec = {
             id: 1000000 + i,
             kind: "qa",
             qaId: qaId,
             mjbBookId: mjbBid,
-            href: href,
+            href: pdfName ? ("../PDF/" + pdfName + "#page=" + (qPage || 1)) : "",
             page: qPage,
             answerPage: aPage,
             pdf: pdfName,
@@ -7074,11 +7133,11 @@ html[data-theme="dark"] {
             raw: raw,
             topic: preview,
             topicNorm: topicNorm,
-            norm: norm,
-            bookIdx: bIdx,
-            bookKey: pdfName || ("mjb:" + mjbBid),
-            bookTitle: bookTitle,
-            author: (bookObj && bookObj.author) || (mjbMeta && mjbMeta.author) || ""
+            norm: topicNorm + " : " + info.normTitle + pageSuffix,
+            bookIdx: info.bookIdx,
+            bookKey: info.bookKey,
+            bookTitle: info.bookTitle,
+            author: info.author
           };
           state.corpus.push(rec);
           if (bookObj) {
@@ -7088,8 +7147,6 @@ html[data-theme="dark"] {
         }
         cursor = end;
         if (cursor < total) {
-          var pct = Math.round((cursor / total) * 100);
-          updateQaLoadPill("", "سوال و جواب فہرست: " + pct + "%");
           setTimeout(step, 0);
         } else {
           state.qaMerged = true;
@@ -7125,21 +7182,25 @@ html[data-theme="dark"] {
     }
     if (!forceRefresh && mjbQaLoadPromise) return mjbQaLoadPromise;
     state.mjbStatus = "loading";
-    updateQaLoadPill("", "سوال و جواب لوڈ ہو رہا ہے...");
+
+    var booksIdxPromise = (!forceRefresh && mjbBookStore)
+      ? mjbBookStore.getItem("mjb_books_idx_v1").catch(function () { return null; })
+      : Promise.resolve(null);
+    var qaIdxPromise = (!forceRefresh && mjbBookStore)
+      ? mjbBookStore.getItem("mjb_qa_idx_v1").catch(function () { return null; })
+      : Promise.resolve(null);
 
     mjbQaLoadPromise = resolveMjbBases().then(function (bases) {
-      var booksIdxPromise = (!forceRefresh && mjbBookStore)
-        ? mjbBookStore.getItem("mjb_books_idx_v1").catch(function () { return null; })
-        : Promise.resolve(null);
-      var qaIdxPromise = (!forceRefresh && mjbBookStore)
-        ? mjbBookStore.getItem("mjb_qa_idx_v1").catch(function () { return null; })
-        : Promise.resolve(null);
-
       return Promise.all([booksIdxPromise, qaIdxPromise]).then(function (cachedPair) {
         var cachedBooks = cachedPair[0];
         var cachedQa = cachedPair[1];
+        var haveCachedBooks = !!(cachedBooks && Array.isArray(cachedBooks.books));
+        var haveCachedQa = !!(cachedQa && Array.isArray(cachedQa.entries));
+        if (!haveCachedBooks || !haveCachedQa) {
+          updateQaLoadPill("", "سوال و جواب لوڈ ہو رہا ہے...");
+        }
 
-        var pBooks = (cachedBooks && Array.isArray(cachedBooks.books))
+        var pBooks = haveCachedBooks
           ? Promise.resolve(cachedBooks)
           : fetchTextWithProgress(bases.meta + "index.js", 640000, null)
               .catch(function () { return fetchTextWithProgress(bases.metaFallback + "index.js", 640000, null); })
@@ -7149,7 +7210,7 @@ html[data-theme="dark"] {
                 return parsed;
               });
 
-        var pQa = (cachedQa && Array.isArray(cachedQa.entries))
+        var pQa = haveCachedQa
           ? Promise.resolve(cachedQa)
           : fetchTextWithProgress(bases.lfs + "qa_index.js", 25282485, function (pct) {
               updateQaLoadPill("", "سوال و جواب: " + pct + "%");
@@ -13884,7 +13945,7 @@ html[data-theme="dark"] {
           window.location.reload();
         }
       });
-      navigator.serviceWorker.register("sw.js?v=12", { scope: "./" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=13", { scope: "./" }).then(function (reg) {
         reg.update();
       }).catch(function () {});
     }
