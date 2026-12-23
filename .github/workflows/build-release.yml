@@ -446,7 +446,7 @@ jobs:
           OFFLINE_SIZE="$(du -h "release/Maktabatullah-v${VERSION}-offline.apk" | cut -f1)"
           LIVE_SIZE="$(du -h release/Maktabatullah-live.apk | cut -f1)"
           EXE_SIZE="$(du -h release/Maktabatullah-portable.exe | cut -f1)"
-          SHORT_SHA="${GITHUB_SHA::7}"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
           BUILD_DATE="$(date -u '+%Y-%m-%d %H:%M UTC')"
           RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}"
 
@@ -466,7 +466,7 @@ jobs:
 
           Android (offline + live) · Windows portable · Urdu RTL · No account · No tracking
 
-          Built from commit `${SHORT_SHA}` on ${BUILD_DATE}
+          Built from commit \`${SHORT_SHA}\` on ${BUILD_DATE}
 
           </div>
 
@@ -474,16 +474,16 @@ jobs:
 
           | Choose | File | Size | Direct download |
           |---|---|---|---|
-          | 🟢 **Live APK — recommended daily driver** | `Maktabatullah-live.apk` | ${LIVE_SIZE} | **[⬇️ Download Live APK](${RELEASE_URL}/Maktabatullah-live.apk)** |
-          | 📴 **Offline APK — frozen / no-internet devices** | `Maktabatullah-v${VERSION}-offline.apk` | ${OFFLINE_SIZE} | **[⬇️ Download Offline APK](${RELEASE_URL}/Maktabatullah-v${VERSION}-offline.apk)** |
-          | 📴 Offline APK (stable link) | `Maktabatullah-offline.apk` | ${OFFLINE_SIZE} | **[⬇️ Download](${RELEASE_URL}/Maktabatullah-offline.apk)** |
-          | 🪟 **Windows 10/11 portable EXE** | `Maktabatullah-portable.exe` | ${EXE_SIZE} | **[⬇️ Download portable EXE](${RELEASE_URL}/Maktabatullah-portable.exe)** |
+          | 🟢 **Live APK — recommended daily driver** | \`Maktabatullah-live.apk\` | ${LIVE_SIZE} | **[⬇️ Download Live APK](${RELEASE_URL}/Maktabatullah-live.apk)** |
+          | 📴 **Offline APK — frozen / no-internet devices** | \`Maktabatullah-v${VERSION}-offline.apk\` | ${OFFLINE_SIZE} | **[⬇️ Download Offline APK](${RELEASE_URL}/Maktabatullah-v${VERSION}-offline.apk)** |
+          | 📴 Offline APK (stable link) | \`Maktabatullah-offline.apk\` | ${OFFLINE_SIZE} | **[⬇️ Download](${RELEASE_URL}/Maktabatullah-offline.apk)** |
+          | 🪟 **Windows 10/11 portable EXE** | \`Maktabatullah-portable.exe\` | ${EXE_SIZE} | **[⬇️ Download portable EXE](${RELEASE_URL}/Maktabatullah-portable.exe)** |
 
           - **Offline APK:** the full app is inside the file, works with **no internet ever**, install again to update (your data is kept).
           - **Live APK:** install once and forget, needs internet only for the **first launch**, updates itself from the web afterwards.
           - **Portable EXE:** single file for Windows, **no install**, works offline.
 
-          > 🔐 Verify downloads with `SHA256SUMS.txt` (attached below).
+          > 🔐 Verify downloads with \`SHA256SUMS.txt\` (attached below).
 
           ## ✨ Changes in this release
 
@@ -495,7 +495,7 @@ jobs:
           ## 📦 What is inside
 
           - **221,900 topics** from **620 books** of Fatawa, Fiqh, Tafsir and Lughat.
-          - The complete 41.6 MB `data.AM` index is bundled in the **offline APK** and **portable EXE** — search works with zero internet, forever.
+          - The complete 41.6 MB \`data.AM\` index is bundled in the **offline APK** and **portable EXE** — search works with zero internet, forever.
           - Urdu RTL interface, regex-style Urdu operators, synonyms, English → Urdu search, books directory, TOCs, bookmarks with notes, export/print and fiqh calculators.
           - Android: pure native WebView shell, immersive sticky fullscreen, Android 7.0+ (API 24+), no third-party wrapper chrome.
 
@@ -503,10 +503,10 @@ jobs:
 
           | Variant | Best for | Updates |
           |---|---|---|
-          | 🟢 **Live APK** (`Maktabatullah-live.apk`) — recommended | Normal daily use on a phone that sometimes has internet | Install **once**. After the first load the site's service worker caches everything, the app works offline, and new versions arrive silently from GitHub Pages. |
-          | 📴 **Offline APK** (`Maktabatullah-v${VERSION}-offline.apk`) | Frozen/archived deployments, devices that will never see internet, or users who want a fixed version | Rebuilt on every commit. To update, install the new APK over the old one; the same permanent key and a higher versionCode keep your data. |
+          | 🟢 **Live APK** (\`Maktabatullah-live.apk\`) — recommended | Normal daily use on a phone that sometimes has internet | Install **once**. After the first load the site's service worker caches everything, the app works offline, and new versions arrive silently from GitHub Pages. |
+          | 📴 **Offline APK** (\`Maktabatullah-v${VERSION}-offline.apk\`) | Frozen/archived deployments, devices that will never see internet, or users who want a fixed version | Rebuilt on every commit. To update, install the new APK over the old one; the same permanent key and a higher versionCode keep your data. |
 
-          **Important about data:** both APKs are signed with the **same permanent keystore**, so each variant updates itself over its own older versions. The live APK is a separate Android app (package id ends in `.live`), so its bookmarks/settings are **not shared** with the offline APK. If you switch variants, use **Settings → Backup (JSON) / Restore** in the app to move your data.
+          **Important about data:** both APKs are signed with the **same permanent keystore**, so each variant updates itself over its own older versions. The live APK is a separate Android app (package id ends in \`.live\`), so its bookmarks/settings are **not shared** with the offline APK. If you switch variants, use **Settings → Backup (JSON) / Restore** in the app to move your data.
 
           ${LIVE_NOTE}
 
@@ -517,7 +517,7 @@ jobs:
           3. Install and open **Maktabatullah**.
           4. **Live APK:** keep internet on for the first launch so the app can cache itself. After that it works offline. **Offline APK:** the full index is already inside — airplane mode works on the first launch.
 
-          > 🛡️ **If an OEM installer (for example Infinix XOS) hangs on "Installing…"** with a valid APK, temporarily turn off **Play Protect** during installation, then turn it back on. The APK is verified in CI with `zipalign -c 4` and `apksigner verify` before upload.
+          > 🛡️ **If an OEM installer (for example Infinix XOS) hangs on "Installing…"** with a valid APK, temporarily turn off **Play Protect** during installation, then turn it back on. The APK is verified in CI with \`zipalign -c 4\` and \`apksigner verify\` before upload.
 
           > 🧹 **Upgrading from an older build?** Builds before this release were signed with a temporary key, so uninstall that old copy **once**. Every release from now on is signed with the permanent key and installs directly over the previous one without losing app data.
 
@@ -526,14 +526,14 @@ jobs:
           1. Download **Maktabatullah-portable.exe**.
           2. Double-click it — nothing is installed and no admin rights are needed.
           3. The build is unsigned, so SmartScreen may warn: choose **More info → Run anyway**.
-          4. `F11` toggles fullscreen, `Esc` leaves fullscreen.
-          5. Optional: put a folder named `PDF` next to the EXE with your book PDFs (file names must match the index) for offline page viewing.
+          4. \`F11\` toggles fullscreen, \`Esc\` leaves fullscreen.
+          5. Optional: put a folder named \`PDF\` next to the EXE with your book PDFs (file names must match the index) for offline page viewing.
 
           ## 🔄 Updates and caches
 
           - **Live APK / PWA:** GitHub Pages caches assets for roughly **10 minutes**. If an update is not visible yet, fully close and reopen the app once.
-          - **Offline APK / EXE:** install the new offline APK or replace the EXE. The version code and version name are generated from this workflow run (`versionCode ${VERSION_CODE}`, `versionName ${VERSION}`).
-          - Versioning is automatic: every push to `main` publishes the next `vX.Y.Z` release.
+          - **Offline APK / EXE:** install the new offline APK or replace the EXE. The version code and version name are generated from this workflow run (\`versionCode ${VERSION_CODE}\`, \`versionName ${VERSION}\`).
+          - Versioning is automatic: every push to \`main\` publishes the next \`vX.Y.Z\` release.
 
           ## ⚠️ Notes
 
@@ -543,10 +543,10 @@ jobs:
 
           ## 🧾 Verify
 
-          ```bash
+          \`\`\`bash
           sha256sum -c SHA256SUMS.txt
           # Windows: certutil -hashfile Maktabatullah-portable.exe SHA256
-          ```
+          \`\`\`
 
           **Documentation:** [README](https://github.com/${GITHUB_REPOSITORY}#readme) ·
           [Urdu handbook](https://github.com/${GITHUB_REPOSITORY}/blob/main/CLIENT-README.md) ·
