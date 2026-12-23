@@ -2,11 +2,11 @@
 'use strict';
 
 /**
- * Copies the exact set of runtime files the app needs into a clean staging
- * folder. Used by both the Android (Capacitor) and Windows (Electron) jobs so
- * the packaged apps contain the same, complete, offline web build.
+ * Copies the exact runtime files the app needs into a clean staging folder.
+ * Used by the Android (bundled APK), Windows (portable EXE) and PWA builds so
+ * every package contains the same complete offline web build.
  *
- * Usage: node build/scripts/stage-web.js <destination-folder>
+ * Usage: APP_VERSION=1.2.3 node build/scripts/stage-web.js <destination-folder>
  */
 
 const fs = require('fs');
@@ -14,9 +14,8 @@ const path = require('path');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const destination = path.resolve(process.argv[2] || path.join(repoRoot, 'build', 'staging'));
+const appVersion = (process.env.APP_VERSION || 'dev').replace(/^v/, '').trim() || 'dev';
 
-// Everything the browser app needs at runtime. Keep this list in sync with
-// sw.js CORE_ASSETS and the <script>/<link> tags in index.html.
 const RUNTIME_FILES = [
   'index.html',
   'help.html',
@@ -37,7 +36,7 @@ const RUNTIME_FILES = [
 ];
 
 function fail(message) {
-  console.error('\n❌ ' + message + '\n');
+  console.error('\nERROR: ' + message + '\n');
   process.exit(1);
 }
 
@@ -64,15 +63,30 @@ for (const name of RUNTIME_FILES) {
     fail('Missing runtime file: ' + name);
   }
   const target = path.join(destination, name);
-  fs.copyFileSync(source, target);
+  if (name === 'sw.js') {
+    const swSource = fs.readFileSync(source, 'utf8');
+    const versionedCacheName = 'maktabatullah-v' + appVersion;
+    const patched = swSource.replace(
+      /const CACHE_NAME = '[^']*';/,
+      "const CACHE_NAME = '" + versionedCacheName + "';"
+    );
+    if (patched === swSource && !swSource.includes(versionedCacheName)) {
+      fail('Could not version the service worker cache name in sw.js');
+    }
+    fs.writeFileSync(target, patched, 'utf8');
+  } else {
+    fs.copyFileSync(source, target);
+  }
   totalBytes += fs.statSync(target).size;
 }
 
 console.log(
-  '✅ Staged ' +
+  'Staged ' +
     RUNTIME_FILES.length +
     ' files (' +
     (totalBytes / (1024 * 1024)).toFixed(1) +
-    ' MB, data.AM included) → ' +
+    ' MB, data.AM included, cache maktabatullah-v' +
+    appVersion +
+    ') -> ' +
     path.relative(repoRoot, destination)
 );

@@ -10,12 +10,12 @@
 
 **Maktabatullah (مکتبۃ اللہ)** is an offline-first, backend-free, single-page research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **~221,900 topic records from ~620 classical Urdu/Arabic book PDFs** and searches them in milliseconds with an **Urdu regex-style operator language**, automatic synonym expansion, diacritic-insensitive matching and English→Urdu query translation.
 
-Shipped as: **PWA**, **Android APK** (Capacitor 7), **Windows portable EXE** (Electron 40). All work fully offline.
+Shipped as: **PWA**, **two Android APKs** (native WebView: self-updating **Live** + fully bundled **Offline**), **Windows portable EXE** (Electron 40). All work fully offline.
 
 Key facts:
 - **No backend. No PHP. No MySQL/SQL database.** No server code, no accounts, no analytics. (Despite living in `www`, nothing is server-side.)
 - UI is **Urdu, RTL** (`<html lang="ur" dir="rtl">`), with bilingual (Urdu/English) docs.
-- Tech: Vanilla JavaScript + jQuery (barely used) + localForage + Service Worker + Capacitor + Electron + GitHub Actions.
+- Tech: Vanilla JavaScript + jQuery (barely used) + localForage + Service Worker + native Android WebView/Gradle flavors + Electron + GitHub Actions.
 - The whole app (HTML + CSS + JS, ~13,100+ lines, ~534 KB) lives in **`index.html`**.
 - PDFs are **not** shipped (copyright). Only the index is.
 
@@ -34,7 +34,7 @@ fatawa-and-fiqh/
 ├── index.html                 534 KB  ENTIRE APP: markup, CSS, all JS (search engine, UI, modals, tools)
 ├── help.html                  14 KB   Standalone Urdu operator & shortcut guide
 ├── vid.html                   10 KB   Video player page for video/YouTube index entries
-├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-v13'
+├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-vX.Y.Z' (rewritten each release)
 ├── manifest.json / manifest.webmanifest   identical PWA manifests (ur, rtl, standalone, theme #065f38)
 ├── data.AM                    41.6 MB MAIN DATASET: 221,900 topic records (text, UTF-8, CRLF)
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
@@ -53,11 +53,16 @@ fatawa-and-fiqh/
 │   ├── pdfchatbot_metadata.json            (2.9 MB) per-book Drive folder + page image pattern
 │   └── pdfrendering_detailed_summary.json  (1.8 MB) per-book render job status
 ├── PDF/some.txt               placeholder (real PDFs NOT in repo)
+├── version.json               1 KB  Last released version/versionCode written back by CI
+├── android/                   Pure native Android WebView project (Gradle 8.7, AGP 8.5.2, JDK 17)
+│   ├── app/src/main/java/com/maktabatullah/fatawa/MainActivity.java
+│   ├── app/src/bundled/assets/web/   Generated in CI: full offline app (index, data.AM, sw, icons)
+│   ├── app/src/live/assets/          Thin live flavor (no bundled web assets)
+│   └── EXPECTED-KEYSTORE-SHA256.txt  Permanent signing certificate fingerprint checked by CI
 ├── build/
-│   ├── scripts/stage-web.js   copies runtime files into a staging dir for APK/EXE
-│   ├── android/               Capacitor project (package.json, capacitor.config.json, scripts/patch-android.js)
+│   ├── scripts/stage-web.js   copies/versions runtime files into a clean staging dir for APK/EXE
 │   └── electron/              Electron project (main.js, package.json, build-resources/icon.png)
-├── .github/workflows/build-release.yml    CI: builds APK + EXE, publishes GitHub release
+├── .github/workflows/build-release.yml    CI: builds both APK flavors + EXE, publishes GitHub release
 └── .gitignore                 ignores build outputs, keystores/signing, node_modules, logs
 ```
 
@@ -147,7 +152,7 @@ Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`**
 Backup/Restore = JSON export (`version: 3`; imports v2 & v3) of bookmarks, recent, history, toggles, settings.
 
 ### 4.3 Caches
-- Cache API: `maktabatullah-v13` (shell + static assets). `.AM` and `.pdf` always go to network/filesystem.
+- Cache API: `maktabatullah-vX.Y.Z` (shell + static assets). `.AM` and `.pdf` always go to network/filesystem.
 - In-memory: `state.searchCache` (Map), fuzzy vocabulary (`fuzzyVocab`, "did you mean" `dymCache`).
 
 ---
@@ -217,10 +222,10 @@ Semantics: clauses OR; tokens within a clause AND (any order if "any order" on, 
 
 - **Run locally**: any static server (`python -m http.server`, `npx serve`, or the existing `www` Apache/PHP). Must be served over HTTP(S) (not `file://`) for XHR/service worker.
 - **Staging**: `node build/scripts/stage-web.js <dest>` copies `RUNTIME_FILES` (index.html, help.html, vid.html, sw.js, both manifests, jquery, localforage, fatawa.js, fatawa_eng.js, eng_ur_db.js, drive_pages_map.js, data.AM, 3 icons) and fails if `data.AM` < 10 MB. **Keep this list in sync with `sw.js` assets and `index.html` script tags.**
-- **Android**: `build/android` — Capacitor 7; `patch-android.js` sets immersive fullscreen; release signed with repo secrets `ANDROID_KEYSTORE_BASE64/_PASSWORD`, `ANDROID_KEY_ALIAS/_PASSWORD` (falls back to debug APK). `versionCode` = workflow run number. `data.AM` bundled in `assets/public`.
-- **Windows**: `build/electron` — Electron 40.10.6 + electron-builder 26.18.1; appId `com.maktabatullah.fatawa`; portable x64 `Maktabatullah-Windows-Portable.exe`; `main.js` serves `process.resourcesPath/web` from a loopback-only HTTP server (`127.0.0.1`, random port) and also looks for a `PDF` folder in resources.
-- **CI/CD**: `.github/workflows/build-release.yml` on every push to `main`: compute next `vX.Y.Z` tag → Android job (Ubuntu, JDK 21) → Windows job → release job (SHA256SUMS.txt, bilingual notes, GitHub Release). Nothing is built locally.
-- **Update caveat**: when changing cached assets, bump `CACHE_NAME` in `sw.js` and the `?v=` query on `eng_ur_db.js/fatawa.js/fatawa_eng.js` script tags.
+- **Android**: `android/` — pure native WebView (no Capacitor). Product flavors `bundled` (offline; assets served via `WebViewAssetLoader` at `https://appassets.androidplatform.net/assets/web/index.html`) and `live` (thin; opens `https://yasinullah.github.io/fatawa-and-fiqh/index.html`, package id `.live`). compileSdk/targetSdk 34, minSdk 24, Gradle 8.7, AGP 8.5.2, JDK 17. `versionCode` = workflow run number + 1000; release signing from `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` with V1+V2+V3 enabled. Both flavors share `MainActivity` (sticky immersive fullscreen, IME-only insets, cookies/third-party cookies, crash screen, file chooser, audio permission), and CI verifies both with `zipalign -c 4` + `apksigner` against `android/EXPECTED-KEYSTORE-SHA256.txt`. `data.AM` is bundled only in the `bundled` flavor.
+- **Windows**: `build/electron` — Electron 40.10.6 + electron-builder 26.18.1; appId `com.maktabatullah.fatawa`; portable x64 `Maktabatullah-portable.exe`; `main.js` serves `process.resourcesPath/web` from a loopback-only HTTP server (`127.0.0.1`, random port) and also looks for a `PDF` folder in resources.
+- **CI/CD**: `.github/workflows/build-release.yml` on every push to `main`: compute next `vX.Y.Z` tag → Android job (Ubuntu, JDK 17) → Windows job → release job (versioned offline APK + stable alias + `Maktabatullah-live.apk` + `Maktabatullah-portable.exe` + `SHA256SUMS.txt` + `live-build.json`, bilingual notes). The live APK is reused when the Android shell hash (`android/**`, icon, live URL) matches the previous release. The release job also commits the new version back into `version.json`, `build/electron/package.json` and `sw.js`. Nothing is built locally.
+- **Update caveat**: the release workflow stamps a new `maktabatullah-vX.Y.Z` cache name into `sw.js` on every release; `stage-web.js` also versions the staged copy for APK/EXE builds. If editing manually, bump it too.
 - **GitHub Pages** deployment is also supported.
 
 ---

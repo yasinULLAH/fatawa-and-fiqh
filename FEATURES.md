@@ -3,9 +3,9 @@
 
 **Application:** Maktabatullah / Maktaba Jibreel Advanced Search Engine
 **Type:** Offline-first, static, single-page research application (PWA)
-**Version:** 5 (service worker `maktabatullah-v13`, data flag `db = "3"`)
+**Version:** 5 (service worker cache `maktabatullah-vX.Y.Z`, data flag `db = "3"`)
 **Author:** Yasin Ullah — Bannu Software Solutions
-**Platforms:** Desktop and mobile browsers (Chrome, Edge, Firefox, Safari); installable PWA; **Android APK** and **Windows portable EXE** built by GitHub Actions
+**Platforms:** Desktop and mobile browsers (Chrome, Edge, Firefox, Safari); installable PWA; **Live Android APK**, **Offline Android APK** and **portable Windows EXE** built by GitHub Actions
 **Backend:** None — 100% client-side
 
 > This report documents every module, capability, interaction and data flow present in the current build, including the additions made after the original release: the rewritten recursive operator engine, six persisted search toggles, live search suggestions, boolean exclusion (`-`), exact phrase quotes, results-by-book breakdown, books directory with categories/sorting and per-book TOC, upgraded PDF viewer (page navigation, same-page topics panel, 404 fallback), local PDF attachment, categorized bookmarks with notes and recently viewed history, Fiqh glossary/synonym explorer & Zakat calculator (`Alt+T`), versioned JSON backup/restore (`version: 3`), themes and four typography families including Calibri, service-worker offline shell, mobile tab bar, help page and upgraded video player, plus transitive Urdu synonym closure, inflection/prefix-aware synonym lookup, curated Roman Urdu & English inflection translation with typo correction, and verified "did you mean" alternatives for few- or zero-result searches.
@@ -32,21 +32,23 @@
 
 | Deliverable | Direct link | Notes |
 |---|---|---|
-| 🤖 **Android APK** | [Maktabatullah-Android.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk) | Immersive fullscreen, Android 6.0+, `data.AM` bundled inside the APK |
-| 🪟 **Windows portable EXE** | [Maktabatullah-Windows-Portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe) | Single file, no installer, no admin rights, starts fullscreen |
-| 🏷️ **Latest release** | [Releases page](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest) | Version, changelog, SHA-256 checksums |
+| 🟢 **Live Android APK (recommended)** | [Maktabatullah-live.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-live.apk) | Thin WebView shell; install once, first launch needs internet, then works offline and self-updates from GitHub Pages |
+| 📴 **Offline Android APK** | [Maktabatullah-offline.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-offline.apk) | Immersive fullscreen, Android 7.0+, complete `data.AM` bundled inside, works with no internet ever; install again to update |
+| 🪟 **Windows portable EXE** | [Maktabatullah-portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-portable.exe) | Single file, no installer, no admin rights, starts fullscreen, fully offline |
+| 🏷️ **Latest release** | [Releases page](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest) | Versioned offline APK, live APK, EXE, changelog, `SHA256SUMS.txt`, `live-build.json` |
 | ⚙️ **Build workflow** | [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) | Runs on every push to `main` |
 
 **How the pipeline works**
 
-1. **Versioning** — the next semantic version is derived from the newest `v*` tag (`v1.0.0` → `v1.0.1` …). A manual run can override it. Android `versionCode` = workflow run number.
-2. **Android** — Ubuntu runner: JDK 21 + Android SDK 35, Capacitor 7 project generated on the fly, version/signing injected, `MainActivity` patched for immersive sticky fullscreen, `largeHeap` enabled, APK built and verified (`assets/public/data.AM` must exist).
-3. **Windows** — `windows-latest`: Electron 40 + electron-builder `portable` target. The app is served from a loopback-only HTTP server so XHR, the service worker and PDF iframes work exactly like the website; a `PDF` folder next to the EXE is served automatically.
-4. **Release** — both artifacts are downloaded, hashed (`SHA256SUMS.txt`), and published with bilingual notes containing a download table, changelog since the previous tag, install instructions and verification steps.
+1. **Versioning** — the next semantic version is derived from the newest `v*` tag (`v1.0.24` → `v1.0.25` …). A manual run can override it. `versionCode` = workflow run number + fixed offset, so Android never sees a downgrade. The release job writes the released version back into `version.json`, `build/electron/package.json` and the `sw.js` cache name.
+2. **Android** — Ubuntu runner: JDK 17, Gradle 8.7, Android SDK 34 (`platforms;android-34`, `build-tools;34.0.0`). A pure native WebView project (`android/`) builds **two flavors in one project**: `bundled` (full offline app served through `WebViewAssetLoader` at a secure `https://appassets.androidplatform.net/assets/web/` origin) and `live` (thin shell pointing at the GitHub Pages PWA, package id `.live` so both can coexist). Both are signed with the permanent keystore (V1+V2+V3), checked with `zipalign -c 4` and `apksigner verify --verbose --print-certs`, and compared against the recorded certificate SHA-256.
+3. **Live APK reuse** — `android/**`, the app icon and the live URL are fingerprinted into `live-build.json`. If the shell did not change, the previous live APK is reused (still verified) instead of rebuilt; app content updates reach live users through the service worker.
+4. **Windows** — `windows-latest`: Electron 40 + electron-builder `portable` target. The app is served from a loopback-only HTTP server so XHR, the service worker and PDF iframes work exactly like the website; a `PDF` folder next to the EXE is served automatically. `data.AM` is embedded in the EXE.
+5. **Release** — all artifacts are downloaded, hashed (`SHA256SUMS.txt`), and published with bilingual notes containing the download table, changelog since the previous tag, install instructions, Play Protect tip, variant/data-sharing explanation and verification steps.
 
-**Signing:** the APK is signed with a keystore kept only in repository secrets, so future APKs update over older installs and keep user bookmarks. Missing secrets → automatic debug-APK fallback.
+**Signing:** both APKs use one permanent RSA 2048 keystore (10,000 days validity) kept only in repository secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). The certificate fingerprint is recorded in `android/EXPECTED-KEYSTORE-SHA256.txt`; CI fails if the restored key or either APK does not match it. There is no debug-APK fallback — a release is never published unsigned.
 
-**Offline behaviour:** both installers bundle the full 41.6 MB `data.AM`, so search and every app module work with no internet. The copyrighted PDF books are **not** bundled; page viewing requires the matching PDFs on the device.
+**Offline behaviour:** the Offline APK and portable EXE bundle the full 41.6 MB `data.AM`, so search and every app module work with no internet. The Live APK needs internet only for its first load, then the site's service worker caches the app. The copyrighted PDF books are **not** bundled; page viewing requires the matching PDFs on the device.
 
 ---
 
@@ -160,7 +162,7 @@
 | `jquery.min.js` | Loaded with the shell (legacy support) |
 | `help.html` | Standalone Urdu operator/shortcut guide with `?q=` demos & synced font preference |
 | `vid.html` | Video player (title, YouTube button & inline embed, local video file picker, speed, theme/font sync, shortcuts) |
-| `sw.js` | Service worker `maktabatullah-v13` (precache + `ignoreSearch` offline match + runtime strategies) |
+| `sw.js` | Service worker `maktabatullah-vX.Y.Z` (precache + `ignoreSearch` offline match + runtime strategies) |
 | `manifest.webmanifest` | PWA metadata (RTL Urdu, standalone, colors, `224×222` icon) |
 | `icon.png` | Application icon (`224×222`) |
 | `PDF/some.txt` | Placeholder — PDFs are not distributed |

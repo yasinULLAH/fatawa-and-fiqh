@@ -1,8 +1,8 @@
-name: Build & Release (APK + Portable EXE)
+name: Build & Release (Offline APK + Live APK + Portable EXE)
 
-# Every push to main builds the next version and publishes a GitHub Release.
-# Nothing is built on your PC — all Android/Windows toolchains run on GitHub's
-# runners, so the repository stays small and your drive stays clean.
+# Every push to main builds and publishes the next version. All Android and
+# Windows toolchains run on GitHub's runners, so nothing heavy is built or kept
+# on the local machine.
 
 on:
   push:
@@ -18,55 +18,59 @@ on:
 permissions:
   contents: read
 
-# Serialise releases so two quick pushes cannot compute the same version.
 concurrency:
   group: build-release-${{ github.ref }}
   cancel-in-progress: false
 
 env:
+  APP_NAME: Maktabatullah
   NODE_VERSION: "22"
-  ANDROID_COMPILE_SDK: "35"
-  ANDROID_BUILD_TOOLS: "35.0.0"
+  ANDROID_COMPILE_SDK: "34"
+  ANDROID_BUILD_TOOLS: "34.0.0"
+  LIVE_URL: "https://yasinullah.github.io/fatawa-and-fiqh/index.html"
+  VERSION_CODE_OFFSET: "1000"
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # 1. Resolve the next semantic version from existing tags
-  # ---------------------------------------------------------------------------
   prepare:
-    name: Prepare version
+    name: Prepare version and live-shell cache
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
       version_code: ${{ steps.version.outputs.version_code }}
-      previous_tag: ${{ steps.version.outputs.previous_tag }}
       tag: ${{ steps.version.outputs.tag }}
+      previous_tag: ${{ steps.version.outputs.previous_tag }}
+      reuse_live: ${{ steps.live.outputs.reuse_live }}
+      shell_hash: ${{ steps.live.outputs.shell_hash }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - name: Calculate version
+      - name: Calculate next version
         id: version
         shell: bash
         env:
           INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
-          PREV_TAG=""
+          PREV_TAG="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1 || true)"
           if [ -n "${INPUT_VERSION:-}" ]; then
             VERSION="${INPUT_VERSION#v}"
+          elif [ -n "$PREV_TAG" ]; then
+            BASE="${PREV_TAG#v}"
+            MAJOR="$(echo "$BASE" | cut -d. -f1)"
+            MINOR="$(echo "$BASE" | cut -d. -f2)"
+            PATCH="$(echo "$BASE" | cut -d. -f3)"
+            VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
+          elif [ -f version.json ]; then
+            BASE="$(jq -r '.version // "0.0.0"' version.json)"
+            MAJOR="$(echo "$BASE" | cut -d. -f1)"
+            MINOR="$(echo "$BASE" | cut -d. -f2)"
+            PATCH="$(echo "$BASE" | cut -d. -f3)"
+            VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
           else
-            PREV_TAG="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)"
-            if [ -z "$PREV_TAG" ]; then
-              VERSION="1.0.0"
-            else
-              BASE="${PREV_TAG#v}"
-              MAJOR="$(echo "$BASE" | cut -d. -f1)"
-              MINOR="$(echo "$BASE" | cut -d. -f2)"
-              PATCH="$(echo "$BASE" | cut -d. -f3)"
-              VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
-            fi
+            VERSION="1.0.0"
           fi
 
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -74,36 +78,74 @@ jobs:
             exit 1
           fi
 
+          VERSION_CODE=$(( GITHUB_RUN_NUMBER + VERSION_CODE_OFFSET ))
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-          echo "version_code=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
-          echo "Resolved version: v$VERSION (versionCode ${{ github.run_number }})"
+          echo "Next version: v$VERSION (versionCode $VERSION_CODE)"
 
-  # ---------------------------------------------------------------------------
-  # 2. Android APK — Capacitor + Gradle, fully offline assets inside the APK
-  # ---------------------------------------------------------------------------
+      - name: Detect whether the live APK shell changed
+        id: live
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV_TAG: ${{ steps.version.outputs.previous_tag }}
+        run: |
+          set -euo pipefail
+          {
+            find android -type f \
+              ! -path 'android/app/src/bundled/assets/*' \
+              ! -path 'android/app/src/live/assets/*' \
+              ! -path 'android/keystore/*' \
+              ! -path 'android/.gradle/*' \
+              ! -path 'android/build/*' \
+              ! -path 'android/app/build/*' \
+              -print0 | sort -z | xargs -0 -r sha256sum
+            sha256sum icon-512.png
+            printf 'LIVE_URL=%s\nAPP_NAME=%s\n' "$LIVE_URL" "$APP_NAME"
+          } > live-shell-input.txt
+          SHELL_HASH="$(sha256sum live-shell-input.txt | cut -d' ' -f1)"
+          REUSE_LIVE=false
+          PREV_SHELL=""
+
+          if [ -n "${PREV_TAG:-}" ]; then
+            ASSETS="$(gh release view "$PREV_TAG" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+            if echo "$ASSETS" | grep -qx 'Maktabatullah-live.apk' && echo "$ASSETS" | grep -qx 'live-build.json'; then
+              TMP_DIR="$(mktemp -d)"
+              if gh release download "$PREV_TAG" --pattern 'live-build.json' --dir "$TMP_DIR" --clobber 2>/dev/null; then
+                PREV_SHELL="$(jq -r '.shellHash // empty' "$TMP_DIR/live-build.json" 2>/dev/null || true)"
+              fi
+              if [ -n "$PREV_SHELL" ] && [ "$PREV_SHELL" = "$SHELL_HASH" ]; then
+                REUSE_LIVE=true
+              fi
+            fi
+          fi
+
+          echo "shell_hash=$SHELL_HASH" >> "$GITHUB_OUTPUT"
+          echo "reuse_live=$REUSE_LIVE" >> "$GITHUB_OUTPUT"
+          echo "Android shell hash: $SHELL_HASH"
+          echo "Reuse previous live APK: $REUSE_LIVE"
+
   android:
-    name: Build Android APK
+    name: Build Android APKs (offline + live)
     runs-on: ubuntu-latest
     needs: prepare
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: build/android/package-lock.json
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
 
       - name: Configure Android SDK
         shell: bash
@@ -123,9 +165,6 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$CMDLINE_TOOLS/bin" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
-          echo "Using Android SDK: $SDK_ROOT"
-          echo "Using cmdline-tools: $CMDLINE_TOOLS"
-          "$CMDLINE_TOOLS/bin/sdkmanager" --version
 
       - name: Install Android SDK packages
         shell: bash
@@ -140,104 +179,163 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('build/android/package-lock.json', 'build/android/package.json') }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle', 'android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             gradle-${{ runner.os }}-
 
-      - name: Stage offline web assets
-        run: node build/scripts/stage-web.js build/android/www
-
-      - name: Install Capacitor dependencies
-        working-directory: build/android
-        run: npm ci --no-audit --no-fund
-
-      - name: Generate Android project
-        working-directory: build/android
-        run: npx cap add android
-
-      - name: Sync web assets into the APK
-        working-directory: build/android
-        run: npx cap sync android
-
-      - name: Patch Android project (version, signing, fullscreen)
-        working-directory: build/android
+      - name: Stage bundled offline web app
         env:
           APP_VERSION: ${{ needs.prepare.outputs.version }}
-          APP_VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: node scripts/patch-android.js
+        run: node build/scripts/stage-web.js android/app/src/bundled/assets/web
 
-      - name: Build APK
-        working-directory: build/android/android
+      - name: Restore permanent release keystore
         shell: bash
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
-          chmod +x gradlew
-          if [ -f keystore/release.p12 ]; then
-            echo "Building signed release APK…"
-            ./gradlew assembleRelease --no-daemon --stacktrace
-          else
-            echo "No signing secret found — building debug APK…"
-            ./gradlew assembleDebug --no-daemon --stacktrace
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is missing. Add the four permanent signing secrets before releasing."
+            exit 1
           fi
+          mkdir -p android/keystore
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/keystore/release.keystore
+          test -s android/keystore/release.keystore
 
-      - name: Collect and verify APK
+      - name: Verify keystore fingerprint
         shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           set -euo pipefail
-          mkdir -p out
-          if [ -f build/android/android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp build/android/android/app/build/outputs/apk/release/app-release.apk out/Maktabatullah-Android.apk
-            SIGNED="release"
-          else
-            cp build/android/android/app/build/outputs/apk/debug/app-debug.apk out/Maktabatullah-Android.apk
-            SIGNED="debug"
-          fi
-
-          SIZE="$(stat -c%s out/Maktabatullah-Android.apk)"
-          echo "APK size: $((SIZE / 1024 / 1024)) MB ($SIGNED signed)"
-          if [ "$SIZE" -lt 8388608 ]; then
-            echo "::error::APK is unexpectedly small ($SIZE bytes) — data.AM was probably not bundled."
+          EXPECTED="$(tr -d ':[:space:]' < android/EXPECTED-KEYSTORE-SHA256.txt | tr 'A-F' 'a-f')"
+          ACTUAL="$(keytool -list -v -keystore android/keystore/release.keystore -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -i 'SHA256:' | head -n1 | awk '{print $2}' | tr -d ':[:space:]' | tr 'A-F' 'a-f')"
+          echo "Expected keystore SHA-256: $EXPECTED"
+          echo "Actual keystore SHA-256:   $ACTUAL"
+          if [ -z "$ACTUAL" ] || [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Restored keystore does not match the permanent Maktabatullah signing certificate."
             exit 1
           fi
 
-          unzip -l out/Maktabatullah-Android.apk | grep -q "assets/public/data.AM" \
-            || { echo "::error::data.AM is missing from the APK."; exit 1; }
-          unzip -l out/Maktabatullah-Android.apk | grep -q "assets/public/index.html" \
-            || { echo "::error::index.html is missing from the APK."; exit 1; }
+      - name: Build release APKs
+        working-directory: android
+        shell: bash
+        env:
+          APP_VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+          APP_VERSION_NAME: ${{ needs.prepare.outputs.version }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          REUSE_LIVE: ${{ needs.prepare.outputs.reuse_live }}
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          TASKS="assembleBundledRelease"
+          if [ "$REUSE_LIVE" != "true" ]; then
+            TASKS="$TASKS assembleLiveRelease"
+          fi
+          echo "Running: ./gradlew $TASKS"
+          ./gradlew $TASKS --no-daemon --stacktrace
 
-          DATA_BYTES="$(unzip -l out/Maktabatullah-Android.apk | awk '/assets\/public\/data.AM$/ {print $1}' | head -n1)"
+      - name: Collect, verify and checksum APKs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+          PREV_TAG: ${{ needs.prepare.outputs.previous_tag }}
+          SHELL_HASH: ${{ needs.prepare.outputs.shell_hash }}
+          REUSE_LIVE: ${{ needs.prepare.outputs.reuse_live }}
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}"
+          mkdir -p out
+          EXPECTED="$(tr -d ':[:space:]' < android/EXPECTED-KEYSTORE-SHA256.txt | tr 'A-F' 'a-f')"
+
+          verify_apk() {
+            local apk="$1"
+            local label="$2"
+            echo "--- Verifying $label: $apk ---"
+            "$BT/zipalign" -c 4 "$apk" > /dev/null
+            local certs
+            certs="$("$BT/apksigner" verify --verbose --print-certs "$apk")"
+            echo "$certs" | grep -E 'Verified using v[123] scheme|Signer #1 certificate (DN|SHA-256 digest)' || true
+            local digest
+            digest="$(echo "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n1 | tr -d ':[:space:]' | tr 'A-F' 'a-f')"
+            if [ -z "$digest" ] || [ "$digest" != "$EXPECTED" ]; then
+              echo "::error::$label APK certificate digest ($digest) does not match the permanent keystore ($EXPECTED)."
+              exit 1
+            fi
+          }
+
+          BUNDLED="$(find android/app/build/outputs/apk/bundled/release -name '*.apk' -type f | head -n1)"
+          if [ -z "$BUNDLED" ]; then
+            echo "::error::Bundled release APK was not produced."
+            exit 1
+          fi
+          cp "$BUNDLED" "out/Maktabatullah-v${VERSION}-offline.apk"
+          cp "$BUNDLED" "out/Maktabatullah-offline.apk"
+
+          if [ "$REUSE_LIVE" = "true" ]; then
+            echo "Live shell unchanged; reusing Maktabatullah-live.apk from $PREV_TAG"
+            gh release download "$PREV_TAG" --pattern 'Maktabatullah-live.apk' --dir out --clobber
+          else
+            LIVE="$(find android/app/build/outputs/apk/live/release -name '*.apk' -type f | head -n1)"
+            if [ -z "$LIVE" ]; then
+              echo "::error::Live release APK was not produced."
+              exit 1
+            fi
+            cp "$LIVE" "out/Maktabatullah-live.apk"
+          fi
+
+          verify_apk "out/Maktabatullah-v${VERSION}-offline.apk" "offline"
+          verify_apk "out/Maktabatullah-live.apk" "live"
+
+          echo "--- Bundled APK contents ---"
+          unzip -l "out/Maktabatullah-v${VERSION}-offline.apk" | grep -E 'assets/web/(index\.html|sw\.js|data\.AM)$' || true
+          unzip -l "out/Maktabatullah-v${VERSION}-offline.apk" | grep -q 'assets/web/index.html'
+          unzip -l "out/Maktabatullah-v${VERSION}-offline.apk" | grep -q 'assets/web/sw.js'
+          DATA_BYTES="$(unzip -l "out/Maktabatullah-v${VERSION}-offline.apk" | grep -E ' assets/web/data\.AM$' | awk '{print $1}' | head -n1)"
           echo "Bundled data.AM: ${DATA_BYTES:-0} bytes (expected 41601935)"
           if [ "${DATA_BYTES:-0}" -lt 40000000 ]; then
-            echo "::error::Bundled data.AM is truncated or missing."
+            echo "::error::Bundled data.AM is missing or truncated."
+            exit 1
+          fi
+
+          if unzip -l "out/Maktabatullah-live.apk" | grep -q 'assets/web/'; then
+            echo "::error::Live APK must stay thin (no bundled web assets)."
             exit 1
           fi
 
           echo "--- APK metadata ---"
-          "$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}/aapt" dump badging out/Maktabatullah-Android.apk \
-            | grep -E "^(package|application-label|sdkVersion|targetSdkVersion)" || true
-          if [ "$SIGNED" = "release" ]; then
-            "$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}/apksigner" verify --print-certs out/Maktabatullah-Android.apk
-          fi
+          "$BT/aapt" dump badging "out/Maktabatullah-v${VERSION}-offline.apk" | grep -E '^(package|application-label|sdkVersion|targetSdkVersion)' || true
+          "$BT/aapt" dump badging "out/Maktabatullah-live.apk" | grep -E '^(package|application-label|sdkVersion|targetSdkVersion)' || true
 
-      - name: Upload APK artifact
+          cat > out/live-build.json <<EOF
+          {
+            "app": "${APP_NAME}",
+            "shellHash": "${SHELL_HASH}",
+            "version": "${VERSION}",
+            "versionCode": ${VERSION_CODE},
+            "liveUrl": "${LIVE_URL}",
+            "liveApkRebuilt": $([ "$REUSE_LIVE" = "true" ] && echo false || echo true),
+            "generatedAt": "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+          }
+          EOF
+
+          ls -lh out
+
+      - name: Upload Android APKs
         uses: actions/upload-artifact@v4
         with:
-          name: android-apk
-          path: out/Maktabatullah-Android.apk
+          name: android-apks
+          path: |
+            out/*.apk
+            out/live-build.json
           if-no-files-found: error
           retention-days: 7
 
-  # ---------------------------------------------------------------------------
-  # 3. Windows portable EXE — Electron, bundled offline assets
-  # ---------------------------------------------------------------------------
   windows:
     name: Build Windows portable EXE
     runs-on: windows-latest
@@ -245,7 +343,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -254,7 +352,9 @@ jobs:
           cache: npm
           cache-dependency-path: build/electron/package-lock.json
 
-      - name: Stage offline web assets
+      - name: Stage bundled offline web app
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
         run: node build/scripts/stage-web.js build/electron/www
 
       - name: Install Electron dependencies
@@ -275,31 +375,28 @@ jobs:
       - name: Verify EXE
         shell: pwsh
         run: |
-          $exe = "build/electron/dist/Maktabatullah-Windows-Portable.exe"
-          if (-not (Test-Path $exe)) {
+          $exe = Get-ChildItem "build/electron/dist" -Filter "*.exe" -File | Select-Object -First 1
+          if (-not $exe) {
             Write-Error "Portable EXE was not produced."
             exit 1
           }
-          $sizeMb = [math]::Round((Get-Item $exe).Length / 1MB, 1)
-          Write-Host "Portable EXE size: $sizeMb MB"
+          $sizeMb = [math]::Round($exe.Length / 1MB, 1)
+          Write-Host "Portable EXE: $($exe.Name) ($sizeMb MB)"
           if ($sizeMb -lt 40) {
-            Write-Error "EXE is unexpectedly small ($sizeMb MB) — the web assets are probably missing."
+            Write-Error "EXE is unexpectedly small ($sizeMb MB) - bundled web assets are probably missing."
             exit 1
           }
           New-Item -ItemType Directory -Force out | Out-Null
-          Copy-Item $exe out/Maktabatullah-Windows-Portable.exe
+          Copy-Item $exe.FullName "out/Maktabatullah-portable.exe"
 
-      - name: Upload EXE artifact
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: windows-exe
-          path: out/Maktabatullah-Windows-Portable.exe
+          path: out/Maktabatullah-portable.exe
           if-no-files-found: error
           retention-days: 7
 
-  # ---------------------------------------------------------------------------
-  # 4. Publish the GitHub Release with both installers + checksums
-  # ---------------------------------------------------------------------------
   release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
@@ -307,15 +404,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout (for changelog)
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - name: Download APK
+      - name: Download APKs
         uses: actions/download-artifact@v4
         with:
-          name: android-apk
+          name: android-apks
           path: release
 
       - name: Download EXE
@@ -328,12 +425,13 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
           PREVIOUS_TAG: ${{ needs.prepare.outputs.previous_tag }}
+          REUSE_LIVE: ${{ needs.prepare.outputs.reuse_live }}
         run: |
           set -euo pipefail
-
           cd release
-          sha256sum Maktabatullah-Android.apk Maktabatullah-Windows-Portable.exe > SHA256SUMS.txt
+          sha256sum *.apk *.exe > SHA256SUMS.txt
           cd ..
 
           if [ -n "${PREVIOUS_TAG:-}" ]; then
@@ -345,11 +443,18 @@ jobs:
             echo "- Maintenance and rebuild." > changes.md
           fi
 
-          APK_SIZE="$(du -h release/Maktabatullah-Android.apk | cut -f1)"
-          EXE_SIZE="$(du -h release/Maktabatullah-Windows-Portable.exe | cut -f1)"
+          OFFLINE_SIZE="$(du -h "release/Maktabatullah-v${VERSION}-offline.apk" | cut -f1)"
+          LIVE_SIZE="$(du -h release/Maktabatullah-live.apk | cut -f1)"
+          EXE_SIZE="$(du -h release/Maktabatullah-portable.exe | cut -f1)"
           SHORT_SHA="${GITHUB_SHA::7}"
           BUILD_DATE="$(date -u '+%Y-%m-%d %H:%M UTC')"
           RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}"
+
+          if [ "$REUSE_LIVE" = "true" ]; then
+            LIVE_NOTE="The Android shell did not change in this release, so the existing **live APK** is attached again unchanged. App content updates still reach live-APK users automatically through the web app's service worker."
+          else
+            LIVE_NOTE="The **live APK** was rebuilt in this release because the Android shell, icon, URL or signing certificate changed."
+          fi
 
           {
             cat <<EOF
@@ -357,20 +462,28 @@ jobs:
 
           # 🕋 Maktabatullah v${VERSION}
 
-          **Offline Fatawa & Fiqh search engine — Android APK + Windows portable EXE**
+          **Offline-first Fatawa & Fiqh research engine — 221,900 topics from 620 classical volumes**
 
-          Built from commit \`${SHORT_SHA}\` on ${BUILD_DATE}
+          Android (offline + live) · Windows portable · Urdu RTL · No account · No tracking
+
+          Built from commit `${SHORT_SHA}` on ${BUILD_DATE}
 
           </div>
 
           ## ⬇️ Downloads
 
-          | Platform | File | Size | Direct download |
+          | Choose | File | Size | Direct download |
           |---|---|---|---|
-          | 🤖 **Android** — fullscreen APK, works offline | \`Maktabatullah-Android.apk\` | ${APK_SIZE} | **[⬇️ Download APK](${RELEASE_URL}/Maktabatullah-Android.apk)** |
-          | 🪟 **Windows 10/11** — portable EXE, no install | \`Maktabatullah-Windows-Portable.exe\` | ${EXE_SIZE} | **[⬇️ Download EXE](${RELEASE_URL}/Maktabatullah-Windows-Portable.exe)** |
+          | 🟢 **Live APK — recommended daily driver** | `Maktabatullah-live.apk` | ${LIVE_SIZE} | **[⬇️ Download Live APK](${RELEASE_URL}/Maktabatullah-live.apk)** |
+          | 📴 **Offline APK — frozen / no-internet devices** | `Maktabatullah-v${VERSION}-offline.apk` | ${OFFLINE_SIZE} | **[⬇️ Download Offline APK](${RELEASE_URL}/Maktabatullah-v${VERSION}-offline.apk)** |
+          | 📴 Offline APK (stable link) | `Maktabatullah-offline.apk` | ${OFFLINE_SIZE} | **[⬇️ Download](${RELEASE_URL}/Maktabatullah-offline.apk)** |
+          | 🪟 **Windows 10/11 portable EXE** | `Maktabatullah-portable.exe` | ${EXE_SIZE} | **[⬇️ Download portable EXE](${RELEASE_URL}/Maktabatullah-portable.exe)** |
 
-          > 🔐 Verify your download with \`SHA256SUMS.txt\` (attached below).
+          - **Offline APK:** the full app is inside the file, works with **no internet ever**, install again to update (your data is kept).
+          - **Live APK:** install once and forget, needs internet only for the **first launch**, updates itself from the web afterwards.
+          - **Portable EXE:** single file for Windows, **no install**, works offline.
+
+          > 🔐 Verify downloads with `SHA256SUMS.txt` (attached below).
 
           ## ✨ Changes in this release
 
@@ -382,43 +495,58 @@ jobs:
           ## 📦 What is inside
 
           - **221,900 topics** from **620 books** of Fatawa, Fiqh, Tafsir and Lughat.
-          - \`data.AM\` (41.6 MB index) is **bundled inside the APK/EXE** — search works with **zero internet**.
-          - Urdu RTL interface, regex-style Urdu operators, 265 synonym groups, English → Urdu search.
-          - Books directory with per-book table of contents, bookmarks with notes, export/print.
-          - Fiqh glossary, synonym explorer, Zakat & Shar'i measures calculator.
-          - Android: immersive fullscreen, Android 6.0+ (API 23), installable APK.
-          - Windows: single portable \`.exe\`, no installer, no admin rights, starts fullscreen
-            (\`F11\` toggles fullscreen, \`Esc\` exits fullscreen).
+          - The complete 41.6 MB `data.AM` index is bundled in the **offline APK** and **portable EXE** — search works with zero internet, forever.
+          - Urdu RTL interface, regex-style Urdu operators, synonyms, English → Urdu search, books directory, TOCs, bookmarks with notes, export/print and fiqh calculators.
+          - Android: pure native WebView shell, immersive sticky fullscreen, Android 7.0+ (API 24+), no third-party wrapper chrome.
+
+          ## 📲 Which Android APK should I use?
+
+          | Variant | Best for | Updates |
+          |---|---|---|
+          | 🟢 **Live APK** (`Maktabatullah-live.apk`) — recommended | Normal daily use on a phone that sometimes has internet | Install **once**. After the first load the site's service worker caches everything, the app works offline, and new versions arrive silently from GitHub Pages. |
+          | 📴 **Offline APK** (`Maktabatullah-v${VERSION}-offline.apk`) | Frozen/archived deployments, devices that will never see internet, or users who want a fixed version | Rebuilt on every commit. To update, install the new APK over the old one; the same permanent key and a higher versionCode keep your data. |
+
+          **Important about data:** both APKs are signed with the **same permanent keystore**, so each variant updates itself over its own older versions. The live APK is a separate Android app (package id ends in `.live`), so its bookmarks/settings are **not shared** with the offline APK. If you switch variants, use **Settings → Backup (JSON) / Restore** in the app to move your data.
+
+          ${LIVE_NOTE}
 
           ## 📲 Install — Android
 
-          1. Download **Maktabatullah-Android.apk** on your phone.
+          1. Download **Maktabatullah-live.apk** (recommended) or the offline APK.
           2. Open the file. If Android asks, allow **Install unknown apps** for your browser or file manager.
-          3. Install and open **Maktabatullah**. The whole index is already inside the APK — no first-run download.
+          3. Install and open **Maktabatullah**.
+          4. **Live APK:** keep internet on for the first launch so the app can cache itself. After that it works offline. **Offline APK:** the full index is already inside — airplane mode works on the first launch.
+
+          > 🛡️ **If an OEM installer (for example Infinix XOS) hangs on "Installing…"** with a valid APK, temporarily turn off **Play Protect** during installation, then turn it back on. The APK is verified in CI with `zipalign -c 4` and `apksigner verify` before upload.
+
+          > 🧹 **Upgrading from an older build?** Builds before this release were signed with a temporary key, so uninstall that old copy **once**. Every release from now on is signed with the permanent key and installs directly over the previous one without losing app data.
 
           ## 🖥️ Run — Windows
 
-          1. Download **Maktabatullah-Windows-Portable.exe**.
-          2. Double-click it — there is nothing to install.
-          3. The build is unsigned, so Windows SmartScreen may warn: choose **More info → Run anyway**.
-          4. Optional: put a folder named \`PDF\` next to the EXE and copy your book PDFs into it
-             (file names must match the index) to read pages fully offline.
+          1. Download **Maktabatullah-portable.exe**.
+          2. Double-click it — nothing is installed and no admin rights are needed.
+          3. The build is unsigned, so SmartScreen may warn: choose **More info → Run anyway**.
+          4. `F11` toggles fullscreen, `Esc` leaves fullscreen.
+          5. Optional: put a folder named `PDF` next to the EXE with your book PDFs (file names must match the index) for offline page viewing.
+
+          ## 🔄 Updates and caches
+
+          - **Live APK / PWA:** GitHub Pages caches assets for roughly **10 minutes**. If an update is not visible yet, fully close and reopen the app once.
+          - **Offline APK / EXE:** install the new offline APK or replace the EXE. The version code and version name are generated from this workflow run (`versionCode ${VERSION_CODE}`, `versionName ${VERSION}`).
+          - Versioning is automatic: every push to `main` publishes the next `vX.Y.Z` release.
 
           ## ⚠️ Notes
 
-          - **PDF books are not included** for copyright reasons. Search, TOC, bookmarks and every app
-            feature work offline; opening a page requires the matching PDF on your device.
+          - **PDF books are not included** for copyright reasons. Search, TOC, bookmarks, notes, glossary and calculators work offline; opening a book page needs the matching PDF on your device.
           - YouTube-linked entries need internet.
-          - Android updates install over the previous version and keep your bookmarks (same signing key).
-          - Versioning is automatic: every push to \`main\` publishes the next \`vX.Y.Z\` release.
-            The Android \`versionCode\` is the workflow run number (${GITHUB_RUN_NUMBER}).
+          - CAPTCHAs are never bypassed or automated. Cookies are enabled so a manual verification persists where sites use one.
 
           ## 🧾 Verify
 
-          \`\`\`bash
+          ```bash
           sha256sum -c SHA256SUMS.txt
-          # Windows: certutil -hashfile Maktabatullah-Windows-Portable.exe SHA256
-          \`\`\`
+          # Windows: certutil -hashfile Maktabatullah-portable.exe SHA256
+          ```
 
           **Documentation:** [README](https://github.com/${GITHUB_REPOSITORY}#readme) ·
           [Urdu handbook](https://github.com/${GITHUB_REPOSITORY}/blob/main/CLIENT-README.md) ·
@@ -436,11 +564,55 @@ jobs:
           name: Maktabatullah v${{ needs.prepare.outputs.version }}
           body_path: release-notes.md
           files: |
-            release/Maktabatullah-Android.apk
-            release/Maktabatullah-Windows-Portable.exe
+            release/Maktabatullah-v${{ needs.prepare.outputs.version }}-offline.apk
+            release/Maktabatullah-offline.apk
+            release/Maktabatullah-live.apk
+            release/Maktabatullah-portable.exe
             release/SHA256SUMS.txt
+            release/live-build.json
           fail_on_unmatched_files: true
           overwrite_files: true
           make_latest: true
           draft: false
           prerelease: false
+
+      - name: Record released version in the repository
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+
+          node -e "
+            const fs = require('fs');
+            const path = 'version.json';
+            const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+            data.version = process.env.VERSION;
+            data.versionCode = Number(process.env.VERSION_CODE);
+            data.liveUrl = process.env.LIVE_URL;
+            fs.writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
+          "
+          npm pkg set version="$VERSION" --prefix build/electron
+          sed -i "s/const CACHE_NAME = '[^']*';/const CACHE_NAME = 'maktabatullah-v${VERSION}';/" sw.js
+          grep -q "maktabatullah-v${VERSION}" sw.js
+
+          git add version.json build/electron/package.json sw.js
+          if git diff --cached --quiet; then
+            echo "No version files changed."
+            exit 0
+          fi
+          git commit -m "chore(release): v${VERSION} [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin main; then
+              echo "Version bump pushed."
+              break
+            fi
+            echo "Push attempt $attempt failed; rebasing and retrying..."
+            git pull --rebase origin main
+            sleep 5
+          done

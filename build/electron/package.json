@@ -1,9 +1,9 @@
 {
   "name": "maktabatullah-desktop",
   "productName": "Maktabatullah",
-  "version": "1.0.0",
+  "version": "1.0.24",
   "private": true,
-  "description": "Maktabatullah — offline Fatawa & Fiqh search engine (Windows portable desktop app)",
+  "description": "Maktabatullah - offline Fatawa & Fiqh search engine (Windows portable desktop app)",
   "author": {
     "name": "Yasin Ullah",
     "email": "yasinullah@users.noreply.github.com"
@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.maktabatullah.fatawa",
     "productName": "Maktabatullah",
-    "copyright": "Copyright © 2026 Yasin Ullah",
+    "copyright": "Copyright (c) 2026 Yasin Ullah",
     "asar": true,
     "compression": "maximum",
     "npmRebuild": false,
@@ -49,7 +49,7 @@
         }
       ],
       "icon": "build-resources/icon.png",
-      "artifactName": "Maktabatullah-Windows-Portable.${ext}"
+      "artifactName": "Maktabatullah-portable.${ext}"
     },
     "portable": {
       "requestExecutionLevel": "user"

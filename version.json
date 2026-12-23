@@ -1,0 +1,7 @@
+{
+  "app": "Maktabatullah",
+  "version": "1.0.24",
+  "versionCode": 0,
+  "liveUrl": "https://yasinullah.github.io/fatawa-and-fiqh/index.html",
+  "notes": "The release workflow updates this file automatically after every successful release."
+}

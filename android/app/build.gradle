@@ -1,0 +1,100 @@
+plugins {
+    id 'com.android.application'
+}
+
+def appVersionCode = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+def appVersionName = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
+def releaseKeystore = rootProject.file("keystore/release.keystore")
+
+android {
+    namespace "com.maktabatullah.fatawa"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.maktabatullah.fatawa"
+        minSdk 24
+        targetSdk 34
+        versionCode appVersionCode
+        versionName appVersionName
+    }
+
+    signingConfigs {
+        release {
+            if (releaseKeystore.exists()) {
+                storeFile releaseKeystore
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    flavorDimensions "mode"
+    buildFeatures {
+        buildConfig true
+    }
+    productFlavors {
+        bundled {
+            dimension "mode"
+            applicationIdSuffix ""
+            manifestPlaceholders = [appLabel: "Maktabatullah"]
+            buildConfigField "boolean", "IS_LIVE", "false"
+            buildConfigField "String", "START_URL", "\"https://appassets.androidplatform.net/assets/web/index.html\""
+        }
+        live {
+            dimension "mode"
+            applicationIdSuffix ".live"
+            manifestPlaceholders = [appLabel: "Maktabatullah Live"]
+            buildConfigField "boolean", "IS_LIVE", "true"
+            buildConfigField "String", "START_URL", "\"https://yasinullah.github.io/fatawa-and-fiqh/index.html\""
+        }
+    }
+
+    sourceSets {
+        bundled {
+            assets.srcDirs = ['src/bundled/assets']
+        }
+        live {
+            assets.srcDirs = ['src/live/assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
+
+tasks.configureEach { task ->
+    if (task.name == 'preBundledReleaseBuild' || task.name == 'preLiveReleaseBuild') {
+        task.doFirst {
+            if (!releaseKeystore.exists()) {
+                throw new GradleException("Missing android/keystore/release.keystore. Restore it from KEYSTORE_BASE64 before building a release APK.")
+            }
+            if (!System.getenv("KEYSTORE_PASSWORD") || !System.getenv("KEY_ALIAS") || !System.getenv("KEY_PASSWORD")) {
+                throw new GradleException("KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD environment variables are required for release signing.")
+            }
+        }
+    }
+}

@@ -11,7 +11,7 @@
 
 > **Maktabatullah** is a fast, offline-first research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 topics from 620 classical volumes** and finds them in milliseconds with Urdu regex-style operators, automatic synonym expansion (including inflections and shared synonym chains), diacritic-insensitive matching, English/Roman-Urdu query translation with typo correction, and smart "did you mean" alternatives when results are few - plus a complete book directory, PDF page jumping, bookmarks with notes, and export/print.
 >
-> It is a single-page, backend-free application, shipped as an **installable PWA**, a **fullscreen Android APK** and a **portable Windows EXE** that all work entirely offline.
+> It is a single-page, backend-free application, shipped as an **installable PWA**, **two fullscreen Android APKs** (a self-updating **Live APK** and a fully bundled **Offline APK**) and a **portable Windows EXE** that all work entirely offline.
 >
 > **مکتبۃ اللہ** 620 کلاسیکی کتب کے **2,21,899 عنوانات** کو ملی سیکنڈوں میں تلاش کرنے والا آف لائن-فرسٹ تحقیقی انجن ہے — اردو ریجیکس نما علامات، خودکار مترادفات، اعراب سے پاک تلاش، انگریزی تا اردو ترجمہ، مکمل کتب ڈائریکٹری، PDF صفحہ تک رسائی، بک مارکس مع ذاتی نوٹس اور ایکسپورٹ/پرنٹ کے ساتھ۔
 
@@ -22,10 +22,10 @@
 - 🌐 **Bilingual search** — ~9,900 English → Urdu terms, curated Roman Urdu spellings, Islamic phrase map, inflections and typo correction.
 - 📚 **Research workspace** — books directory with TOCs, PDF page jumping, bookmarks with categories/notes, recently viewed, and export (TXT/CSV/HTML/print).
 - 🧮 **Fiqh companion** — glossary, synonym explorer, Zakat and Shar'i measures calculator.
-- 📴 **Truly offline** — the full index is bundled inside the APK/EXE; the PWA caches it after the first load.
+- 📴 **Truly offline** — the full index is bundled inside the Offline APK and portable EXE; the Live APK and PWA cache it on the first online launch, then keep working with no internet.
 - 🎨 **Comfortable reading** — light/sepia/dark themes, four font families, 15–28 px text, and a responsive mobile tab bar.
 
-**Tech stack | ٹیک اسٹیک:** Vanilla JavaScript · jQuery · localForage · Service Worker / PWA · Capacitor 7 (Android) · Electron 40 + electron-builder (Windows) · GitHub Actions CI/CD.
+**Tech stack | ٹیک اسٹیک:** Vanilla JavaScript · jQuery · localForage · Service Worker / PWA · native Android WebView + Gradle product flavors (Live & Offline APK) · Electron 40 + electron-builder (portable Windows EXE) · GitHub Actions CI/CD.
 
 > 📚 **Documentation set | دستاویزات:**
 > - `README.md` — this complete technical + user documentation (English + Urdu)
@@ -42,29 +42,42 @@
 
 | Platform | Direct download | What you get |
 |---|---|---|
-| 🤖 **Android APK** | **[⬇️ Maktabatullah-Android.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk)** | Fullscreen installable app, Android 6.0+, offline index bundled |
-| 🪟 **Windows 10/11** | **[⬇️ Maktabatullah-Windows-Portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe)** | Single portable EXE, no install, no admin rights, starts fullscreen |
-| 🌐 **Web / PWA** | [yasinullah.github.io/fatawa-and-fiqh](https://yasinullah.github.io/fatawa-and-fiqh/) | Install from the browser (first load needs internet) |
+| 🟢 **Android — Live APK (recommended)** | **[⬇️ Maktabatullah-live.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-live.apk)** | Install once and forget. Thin WebView shell for the live PWA; after the first online load it works offline and updates itself from GitHub Pages. |
+| 📴 **Android — Offline APK** | **[⬇️ Maktabatullah-offline.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-offline.apk)** | The complete app (including the 41.6 MB index) inside the APK. Works with **no internet ever**; install again to update. The release page also attaches the versioned file `Maktabatullah-vX.Y.Z-offline.apk`. |
+| 🪟 **Windows 10/11 — portable EXE** | **[⬇️ Maktabatullah-portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-portable.exe)** | Single portable EXE, no install, no admin rights, starts fullscreen, fully offline. |
+| 🌐 **Web / PWA** | [yasinullah.github.io/fatawa-and-fiqh](https://yasinullah.github.io/fatawa-and-fiqh/) | Install from the browser (first load needs internet, then works offline). |
 | 📚 **Book page images (backup)** | **[⬇️ images-backup-v1](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/tag/images-backup-v1)** | One zip per book with the pre-rendered page JPGs — 620 books, ~34.3 GB total. Full index: [manifest.json](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/manifest.json) |
+
+**Which Android APK should I choose? | کون سا APK؟**
+
+| Variant | Best for | Updates |
+|---|---|---|
+| 🟢 **Live APK** — `Maktabatullah-live.apk` | Normal daily use on a phone that sometimes has internet | Install **once**. The first launch needs internet so the site's service worker can cache everything; afterwards it works offline and new app versions arrive silently from GitHub Pages. |
+| 📴 **Offline APK** — `Maktabatullah-offline.apk` | Frozen/archived deployments, devices that will never see internet, or a fixed known-good version | Rebuilt on every commit. To update, install the new APK over the old one; the same permanent signing key and a higher versionCode keep your app data. |
+
+> **Same key, separate app data | ایک ہی دستخط، الگ ڈیٹا:** both APKs are signed with the **same permanent keystore**, so each variant installs over its own older versions. The live APK is a separate Android package (`com.maktabatullah.fatawa.live`), so its bookmarks/settings are **not shared** with the Offline APK. If you switch variants, use **Settings → Backup (JSON) / Restore** in the app to move your data. Both can be installed side by side.
 
 > **Page image mirror | صفحہ تصاویر:** Every book's rendered pages are backed up as `BOOK_FOLDER.zip` (inside: `BOOK_FOLDER/Page_0001.jpg …`). Direct link pattern: `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/<BOOK_FOLDER>.zip` — e.g. [AAJ_KA_SABAQ.zip](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/AAJ_KA_SABAQ.zip). The app itself still loads pages from Google Drive; this release is the public backup.
 
-> Both installers are built automatically by **GitHub Actions** on every push to `main`. The version (`vX.Y.Z`) increments automatically, the Android `versionCode` is the workflow run number, and every release ships SHA-256 checksums. Build definition: [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml).
+> **Built only on GitHub | صرف گٹ ہب پر:** the Live APK, Offline APK and portable EXE are built automatically by **GitHub Actions** on every push to `main`. The version (`vX.Y.Z`) increments automatically, the Android `versionCode` is derived from the workflow run number, and every release ships SHA-256 checksums plus a `live-build.json` shell fingerprint. Build definition: [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml).
 
 **Android — install | اینڈرائیڈ:**
-1. Download the APK on your phone and open it.
+1. Download **Maktabatullah-live.apk** (recommended) or **Maktabatullah-offline.apk** on your phone and open it.
 2. If Android asks, allow **Install unknown apps** for your browser or file manager.
-3. Install and open **Maktabatullah** — the 41.6 MB index is already inside the APK, so it works with **no internet** from the first second.
+3. Install and open **Maktabatullah**.
+4. **Live APK:** keep internet on for the first launch so the app can cache itself; after that it works offline. **Offline APK:** the 41.6 MB index is already inside, so airplane mode works on the very first launch.
+5. If an OEM installer (for example Infinix XOS) hangs on "Installing…", temporarily turn off **Play Protect** during installation, then turn it back on. The APK is checked in CI with `zipalign -c 4` and `apksigner verify` before upload.
+6. Upgrading from a build older than v1.0.25? That older copy used a temporary signing key — uninstall it **once**. All releases from now on use the permanent key and install directly over the previous version without losing data.
 
 **Windows — run | ونڈوز:**
-1. Download the portable EXE and double-click it (nothing is installed, no admin rights needed).
+1. Download **Maktabatullah-portable.exe** and double-click it (nothing is installed, no admin rights needed).
 2. The build is unsigned, so SmartScreen may warn: choose **More info → Run anyway**.
 3. `F11` toggles fullscreen, `Esc` leaves fullscreen.
 4. Optional offline PDFs: create a folder named `PDF` **next to the EXE** and put your book PDFs inside it (file names must match the index). The desktop app serves them automatically.
 
-**Offline & PDFs | آف لائن اور PDFs:** The complete search index (221,900 topics / 620 books) is bundled in both builds — search, books directory, bookmarks, notes, glossary and calculator work with zero internet. **The PDF books themselves are not included** for copyright reasons; page viewing needs the matching PDFs on your device (a `PDF` folder next to the EXE on Windows, or attach a local folder from Settings where the platform's folder picker supports it). YouTube-linked entries need internet.
+**Offline & PDFs | آف لائن اور PDFs:** The complete search index (221,900 topics / 620 books) is bundled in the Offline APK and portable EXE; the Live APK caches it on the first online run — search, books directory, bookmarks, notes, glossary and calculator then work with zero internet. **The PDF books themselves are not included** for copyright reasons; page viewing needs the matching PDFs on your device (a `PDF` folder next to the EXE on Windows, or attach a local folder from Settings where the platform's folder picker supports it). YouTube-linked entries need internet.
 
-**Updates | اپ ڈیٹ:** Install the new APK over the old one (same signing key, bookmarks are kept) or replace the EXE. Every release lists its changes and direct download links.
+**Updates | اپ ڈیٹ:** The Live APK updates itself from the web (GitHub Pages caches assets for about 10 minutes — fully close and reopen once if an update is not visible yet). The Offline APK updates by installing the new APK over the old one (same signing key, bookmarks are kept); the EXE updates by replacing the file. Every release lists its changes, version, checksums and direct download links.
 
 ---
 
@@ -690,7 +703,7 @@ fatawa-and-fiqh/
 ├── index.html              # Entire app: UI, styles, search engine, modals (single file)
 ├── help.html               # Standalone Urdu operator & shortcut guide
 ├── vid.html                # Video player for video/YouTube index entries
-├── sw.js                   # Service worker (cache maktabatullah-v13)
+├── sw.js                   # Service worker (versioned cache, maktabatullah-vX.Y.Z)
 ├── manifest.webmanifest    # PWA manifest
 ├── icon.png                # App icon (224×222 declared)
 ├── data.AM                 # 41.6 MB topic index (221,900 records, 620 books)
@@ -708,16 +721,19 @@ fatawa-and-fiqh/
 ├── FEATURES.md             # Detailed feature report
 ├── .github/
 │   └── workflows/
-│       └── build-release.yml   # CI: builds APK + portable EXE, publishes releases
+│       └── build-release.yml   # CI: builds Live APK + Offline APK + portable EXE, publishes releases
+├── android/                    # Pure native Android WebView project (Gradle product flavors: bundled + live)
+│   ├── app/src/main/java/com/maktabatullah/fatawa/MainActivity.java
+│   ├── app/src/bundled/assets/web/   # Generated in CI: complete offline app inside the Offline APK
+│   └── keystore/               # Generated in CI from KEYSTORE_BASE64 (never committed)
 ├── build/
-│   ├── scripts/stage-web.js    # Copies the runtime files into a clean staging dir
-│   ├── android/                # Capacitor project (APK), version/signing/fullscreen patch
+│   ├── scripts/stage-web.js    # Copies/versions the runtime files into a clean staging dir
 │   └── electron/               # Electron project (portable EXE), loopback static server
 └── PDF/
     └── some.txt            # Placeholder; real PDFs are not distributed
 ```
 
-**Packaging | پیکیجنگ:** `build/android` wraps the exact web build in Capacitor and produces a signed, immersive-fullscreen APK with `data.AM` inside the APK assets. `build/electron` wraps the same files in Electron, serves them from a loopback-only HTTP server (so `XMLHttpRequest`, the service worker and PDF iframes behave exactly like the website), and packages a single portable EXE. Neither build needs a backend, and both are produced only on GitHub Actions.
+**Packaging | پیکیجنگ:** `android/` is a clean, dependency-light native Android WebView project with two Gradle product flavors. The **bundled** flavor packages the exact web build (including `data.AM`) into the APK and serves it from a secure `https://appassets.androidplatform.net/assets/web/index.html` origin via `WebViewAssetLoader`, so cookies, IndexedDB, camera/microphone, geolocation and the app's own service worker behave like a normal HTTPS site with zero internet. The **live** flavor is a thin shell that opens `https://yasinullah.github.io/fatawa-and-fiqh/index.html` and lets the site's service worker provide offline/self-update behaviour. Both share the same MainActivity, immersive fullscreen, cookie, keyboard-inset and crash-screen code; only the start URL, label, assets and application id (`.live`) differ. `build/electron` wraps the same files in Electron, serves them from a loopback-only HTTP server (so `XMLHttpRequest`, the service worker and PDF iframes behave exactly like the website), and packages a single portable EXE. Neither build needs a backend, and both are produced only on GitHub Actions.
 
 **Runtime flow | رن ٹائم بہاؤ**
 
@@ -773,26 +789,29 @@ Any page can be linked with `index.html?q=YOUR_QUERY` (URL-encode Urdu). The app
 
 ### 12.4 Updating an installed app | انسٹال شدہ ایپ اپ ڈیٹ
 
-1. Deploy the new files (bump `sw.js` cache name and `?v=` query strings if you change assets).
-2. Open the app online; the new service worker installs, claims clients, and the page reloads.
-3. If a stale version persists, use Settings → **ایپ کیش صاف کر کے تازہ لوڈ کریں**.
-4. New data: replace `data.AM`; users can force a refresh with **data.AM دوبارہ لوڈ کریں**, or the app fetches it if the cache flag is cleared.
+1. PWA / **Live APK** users get the new version automatically from GitHub Pages: the workflow rewrites `sw.js` with a new `maktabatullah-vX.Y.Z` cache name, the new worker calls `skipWaiting()` + `clients.claim()`, and old caches are deleted in `activate`. GitHub Pages caches assets for roughly 10 minutes — fully close and reopen the app once if the update is not visible yet.
+2. **Offline APK** users install the newly built APK over the old one. The versionCode always increases and the permanent keystore is unchanged, so Android updates in place and keeps bookmarks/settings.
+3. **Portable EXE** users replace the old file with the new one (optional `PDF` folder stays next to it).
+4. If a stale version persists in a browser, use Settings → **ایپ کیش صاف کر کے تازہ لوڈ کریں**.
+5. New data: replace `data.AM`; users can force a refresh with **data.AM دوبارہ لوڈ کریں**, or the app fetches it if the cache flag is cleared.
 
-### 12.5 Prebuilt APK / EXE (GitHub Actions) | تیار APK اور EXE
+### 12.5 Prebuilt APKs / EXE (GitHub Actions) | تیار APK اور EXE
 
 The repository ships a CI pipeline (`.github/workflows/build-release.yml`) that runs on **every push to `main`**:
 
-1. **Version** — the next `vMAJOR.MINOR.PATCH` is computed from the latest Git tag (or supplied with `workflow_dispatch`). The Android `versionCode` is the workflow run number.
-2. **Android job** (Ubuntu) — installs JDK 21 + Android SDK, stages the runtime files, generates the Capacitor project, injects the version and release signing key, patches immersive fullscreen, builds and verifies the APK, and confirms `assets/public/data.AM` is inside it.
-3. **Windows job** (`windows-latest`) — stages the same files, wraps them in Electron, and builds a single portable EXE with `data.AM` bundled as an extra resource.
-4. **Release job** — downloads both artifacts, writes `SHA256SUMS.txt`, generates bilingual release notes (download table, changelog since the previous tag, install steps), and publishes a GitHub Release with both installers.
+1. **Version** — the next `vMAJOR.MINOR.PATCH` is computed from the latest Git tag (or supplied with `workflow_dispatch`). `versionCode` = workflow run number + a fixed offset, so every build is a valid Android upgrade. The release job writes the released version back into `version.json`, `build/electron/package.json` and `sw.js`.
+2. **Android job** (Ubuntu, JDK 17, Gradle 8.7, compileSdk/targetSdk 34, minSdk 24) — stages the complete app into the **bundled** flavor, builds the **live** flavor from a thin shell, signs both with the permanent keystore (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), and verifies **each** APK with `zipalign -c 4` and `apksigner verify --verbose --print-certs`. The workflow fails unless both certificates match `android/EXPECTED-KEYSTORE-SHA256.txt`; it also proves the bundled APK contains `assets/web/data.AM` (≥ 40 MB) and that the live APK contains no bundled web assets.
+3. **Live APK reuse** — the workflow fingerprints `android/**`, the app icon and the live URL. If the shell did not change since the previous release, it reuses the previous `Maktabatullah-live.apk` instead of rebuilding it, so the "generate only once" promise holds. App content updates still reach live users through the service worker.
+4. **Windows job** (`windows-latest`) — stages the same files, wraps them in Electron, and builds a single portable EXE with `data.AM` embedded as an extra resource.
+5. **Release job** — downloads the artifacts, writes `SHA256SUMS.txt` and `live-build.json`, generates the download table/changelog/install notes, and publishes a GitHub Release with all of them.
 
 Download links always point at the latest release, so the README and client handbook never need editing for a new version:
 
-- APK → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Android.apk`
-- EXE → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-Windows-Portable.exe`
+- Live APK → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-live.apk`
+- Offline APK → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-offline.apk` (stable alias; each release also attaches `Maktabatullah-vX.Y.Z-offline.apk`)
+- Portable EXE → `https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-portable.exe`
 
-Signing: the release APK is signed with a keystore stored only in repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Keeping the same key means new APKs install over old ones without uninstalling. If the secrets are absent, the workflow falls back to a debug APK so the build still succeeds.
+Signing: both APKs are signed with one permanent RSA 2048 keystore (validity 10,000 days) stored only in repository secrets. The local backup lives outside the repository; `android/EXPECTED-KEYSTORE-SHA256.txt` records its certificate fingerprint so CI can prove that the uploaded key is the same one. Keep the same key forever: Android then installs every future release over the previous one without uninstalling or losing data.
 
 > Nothing is compiled on your own computer — GitHub's runners do all the work, which keeps the local disk and CPU free.
 
