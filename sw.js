@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabatullah-v1.0.25';
+const CACHE_NAME = 'maktabatullah-v1.0.26';
 const REQUIRED_CORE_ASSETS = [
   './',
   './index.html',
