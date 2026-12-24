@@ -2534,6 +2534,32 @@ body.modal-open {
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
   }
+  #videosModal .modal-box {
+    width: 100%;
+    height: 94vh;
+    max-height: 94vh;
+  }
+  #videoPlayerModal .modal-box {
+    width: 100%;
+  }
+  .video-player-stage {
+    max-height: 48vh;
+  }
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+    gap: 10px;
+  }
+  .video-toolbar {
+    gap: 6px;
+  }
+  .video-toolbar .form-input {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .video-toolbar .ctrl-select {
+    flex: 1 1 44%;
+    min-width: 0;
+  }
   .sheet-handle {
     display: block;
     width: 42px;
@@ -2659,6 +2685,243 @@ body.modal-open {
 .kind-badge.pdf {
   font-family: var(--font-ui);
   font-size: 0.72rem;
+}
+
+.kind-badge.video {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.video-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.video-toolbar .form-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.video-status {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+}
+
+.video-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-thumb .video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.video-card-body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.video-card-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-card-title:hover {
+  color: var(--primary-text);
+}
+
+.video-card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.video-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.video-more-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.video-player-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: min(72vh, 620px);
+  margin-inline: auto;
+}
+
+.video-player-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#videosModal .modal-box {
+  max-width: none;
+  width: min(1500px, 96vw);
+  height: 92vh;
+  max-height: 92vh;
+}
+
+#videoPlayerModal .modal-box {
+  max-width: none;
+  width: min(1080px, 96vw);
+}
+
+.video-player-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.video-net-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.video-net-notice .net-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.video-thumb .video-offline-chip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffd9d9;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.video-player-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 16px;
+  text-align: center;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.video-player-offline .offline-icon {
+  font-size: 1.8rem;
+  color: var(--danger);
+}
+
+.video-player-offline .offline-hint {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.video-net-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--muted);
 }
 
 .qa-snippet {
@@ -3329,6 +3592,11 @@ html[data-theme="dark"] {
         <span class="nav-btn-label">کتب</span>
         <span class="count-tag" id="booksCountBadge">0</span>
       </button>
+      <button type="button" class="btn nav-btn nav-compact-md" id="openVideosNavBtn" title="یوٹیوب فتوی ویڈیوز کی فہرست دیکھیں، چینل، مفتی اور عنوان کے لحاظ سے تلاش کریں" aria-label="ویڈیوز">
+        <svg class="nav-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+        <span class="nav-btn-label">ویڈیوز</span>
+        <span class="count-tag" id="videosCountBadge">0</span>
+      </button>
       <button type="button" class="btn nav-btn nav-desktop-only" id="openBookmarksBtn" title="محفوظ کیے گئے مسائل، ذاتی نوٹس اور حالیہ مطالعہ دیکھیں (Alt+B)" aria-label="بک مارکس">
         <svg class="nav-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
         <span class="nav-btn-label">بک مارکس</span>
@@ -3391,6 +3659,7 @@ html[data-theme="dark"] {
         <label class="chkbb" title="ٹائپ کرتے ہی بغیر Enter یا بٹن دبائے خودکار فوری نتائج دکھائے گا"><input id="liveSearch" type="checkbox" title="ٹائپ کرتے ہی فوری تلاش"> فوری تلاش</label>
       </div>
       <div class="strip-right">
+        <button type="button" class="btn btn-sm" id="openVideosBtn" title="یوٹیوب پر موجود ہزاروں فتوی ویڈیوز دیکھیں، چینل اور مفتی کے حساب سے تلاش کریں">ویڈیوز</button>
         <button type="button" class="btn btn-sm" id="pickBookBtn" title="کسی مخصوص کتاب کو منتخب کر کے صرف اس کے اندر تلاش یا فہرستِ ابواب دیکھیں">کتاب منتخب کریں</button>
       </div>
     </div>
@@ -3462,11 +3731,12 @@ html[data-theme="dark"] {
       <button type="button" class="btn btn-sm" id="shareSearchBtn" style="display:none;" title="موجودہ تلاش کا لنک کاپی کریں تاکہ کسی کو بھیجا جا سکے">لنک کاپی</button>
     </div>
     <div class="results-tools">
-      <select id="sourceFilterSelect" class="ctrl-select" title="PDF اشاریہ، سوال و جواب یا یونیکوڈ کتب کے حساب سے فلٹر کریں">
+      <select id="sourceFilterSelect" class="ctrl-select" title="PDF اشاریہ، سوال و جواب، یونیکوڈ کتب یا یوٹیوب ویڈیوز کے حساب سے فلٹر کریں">
         <option value="all" selected>سب ذرائع</option>
         <option value="am">PDF اشاریہ</option>
         <option value="qa">سوال و جواب (Q&amp;A)</option>
         <option value="unicode">یونیکوڈ (بلا PDF)</option>
+        <option value="video">یوٹیوب ویڈیوز</option>
       </select>
       <div class="filter-input-wrap">
         <input type="text" id="txtR" dir="rtl" disabled placeholder="نتائج فلٹر کریں (Alt+F)..." oninput="rns3()" title="اوپر والے نتائج میں سے مزید مخصوص لفظ فلٹر کریں (Alt+F)">
@@ -4475,6 +4745,75 @@ html[data-theme="dark"] {
   </div>
 </div>
 
+<div class="modal-backdrop" id="videosModal" role="dialog" aria-modal="true" aria-label="یوٹیوب فتوی ویڈیوز">
+  <div class="modal-box">
+    <span class="sheet-handle"></span>
+    <div class="modal-header">
+      <h3>یوٹیوب فتوی ویڈیوز</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="count-tag" id="videosModalCount">0</span>
+        <button type="button" class="btn btn-sm" data-close="videosModal" title="بند کریں (Esc)">× بند</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="video-net-notice" id="videoNetNotice" style="display:none;">
+        <span class="net-badge">آف لائن</span>
+        <span>ویڈیوز کی فہرست اور تلاش بغیر انٹرنیٹ کے بھی کام کرتی ہے، مگر ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔ انٹرنیٹ آنے پر خودکار دوبارہ کوشش ہوگی۔</span>
+      </div>
+      <div class="video-toolbar">
+        <input type="text" id="videoSearchInput" class="form-input" dir="rtl" placeholder="ویڈیوز تلاش کریں (اردو، انگریزی یا رومن اردو)..." title="عنوان، چینل یا مفتی کے نام سے تلاش کریں">
+        <select id="videoChannelFilter" class="ctrl-select" title="صرف ایک چینل کے ویڈیوز دکھائیں">
+          <option value="all">تمام چینلز</option>
+        </select>
+        <select id="videoScholarFilter" class="ctrl-select" title="صرف ایک مفتی کے ویڈیوز دکھائیں">
+          <option value="all">تمام مفتیان</option>
+        </select>
+        <select id="videoSortSelect" class="ctrl-select" title="ویڈیوز کی ترتیب بدلیں">
+          <option value="default">اصل ترتیب</option>
+          <option value="clip">کلپ نمبر (نیا)</option>
+          <option value="title">عنوان (ا–ی)</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="videoResetBtn" title="تمام فلٹر صاف کریں">صاف</button>
+      </div>
+      <div class="video-status" id="videoStatusText"></div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="video-more-row">
+        <button type="button" class="btn" id="videoMoreBtn" style="display:none;">مزید ویڈیوز دکھائیں</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="videoPlayerModal" role="dialog" aria-modal="true" aria-label="ویڈیو پلیئر">
+  <div class="modal-box">
+    <span class="sheet-handle"></span>
+    <div class="modal-header">
+      <h3 id="videoPlayerTitle">ویڈیو پلیئر</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="count-tag" id="videoPlayerChannel" style="display:none;"></span>
+        <button type="button" class="btn btn-sm" data-close="videoPlayerModal" title="بند کریں (Esc)">× بند</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="video-player-stage" id="videoPlayerStage">
+        <iframe id="videoPlayerFrame" allowfullscreen allow="autoplay; encrypted-media" title="YouTube Player" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="video-player-offline" id="videoPlayerOffline" style="display:none;">
+        <span class="offline-icon">⏻</span>
+        <div><strong>ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے</strong></div>
+        <div class="offline-hint">آپ آف لائن ہیں۔ ویڈیوز کی فہرست اور تلاش آف لائن بھی کام کرتی ہے؛ انٹرنیٹ آنے پر ویڈیو خودکار کھل جائے گی۔</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-sm primary" id="videoPlayerRetryBtn">دوبارہ کوشش</button>
+        </div>
+      </div>
+      <div class="video-player-actions">
+        <a class="btn btn-sm primary" id="videoPlayerYtLink" href="#" target="_blank" rel="noopener">YouTube پر کھولیں</a>
+        <button type="button" class="btn btn-sm" id="videoPlayerPageBtn">ویڈیو پلیئر صفحہ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="تلاش کی علامات و شارٹ کٹس">
   <div class="modal-box">
     <span class="sheet-handle"></span>
@@ -4482,6 +4821,7 @@ html[data-theme="dark"] {
       <h3>تلاش کی علامات و شارٹ کٹس</h3>
       <div style="display:flex;gap:6px;">
         <a class="btn btn-sm primary" href="help.html" target="_blank" title="تفصیلی رہنمائی صفحہ نئے ٹیب میں کھولیں">مکمل رہنمائی</a>
+        <button type="button" class="btn btn-sm" id="openVideosHelpBtn" title="ایپ میں موجود یوٹیوب فتوی ویڈیوز کی فہرست دیکھیں">ویڈیوز</button>
         <a class="btn btn-sm" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH" target="_blank" rel="noopener" title="یوٹیوب پر ویڈیو ٹیوٹوریلز دیکھیں">YouTube</a>
         <button type="button" class="btn btn-sm" data-close="helpModal" title="رہنمائی ونڈو بند کریں (Esc)">× بند</button>
       </div>
@@ -4711,6 +5051,15 @@ html[data-theme="dark"] {
     qaBookCache: new Map(),
     mjbBookCache: new Map(),
     mjbStatus: "idle",
+    videoDataset: null,
+    videoStatus: "idle",
+    videoMerged: false,
+    videoCount: 0,
+    videoPromise: null,
+    videoPlayerId: "",
+    videoPlayerTitle: "",
+    videoPlayerChannel: "",
+    videoPlayerOffline: false,
     sourceFilter: "all",
     deepQaSearch: { running: false, cancel: false, seq: 0 },
     qaModalState: { mode: "qa", rec: null, fullRec: null, bookId: "", bookObj: null, page: 1, highlightRegs: [], filterRegs: null, inBookQuery: "" },
@@ -6042,9 +6391,10 @@ html[data-theme="dark"] {
 
   function matchesSourceFilter(rec, srcFilter) {
     if (!srcFilter || srcFilter === "all") return true;
-    if (srcFilter === "am") return rec.kind !== "qa";
+    if (srcFilter === "am") return rec.kind !== "qa" && rec.kind !== "video";
     if (srcFilter === "qa") return rec.kind === "qa";
     if (srcFilter === "unicode") return rec.kind === "qa" && !rec.hasPdf;
+    if (srcFilter === "video") return rec.kind === "video";
     return true;
   }
 
@@ -6849,6 +7199,9 @@ html[data-theme="dark"] {
     if (qaDatasetEnabled() && state.qaIndexData && !state.qaMerged) {
       mergeQaIndexIntoCorpus(state.qaIndexData);
     }
+    if (state.videoStatus === "ready" && state.videoDataset && !state.videoMerged) {
+      mergeVideoDataset(state.videoDataset);
+    }
   }
 
   function updateCorpusHeaderStats() {
@@ -6902,6 +7255,7 @@ html[data-theme="dark"] {
     state.bookByMjbId = Object.create(null);
     state.rawDataText = rawData;
     state.qaMerged = false;
+    state.videoMerged = false;
     state.activeBookIdx = -1;
     state.activeTocBookIdx = -1;
     state.allMatches = [];
@@ -7414,6 +7768,588 @@ html[data-theme="dark"] {
     });
 
     return mjbQaLoadPromise;
+  }
+
+  var VIDEO_DATA_FILE = "youtube_fatwa_videos.js";
+  var VIDEO_DATA_VERSION = "1";
+  var VIDEO_BASE_ID = 5000000;
+  var VIDEO_PAGE_STEP = 60;
+
+  var videoState = {
+    query: "",
+    channel: "all",
+    scholar: "all",
+    sort: "default",
+    limit: VIDEO_PAGE_STEP,
+    filtered: []
+  };
+
+  function normVideoText(text) {
+    return String(text || "").replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+  }
+
+  function videoDisplayTitle(urdu, roman, eng) {
+    var urduLetters = String(urdu || "").replace(/[^\u0600-\u06FF]/g, "").length;
+    if (urdu && urduLetters >= 10) return urdu;
+    if (roman && roman.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, "").length >= 5) return roman;
+    if (eng && eng.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, "").length >= 5) return eng;
+    if (urdu && urduLetters >= 3) return urdu;
+    if (roman) return roman;
+    if (eng) return eng;
+    return "یوٹیوب ویڈیو";
+  }
+
+  function videoSecondaryTitle(urdu, roman, eng, display) {
+    var order = [eng, urdu, roman];
+    for (var i = 0; i < order.length; i++) {
+      var value = order[i];
+      if (value && value !== display) return value;
+    }
+    return "";
+  }
+
+  function extractYouTubeId(url) {
+    var m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+
+  function isVideoOnline() {
+    return navigator.onLine !== false;
+  }
+
+  function syncVideoOfflineUi() {
+    var notice = document.getElementById("videoNetNotice");
+    var offline = !isVideoOnline();
+    if (notice) notice.style.display = offline ? "flex" : "none";
+    if (offline && state.videoStatus === "ready" &&
+      document.getElementById("videosModal").classList.contains("open")) {
+      applyVideoFilters();
+    }
+  }
+
+  function loadVideoDataset() {
+    if (state.videoStatus === "ready") return Promise.resolve(state.videoDataset);
+    if (state.videoStatus === "loading") return state.videoPromise || Promise.resolve(null);
+    state.videoStatus = "loading";
+    state.videoPromise = new Promise(function (resolve) {
+      var script = document.createElement("script");
+      script.src = VIDEO_DATA_FILE + "?v=" + VIDEO_DATA_VERSION;
+      script.async = true;
+      script.onload = function () {
+        var data = window.YOUTUBE_FATWA_VIDEOS || null;
+        if (data && data.items && data.items.length) {
+          mergeVideoDataset(data);
+          resolve(data);
+        } else {
+          state.videoStatus = "error";
+          resolve(null);
+        }
+      };
+      script.onerror = function () {
+        state.videoStatus = "error";
+        state.videoPromise = null;
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+    return state.videoPromise;
+  }
+
+  function mergeVideoDataset(data) {
+    var channels = data.channels || [];
+    var scholars = data.scholars || [];
+    var items = data.items || [];
+    var added = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var vid = String(it[0] || "");
+      if (!vid) continue;
+      var urdu = String(it[1] || "");
+      var roman = String(it[2] || "");
+      var eng = String(it[3] || "");
+      var channel = it[4] >= 0 ? String(channels[it[4]] || "") : "";
+      var scholar = it[5] >= 0 ? String(scholars[it[5]] || "") : "";
+      var clipNo = parseInt(it[6], 10) || 0;
+      var extras = String(it[7] || "");
+      var display = videoDisplayTitle(urdu, roman, eng);
+      var secondary = videoSecondaryTitle(urdu, roman, eng, display);
+      var raw = secondary ? (display + " — " + secondary) : display;
+      var searchText = display + " " + secondary + " " + urdu + " " + roman + " " + eng + " " +
+        channel + " " + scholar + " " + extras + (clipNo ? (" #" + clipNo) : "");
+      state.corpus.push({
+        id: VIDEO_BASE_ID + i,
+        kind: "video",
+        href: "https://www.youtube.com/watch?v=" + vid,
+        page: 0,
+        raw: raw,
+        topic: display,
+        topicNorm: normVideoText(display),
+        norm: normVideoText(searchText),
+        bookIdx: -1,
+        bookKey: "",
+        bookTitle: channel,
+        videoId: vid,
+        videoChannel: channel,
+        videoScholar: scholar,
+        videoClip: clipNo,
+        videoUrdu: urdu,
+        videoRoman: roman,
+        videoEnglish: eng
+      });
+      added++;
+    }
+    state.videoDataset = data;
+    state.videoCount = added;
+    state.videoMerged = true;
+    state.videoStatus = "ready";
+    clearSearchCache();
+    state.dymCache = Object.create(null);
+    updateCorpusHeaderStats();
+    updateDbInfoBox();
+    updateVideoBadges();
+    populateVideoFilters();
+    var queryInput = document.getElementById("txt");
+    if (state.filteredMatches.length || (queryInput && queryInput.value.trim())) runSearchCore();
+  }
+
+  function updateVideoBadges() {
+    var count = state.videoCount || 0;
+    var badge = document.getElementById("videosCountBadge");
+    if (badge) badge.textContent = count ? count.toLocaleString() : "0";
+    var modalBadge = document.getElementById("videosModalCount");
+    if (modalBadge) modalBadge.textContent = count ? count.toLocaleString() : "0";
+  }
+
+  function populateVideoFilters() {
+    var chSel = document.getElementById("videoChannelFilter");
+    var scSel = document.getElementById("videoScholarFilter");
+    var data = state.videoDataset;
+    if (!chSel || !scSel || !data) return;
+    if (chSel.getAttribute("data-ready") === "1") return;
+    var channels = data.channels || [];
+    for (var i = 0; i < channels.length; i++) {
+      var chOpt = document.createElement("option");
+      chOpt.value = channels[i];
+      chOpt.textContent = channels[i];
+      chSel.appendChild(chOpt);
+    }
+    var scholars = data.scholars || [];
+    for (var j = 0; j < scholars.length; j++) {
+      var scOpt = document.createElement("option");
+      scOpt.value = scholars[j];
+      scOpt.textContent = scholars[j];
+      scSel.appendChild(scOpt);
+    }
+    chSel.setAttribute("data-ready", "1");
+    scSel.setAttribute("data-ready", "1");
+  }
+
+  function openViewerWindow(url) {
+    var width = Math.round((window.screen && window.screen.width ? window.screen.width : 1200) * 0.9);
+    var height = Math.round((window.screen && window.screen.height ? window.screen.height : 800) * 0.9);
+    var left = Math.round(((window.screen && window.screen.width ? window.screen.width : 1200) - width) / 2);
+    var top = Math.round(((window.screen && window.screen.height ? window.screen.height : 800) - height) / 2);
+    var features = "width=" + width + ",height=" + height + ",top=" + top + ",left=" + left + ",resizable=yes,scrollbars=yes";
+    var win = null;
+    try {
+      win = window.open(url, "MaktabatullahViewer", features);
+    } catch (e) {
+      win = null;
+    }
+    if (!win) {
+      try {
+        win = window.open(url, "_blank");
+      } catch (e2) {
+        win = null;
+      }
+    }
+    if (win && win.focus) {
+      try { win.focus(); } catch (e3) {}
+    }
+    return false;
+  }
+
+  function openVideoById(videoId, title, channel) {
+    if (!videoId) {
+      showToast("ویڈیو کا لنک مکمل نہیں ہے");
+      return;
+    }
+    var stage = document.getElementById("videoPlayerStage");
+    var titleEl = document.getElementById("videoPlayerTitle");
+    var channelEl = document.getElementById("videoPlayerChannel");
+    var linkEl = document.getElementById("videoPlayerYtLink");
+    var offlineEl = document.getElementById("videoPlayerOffline");
+    if (titleEl) titleEl.textContent = title || "ویڈیو پلیئر";
+    if (channelEl) {
+      channelEl.textContent = channel || "";
+      channelEl.style.display = channel ? "inline-flex" : "none";
+    }
+    if (linkEl) linkEl.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+    state.videoPlayerId = videoId;
+    state.videoPlayerTitle = title || "";
+    state.videoPlayerChannel = channel || "";
+    state.videoPlayerOffline = !isVideoOnline();
+    var frame = document.getElementById("videoPlayerFrame");
+    if (state.videoPlayerOffline) {
+      if (frame) frame.src = "about:blank";
+      if (offlineEl) offlineEl.style.display = "flex";
+      if (stage) stage.style.display = "none";
+    } else {
+      if (offlineEl) offlineEl.style.display = "none";
+      if (stage) stage.style.display = "";
+      if (!frame && stage) {
+        frame = document.createElement("iframe");
+        frame.id = "videoPlayerFrame";
+        frame.title = "YouTube Player";
+        frame.setAttribute("allowfullscreen", "");
+        frame.setAttribute("allow", "autoplay; encrypted-media");
+        frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        stage.appendChild(frame);
+      }
+      if (frame) frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    }
+    openModal("videoPlayerModal");
+  }
+
+  function retryVideoPlayer() {
+    var id = state.videoPlayerId || "";
+    if (!id) return;
+    if (!isVideoOnline()) {
+      showToast("انٹرنیٹ ابھی دستیاب نہیں ہے");
+      return;
+    }
+    var title = state.videoPlayerTitle;
+    var channel = state.videoPlayerChannel;
+    closeVideoPlayer();
+    openVideoById(id, title, channel);
+  }
+
+  function resumePendingVideoIfOnline() {
+    if (state.videoPlayerOffline && state.videoPlayerId && isVideoOnline() &&
+      document.getElementById("videoPlayerModal").classList.contains("open")) {
+      retryVideoPlayer();
+    }
+    syncVideoOfflineUi();
+  }
+
+  function openVideoPlayerPage() {
+    var id = state.videoPlayerId || "";
+    if (!id) return;
+    openViewerWindow("vid.html?yt=" + encodeURIComponent(id) +
+      "&t=" + encodeURIComponent(state.videoPlayerTitle || "") +
+      (state.videoPlayerChannel ? "&ch=" + encodeURIComponent(state.videoPlayerChannel) : ""));
+  }
+
+  function closeVideoPlayer() {
+    var stage = document.getElementById("videoPlayerStage");
+    var frame = document.getElementById("videoPlayerFrame");
+    if (frame) {
+      frame.src = "about:blank";
+      if (stage && frame.parentNode === stage) stage.removeChild(frame);
+    }
+    if (stage) stage.style.display = "";
+    var offlineEl = document.getElementById("videoPlayerOffline");
+    if (offlineEl) offlineEl.style.display = "none";
+    state.videoPlayerId = "";
+    state.videoPlayerTitle = "";
+    state.videoPlayerChannel = "";
+    state.videoPlayerOffline = false;
+  }
+
+  function openVideoRecord(rec) {
+    if (!rec) return;
+    recordRecentView(rec);
+    var vid = rec.videoId || extractYouTubeId(rec.href);
+    if (!vid) {
+      showToast("ویڈیو کا لنک مکمل نہیں ہے");
+      return;
+    }
+    openVideoById(vid, rec.topic || rec.raw, rec.videoChannel || rec.bookTitle || "");
+  }
+
+  function applyVideoFilters() {
+    var data = state.videoDataset;
+    var grid = document.getElementById("videoGrid");
+    var status = document.getElementById("videoStatusText");
+    var moreBtn = document.getElementById("videoMoreBtn");
+    if (!grid) return;
+    grid.innerHTML = "";
+    if (!data || !data.items || !data.items.length) {
+      if (status) status.textContent = state.videoStatus === "error"
+        ? "ویڈیوز کا ڈیٹا لوڈ نہیں ہو سکا۔ انٹرنیٹ دوبارہ دیکھیں۔"
+        : "ویڈیوز لوڈ ہو رہے ہیں...";
+      if (moreBtn) moreBtn.style.display = "none";
+      return;
+    }
+    var channels = data.channels || [];
+    var scholars = data.scholars || [];
+    var query = normVideoText(videoState.query.trim().toLowerCase());
+    var channelFilter = videoState.channel;
+    var scholarFilter = videoState.scholar;
+    var out = [];
+    for (var i = 0; i < data.items.length; i++) {
+      var it = data.items[i];
+      var vid = String(it[0] || "");
+      if (!vid) continue;
+      var channel = it[4] >= 0 ? String(channels[it[4]] || "") : "";
+      var scholar = it[5] >= 0 ? String(scholars[it[5]] || "") : "";
+      if (channelFilter !== "all" && channel !== channelFilter) continue;
+      if (scholarFilter !== "all" && scholar !== scholarFilter) continue;
+      var urdu = String(it[1] || "");
+      var roman = String(it[2] || "");
+      var eng = String(it[3] || "");
+      var display = videoDisplayTitle(urdu, roman, eng);
+      if (query) {
+        var hay = normVideoText((display + " " + urdu + " " + roman + " " + eng + " " + channel + " " + scholar + " " + String(it[7] || "")).toLowerCase());
+        if (hay.indexOf(query) === -1) continue;
+      }
+      out.push({
+        id: vid,
+        display: display,
+        channel: channel,
+        scholar: scholar,
+        clip: parseInt(it[6], 10) || 0
+      });
+    }
+    if (videoState.sort === "clip") {
+      out.sort(function (a, b) { return (b.clip - a.clip) || (a.display < b.display ? -1 : 1); });
+    } else if (videoState.sort === "title") {
+      out.sort(function (a, b) { return a.display < b.display ? -1 : a.display > b.display ? 1 : 0; });
+    }
+    videoState.filtered = out;
+
+    var slice = out.slice(0, videoState.limit);
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < slice.length; k++) {
+      frag.appendChild(buildVideoCard(slice[k]));
+    }
+    if (slice.length === 0) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.style.color = "var(--muted)";
+      empty.textContent = "کوئی ویڈیو نہیں ملا";
+      grid.appendChild(empty);
+    } else {
+      grid.appendChild(frag);
+    }
+    if (status) {
+      status.textContent = "کل " + out.length.toLocaleString() + " ویڈیوز" +
+        (slice.length < out.length ? (" • دکھائے گئے: " + slice.length.toLocaleString()) : "");
+    }
+    if (moreBtn) moreBtn.style.display = slice.length < out.length ? "inline-flex" : "none";
+  }
+
+  function buildVideoCard(video) {
+    var card = document.createElement("div");
+    card.className = "video-card";
+    var offline = !isVideoOnline();
+
+    var thumb = document.createElement("button");
+    thumb.type = "button";
+    thumb.className = "video-thumb";
+    thumb.title = video.display;
+    var img = null;
+    if (!offline) {
+      img = document.createElement("img");
+      img.loading = "lazy";
+      img.alt = video.display;
+      img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/mqdefault.jpg";
+      img.addEventListener("error", function () { this.style.display = "none"; });
+      thumb.appendChild(img);
+    }
+    var play = document.createElement("span");
+    play.className = "video-play";
+    play.textContent = "▶";
+    thumb.appendChild(play);
+    if (offline) {
+      var chip = document.createElement("span");
+      chip.className = "video-offline-chip";
+      chip.textContent = "آف لائن";
+      thumb.appendChild(chip);
+    }
+    thumb.addEventListener("click", function () {
+      openVideoById(video.id, video.display, video.channel);
+    });
+    card.appendChild(thumb);
+
+    var body = document.createElement("div");
+    body.className = "video-card-body";
+
+    var title = document.createElement("div");
+    title.className = "video-card-title";
+    title.textContent = video.display;
+    title.title = video.display;
+    title.addEventListener("click", function () {
+      openVideoById(video.id, video.display, video.channel);
+    });
+    body.appendChild(title);
+
+    var meta = document.createElement("div");
+    meta.className = "video-card-meta";
+    if (video.channel) {
+      var chTag = document.createElement("span");
+      chTag.className = "count-tag";
+      chTag.textContent = video.channel;
+      meta.appendChild(chTag);
+    }
+    if (video.scholar) {
+      var scTag = document.createElement("span");
+      scTag.textContent = video.scholar;
+      meta.appendChild(scTag);
+    }
+    if (video.clip) {
+      var clipTag = document.createElement("span");
+      clipTag.className = "page-tag";
+      clipTag.textContent = "کلپ " + video.clip;
+      meta.appendChild(clipTag);
+    }
+    body.appendChild(meta);
+
+    var actions = document.createElement("div");
+    actions.className = "video-card-actions";
+    var watchBtn = document.createElement("button");
+    watchBtn.type = "button";
+    watchBtn.className = "btn btn-sm primary";
+    watchBtn.textContent = "دیکھیں";
+    watchBtn.title = offline ? "ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے" : "یہ فتوی ویڈیو پلیئر میں کھولیں";
+    watchBtn.addEventListener("click", function () {
+      openVideoById(video.id, video.display, video.channel);
+    });
+    actions.appendChild(watchBtn);
+    if (offline) {
+      var netTag = document.createElement("span");
+      netTag.className = "video-net-tag";
+      netTag.textContent = "انٹرنیٹ درکار";
+      actions.appendChild(netTag);
+    } else {
+      var ytLink = document.createElement("a");
+      ytLink.className = "btn btn-sm";
+      ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+      ytLink.target = "_blank";
+      ytLink.rel = "noopener";
+      ytLink.textContent = "YouTube";
+      actions.appendChild(ytLink);
+    }
+    body.appendChild(actions);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function openVideosModal() {
+    openModal("videosModal");
+    loadVideoDataset().then(function () {
+      populateVideoFilters();
+      applyVideoFilters();
+    });
+    var input = document.getElementById("videoSearchInput");
+    if (input && window.innerWidth > 780) {
+      setTimeout(function () { input.focus(); }, 60);
+    }
+  }
+
+  function bindVideoEvents() {
+    updateVideoBadges();
+    var openBtn = document.getElementById("openVideosBtn");
+    if (openBtn) openBtn.addEventListener("click", openVideosModal);
+    var navBtn = document.getElementById("openVideosNavBtn");
+    if (navBtn) navBtn.addEventListener("click", openVideosModal);
+    var helpBtn = document.getElementById("openVideosHelpBtn");
+    if (helpBtn) helpBtn.addEventListener("click", function () {
+      closeModal("helpModal");
+      openVideosModal();
+    });
+
+    var searchInput = document.getElementById("videoSearchInput");
+    if (searchInput) {
+      var timer = null;
+      searchInput.addEventListener("input", function () {
+        var value = this.value;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          videoState.query = value;
+          videoState.limit = VIDEO_PAGE_STEP;
+          applyVideoFilters();
+        }, 220);
+      });
+      searchInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          videoState.query = this.value;
+          videoState.limit = VIDEO_PAGE_STEP;
+          applyVideoFilters();
+        }
+      });
+    }
+
+    var channelSel = document.getElementById("videoChannelFilter");
+    if (channelSel) {
+      channelSel.addEventListener("change", function () {
+        videoState.channel = this.value || "all";
+        videoState.limit = VIDEO_PAGE_STEP;
+        applyVideoFilters();
+      });
+    }
+    var scholarSel = document.getElementById("videoScholarFilter");
+    if (scholarSel) {
+      scholarSel.addEventListener("change", function () {
+        videoState.scholar = this.value || "all";
+        videoState.limit = VIDEO_PAGE_STEP;
+        applyVideoFilters();
+      });
+    }
+    var sortSel = document.getElementById("videoSortSelect");
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        videoState.sort = this.value || "default";
+        videoState.limit = VIDEO_PAGE_STEP;
+        applyVideoFilters();
+      });
+    }
+    var resetBtn = document.getElementById("videoResetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        videoState.query = "";
+        videoState.channel = "all";
+        videoState.scholar = "all";
+        videoState.sort = "default";
+        videoState.limit = VIDEO_PAGE_STEP;
+        var s = document.getElementById("videoSearchInput");
+        if (s) s.value = "";
+        if (channelSel) channelSel.value = "all";
+        if (scholarSel) scholarSel.value = "all";
+        if (sortSel) sortSel.value = "default";
+        applyVideoFilters();
+      });
+    }
+    var moreBtn = document.getElementById("videoMoreBtn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        videoState.limit += VIDEO_PAGE_STEP;
+        applyVideoFilters();
+      });
+    }
+    var playerPageBtn = document.getElementById("videoPlayerPageBtn");
+    if (playerPageBtn) {
+      playerPageBtn.addEventListener("click", openVideoPlayerPage);
+    }
+    var retryBtn = document.getElementById("videoPlayerRetryBtn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", retryVideoPlayer);
+    }
+    window.addEventListener("online", resumePendingVideoIfOnline);
+    window.addEventListener("offline", function () {
+      syncVideoOfflineUi();
+      var modal = document.getElementById("videoPlayerModal");
+      if (modal && modal.classList.contains("open") && state.videoPlayerId && !isVideoOnline()) {
+        var id = state.videoPlayerId;
+        var title = state.videoPlayerTitle;
+        var channel = state.videoPlayerChannel;
+        closeVideoPlayer();
+        openVideoById(id, title, channel);
+      }
+    });
+    syncVideoOfflineUi();
   }
 
   function setLruMapItem(map, key, val, maxItems) {
@@ -8045,7 +8981,39 @@ html[data-theme="dark"] {
       mediaBadge.textContent = rec.hasPdf ? "PDF + یونیکوڈ" : "یونیکوڈ";
       source.appendChild(mediaBadge);
     }
-    if (displayBookTitle) {
+    if (rec.kind === "video") {
+      var vidBadge = document.createElement("span");
+      vidBadge.className = "kind-badge video";
+      vidBadge.textContent = "یوٹیوب ویڈیو";
+      source.appendChild(vidBadge);
+      if (rec.videoChannel) {
+        var chTag = document.createElement("span");
+        chTag.className = "count-tag";
+        chTag.textContent = rec.videoChannel;
+        chTag.title = "اس چینل کے تمام ویڈیوز دیکھیں";
+        source.appendChild(chTag);
+      }
+      if (rec.videoScholar) {
+        var scTag = document.createElement("span");
+        scTag.className = "count-tag";
+        scTag.textContent = rec.videoScholar;
+        scTag.title = "اس مفتی کے تمام ویڈیوز دیکھیں";
+        source.appendChild(scTag);
+      }
+      if (rec.videoClip) {
+        var clipTag = document.createElement("span");
+        clipTag.className = "page-tag";
+        clipTag.textContent = "کلپ " + rec.videoClip;
+        source.appendChild(clipTag);
+      }
+      if (!isVideoOnline()) {
+        var netTag = document.createElement("span");
+        netTag.className = "video-net-tag";
+        netTag.textContent = "انٹرنیٹ درکار";
+        source.appendChild(netTag);
+      }
+    }
+    if (displayBookTitle && rec.kind !== "video") {
       var bookBtn = document.createElement("button");
       bookBtn.type = "button";
       bookBtn.className = "book-link-btn";
@@ -8077,10 +9045,29 @@ html[data-theme="dark"] {
     var openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.className = "row-action-btn";
-    openBtn.textContent = rec.kind === "qa" ? "پڑھیں" : "کھولیں";
-    openBtn.title = rec.kind === "qa" ? "مکمل سوال و جواب اور یونیکوڈ متن پڑھیں" : "اس مسئلے کا متعلقہ PDF صفحہ کھولیں";
+    if (rec.kind === "qa") {
+      openBtn.textContent = "پڑھیں";
+      openBtn.title = "مکمل سوال و جواب اور یونیکوڈ متن پڑھیں";
+    } else if (rec.kind === "video") {
+      openBtn.textContent = "دیکھیں";
+      openBtn.title = "یوٹیوب پر یہ فتوی ویڈیو کھولیں";
+    } else {
+      openBtn.textContent = "کھولیں";
+      openBtn.title = "اس مسئلے کا متعلقہ PDF صفحہ کھولیں";
+    }
     openBtn.addEventListener("click", function () { openResourceViewer(rec, matchItem.highlightRegs); });
     actions.appendChild(openBtn);
+
+    if (rec.kind === "video") {
+      var ytBtn = document.createElement("a");
+      ytBtn.className = "row-action-btn";
+      ytBtn.href = rec.href || "#";
+      ytBtn.target = "_blank";
+      ytBtn.rel = "noopener";
+      ytBtn.textContent = "YouTube";
+      ytBtn.title = "یوٹیوب پر اصل ویڈیو کھولیں";
+      actions.appendChild(ytBtn);
+    }
 
     if (rec.kind === "qa" && rec.hasPdf && rec.href) {
       var pdfOpenBtn = document.createElement("button");
@@ -8755,6 +9742,10 @@ html[data-theme="dark"] {
   function openResourceViewer(rec, highlightRegs) {
     if (rec && rec.kind === "qa") {
       openQaReaderModal(rec, highlightRegs);
+      return;
+    }
+    if (rec && rec.kind === "video") {
+      openVideoRecord(rec);
       return;
     }
     openPdfModalForRecord(rec);
@@ -9691,7 +10682,7 @@ html[data-theme="dark"] {
     if (bdBtn) bdBtn.style.display = hasMatches && state.activeBookIdx < 0 ? "inline-flex" : "none";
     if (shareBtn) shareBtn.style.display = hasQuery ? "inline-flex" : "none";
     if (deepBtn) {
-      var canDeep = hasQuery && state.qaIndexData && Array.isArray(state.qaIndexData.books) && state.qaIndexData.books.length > 0 && state.sourceFilter !== "am";
+      var canDeep = hasQuery && state.qaIndexData && Array.isArray(state.qaIndexData.books) && state.qaIndexData.books.length > 0 && state.sourceFilter !== "am" && state.sourceFilter !== "video";
       deepBtn.style.display = canDeep ? "inline-flex" : "none";
     }
   }
@@ -10450,6 +11441,9 @@ html[data-theme="dark"] {
     } else {
       updateQaLoadPill("", "");
     }
+    if (typeof loadVideoDataset === "function") {
+      setTimeout(function () { loadVideoDataset(); }, 260);
+    }
   }
 
   function initData() {
@@ -10568,6 +11562,9 @@ html[data-theme="dark"] {
     }
     if (id === "qaModal" && getFullscreenElement() === el) {
       exitAnyFullscreen();
+    }
+    if (id === "videoPlayerModal") {
+      closeVideoPlayer();
     }
     syncBodyModalState();
     if (document.querySelectorAll(".modal-backdrop.open").length === 0) {
@@ -10882,8 +11879,8 @@ html[data-theme="dark"] {
         var openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "row-action-btn";
-        openBtn.textContent = "دوبارہ کھولیں";
-        openBtn.title = "اس مسئلے کا PDF صفحہ دوبارہ کھولیں";
+        openBtn.textContent = item.kind === "video" ? "ویڈیو دیکھیں" : "دوبارہ کھولیں";
+        openBtn.title = item.kind === "video" ? "یوٹیوب پر یہ ویڈیو دوبارہ کھولیں" : "اس مسئلے کا PDF صفحہ دوبارہ کھولیں";
         openBtn.addEventListener("click", function () {
           ensureCorpusIndexedSync();
           var rec = state.corpus.filter(function (r) {
@@ -11019,8 +12016,8 @@ html[data-theme="dark"] {
         var openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "row-action-btn";
-        openBtn.textContent = "کھولیں";
-        openBtn.title = "اس محفوظ شدہ مسئلے کا PDF صفحہ کھولیں";
+        openBtn.textContent = bm.kind === "video" ? "ویڈیو دیکھیں" : "کھولیں";
+        openBtn.title = bm.kind === "video" ? "یوٹیوب پر یہ محفوظ ویڈیو کھولیں" : "اس محفوظ شدہ مسئلے کا PDF صفحہ کھولیں";
         openBtn.addEventListener("click", function () {
           ensureCorpusIndexedSync();
           var rec = state.corpus.filter(function (r) {
@@ -12335,14 +13332,14 @@ html[data-theme="dark"] {
     if (format === "txt") {
       content = rows.map(function (m, idx) {
         var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
-        var tag = (bk && bk.pdf) ? bk.pdf : (m.rec.kind === "qa" ? "Unicode Q&A" : "");
+        var tag = (bk && bk.pdf) ? bk.pdf : (m.rec.kind === "qa" ? "Unicode Q&A" : (m.rec.kind === "video" ? ("YouTube: " + (m.rec.videoId || "")) : ""));
         return (idx + 1) + ". " + m.rec.raw + (tag ? " [" + tag + "]" : "") + (m.snippet ? "\n   " + m.snippet : "");
       }).join("\n");
     } else if (format === "csv") {
       mime = "text/csv;charset=utf-8";
       content = "\uFEFFTopic,Book,Page,PDF,Source\n" + rows.map(function (m) {
         var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
-        var srcLabel = m.rec.kind === "qa" ? (m.rec.hasPdf ? "Q&A + PDF" : "Q&A Unicode") : "PDF Index";
+        var srcLabel = m.rec.kind === "qa" ? (m.rec.hasPdf ? "Q&A + PDF" : "Q&A Unicode") : (m.rec.kind === "video" ? "YouTube Video" : "PDF Index");
         return [m.rec.topic, bk ? bk.title : m.rec.bookTitle, m.rec.page, bk ? bk.pdf : "", srcLabel].map(function (v) {
           return "\"" + String(v || "").replace(/"/g, "\"\"") + "\"";
         }).join(",");
@@ -12437,8 +13434,10 @@ html[data-theme="dark"] {
     for (var i = 0; i < state.corpus.length; i++) {
       if (state.corpus[i].kind === "qa") qaCnt++;
     }
+    var videoCnt = state.videoCount || 0;
     var baseText = "مسائل: " + state.corpus.length.toLocaleString() +
       (qaCnt > 0 ? " (سوال و جواب: " + qaCnt.toLocaleString() + ")" : "") +
+      (videoCnt > 0 ? " (ویڈیوز: " + videoCnt.toLocaleString() + ")" : "") +
       " • کتب: " + state.books.length.toLocaleString() + " • مترادفات: " + state.synonymGroups.length;
     box.textContent = baseText;
     updateQaDbInfoBox();
@@ -14133,6 +15132,7 @@ html[data-theme="dark"] {
     initDictionaries();
     firstME();
     bindEvents();
+    bindVideoEvents();
     initProductionEnhancements();
     initInputDirections();
     updateAppFullscreenUi();

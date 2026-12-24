@@ -37,6 +37,8 @@ fatawa-and-fiqh/
 ├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-vX.Y.Z' (rewritten each release)
 ├── manifest.json / manifest.webmanifest   identical PWA manifests (ur, rtl, standalone, theme #065f38)
 ├── data.AM                    41.6 MB MAIN DATASET: 221,900 topic records (text, UTF-8, CRLF)
+├── youtubeFatwaVidoes.AM      2.5 MB RAW SOURCE: 9,529 YouTube fatwa videos (HTML-escaped anchor lines)
+├── youtube_fatwa_videos.js    1.7 MB NORMALIZED video dataset: window.YOUTUBE_FATWA_VIDEOS (ids, Urdu/Roman/English titles, channels, scholars, clip no.)
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
 ├── eng_ur_db.js               225 KB  English→Urdu term pairs (~9,973), global string `a`
 ├── fatawa_eng.js              11 KB   window.FATAWA_ENG_MAP: English phrase → Urdu query map
@@ -61,6 +63,7 @@ fatawa-and-fiqh/
 │   └── EXPECTED-KEYSTORE-SHA256.txt  Permanent signing certificate fingerprint checked by CI
 ├── build/
 │   ├── scripts/stage-web.js   copies/versions runtime files into a clean staging dir for APK/EXE
+│   ├── scripts/build-youtube-dataset.js  rebuilds youtube_fatwa_videos.js from youtubeFatwaVidoes.AM
 │   └── electron/              Electron project (main.js, package.json, build-resources/icon.png)
 ├── .github/workflows/build-release.yml    CI: builds both APK flavors + EXE, publishes GitHub release
 └── .gitignore                 ignores build outputs, keystores/signing, node_modules, logs
@@ -117,6 +120,14 @@ These are Google-Colab pipeline outputs (PDF→JPG pages uploaded to Drive); not
 
 ### 3.7 External Q&A / "MJB" dataset (remote)
 Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`** (`fatawa_fiqh_viewer/data/`) provides a Q&A index (`kind: "qa"` records: سوال و جواب) and Unicode book texts. `index.html` tries, in order: jsDelivr CDN (`MJB_CDN_BASE`), `raw.githubusercontent.com` (`MJB_RAW_BASE`), GitHub LFS media (`MJB_LFS_BASE`), and a sibling folder `../Maktaba Jibreel Andriod Version With Books and info/fatawa_fiqh_viewer/data/`. Detects Git-LFS pointer files. Cached in IndexedDB via `localforage.createInstance({name:"MaktabatullahMjb", storeName:"mjb_cache"})`. Merged into the corpus (`state.qaMerged`); togglable via `maktab_qa_enabled` (`"0"` = off). `state.qaIndexData`, `state.mjbIndexData`, `state.qaBookCache`, `state.mjbBookCache` hold it. Includes a "deep Q&A search" (`state.deepQaSearch`, cancellable) and a Q&A reader modal (`state.qaModalState`).
+
+### 3.8 YouTube fatwa videos (`youtubeFatwaVidoes.AM` → `youtube_fatwa_videos.js`)
+- Source: `youtubeFatwaVidoes.AM` — 9,529 HTML-escaped `<a href="https://www.youtube.com/watch?v=ID">…</a>` lines. The inner text mixes 4–5 layouts (Roman Urdu title, channel, English translation, Urdu title, `Short Clip # N`, scholar name).
+- `build/scripts/build-youtube-dataset.js` normalizes it into `youtube_fatwa_videos.js` → `window.YOUTUBE_FATWA_VIDEOS = {v, total, channels[16], scholars[12], items[[id, urdu, roman, english, chIdx, scIdx, clipNo, extras], …]}`.
+- The app lazy-loads that file (`loadVideoDataset()`), merges every item into `state.corpus` as `kind: "video"` (ids start at 5,000,000, `href` = watch URL, `norm` = all title variants + channel + scholar), so videos are searched by the normal engine in Urdu, English and Roman Urdu.
+- UI: source filter option `video` ("یوٹیوب ویڈیوز"), `video` badge + channel/scholar/clip tags in result rows, `دیکھیں` button → in-app player modal (`videoPlayerModal`, YouTube embed) with links to `vid.html?yt=<id>&t=<title>&ch=<channel>` and to YouTube, plus the in-app browser modal (`videosModal`) with search, channel/scholar filters, sorting and a thumbnail grid.
+- Offline UX: `navigator.onLine` drives an "آف لائن" notice in the browser modal, placeholder thumbnails, "انٹرنیٹ درکار" tags on video results, an offline panel + retry button in the player, and auto-resume of the pending video when connectivity returns. `closeVideoPlayer()` removes the iframe so playback stops on close.
+- Videos are bookmarkable/recent/shareable/exportable like any other record (`kind: "video"` is stored in the bookmark payload).
 
 ---
 
@@ -182,6 +193,7 @@ URL params: `?q=<query>`; `?tab=books|bookmarks|tools` (PWA shortcuts).
 - **Books/PDF**: books directory, TOC modal (`openBookTocModal`), `renderBookBreakdownModal`, PDF modal with `navigatePdfPage`, local PDF folder mapping, Drive-image viewer.
 - **Lists**: `renderRecentModalList`, `renderBookmarksModal`, `exportBookmarks(format)`, history.
 - **Explorers**: `renderSynExplorer`, `renderEngExplorer` (limit 300), `renderEngTranslator`.
+- **Videos**: `loadVideoDataset`, `mergeVideoDataset`, `videoDisplayTitle`, `applyVideoFilters`, `buildVideoCard`, `openVideosModal`, `openVideoRecord`/`openVideoById` (opens `vid.html`), `bindVideoEvents`.
 - **Fiqh tools** (Tools modal, `openToolsModal`): Zakat (`updateZakatCalculator`, karat rows), Ushr (`updateUshrCalculator`), Fitrana/Fidya (`updateFkCalculator`), Shar'i weights converter (`updateShariahWeightsConverter`), Hijri↔Gregorian (`gregorianToHijriTool`, `hijriToGregorianTool`, `kuwaitiGregorianToHijri`, `runGToHAndAge`, `runHToG`), Hawl calculator (`runHawlCalc`), **Inheritance/Mirath calculator** (`MirasFraction`, `calculateMirasExact`, `runMirasCalculator`, with hajb/exclusion logic and awl/radd).
 - **Settings/theme**: `applyTheme`, `applyTypography`, `saveTogglesState/loadTogglesState`, `loadPageBatchSize`, `updateDbInfoBox`, `clearAppCacheAndReload`.
 - **Input/UX**: `syncInputDirection` (auto RTL/LTR), `initUrduVirtualKeyboard`, `initVoiceSearch`, `initMobileGesturesAndBackButton` (mobile back button / swipe), `initCalculatorShareButtons`, `initProductionEnhancements`, `applyChromeOffsets`, `syncNetworkPill`, PWA install (`updatePwaInstallUi`, `triggerPwaInstall`).
@@ -221,7 +233,7 @@ Semantics: clauses OR; tokens within a clause AND (any order if "any order" on, 
 ## 7. Build, packaging & deployment
 
 - **Run locally**: any static server (`python -m http.server`, `npx serve`, or the existing `www` Apache/PHP). Must be served over HTTP(S) (not `file://`) for XHR/service worker.
-- **Staging**: `node build/scripts/stage-web.js <dest>` copies `RUNTIME_FILES` (index.html, help.html, vid.html, sw.js, both manifests, jquery, localforage, fatawa.js, fatawa_eng.js, eng_ur_db.js, drive_pages_map.js, data.AM, 3 icons) and fails if `data.AM` < 10 MB. **Keep this list in sync with `sw.js` assets and `index.html` script tags.**
+- **Staging**: `node build/scripts/stage-web.js <dest>` copies `RUNTIME_FILES` (index.html, help.html, vid.html, sw.js, both manifests, jquery, localforage, fatawa.js, fatawa_eng.js, eng_ur_db.js, drive_pages_map.js, youtube_fatwa_videos.js, data.AM, 3 icons) and fails if `data.AM` < 10 MB. **Keep this list in sync with `sw.js` assets and `index.html` script tags.**
 - **Android**: `android/` — pure native WebView (no Capacitor). Product flavors `bundled` (offline; assets served via `WebViewAssetLoader` at `https://appassets.androidplatform.net/assets/web/index.html`) and `live` (thin; opens `https://yasinullah.github.io/fatawa-and-fiqh/index.html`, package id `.live`). compileSdk/targetSdk 34, minSdk 24, Gradle 8.7, AGP 8.5.2, JDK 17. `versionCode` = workflow run number + 1000; release signing from `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` with V1+V2+V3 enabled. Both flavors share `MainActivity` (sticky immersive fullscreen, IME-only insets, cookies/third-party cookies, crash screen, file chooser, audio permission), and CI verifies both with `zipalign -c 4` + `apksigner` against `android/EXPECTED-KEYSTORE-SHA256.txt`. `data.AM` is bundled only in the `bundled` flavor.
 - **Windows**: `build/electron` — Electron 40.10.6 + electron-builder 26.18.1; appId `com.maktabatullah.fatawa`; portable x64 `Maktabatullah-portable.exe`; `main.js` serves `process.resourcesPath/web` from a loopback-only HTTP server (`127.0.0.1`, random port) and also looks for a `PDF` folder in resources.
 - **CI/CD**: `.github/workflows/build-release.yml` on every push to `main`: compute next `vX.Y.Z` tag → Android job (Ubuntu, JDK 17) → Windows job → release job (versioned offline APK + stable alias + `Maktabatullah-live.apk` + `Maktabatullah-portable.exe` + `SHA256SUMS.txt` + `live-build.json`, bilingual notes). The live APK is reused when the Android shell hash (`android/**`, icon, live URL) matches the previous release. The release job also commits the new version back into `version.json`, `build/electron/package.json` and `sw.js`. Nothing is built locally.

@@ -66,6 +66,23 @@
     color: var(--accent);
     font-size: 1.4rem;
   }
+  .vid-head-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: -6px 0 12px 0;
+  }
+  .count-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    color: var(--text);
+  }
   .stage {
     position: relative;
     width: 100%;
@@ -183,6 +200,9 @@
 <body>
 <div class="wrap">
   <h2 id="vidTitle">ویڈیو پلیئر</h2>
+  <div class="vid-head-meta">
+    <span class="count-tag" id="vidChannel" style="display:none;"></span>
+  </div>
   <div class="stage">
     <video id="player" controls autoplay></video>
     <iframe id="ytFrame" class="yt-frame" allowfullscreen allow="autoplay; encrypted-media" title="YouTube Player"></iframe>
@@ -228,13 +248,20 @@
   }
 
   var params = new URLSearchParams(window.location.search);
-  var rawTitle = params.get("video") || "Video";
+  var rawTitle = params.get("video") || params.get("t") || "Video";
   var youtubeUrl = params.get("ytube") || "";
+  var ytIdParam = params.get("yt") || "";
+  var channelName = params.get("ch") || "";
   var cleanName = rawTitle.replace(/\s{0,4}\?/, "?").replace(/(.*)\?.*/, "$1").replace(/[\\/:*?"<>|]/g, "").trim();
   var defaultBase = localStorage.getItem("maktabatullah_video_base") || "file:///D:/Short Clips Aap Kay Masail Live Transmission/";
 
   document.getElementById("vidTitle").textContent = rawTitle;
   document.getElementById("basePath").value = defaultBase;
+  var channelEl = document.getElementById("vidChannel");
+  if (channelEl) {
+    channelEl.textContent = channelName || "";
+    channelEl.style.display = channelName ? "inline-flex" : "none";
+  }
 
   var ytBtn = document.getElementById("ytBtn");
   var ytEmbedBtn = document.getElementById("ytEmbedBtn");
@@ -249,7 +276,10 @@
     return m ? m[1] : "";
   }
 
-  var ytId = extractYouTubeId(youtubeUrl);
+  var ytId = ytIdParam || extractYouTubeId(youtubeUrl);
+  if (ytId && !youtubeUrl) {
+    youtubeUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(ytId);
+  }
   if (/^https?:\/\//i.test(youtubeUrl)) {
     ytBtn.href = youtubeUrl;
     ytBtn.style.display = "inline-flex";
@@ -286,12 +316,28 @@
   });
 
   ytEmbedBtn.addEventListener("click", function () {
+    embedYouTube(true);
+  });
+
+  function embedYouTube(autoplay) {
     if (!ytId) return;
+    if (navigator.onLine === false) {
+      showStatus("آف لائن ہیں: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔");
+      return;
+    }
     player.pause();
     player.style.display = "none";
-    ytFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + "?autoplay=1";
+    ytFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + (autoplay ? "?autoplay=1" : "");
     ytFrame.style.display = "block";
     showStatus("");
+  }
+
+  window.addEventListener("online", function () {
+    if (ytId && ytFrame.style.display === "none") embedYouTube(false);
+    else if (ytId) showStatus("");
+  });
+  window.addEventListener("offline", function () {
+    if (ytId) showStatus("آف لائن: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔");
   });
 
   document.getElementById("localVidFileInput").addEventListener("change", function (ev) {
@@ -340,7 +386,14 @@
   });
 
   if (/^https?:$/i.test(window.location.protocol) && /^file:/i.test(defaultBase) && ytId) {
-    ytEmbedBtn.click();
+    embedYouTube(false);
+  } else if (ytId) {
+    if (navigator.onLine === false) {
+      showStatus("آف لائن ہیں: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔ انٹرنیٹ آنے پر 'ایپ میں چلائیں' دوبارہ دبائیں۔");
+      ytEmbedBtn.style.display = "inline-flex";
+    } else {
+      embedYouTube(false);
+    }
   } else {
     loadVideo(defaultBase);
   }

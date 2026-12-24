@@ -31,6 +31,7 @@ const RUNTIME_FILES = [
   'fatawa_eng.js',
   'eng_ur_db.js',
   'drive_pages_map.js',
+  'youtube_fatwa_videos.js',
   'data.AM',
   'favicon.ico',
   'apple-touch-icon.png',
