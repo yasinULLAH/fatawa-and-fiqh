@@ -6563,6 +6563,17 @@ html[data-theme="dark"] {
     return "fatawa";
   }
 
+  function isJunkBookName(name) {
+    var s = String(name || "").trim().toLowerCase();
+    if (!s) return false;
+    return /\.html?$/.test(s) || /\.php$/.test(s) || /\.aspx?$/.test(s);
+  }
+
+  function isJunkBook(bk) {
+    if (!bk) return true;
+    return isJunkBookName(bk.pdf) || isJunkBookName(bk.title) || isJunkBookName(bk.bookKey);
+  }
+
   function parseRecordLine(line, idx, registerInCorpus) {
     var trimmed = line.trim();
     if (!trimmed) return null;
@@ -6610,6 +6621,8 @@ html[data-theme="dark"] {
         if (!page) page = parseInt(visible.slice(pgMarker + 5), 10) || 0;
       }
     }
+
+    if (isJunkBookName(pdf) || (!pdf && isJunkBookName(bookTitle))) return null;
 
     var bookKey = pdf || bookTitle || "متفرق";
     var bookIdx = -1;
@@ -6938,6 +6951,7 @@ html[data-theme="dark"] {
     var i;
     for (i = 0; i < mjbIdx.books.length; i++) {
       var mb = mjbIdx.books[i];
+      if (isJunkBookName(mb.pdf_filename) || isJunkBookName(mb.title)) continue;
       var mid = String(mb.id);
       state.mjbBooksById[mid] = mb;
       if (mb.pdf_filename) {
@@ -6964,6 +6978,7 @@ html[data-theme="dark"] {
 
     for (i = 0; i < mjbIdx.books.length; i++) {
       var u = mjbIdx.books[i];
+      if (isJunkBookName(u.pdf_filename) || isJunkBookName(u.title)) continue;
       var uId = String(u.id);
       if (state.bookByMjbId[uId] !== undefined) continue;
       var pdfName = (u.pdf_filename || "").trim();
@@ -7049,6 +7064,7 @@ html[data-theme="dark"] {
     if (Array.isArray(qaIdx.books)) {
       for (var qb = 0; qb < qaIdx.books.length; qb++) {
         var qBook = qaIdx.books[qb];
+        if (isJunkBookName(qBook.pdf_filename) || isJunkBookName(qBook.title)) continue;
         qaBookTitleById[String(qBook.id)] = qBook;
         if (state.bookByMjbId[String(qBook.id)] === undefined) {
           var newBookIdx = state.books.length;
@@ -7082,8 +7098,9 @@ html[data-theme="dark"] {
       if (bIdx === undefined) bIdx = -1;
       var bookObj = bIdx >= 0 ? state.books[bIdx] : null;
       var mjbMeta = state.mjbBooksById[mjbBid] || qaBookTitleById[mjbBid] || null;
-      var bookTitle = bookObj ? bookObj.title : (mjbMeta ? mjbMeta.title : ("کتاب " + mjbBid));
       var pdfName = bookObj && bookObj.pdf ? bookObj.pdf : (mjbMeta && mjbMeta.pdf_filename ? mjbMeta.pdf_filename : "");
+      var bookTitle = bookObj ? bookObj.title : (mjbMeta ? mjbMeta.title : ("کتاب " + mjbBid));
+      if (isJunkBookName(pdfName) || isJunkBookName(bookTitle)) return null;
       var info = {
         bookIdx: bIdx,
         bookObj: bookObj,
@@ -7113,6 +7130,7 @@ html[data-theme="dark"] {
           var qPage = parseInt(item[3], 10) || 0;
           var aPage = parseInt(item[4], 10) || qPage;
           var info = getQaBookInfo(mjbBid);
+          if (!info) continue;
           var bookObj = info.bookObj;
           var pdfName = info.pdfName;
           var pageSuffix = qPage > 0 ? (" صفحہ: " + qPage) : "";
@@ -7341,6 +7359,7 @@ html[data-theme="dark"] {
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
       if (!r || !r.id) continue;
+      if (isJunkBookName(r.pdf_filename) || isJunkBookName(r.book_title)) continue;
       var bid = String(r.book_id || "");
       if (!booksById[bid]) {
         booksById[bid] = {
@@ -10393,6 +10412,7 @@ html[data-theme="dark"] {
     var matched = 0;
     for (var i = 0; i < booksCopy.length; i++) {
       var bk = booksCopy[i];
+      if (isJunkBook(bk)) continue;
       if (catFilter !== "all" && bk.cat !== catFilter) continue;
       if (srcFilter === "pdf" && !bk.pdf) continue;
       if (srcFilter === "unicode" && bk.pdf) continue;
@@ -13935,22 +13955,9 @@ html[data-theme="dark"] {
     if (setInstallBtn) setInstallBtn.addEventListener("click", triggerPwaInstall);
     updatePwaInstallUi();
     initData();
-
-    if ((window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && "serviceWorker" in navigator) {
-      var hadController = !!navigator.serviceWorker.controller;
-      var reloaded = false;
-      navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (hadController && !reloaded) {
-          reloaded = true;
-          window.location.reload();
-        }
-      });
-      navigator.serviceWorker.register("sw.js?v=13", { scope: "./" }).then(function (reg) {
-        reg.update();
-      }).catch(function () {});
-    }
   });
 })();
 </script>
+<script src="./pwa-register.js" defer></script>
 </body>
 </html>

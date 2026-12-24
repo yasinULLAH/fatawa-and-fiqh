@@ -21,6 +21,8 @@ const RUNTIME_FILES = [
   'help.html',
   'vid.html',
   'sw.js',
+  'pwa-register.js',
+  'offline.html',
   'manifest.json',
   'manifest.webmanifest',
   'jquery.min.js',
@@ -30,9 +32,19 @@ const RUNTIME_FILES = [
   'eng_ur_db.js',
   'drive_pages_map.js',
   'data.AM',
+  'favicon.ico',
+  'apple-touch-icon.png',
   'icon.png',
+  'icon-72.png',
+  'icon-96.png',
+  'icon-128.png',
+  'icon-144.png',
+  'icon-152.png',
   'icon-192.png',
-  'icon-512.png'
+  'icon-384.png',
+  'icon-512.png',
+  'icon-maskable-192.png',
+  'icon-maskable-512.png'
 ];
 
 function fail(message) {
@@ -65,13 +77,13 @@ for (const name of RUNTIME_FILES) {
   const target = path.join(destination, name);
   if (name === 'sw.js') {
     const swSource = fs.readFileSync(source, 'utf8');
-    const versionedCacheName = 'maktabatullah-v' + appVersion;
+    const versionLine = "const APP_VERSION = '" + appVersion + "';";
     const patched = swSource.replace(
-      /const CACHE_NAME = '[^']*';/,
-      "const CACHE_NAME = '" + versionedCacheName + "';"
+      /const APP_VERSION = '[^']*';/,
+      versionLine
     );
-    if (patched === swSource && !swSource.includes(versionedCacheName)) {
-      fail('Could not version the service worker cache name in sw.js');
+    if (patched === swSource && !swSource.includes(versionLine)) {
+      fail('Could not version the service worker APP_VERSION in sw.js');
     }
     fs.writeFileSync(target, patched, 'utf8');
   } else {
@@ -85,7 +97,7 @@ console.log(
     RUNTIME_FILES.length +
     ' files (' +
     (totalBytes / (1024 * 1024)).toFixed(1) +
-    ' MB, data.AM included, cache maktabatullah-v' +
+    ' MB, data.AM included, cache pwa-cache-' +
     appVersion +
     ') -> ' +
     path.relative(repoRoot, destination)

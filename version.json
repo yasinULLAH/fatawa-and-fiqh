@@ -3,5 +3,7 @@
   "version": "1.0.27",
   "versionCode": 1032,
   "liveUrl": "https://yasinullah.github.io/fatawa-and-fiqh/index.html",
-  "notes": "The release workflow updates this file automatically after every successful release."
+  "notes": "The release workflow updates this file automatically after every successful release.",
+  "built_at": "2026-12-24 11:36:36",
+  "pwa_version": 1798094196
 }

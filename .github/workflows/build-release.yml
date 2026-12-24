@@ -598,8 +598,8 @@ jobs:
             fs.writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
           "
           npm pkg set version="$VERSION" --prefix build/electron
-          sed -i "s/const CACHE_NAME = '[^']*';/const CACHE_NAME = 'maktabatullah-v${VERSION}';/" sw.js
-          grep -q "maktabatullah-v${VERSION}" sw.js
+          sed -i "s/const APP_VERSION = '[^']*';/const APP_VERSION = '${VERSION}';/" sw.js
+          grep -q "const APP_VERSION = '${VERSION}';" sw.js
 
           git add version.json build/electron/package.json sw.js
           if git diff --cached --quiet; then
