@@ -11,11 +11,14 @@
     --card: #1a241e;
     --border: #2d3e33;
     --text: #eef4ef;
+    --muted: #9eb3a5;
     --accent: #7ee2a8;
     --btn-bg: #23342a;
     --btn-border: #355040;
     --primary: #0f6b3a;
     --primary-border: #169753;
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
     --status-bg: #222e27;
     --input-bg: #0f1511;
   }
@@ -24,11 +27,14 @@
     --card: #ffffff;
     --border: #cbd6cf;
     --text: #0b1911;
+    --muted: #4b6154;
     --accent: #065f38;
     --btn-bg: #f4f7f5;
     --btn-border: #cbd6cf;
     --primary: #065f38;
     --primary-border: #04472a;
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.1);
     --status-bg: #f4f7f5;
     --input-bg: #ffffff;
   }
@@ -37,44 +43,70 @@
     --card: #fdf9f0;
     --border: #d2c1a0;
     --text: #1c1208;
+    --muted: #6c563a;
     --accent: #7c3f0d;
     --btn-bg: #f3ead7;
     --btn-border: #d2c1a0;
     --primary: #7c3f0d;
     --primary-border: #5c2d07;
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.1);
     --status-bg: #f3ead7;
     --input-bg: #ffffff;
   }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
-    padding: 20px;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
     background: var(--bg);
     color: var(--text);
     font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", system-ui, sans-serif;
   }
   .wrap {
-    max-width: 980px;
-    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .vid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
   }
   h2 {
-    margin: 0 0 12px 0;
+    margin: 0;
     color: var(--accent);
-    font-size: 1.4rem;
+    font-size: 1.15rem;
+    flex: 1 1 220px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .vid-head-meta {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin: -6px 0 12px 0;
+    align-items: center;
   }
-  .count-tag {
+  .count-tag, .time-tag, .net-pill {
     display: inline-flex;
     align-items: center;
+    gap: 5px;
     padding: 2px 9px;
     border-radius: 999px;
     font-size: 0.78rem;
@@ -82,32 +114,91 @@
     border: 1px solid var(--btn-border);
     background: var(--btn-bg);
     color: var(--text);
+    white-space: nowrap;
+  }
+  .time-tag {
+    direction: ltr;
+    border-color: var(--primary-border);
+    background: var(--primary);
+    color: #fff;
+  }
+  .net-pill {
+    border-color: var(--primary-border);
+    color: var(--accent);
+  }
+  .net-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .net-pill.offline {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
   }
   .stage {
     position: relative;
     width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
     background: #000;
     border-radius: 10px;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   video {
     display: block;
     width: 100%;
-    max-height: 70vh;
+    height: 100%;
     background: #000;
+    object-fit: contain;
   }
   iframe.yt-frame {
+    position: absolute;
+    inset: 0;
     display: none;
     width: 100%;
-    height: min(70vh, 520px);
+    height: 100%;
     border: none;
     background: #000;
+  }
+  .offline-panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    background: var(--status-bg);
+    color: var(--text);
+  }
+  .offline-panel svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--danger);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .offline-hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.65;
   }
   .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 8px;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
   }
@@ -116,7 +207,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 8px;
     border: 1px solid var(--btn-border);
     background: var(--btn-bg);
@@ -124,38 +215,46 @@
     cursor: pointer;
     text-decoration: none;
     font-family: inherit;
-    font-size: 0.94rem;
+    font-size: 0.9rem;
   }
   button.active, button:hover, a.btn:hover, label.btn:hover {
     background: var(--primary);
     border-color: var(--primary-border);
     color: #fff;
   }
+  .btn.is-offline-disabled { opacity: 0.6; }
   .status {
-    margin-top: 12px;
-    padding: 10px 14px;
+    flex: 0 0 auto;
+    padding: 7px 12px;
     border-radius: 8px;
     background: var(--status-bg);
     border: 1px solid var(--border);
     color: var(--text);
+    font-size: 0.9rem;
     display: none;
   }
   .path-row {
     display: flex;
     gap: 8px;
-    margin-top: 12px;
+    flex: 0 0 auto;
     flex-wrap: wrap;
     align-items: center;
   }
+  .path-row.hidden { display: none; }
   input[type="text"] {
     flex: 1;
-    min-width: 220px;
-    padding: 8px 10px;
+    min-width: 200px;
+    padding: 6px 10px;
     border-radius: 8px;
     border: 1px solid var(--btn-border);
     background: var(--input-bg);
     color: var(--text);
     direction: ltr;
+  }
+  @media (max-height: 620px) {
+    .wrap { padding: 6px 10px; gap: 6px; }
+    .vid-header { padding-bottom: 5px; }
+    button, a.btn, label.btn { padding: 4px 10px; font-size: 0.85rem; }
   }
 </style>
 <link rel="manifest" href="./manifest.json">
@@ -199,16 +298,28 @@
 </head>
 <body>
 <div class="wrap">
-  <h2 id="vidTitle">ویڈیو پلیئر</h2>
-  <div class="vid-head-meta">
-    <span class="count-tag" id="vidChannel" style="display:none;"></span>
+  <div class="vid-header">
+    <h2 id="vidTitle">ویڈیو پلیئر</h2>
+    <div class="vid-head-meta">
+      <span class="net-pill" id="netPill">آن لائن</span>
+      <span class="time-tag" id="vidTime" style="display:none;"></span>
+      <span class="count-tag" id="vidChannel" style="display:none;"></span>
+      <a class="btn" id="backHomeBtn" href="index.html">واپس سرچ انجن</a>
+    </div>
   </div>
-  <div class="stage">
+  <div class="stage" id="stage">
     <video id="player" controls autoplay></video>
-    <iframe id="ytFrame" class="yt-frame" allowfullscreen allow="autoplay; encrypted-media" title="YouTube Player"></iframe>
+    <div class="offline-panel" id="offlinePanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22"></path><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path><path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+      <div><strong>یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے</strong></div>
+      <div class="offline-hint">آپ آف لائن ہیں۔ انٹرنیٹ بحال ہوتے ہی ویڈیو خودکار چل جائے گی، یا نیچے سے مقامی ویڈیو فائل منتخب کر کے آف لائن چلا سکتے ہیں۔</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" id="offlineRetryBtn">دوبارہ کوشش</button>
+      </div>
+    </div>
   </div>
   <div class="controls">
-    <div class="speeds">
+    <div class="speeds" id="speedControls">
       <span>رفتار:</span>
       <button type="button" class="active" data-rate="1">1x</button>
       <button type="button" data-rate="1.25">1.25x</button>
@@ -223,10 +334,10 @@
         ویڈیو فائل منتخب کریں
         <input type="file" id="localVidFileInput" accept="video/*" style="display:none;">
       </label>
-      <a class="btn" href="index.html">واپس سرچ انجن</a>
+      <button type="button" id="togglePathBtn">فولڈر سیٹنگ</button>
     </div>
   </div>
-  <div class="path-row">
+  <div class="path-row hidden" id="pathRow">
     <input id="basePath" type="text" placeholder="Local video folder path">
     <button type="button" id="savePathBtn">فولڈر پاتھ محفوظ کریں</button>
   </div>
@@ -252,11 +363,38 @@
   var youtubeUrl = params.get("ytube") || "";
   var ytIdParam = params.get("yt") || "";
   var channelName = params.get("ch") || "";
+  var startSec = Math.max(0, parseInt(params.get("s") || params.get("start") || "0", 10) || 0);
   var cleanName = rawTitle.replace(/\s{0,4}\?/, "?").replace(/(.*)\?.*/, "$1").replace(/[\\/:*?"<>|]/g, "").trim();
   var defaultBase = localStorage.getItem("maktabatullah_video_base") || "file:///D:/Short Clips Aap Kay Masail Live Transmission/";
 
-  document.getElementById("vidTitle").textContent = rawTitle;
+  function formatTime(sec) {
+    var total = Math.max(0, Math.floor(Number(sec) || 0));
+    if (!total) return "";
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    var mm = h > 0 && m < 10 ? "0" + m : String(m);
+    var ss = s < 10 ? "0" + s : String(s);
+    return h > 0 ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
+  }
+
+  function extractYouTubeId(url) {
+    if (!url) return "";
+    var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+
+  function extractYouTubeStart(url) {
+    if (!url) return 0;
+    var m = url.match(/[?&](?:t|start)=(\d+)/);
+    return m ? (parseInt(m[1], 10) || 0) : 0;
+  }
+
+  var titleEl = document.getElementById("vidTitle");
+  titleEl.textContent = rawTitle;
+  titleEl.title = rawTitle;
   document.getElementById("basePath").value = defaultBase;
+
   var channelEl = document.getElementById("vidChannel");
   if (channelEl) {
     channelEl.textContent = channelName || "";
@@ -265,26 +403,47 @@
 
   var ytBtn = document.getElementById("ytBtn");
   var ytEmbedBtn = document.getElementById("ytEmbedBtn");
-  var ytFrame = document.getElementById("ytFrame");
+  var stage = document.getElementById("stage");
   var player = document.getElementById("player");
+  var offlinePanel = document.getElementById("offlinePanel");
   var statusBox = document.getElementById("statusBox");
+  var netPill = document.getElementById("netPill");
+  var timeEl = document.getElementById("vidTime");
+  var speedControls = document.getElementById("speedControls");
+  var pathRow = document.getElementById("pathRow");
   var currentObjectUrl = null;
-
-  function extractYouTubeId(url) {
-    if (!url) return "";
-    var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-    return m ? m[1] : "";
-  }
+  var usingLocalFile = false;
 
   var ytId = ytIdParam || extractYouTubeId(youtubeUrl);
-  if (ytId && !youtubeUrl) {
-    youtubeUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(ytId);
+  if (!startSec && youtubeUrl) startSec = extractYouTubeStart(youtubeUrl);
+  if (ytId) {
+    youtubeUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(ytId) + (startSec > 0 ? ("&t=" + startSec + "s") : "");
   }
+  var timeLabel = formatTime(startSec);
+  if (timeEl && timeLabel) {
+    timeEl.textContent = "⏱ " + timeLabel;
+    timeEl.style.display = "inline-flex";
+  }
+
   if (/^https?:\/\//i.test(youtubeUrl)) {
     ytBtn.href = youtubeUrl;
     ytBtn.style.display = "inline-flex";
-    if (ytId) {
-      ytEmbedBtn.style.display = "inline-flex";
+    if (ytId) ytEmbedBtn.style.display = "inline-flex";
+  }
+
+  function isOnline() {
+    return navigator.onLine !== false;
+  }
+
+  function syncNetUi() {
+    var offline = !isOnline();
+    if (netPill) {
+      netPill.classList.toggle("offline", offline);
+      netPill.textContent = offline ? "آف لائن" : "آن لائن";
+    }
+    if (ytBtn) {
+      ytBtn.classList.toggle("is-offline-disabled", offline);
+      ytBtn.title = offline ? "YouTube کھولنے کے لیے انٹرنیٹ ضروری ہے" : "YouTube پر کھولیں";
     }
   }
 
@@ -298,47 +457,107 @@
     statusBox.textContent = msg;
   }
 
+  function stopYouTubeFrames() {
+    var frames = stage.querySelectorAll("iframe.yt-frame");
+    for (var i = 0; i < frames.length; i++) {
+      var fr = frames[i];
+      try {
+        if (fr.contentWindow) {
+          fr.contentWindow.postMessage('{"event":"command","func":"stopVideo","args":""}', "*");
+        }
+      } catch (e) {}
+      try { fr.src = "about:blank"; } catch (e2) {}
+      if (fr.parentNode === stage) stage.removeChild(fr);
+    }
+  }
+
+  function stopAllPlayback() {
+    stopYouTubeFrames();
+    try { player.pause(); } catch (e) {}
+  }
+
   function showLocalPlayer() {
-    ytFrame.style.display = "none";
-    ytFrame.src = "about:blank";
+    stopYouTubeFrames();
+    offlinePanel.style.display = "none";
     player.style.display = "block";
+    speedControls.style.display = "flex";
+  }
+
+  function showOfflinePanel() {
+    stopYouTubeFrames();
+    try { player.pause(); } catch (e) {}
+    player.style.display = "none";
+    offlinePanel.style.display = "flex";
+    speedControls.style.display = "none";
+    showStatus("آف لائن ہیں: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔");
   }
 
   function loadVideo(base) {
+    usingLocalFile = true;
     showLocalPlayer();
     var normalizedBase = base.endsWith("/") || base.endsWith("\\") ? base : base + "/";
     player.src = normalizedBase + encodeURIComponent(cleanName + ".mp4");
     showStatus("");
   }
 
-  player.addEventListener("error", function () {
-    showStatus("مقامی ویڈیو فائل لوڈ نہیں ہو سکی۔ آپ 'ویڈیو فائل منتخب کریں' بٹن سے فائل لوڈ کر سکتے ہیں یا YouTube بٹن استعمال کریں۔");
-  });
-
-  ytEmbedBtn.addEventListener("click", function () {
-    embedYouTube(true);
-  });
-
   function embedYouTube(autoplay) {
     if (!ytId) return;
-    if (navigator.onLine === false) {
-      showStatus("آف لائن ہیں: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔");
+    usingLocalFile = false;
+    syncNetUi();
+    if (!isOnline()) {
+      showOfflinePanel();
       return;
     }
-    player.pause();
+    stopYouTubeFrames();
+    try { player.pause(); } catch (e) {}
     player.style.display = "none";
-    ytFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + (autoplay ? "?autoplay=1" : "");
-    ytFrame.style.display = "block";
+    offlinePanel.style.display = "none";
+    speedControls.style.display = "none";
+    var frame = document.createElement("iframe");
+    frame.className = "yt-frame";
+    frame.title = rawTitle || "YouTube Player";
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    var q = ["rel=0", "enablejsapi=1"];
+    if (autoplay) q.push("autoplay=1");
+    if (startSec > 0) q.push("start=" + startSec);
+    frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + "?" + q.join("&");
+    frame.style.display = "block";
+    stage.appendChild(frame);
     showStatus("");
   }
 
+  player.addEventListener("error", function () {
+    if (!usingLocalFile) return;
+    showStatus("مقامی ویڈیو فائل لوڈ نہیں ہو سکی۔ آپ 'ویڈیو فائل منتخب کریں' بٹن سے فائل لوڈ کر سکتے ہیں یا YouTube بٹن استعمال کریں۔");
+  });
+
+  ytEmbedBtn.addEventListener("click", function () { embedYouTube(true); });
+  ytBtn.addEventListener("click", function (ev) {
+    if (!isOnline()) {
+      ev.preventDefault();
+      showStatus("آف لائن ہیں: YouTube کھولنے کے لیے انٹرنیٹ ضروری ہے۔");
+    }
+  });
+  document.getElementById("offlineRetryBtn").addEventListener("click", function () { embedYouTube(true); });
+  document.getElementById("togglePathBtn").addEventListener("click", function () {
+    pathRow.classList.toggle("hidden");
+  });
+  document.getElementById("backHomeBtn").addEventListener("click", stopAllPlayback);
+
   window.addEventListener("online", function () {
-    if (ytId && ytFrame.style.display === "none") embedYouTube(false);
-    else if (ytId) showStatus("");
+    syncNetUi();
+    if (ytId && !usingLocalFile && !stage.querySelector("iframe.yt-frame")) {
+      embedYouTube(true);
+    }
   });
   window.addEventListener("offline", function () {
-    if (ytId) showStatus("آف لائن: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔");
+    syncNetUi();
+    if (ytId && !usingLocalFile) showOfflinePanel();
   });
+  window.addEventListener("pagehide", stopAllPlayback);
+  window.addEventListener("beforeunload", stopAllPlayback);
 
   document.getElementById("localVidFileInput").addEventListener("change", function (ev) {
     var file = ev.target.files && ev.target.files[0];
@@ -346,6 +565,7 @@
     if (!file) return;
     if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
     currentObjectUrl = URL.createObjectURL(file);
+    usingLocalFile = true;
     showLocalPlayer();
     player.src = currentObjectUrl;
     player.play().catch(function () {});
@@ -371,30 +591,28 @@
 
   document.addEventListener("keydown", function (ev) {
     if (document.activeElement && document.activeElement.tagName === "INPUT") return;
-    if (ev.code === "Space") {
+    if (ev.code === "Space" && usingLocalFile) {
       ev.preventDefault();
       if (player.paused) player.play().catch(function () {});
       else player.pause();
-    } else if (ev.key === "ArrowLeft") {
+    } else if (ev.key === "ArrowLeft" && usingLocalFile) {
       player.currentTime = Math.max(0, player.currentTime - 5);
-    } else if (ev.key === "ArrowRight") {
+    } else if (ev.key === "ArrowRight" && usingLocalFile) {
       player.currentTime = Number.isFinite(player.duration) ? Math.min(player.duration, player.currentTime + 5) : (player.currentTime + 5);
     } else if (ev.key.toLowerCase() === "f") {
-      if (!document.fullscreenElement && player.requestFullscreen) player.requestFullscreen().catch(function () {});
+      var target = usingLocalFile ? player : stage;
+      if (!document.fullscreenElement && target.requestFullscreen) target.requestFullscreen().catch(function () {});
       else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     }
   });
 
-  if (/^https?:$/i.test(window.location.protocol) && /^file:/i.test(defaultBase) && ytId) {
+  syncNetUi();
+  if (ytId && (/^https?:$/i.test(window.location.protocol) || /^file:/i.test(defaultBase))) {
     embedYouTube(false);
   } else if (ytId) {
-    if (navigator.onLine === false) {
-      showStatus("آف لائن ہیں: یوٹیوب ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے۔ انٹرنیٹ آنے پر 'ایپ میں چلائیں' دوبارہ دبائیں۔");
-      ytEmbedBtn.style.display = "inline-flex";
-    } else {
-      embedYouTube(false);
-    }
+    embedYouTube(false);
   } else {
+    pathRow.classList.remove("hidden");
     loadVideo(defaultBase);
   }
 })();

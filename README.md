@@ -122,7 +122,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 |---|---|---|
 | Indexed topics | **221,900** records | **2,21,900** اندراجات |
 | Books referenced | **620** PDF volumes | **620** کتب |
-| YouTube fatwa videos | **9,529** videos (16 channels, 12 scholars) | **9,529** یوٹیوب فتوی ویڈیوز |
+| YouTube fatwa videos | **32,703** entries (**12,965** unique videos, **19,942** timestamped segments, **31** channels, **24** scholars) | **32,703** یوٹیوب فتوی ویڈیوز و سوالات |
 | Synonym groups | **334** unique fiqhi Urdu groups (341 definitions, 793 linked terms) | **334** فقہی مترادف گروپ |
 | English → Urdu terms | **~9,900** entries + Roman Urdu map + phrase map | **تقریباً 9,900** اصطلاحات |
 | Data file | `data.AM` — 41,601,935 bytes | `data.AM` — تقریباً 41.6 MB |
@@ -151,7 +151,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 - Exports results as TXT, CSV or a standalone HTML report, or sends them to the printer / Save as PDF.
 - Keeps recent searches (click to repeat, × or right-click to remove).
 - Provides a searchable directory of all 620 books with a per-book table of contents, page numbers, and a "search only this book" filter.
-- Searches 9,529 YouTube fatwa videos in the same engine (Urdu, English and Roman Urdu titles), filters them by channel or mufti, and opens them in the built-in player.
+- Searches 32,703 YouTube fatwa videos and timestamped Q&A segments in the same engine (Urdu, English, Roman Urdu, Bengali, Hindi and Pashto), filters them by channel or mufti, and opens them at the exact timestamp in the built-in fullscreen player.
 - Opens the referenced PDF page inside the app (iframe), in a new tab, in fullscreen, or via the book's TOC. You can attach a local PDF folder so copyrighted files never leave your computer.
 - Saves bookmarks with categories and personal notes, tracks recently viewed rulings, searches them, deletes them, exports them as JSON/TXT/HTML, and backs up/restores everything as one versioned JSON file (`version: 3`).
 - Includes a Fiqh Glossary, Synonym Explorer & interactive Zakat / Shar'i Measures calculator (`Alt+T`), live search suggestions, Results-by-Book breakdown, and Google-like "کیا آپ یہ چاہتے تھے؟ / یہ تلاش بھی آزمائیں" alternatives for few- or zero-result searches.
@@ -218,7 +218,7 @@ The repository intentionally **does not ship the PDFs** (copyright). Only the in
 
 ### 3.1 YouTube fatwa video dataset | یوٹیوب فتوی ویڈیوز کا ڈیٹا
 
-**English.** `youtubeFatwaVidoes.AM` is the raw scrape of **9,529 YouTube fatwa videos** (one HTML-escaped anchor per line):
+**English.** `youtubeFatwaVidoes.AM` is the raw scrape of **32,703 YouTube fatwa videos and timestamped Q&A segments** (**12,965 unique videos**, **19,942 timestamped segments**, **31 channels**, **24 scholars**; one HTML-escaped anchor per line):
 
 ```html
 &lt;a href=&quot;https://www.youtube.com/watch?v=VIDEO_ID&quot;&gt;Title | Channel | Clip No English title&#9;Short Clip # N Urdu title مفتی ...&lt;/a&gt;
@@ -230,11 +230,11 @@ The raw file mixes 4–5 different title layouts (Roman Urdu title, channel, Eng
 node build/scripts/build-youtube-dataset.js
 ```
 
-The script writes `youtube_fatwa_videos.js` (`window.YOUTUBE_FATWA_VIDEOS`) with, for every video: the YouTube id, the Urdu title, the Roman Urdu title, the English title, the channel, the scholar, the short-clip number and any leftover source text used for search. The app loads that file lazily, merges the videos into the corpus as `kind: "video"` and therefore searches them with the same engine (Urdu, English and Roman Urdu), the same highlighting, bookmarking, export and share features. A dedicated source filter (**یوٹیوب ویڈیوز**) and the in-app video browser (search, channel filter, scholar filter, sorting, thumbnail grid) are available from the **ویڈیوز** button. Clicking a video opens the built-in player (YouTube embed inside the app) with a button for the standalone `vid.html` player page and a direct YouTube link. Closing the player fully removes the iframe, so audio/video stop immediately.
+The script writes `youtube_fatwa_videos.js` (`window.YOUTUBE_FATWA_VIDEOS`, schema `v: 2`) with, for every entry: the YouTube id, the Urdu/Indic title, the Roman Urdu title, the English title, the channel, the scholar, the short-clip number, session/extra text, and the start timestamp in seconds (`&t=Ns` preserved!). The app loads that file lazily, merges the videos into the corpus as `kind: "video"` and therefore searches them with the same engine (Urdu, English and Roman Urdu), highlighting, bookmarking (with timestamp preserved), export and share features. A dedicated source filter (**یوٹیوب ویڈیوز**) and the full-viewport in-app video browser (multi-word search, channel filter, scholar filter, sorting including timestamped entries, and thumbnail grid) are available from the **ویڈیوز** button. Clicking a video opens the full-viewport built-in player (responsive flex layout so the video stays completely visible even on small PCs) jumping straight to the exact timestamp, with a button for the standalone `vid.html` player page, copy-link, fullscreen toggle, and a direct YouTube link. Closing the player sends `stopVideo` and removes all iframes immediately so audio/video never keep playing. Offline UX clearly shows online/offline status pills, an offline notice banner, placeholder thumbnails, "انٹرنیٹ درکار" badges, an offline player panel with retry/copy/local-file options, and automatic playback resume when connectivity returns.
 
 **Offline behaviour.** The video index itself is a local file, so browsing and searching videos works without internet. While offline the app shows an "آف لائن" notice in the video browser, replaces thumbnails with placeholders, tags video results with **انٹرنیٹ درکار**, and the player shows an offline panel with a retry button — as soon as the connection returns the pending video resumes automatically.
 
-**اردو۔** `youtubeFatwaVidoes.AM` میں **9,529 یوٹیوب فتوی ویڈیوز** کا خام ڈیٹا ہے (ہر سطر ایک اینکر ٹیگ)۔ اس میں عنوان، چینل، انگریزی ترجمہ، اردو عنوان، کلپ نمبر اور مفتی کا نام مختلف ترتیب میں آتا ہے، اس لیے `build/scripts/build-youtube-dataset.js` اسے صاف ستھرا کر کے `youtube_fatwa_videos.js` بناتا ہے۔ ایپ یہ فائل آہستہ لوڈ کر کے ویڈیوز کو اصل اشاریہ کے ساتھ ملاتی ہے، تاکہ اردو، انگریزی اور رومن اردو میں تلاش کی جا سکیں۔ **ویڈیوز** بٹن سے الگ ویڈیوز فہرست (چینل، مفتی، عنوان کے لحاظ سے) کھل جاتی ہے اور کلک کرنے پر ایپ کے اندر ہی ویڈیو پلیئر کھل جاتا ہے (ساتھ میں الگ `vid.html` پلیئر صفحہ اور اصل یوٹیوب لنک بھی دستیاب رہتے ہیں)۔
+**اردو۔** `youtubeFatwaVidoes.AM` میں **32,703 یوٹیوب فتوی ویڈیوز اور ٹائم اسٹیمپ والے سوالات** کا خام ڈیٹا ہے (**12,965 منفرد ویڈیوز**، **19,942 ٹائم اسٹیمپ والے حصے**، **31 چینلز**، **24 مفتیان**؛ ہر سطر ایک اینکر ٹیگ)۔ اس میں عنوان، چینل، انگریزی ترجمہ، اردو عنوان، کلپ نمبر، سیشن کا نام، ٹائم اسٹیمپ اور مفتی کا نام مختلف ترتیب میں آتا ہے، اس لیے `build/scripts/build-youtube-dataset.js` اسے صاف ستھرا کر کے `youtube_fatwa_videos.js` بناتا ہے۔ ایپ یہ فائل لوڈ کر کے ویڈیوز کو اصل اشاریہ کے ساتھ ملاتی ہے، تاکہ اردو، انگریزی اور رومن اردو میں تلاش کی جا سکے۔ **ویڈیوز** بٹن سے فل اسکرین ویڈیوز فہرست (چینل، مفتی، ٹائم اسٹیمپ، عنوان کے لحاظ سے) کھل جاتی ہے اور کلک کرنے پر ایپ کے اندر ہی فل اسکرین ویڈیو پلیئر کھل جاتا ہے جو درست ٹائم اسٹیمپ سے شروع ہوتا ہے اور بند کرتے ہی فوری رک جاتا ہے۔ انٹرنیٹ نہ ہونے پر فہرست اور تلاش کام کرتی ہے اور واضح آف لائن پیغام نظر آتا ہے۔
 
 ---
 
@@ -733,7 +733,7 @@ fatawa-and-fiqh/
 ├── fatawa_eng.js           # window.FATAWA_ENG_MAP phrase dictionary
 ├── fatawa.js               # 334 unique synonym groups / 341 definitions (inp.rp format)
 ├── drive_pages_map.js      # Optional Google Drive rendered page-image IDs per book
-├── youtubeFatwaVidoes.AM   # Raw source scrape: 9,529 YouTube fatwa videos (one anchor per line)
+├── youtubeFatwaVidoes.AM   # Raw source scrape: 32,703 YouTube fatwa videos & timestamped segments (one anchor per line)
 ├── youtube_fatwa_videos.js # Normalized video dataset loaded by the app (window.YOUTUBE_FATWA_VIDEOS)
 ├── build/scripts/build-youtube-dataset.js # Rebuilds youtube_fatwa_videos.js from the raw .AM file
 ├── metadata/               # Per-book rendered-page metadata (not read at runtime)

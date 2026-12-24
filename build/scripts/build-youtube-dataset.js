@@ -1,13 +1,6 @@
 #!/usr/bin/env node
 'use strict';
 
-/**
- * Converts the raw youtubeFatwaVidoes.AM scrape (HTML-escaped anchor lines)
- * into youtube_fatwa_videos.js, the normalized dataset the app loads.
- *
- * Usage: node build/scripts/build-youtube-dataset.js
- */
-
 const fs = require('fs');
 const path = require('path');
 
@@ -15,9 +8,15 @@ const repoRoot = path.resolve(__dirname, '..', '..');
 const SRC = path.join(repoRoot, 'youtubeFatwaVidoes.AM');
 const OUT = path.join(repoRoot, 'youtube_fatwa_videos.js');
 
-const URDU_RE = /[\u0600-\u06FF]/;
-const isUrdu = (s) => URDU_RE.test(s);
-const isLatin = (s) => /[A-Za-z]/.test(s) && !URDU_RE.test(s);
+const ARABIC_URDU_RE = /[\u0600-\u06FF]/;
+const BENGALI_RE = /[\u0980-\u09FF]/;
+const DEVANAGARI_RE = /[\u0900-\u097F]/;
+const NON_LATIN_RE = /[\u0600-\u06FF\u0980-\u09FF\u0900-\u097F]/;
+
+const isUrdu = (s) => ARABIC_URDU_RE.test(s);
+const isBengali = (s) => BENGALI_RE.test(s);
+const isDevanagari = (s) => DEVANAGARI_RE.test(s);
+const isLatin = (s) => /[A-Za-z]/.test(s) && !NON_LATIN_RE.test(s);
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 function decodeEntities(input) {
@@ -44,28 +43,53 @@ function stripNoise(s) {
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ')
       .replace(/#[^\s#]+/g, ' ')
       .replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/\[\s*صفحہ\s*[\d۰-۹٠-٩]+\s*پر\s*تصویر\s*\]/gu, ' ')
       .replace(/^[\s"'“”«»\-–—:،.]+|[\s"'“”«»\-–—:،.|]+$/g, '')
   );
+}
+
+function isGarbledUrdu(s) {
+  if (!s) return false;
+  if (/(?:ا\s+ب\s+پ\s+ت\s+ٹ|ت\s+ٹ\s+ث\s+ج\s+چ\s+ح)/.test(s)) return true;
+  if (/^\s*[\d۰-۹٠-٩]+\s*[.)\-:]?\s*$/.test(s)) return true;
+  return false;
 }
 
 const CHANNELS = [
   ['Ask Mufti Tariq Masood', /^ask\s*mufti\s*tariq\s*masood/i],
   ['Mufti Tariq Masood Speeches', /^mufti\s*tariq\s*masood\s*speeches/i],
   ['Mufti Tariq Masood', /^mufti\s*tariq\s*masood/i],
-  ['JTR Masail Online', /^jtr\s*(?:masail|masayal)\s*online/i],
+  ['Mufti Amjad M Mohammed', /^mufti\s*amjad\s*(?:m\.?\s*)?mohamm?ed/i],
   ['JTR Media House', /^jtr\s*media\s*house/i],
+  ['JTR Masail Online', /^jtr\s*(?:masail|masayal)\s*online/i],
+  ['Daily Masail 786 (Deoband)', /^daily\s*masail\s*786/i],
+  ['Tayyib Qasmi Official (Deoband)', /^tayyib\s*qasmi(?:\s*official)?/i],
+  ['AL Mufti Online', /^al\s*mufti(?:\s*online)?/i],
+  ['Mufti Faraz Adam', /^mufti\s*faraz\s*adam/i],
+  ['Mufti Zarwali Khan Official', /^mufti\s*zarwali\s*khan/i],
+  ['Jatrabari Madrasa / Mufti Dilawar (Bengali)', /^jatrabari\s*madrasa/i],
+  ['Darul Iftaa UK', /^darul\s*iftaa?\s*uk/i],
+  ['Mufti Shuaibullah Khan', /^mufti\s*shuaib\s*ullah\s*khan/i],
+  ['ZamZamAcademy', /^zamzam\s*academy/i],
+  ['Dr. Mufti Yasir Nadeem al Wajidi', /^(?:dr\.?\s*)?(?:mufti\s*)?yasir\s*nadeem\s*al\s*wajidi/i],
+  ['Jamia Islamia Hammadia Kandahar (Pashto)', /^jamia\s*islamia\s*hammadia\s*kandahar/i],
+  ['Mufti Ismail Desai (CII Radio)', /^mufti\s*ismail\s*desai/i],
+  ['HAMD TV DEOBAND', /^hamd\s*tv\s*deoband/i],
+  ['AL - TAZKEER (Mufti Salman Mansoorpuri)', /^al\s*[-–]?\s*tazkeer/i],
+  ['Darul Iftaa Mahmudiyyah', /^darul\s*iftaa?\s*mahmudiyyah/i],
+  ['Mufti Ikram ul Haq', /^mufti\s*ikram\s*ul\s*haq/i],
+  ['Mathabah', /^mathabah/i],
+  ['Molana Lal Marjan Sahab', /^molana\s*lal\s*ma?rjan/i],
+  ['Jamia Ahsan', /^jamia\s*ahsan/i],
+  ['Meezan Al Fiqh', /^meezan\s*al\s*fiqh/i],
   ['Jamia-Tur-Rasheed Pakistan', /^(?:from\s*)?jamia[- ]?t[uo]r?[- ]?rasheed/i],
   ['Jamia-Tur-Rasheed Pakistan', /^jamiat?\s*al\s*rashid/i],
   ['Jamia-Tur-Rasheed Pakistan', /^authentic\s*islamic\s*guidance/i],
-  ['Solve Your Problems', /^(?:solve|solving|solutions?|solving)\b/i],
-  ['AL Mufti Online', /^al\s*mufti(?:\s*online)?/i],
-  ['Aap Ke Masail Ka Hal', /^aap\s*(?:ke|kay)\s*masail\s*(?:ka|e)\s*hal/i],
+  ['Solve Your Problems', /^(?:solve|solving|solutions?)\b/i],
+  ['Aap Ke Masail Ka Hal', /^aap?\s*(?:ke|kay|ky)\s*masail\s*(?:ka|e)\s*hal/i],
   ['Masail Ka Hal', /^masail\s*(?:ka|e)\s*hal/i],
-  ['Darul Iftaa UK', /^darul\s*iftaa?\s*uk/i],
-  ['ZamZamAcademy', /^zamzam\s*academy/i],
   ['Mufti Muhammad ibn Adam al-Kawthari', /^mufti\s*muhammad\s*ibn\s*adam/i],
   ['Mufti Abdur-Rahman ibn Yusuf', /^(?:dr\.?\s*)?mufti\s*abdur[- ]?rahman/i],
-  ['Dr. Mufti Yasir Nadeem al Wajidi', /^(?:dr\.?\s*)?mufti\s*yasir\s*nadeem/i],
   ['Mufti Muhammad Taqi Usmani', /^mufti\s*muhammad\s*taqi\s*usmani/i],
   ['Live Q&A', /^live\s*(?:q\s*&\s*a|questions)/i],
   ['Masail Session', /^(?:masail|masayal)\s*(?:session|today)$/i],
@@ -80,11 +104,39 @@ const CHANNELS = [
   ['Masail Session', /^مسایل\s*سیشن/]
 ];
 
+const CHANNEL_SCHOLAR = {
+  'Ask Mufti Tariq Masood': 'مفتی طارق مسعود',
+  'Mufti Tariq Masood Speeches': 'مفتی طارق مسعود',
+  'Mufti Tariq Masood': 'مفتی طارق مسعود',
+  'Mufti Amjad M Mohammed': 'مفتی امجد ایم محمد',
+  'Tayyib Qasmi Official (Deoband)': 'مفتی طیب قاسمی',
+  'Mufti Faraz Adam': 'مفتی فراز آدم',
+  'Mufti Zarwali Khan Official': 'مفتی زرولی خان',
+  'Jatrabari Madrasa / Mufti Dilawar (Bengali)': 'مفتی دلاور حسین',
+  'Mufti Shuaibullah Khan': 'مفتی شعیب اللہ خان',
+  'Dr. Mufti Yasir Nadeem al Wajidi': 'ڈاکٹر مفتی یاسر ندیم الواجدی',
+  'Jamia Islamia Hammadia Kandahar (Pashto)': 'مفتی عبدالہادی حماد',
+  'Mufti Ismail Desai (CII Radio)': 'مفتی اسماعیل ڈیسائی',
+  'AL - TAZKEER (Mufti Salman Mansoorpuri)': 'مفتی سلمان منصورپوری',
+  'Mufti Ikram ul Haq': 'مفتی اکرام الحق',
+  'Molana Lal Marjan Sahab': 'مولانا لال مرجان',
+  'Mufti Muhammad ibn Adam al-Kawthari': 'مفتی محمد ابن آدم',
+  'Mufti Abdur-Rahman ibn Yusuf': 'مفتی عبدالرحمٰن ابن یوسف',
+  'Mufti Muhammad Taqi Usmani': 'مفتی محمد تقی عثمانی'
+};
+
 const CHANNEL_PHRASES = [
-  'JTR Media House', 'JTR Masail Online', 'Ask Mufti Tariq Masood', 'Solve Your Problems',
-  'AL Mufti Online', 'Al Mufti Online', 'ZamZamAcademy', 'Darul Iftaa UK', 'DarulIftaaUK',
+  'JTR Media House', 'JTR Masail Online', 'Ask Mufti Tariq Masood', 'Ask MuftiTariqMasood',
+  'Mufti Tariq Masood Speeches', 'Solve Your Problems', 'AL Mufti Online', 'Al Mufti Online',
+  'ZamZamAcademy', 'Darul Iftaa UK', 'DarulIftaaUK', 'Darul Iftaa Mahmudiyyah',
   'Authentic Islamic Guidance from Jamia Tur Rasheed', 'Masail Ka Hal', 'Live Q&A',
-  'Aap Ke Masail Ka Hal', 'Aap Kay Masail Ka Hal', 'Masail Today'
+  'Aap Ke Masail Ka Hal', 'Aap Kay Masail Ka Hal', 'Ap ky Masail Ka Hal', 'Masail Today',
+  'Daily Masail 786 (Deoband)', 'Daily Masail 786', 'Tayyib Qasmi Official (Deoband)',
+  'Tayyib Qasmi Official', 'HAMD TV DEOBAND', 'Mufti Zarwali Khan Official',
+  'Mufti Amjad M Mohammed', 'Mufti Faraz Adam', 'Mufti Shuaibullah Khan',
+  'Mufti Ismail Desai (CII Radio)', 'AL - TAZKEER (Mufti Salman Mansoorpuri)',
+  'Jamia Islamia Hammadia Kandahar (Pashto)', 'Jatrabari Madrasa / Mufti Dilawar (Bengali)',
+  'Mufti Ikram ul Haq', 'Meezan Al Fiqh', 'Jamia Ahsan', 'Mathabah'
 ];
 
 const CHANNEL_PATTERNS = [
@@ -107,6 +159,12 @@ const SCHOLARS = [
   [/مفتی\s*محمد\s*ابن\s*آدم/, 'مفتی محمد ابن آدم'],
   [/مفتی\s*محمد\s*طلحہ\s*صدیقی/, 'مولانا محمد طلحہ صدیقی'],
   [/مولانا\s*نعیم\s*شاہد/, 'مولانا نعیم شاہد'],
+  [/مفتی\s*زرولی\s*خان/, 'مفتی زرولی خان'],
+  [/مفتی\s*شعیب\s*اللہ\s*خان/, 'مفتی شعیب اللہ خان'],
+  [/مفتی\s*سلمان\s*منصور\s*پوری/, 'مفتی سلمان منصورپوری'],
+  [/مفتی\s*عبد\s*الہادی\s*حماد|مفتی\s*حماد/, 'مفتی عبدالہادی حماد'],
+  [/مفتی\s*عبد\s*الرحیم/, 'مفتی عبدالرحیم'],
+  [/مفتی\s*طیب\s*قاسمی/, 'مفتی طیب قاسمی'],
   [/mufti\s*tariq\s*masood/i, 'مفتی طارق مسعود'],
   [/mufti\s*muhammad\s*taqi\s*usmani/i, 'مفتی محمد تقی عثمانی'],
   [/mufti\s*muhammad\s*hussain\s*khaleel/i, 'مفتی محمد حسین خلیل خیل'],
@@ -116,13 +174,23 @@ const SCHOLARS = [
   [/mufti\s*asad\s*ullah/i, 'مفتی اسد اللہ شہباز'],
   [/mufti\s*abid\s*shah/i, 'مفتی عابد شاہ'],
   [/mufti\s*imran\s*majeed/i, 'مفتی عمران مجید'],
-  [/mufti\s*yasir\s*nadeem/i, 'ڈاکٹر مفتی یاسر ندیم الواجدی'],
+  [/yasir\s*nadeem/i, 'ڈاکٹر مفتی یاسر ندیم الواجدی'],
   [/mufti\s*abdur[- ]?rahman/i, 'مفتی عبدالرحمٰن ابن یوسف'],
-  [/mufti\s*muhammad\s*ibn\s*adam/i, 'مفتی محمد ابن آدم']
+  [/mufti\s*muhammad\s*ibn\s*adam/i, 'مفتی محمد ابن آدم'],
+  [/mufti\s*amjad\s*(?:m\.?\s*)?mohamm?ed/i, 'مفتی امجد ایم محمد'],
+  [/mufti\s*faraz\s*adam/i, 'مفتی فراز آدم'],
+  [/mufti\s*zarwali\s*khan/i, 'مفتی زرولی خان'],
+  [/mufti\s*shuaib\s*ullah/i, 'مفتی شعیب اللہ خان'],
+  [/salman\s*(?:sahab\s*)?mansoorpuri/i, 'مفتی سلمان منصورپوری'],
+  [/mufti\s*ismail\s*desai/i, 'مفتی اسماعیل ڈیسائی'],
+  [/mufti\s*ikram\s*ul\s*haq/i, 'مفتی اکرام الحق'],
+  [/mufti\s*dilawar/i, 'مفتی دلاور حسین'],
+  [/tayyib\s*qasmi/i, 'مفتی طیب قاسمی'],
+  [/molana\s*lal\s*ma?rjan/i, 'مولانا لال مرجان']
 ];
 
 const GENERIC = [
-  /^(?:short\s*clip|شارٹ\s*کلپ)$/i,
+  /^(?:short\s*c?lip|شارٹ\s*کلپ)$/i,
   /^(?:live\s*q\s*&\s*a|لائیو\s*سوال\s*و\s*جواب)$/i,
   /^\d{1,4}$/,
   /^[.\-…]+$/,
@@ -133,7 +201,9 @@ const GENERIC = [
   /^مسائل\s+کا\s+حل$/u,
   /^اپنے\s+مسائل[^.]{0,40}$/u,
   /^اپنے\s+حل/u,
-  /^مفتی\s+صاحب\s+سے\s+پوچھیں/u
+  /^مفتی\s+صاحب\s+سے\s+پوچھیں/u,
+  /^بسم\s*الله\s*الرحمن\s*الرحيم$/u,
+  /^السلام\s*عليكم\s*ورحمة\s*الله\s*وبركاته$/u
 ];
 
 const ENGLISH_WORDS = new Set(('the a an is are was were be been being of to in on at by for with from about into over after before during ' +
@@ -144,14 +214,15 @@ const ENGLISH_WORDS = new Set(('the a an is are was were be been being of to in 
   'prayer praying fast fasting zakat charity marriage divorce husband wife woman women man men children child ' +
   'money business bank insurance inheritance will death funeral grave mosque masjid imam ' +
   'one two three time day night month year people person way thing things any some many much more most other ' +
-  'get got give take make made use used using need want keep put say says said tell see look know think').split(/\s+/));
+  'get got give take make made use used using need want keep put say says said tell see look know think ' +
+  'islam islamic muslim muslims quran hadith sunnah shariah fiqh should does calculating investment crypto stock stocks').split(/\s+/));
 
-const ROMAN_WORDS = new Set(('ka ki ke ko se mein main hai hain he ho hota hoti kya kyun kaise kaisy kaisay kab kahan ' +
-  'aur ya nahi nahin na karna karne karta karti karte kar sakta sakti sakte chahiye zaroori zaruri ' +
-  'wala wali walay wale liye lieye ap aap hum tum yeh ye woh wo is us in un kisi kuch koi jab tab ab agar magar lekin ' +
-  'par per bhi hi sirf bahut bohat acha achi achha sahi galat gunah sawab namaz namaaz roza rozay zakat zakaat ' +
+const ROMAN_WORDS = new Set(('ka ki ke ko ky se mein main hai hain he ho hota hoti kya kiya kyun kaise kaisy kaisay kab kahan ' +
+  'aur aor ya nahi nahin na karna karne karta karti karte kar sakta sakti sakte sakty chahiye zaroori zaruri ' +
+  'wala wali walay wale liye lieye ap aap apny apnay hum tum yeh ye woh wo is us in un kisi kuch koi jab tab ab agar magar lekin ' +
+  'par per bhi hi sirf bahut bohat bahot acha achi achha sahi galat gunah sawab namaz namaaz roza rozay zakat zakaat ' +
   'hajj haj umrah qurbani nikah talaq wirasat janaza jannat jahannam allah rasool nabi hadees hadith fatwa masla masail ' +
-  'masla maslay halal haram jaiz').split(/\s+/));
+  'maslay halal haram jaiz jayz kaisa kaisi hukum hukam').split(/\s+/));
 
 function latinKind(s) {
   const words = s.toLowerCase().replace(/[^a-z\s'?]/g, ' ').split(/\s+/).filter(Boolean);
@@ -205,7 +276,7 @@ function stripTrailingUrduScholar(s) {
   return s;
 }
 
-const LATIN_HONORIFIC = /^(?:sahib|saheb|sahab|sb|ra|rh|damat|barakatuhum)$/i;
+const LATIN_HONORIFIC = /^(?:sahib|saheb|sahab|sb|ra|rh|damat|barakatuhum|db)$/i;
 
 function stripTrailingLatinScholar(s) {
   const words = s.split(/\s+/);
@@ -230,7 +301,7 @@ function stripScholarText(s) {
 function stripClipMarkers(s) {
   return clean(
     s
-      .replace(/(?:short\s*clip\s*#?\s*\d{1,5})/gi, ' ')
+      .replace(/(?:short\s*c?lip\s*#?\s*\d{1,5})/gi, ' ')
       .replace(/(?:شارٹ\s*کلپ\s*#?\s*\d{1,5})/gu, ' ')
       .replace(/^\s*#?\s*\d{1,5}\s*[.)\-:]\s+/, ' ')
       .replace(/^#\s*\d{1,5}\s+/, ' ')
@@ -238,193 +309,254 @@ function stripClipMarkers(s) {
 }
 
 function splitMixedScript(s) {
-  if (!URDU_RE.test(s) || !/[A-Za-z]/.test(s)) return [s];
+  if (!ARABIC_URDU_RE.test(s) || !/[A-Za-z]/.test(s)) return [s];
   const parts = s.match(/[\u0600-\u06FF][\u0600-\u06FF\s،؟۔ًٌٍَُِّْٰـ"'’\-]*|[A-Za-z][A-Za-z\s'’"?!.,:;()\-]*/g) || [];
   const out = parts.map(clean).filter((p) => p.replace(/[^\u0600-\u06FFA-Za-z]/g, '').length >= 6);
   return out.length >= 2 ? out : [s];
 }
 
 function normKey(s) {
-  return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '');
+  return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\u0980-\u09FF\u0900-\u097F]+/g, '');
 }
 
-function collectTitles(segments) {
+function collectTitles(segments, preferIndic) {
   const urdu = [];
   const roman = [];
   const english = [];
+  const indic = [];
   for (const seg of segments) {
     for (const piece of splitMixedScript(seg)) {
-      const s = clean(piece);
-      if (!s)
+      const s = clean(piece.replace(/^\d{2,4}\s+(?=[A-Za-z])/, ''));
+      if (!s) continue;
+      const letters = s.replace(/[^\u0600-\u06FF\u0980-\u09FF\u0900-\u097FA-Za-z]/g, '').length;
+      if (letters < 4) continue;
+      if (isBengali(s) || isDevanagari(s)) {
+        indic.push(s);
         continue;
-      const letters = s.replace(/[^\u0600-\u06FFA-Za-z]/g, '').length;
-      if (letters < 5) continue;
+      }
       if (isUrdu(s)) {
+        if (isGarbledUrdu(s)) continue;
         if (s.replace(/[^\u0600-\u06FF]/g, '').length >= 4) urdu.push(s);
         continue;
       }
       if (isLatin(s)) {
-        if (s.replace(/[^A-Za-z]/g, '').length < 5) continue;
+        if (s.replace(/[^A-Za-z]/g, '').length < 4) continue;
         if (latinKind(s) === 'en') english.push(s);
         else roman.push(s);
       }
     }
   }
   const longest = (arr) => arr.slice().sort((a, b) => b.length - a.length)[0] || '';
-  return { urduTitle: longest(urdu), englishTitle: longest(english), romanTitle: longest(roman) };
+  return {
+    urduTitle: preferIndic ? (longest(indic) || longest(urdu)) : (longest(urdu) || longest(indic)),
+    englishTitle: longest(english),
+    romanTitle: longest(roman)
+  };
+}
+
+function parseUrlMeta(url) {
+  const idm = url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  if (!idm) return null;
+  const tm = url.match(/[?&](?:t|start)=(\d+)/);
+  return { id: idm[1], startSec: tm ? parseInt(tm[1], 10) || 0 : 0 };
 }
 
 function main() {
-const raw = fs.readFileSync(SRC, 'utf8');
-const lines = raw.split(/\r?\n/).filter((l) => l.trim());
-const records = [];
-const problems = [];
+  const raw = fs.readFileSync(SRC, 'utf8');
+  const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+  const records = [];
+  const problems = [];
 
-for (const line of lines) {
-  const decoded = decodeEntities(line).trim();
-  const m = decoded.match(/^<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>$/i);
-  if (!m) {
-    problems.push(line);
-    continue;
-  }
-  const idm = m[1].match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/);
-  if (!idm) {
-    problems.push(line);
-    continue;
-  }
-  const id = idm[1];
-  const inner = clean(m[2]);
-
-  const tabIdx = inner.indexOf('\t');
-  const left = tabIdx === -1 ? inner : inner.slice(0, tabIdx);
-  const right = tabIdx === -1 ? '' : inner.slice(tabIdx + 1);
-
-  const rawSegs = [];
-  for (const part of [left, right]) {
-    for (const piece of part.split('|')) {
-      const s = clean(piece);
-      if (s) rawSegs.push(s);
+  for (const line of lines) {
+    const decoded = decodeEntities(line).trim();
+    const m = decoded.match(/^<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>$/i);
+    if (!m) {
+      problems.push(line);
+      continue;
     }
+    const meta = parseUrlMeta(m[1]);
+    if (!meta) {
+      problems.push(line);
+      continue;
+    }
+    const id = meta.id;
+    const startSec = meta.startSec;
+    const inner = m[2].trim();
+
+    const tabIdx = inner.indexOf('\t');
+    const left = tabIdx === -1 ? inner : inner.slice(0, tabIdx);
+    const right = tabIdx === -1 ? '' : inner.slice(tabIdx + 1);
+
+    let channel = '';
+    let scholar = '';
+    let session = '';
+    const leftSegs = left.split('|').map(clean).filter(Boolean);
+    const rightSegs = right ? right.split('|').map(clean).filter(Boolean) : [];
+
+    if (rightSegs.length) {
+      const rCh = channelOf(rightSegs[0]);
+      if (rCh) {
+        channel = rCh;
+        if (rightSegs.length > 1) {
+          session = clean(rightSegs.slice(1).join(' | '));
+        }
+      }
+      const rSc = scholarOf(rightSegs[0]);
+      if (rSc) scholar = rSc;
+    }
+
+    const titleSourceSegs = channel && rightSegs.length ? leftSegs : leftSegs.concat(rightSegs);
+    const titleSegs = [];
+
+    for (const original of titleSourceSegs) {
+      const ch = channelOf(original);
+      if (ch && !channel) channel = ch;
+      const sc = scholarOf(original) || scholarOf(stripNoise(original));
+      if (sc && !scholar) scholar = sc;
+
+      let s = stripNoise(original);
+      const chAgain = channelOf(s);
+      if (chAgain && !channel) channel = chAgain;
+      s = stripChannelPhrases(s);
+      if (!s) continue;
+      s = stripClipMarkers(s);
+      s = stripScholarText(s);
+      s = stripScholarText(s);
+      s = stripChannelPhrases(s);
+      s = clean(s.replace(/^[\s"'“”«»\-–—:،.]+|[\s"'“”«»\-–—:،.]+$/g, ''));
+      if (!s) continue;
+      if (GENERIC.some((re) => re.test(s))) continue;
+      titleSegs.push(s);
+    }
+
+    const clipM = inner.match(/(?:short\s*c?lip|شارٹ\s*کلپ)\s*#?\s*(\d{1,5})/i);
+    const clipNo = clipM ? parseInt(clipM[1], 10) : 0;
+
+    if (!channel && clipNo > 0) {
+      channel = 'Jamia-Tur-Rasheed Pakistan';
+    }
+    if (!scholar && channel && CHANNEL_SCHOLAR[channel]) {
+      scholar = CHANNEL_SCHOLAR[channel];
+    }
+
+    const seen = new Set();
+    const uniq = titleSegs.filter((s) => {
+      const k = normKey(s);
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+
+    const preferIndic = /bengali|deoband/i.test(channel) || uniq.some((s) => isBengali(s));
+    const picked = collectTitles(uniq, preferIndic);
+
+    if (picked.urduTitle && isLatin(picked.urduTitle)) {
+      const parts = splitMixedScript(picked.urduTitle);
+      const uPart = parts.find((p) => isUrdu(p));
+      const lPart = parts.find((p) => isLatin(p));
+      if (uPart) picked.urduTitle = uPart;
+      if (lPart && !picked.englishTitle) picked.englishTitle = lPart;
+    }
+
+    if (!picked.urduTitle && !picked.romanTitle && !picked.englishTitle) {
+      const fallback = clean(stripChannelPhrases(stripClipMarkers(stripNoise(left || inner))));
+      if (fallback && fallback.replace(/[^\u0600-\u06FF\u0980-\u09FF\u0900-\u097FA-Za-z0-9]/g, '').length >= 3) {
+        if (isUrdu(fallback) || isBengali(fallback) || isDevanagari(fallback)) picked.urduTitle = fallback;
+        else if (latinKind(fallback) === 'en') picked.englishTitle = fallback;
+        else picked.romanTitle = fallback;
+      }
+    }
+
+    const usedKeys = new Set([picked.urduTitle, picked.romanTitle, picked.englishTitle].map(normKey));
+    const extraParts = [];
+    if (session && !usedKeys.has(normKey(session))) {
+      extraParts.push(session);
+      usedKeys.add(normKey(session));
+    }
+    for (const s of uniq) {
+      const k = normKey(s);
+      if (k && !usedKeys.has(k)) {
+        extraParts.push(s);
+        usedKeys.add(k);
+      }
+    }
+    const extras = extraParts.join(' | ');
+
+    const nonLatinLetters = picked.urduTitle.replace(/[^\u0600-\u06FF\u0980-\u09FF\u0900-\u097F]/g, '').length;
+    if (nonLatinLetters < 3) picked.urduTitle = '';
+
+    records.push({
+      id,
+      urduTitle: picked.urduTitle,
+      romanTitle: picked.romanTitle,
+      englishTitle: picked.englishTitle,
+      channel,
+      scholar,
+      clipNo,
+      extras,
+      startSec
+    });
   }
 
-  let channel = '';
-  let scholar = '';
-  const titleSegs = [];
-  for (const original of rawSegs) {
-    const ch = channelOf(original);
-    if (ch && !channel) channel = ch;
-    const sc = scholarOf(original) || scholarOf(stripNoise(original));
-    if (sc && !scholar) scholar = sc;
-
-    let s = stripNoise(original);
-    const chAgain = channelOf(s);
-    if (chAgain && !channel) channel = chAgain;
-    s = stripChannelPhrases(s);
-    if (!s) continue;
-    s = stripClipMarkers(s);
-    s = stripScholarText(s);
-    s = stripScholarText(s);
-    s = stripChannelPhrases(s);
-    s = clean(s.replace(/^[\s"'“”«»\-–—:،.]+|[\s"'“”«»\-–—:،.]+$/g, ''));
-    if (!s) continue;
-    if (GENERIC.some((re) => re.test(s))) continue;
-    titleSegs.push(s);
+  const channelList = [];
+  const scholarList = [];
+  const chIndex = new Map();
+  const scIndex = new Map();
+  function ref(map, list, value) {
+    if (!value) return -1;
+    if (map.has(value)) return map.get(value);
+    const idx = list.length;
+    list.push(value);
+    map.set(value, idx);
+    return idx;
   }
 
-  const seen = new Set();
-  const uniq = titleSegs.filter((s) => {
-    const k = normKey(s);
-    if (!k || seen.has(k)) return false;
-    seen.add(k);
-    return true;
+  const items = records.map((r) => {
+    const row = [
+      r.id,
+      r.urduTitle,
+      r.romanTitle,
+      r.englishTitle,
+      ref(chIndex, channelList, r.channel),
+      ref(scIndex, scholarList, r.scholar),
+      r.clipNo,
+      r.extras
+    ];
+    if (r.startSec > 0) row.push(r.startSec);
+    return row;
   });
 
-  const picked = collectTitles(uniq);
+  const uniqueIds = new Set(records.map((r) => r.id)).size;
+  const timestamped = records.filter((r) => r.startSec > 0).length;
 
-  if (picked.urduTitle && isLatin(picked.urduTitle)) {
-    const parts = splitMixedScript(picked.urduTitle);
-    const uPart = parts.find((p) => isUrdu(p));
-    const lPart = parts.find((p) => isLatin(p));
-    if (uPart) picked.urduTitle = uPart;
-    if (lPart && !picked.englishTitle) picked.englishTitle = lPart;
-  }
+  const payload = 'window.YOUTUBE_FATWA_VIDEOS = {\n' +
+    '"v": 2,\n' +
+    '"total": ' + items.length + ',\n' +
+    '"uniqueVideos": ' + uniqueIds + ',\n' +
+    '"timestamped": ' + timestamped + ',\n' +
+    '"channels": ' + JSON.stringify(channelList) + ',\n' +
+    '"scholars": ' + JSON.stringify(scholarList) + ',\n' +
+    '"items": [\n' + items.map((it) => JSON.stringify(it)).join(',\n') + '\n]\n};\n';
 
-  if (!picked.urduTitle && !picked.romanTitle && !picked.englishTitle) {
-    const fallback = clean(stripChannelPhrases(stripClipMarkers(stripNoise(inner))));
-    if (fallback && fallback.replace(/[^\u0600-\u06FFA-Za-z0-9]/g, "").length >= 5) {
-      if (isUrdu(fallback)) picked.urduTitle = fallback;
-      else if (latinKind(fallback) === 'en') picked.englishTitle = fallback;
-      else picked.romanTitle = fallback;
-    }
-  }
+  fs.writeFileSync(OUT, payload, 'utf8');
 
-  const clipM = inner.match(/(?:short\s*clip|شارٹ\s*کلپ)\s*#?\s*(\d{1,5})/i);
-  const clipNo = clipM ? parseInt(clipM[1], 10) : 0;
-
-  const usedKeys = new Set([picked.urduTitle, picked.romanTitle, picked.englishTitle].map(normKey));
-  const extras = uniq.filter((s) => !usedKeys.has(normKey(s))).join(' | ');
-
-  const urduLetters = picked.urduTitle.replace(/[^\u0600-\u06FF]/g, '').length;
-
-  if (urduLetters < 4) picked.urduTitle = '';
-
-  records.push({
-    id,
-    urduTitle: picked.urduTitle,
-    romanTitle: picked.romanTitle,
-    englishTitle: picked.englishTitle,
-    channel,
-    scholar,
-    clipNo,
-    extras,
-    inner
-  });
-}
-
-const channelList = [];
-const scholarList = [];
-const chIndex = new Map();
-const scIndex = new Map();
-function ref(map, list, value) {
-  if (!value) return -1;
-  if (map.has(value)) return map.get(value);
-  const idx = list.length;
-  list.push(value);
-  map.set(value, idx);
-  return idx;
-}
-
-const items = records.map((r) => [
-  r.id,
-  r.urduTitle,
-  r.romanTitle,
-  r.englishTitle,
-  ref(chIndex, channelList, r.channel),
-  ref(scIndex, scholarList, r.scholar),
-  r.clipNo,
-  r.extras
-]);
-
-const payload = 'window.YOUTUBE_FATWA_VIDEOS = {\n' +
-  '"v": 1,\n' +
-  '"total": ' + items.length + ',\n' +
-  '"channels": ' + JSON.stringify(channelList) + ',\n' +
-  '"scholars": ' + JSON.stringify(scholarList) + ',\n' +
-  '"items": [\n' + items.map((it) => JSON.stringify(it)).join(',\n') + '\n]\n};\n';
-
-fs.writeFileSync(OUT, payload, 'utf8');
-
-const noTitle = records.filter((r) => !r.urduTitle && !r.englishTitle && !r.romanTitle);
-const noUrdu = records.filter((r) => !r.urduTitle);
-console.log('lines       :', lines.length);
-console.log('parsed      :', records.length);
-console.log('problems    :', problems.length);
-console.log('no title    :', noTitle.length);
-console.log('no urdu     :', noUrdu.length);
-console.log('with english:', records.filter((r) => r.englishTitle).length);
-console.log('with roman  :', records.filter((r) => r.romanTitle).length);
-console.log('channels    :', channelList.length, '| scholars:', scholarList.length);
-console.log('output size :', (fs.statSync(OUT).size / (1024 * 1024)).toFixed(2), 'MB ->', path.relative(repoRoot, OUT));
+  const noTitle = records.filter((r) => !r.urduTitle && !r.englishTitle && !r.romanTitle);
+  const noChannel = records.filter((r) => !r.channel);
+  console.log('lines       :', lines.length);
+  console.log('parsed      :', records.length);
+  console.log('unique vids :', uniqueIds);
+  console.log('timestamped :', timestamped);
+  console.log('problems    :', problems.length);
+  console.log('no title    :', noTitle.length);
+  console.log('no channel  :', noChannel.length);
+  console.log('with urdu   :', records.filter((r) => r.urduTitle).length);
+  console.log('with english:', records.filter((r) => r.englishTitle).length);
+  console.log('with roman  :', records.filter((r) => r.romanTitle).length);
+  console.log('channels    :', channelList.length, '| scholars:', scholarList.length);
+  console.log('output size :', (fs.statSync(OUT).size / (1024 * 1024)).toFixed(2), 'MB ->', path.relative(repoRoot, OUT));
+  console.log('channels    :', channelList);
+  console.log('scholars    :', scholarList);
+  if (noTitle.length) console.log('noTitle sample:', noTitle.slice(0, 5));
 }
 
 if (require.main === module) main();
@@ -439,5 +571,6 @@ module.exports = {
   channelOf,
   scholarOf,
   collectTitles,
-  latinKind
+  latinKind,
+  parseUrlMeta
 };

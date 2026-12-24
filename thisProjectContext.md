@@ -37,8 +37,8 @@ fatawa-and-fiqh/
 ├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-vX.Y.Z' (rewritten each release)
 ├── manifest.json / manifest.webmanifest   identical PWA manifests (ur, rtl, standalone, theme #065f38)
 ├── data.AM                    41.6 MB MAIN DATASET: 221,900 topic records (text, UTF-8, CRLF)
-├── youtubeFatwaVidoes.AM      2.5 MB RAW SOURCE: 9,529 YouTube fatwa videos (HTML-escaped anchor lines)
-├── youtube_fatwa_videos.js    1.7 MB NORMALIZED video dataset: window.YOUTUBE_FATWA_VIDEOS (ids, Urdu/Roman/English titles, channels, scholars, clip no.)
+├── youtubeFatwaVidoes.AM      8.1 MB RAW SOURCE: 32,703 YouTube fatwa videos & timestamped segments (HTML-escaped anchor lines)
+├── youtube_fatwa_videos.js    6.1 MB NORMALIZED video dataset: window.YOUTUBE_FATWA_VIDEOS (v2: ids, Urdu/Indic/Roman/English titles, channels, scholars, clip no., session/extras, startSec)
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
 ├── eng_ur_db.js               225 KB  English→Urdu term pairs (~9,973), global string `a`
 ├── fatawa_eng.js              11 KB   window.FATAWA_ENG_MAP: English phrase → Urdu query map
@@ -122,8 +122,8 @@ These are Google-Colab pipeline outputs (PDF→JPG pages uploaded to Drive); not
 Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`** (`fatawa_fiqh_viewer/data/`) provides a Q&A index (`kind: "qa"` records: سوال و جواب) and Unicode book texts. `index.html` tries, in order: jsDelivr CDN (`MJB_CDN_BASE`), `raw.githubusercontent.com` (`MJB_RAW_BASE`), GitHub LFS media (`MJB_LFS_BASE`), and a sibling folder `../Maktaba Jibreel Andriod Version With Books and info/fatawa_fiqh_viewer/data/`. Detects Git-LFS pointer files. Cached in IndexedDB via `localforage.createInstance({name:"MaktabatullahMjb", storeName:"mjb_cache"})`. Merged into the corpus (`state.qaMerged`); togglable via `maktab_qa_enabled` (`"0"` = off). `state.qaIndexData`, `state.mjbIndexData`, `state.qaBookCache`, `state.mjbBookCache` hold it. Includes a "deep Q&A search" (`state.deepQaSearch`, cancellable) and a Q&A reader modal (`state.qaModalState`).
 
 ### 3.8 YouTube fatwa videos (`youtubeFatwaVidoes.AM` → `youtube_fatwa_videos.js`)
-- Source: `youtubeFatwaVidoes.AM` — 9,529 HTML-escaped `<a href="https://www.youtube.com/watch?v=ID">…</a>` lines. The inner text mixes 4–5 layouts (Roman Urdu title, channel, English translation, Urdu title, `Short Clip # N`, scholar name).
-- `build/scripts/build-youtube-dataset.js` normalizes it into `youtube_fatwa_videos.js` → `window.YOUTUBE_FATWA_VIDEOS = {v, total, channels[16], scholars[12], items[[id, urdu, roman, english, chIdx, scIdx, clipNo, extras], …]}`.
+- Source: `youtubeFatwaVidoes.AM` — 32,703 HTML-escaped `<a href="https://www.youtube.com/watch?v=ID[&t=Ns]">…</a>` lines (12,965 unique videos, 19,942 timestamped segments).
+- `build/scripts/build-youtube-dataset.js` normalizes it into `youtube_fatwa_videos.js` → `window.YOUTUBE_FATWA_VIDEOS = {v: 2, total, uniqueVideos, timestamped, channels[31], scholars[24], items[[id, urdu, roman, english, chIdx, scIdx, clipNo, extras, startSec?], …]}`.
 - The app lazy-loads that file (`loadVideoDataset()`), merges every item into `state.corpus` as `kind: "video"` (ids start at 5,000,000, `href` = watch URL, `norm` = all title variants + channel + scholar), so videos are searched by the normal engine in Urdu, English and Roman Urdu.
 - UI: source filter option `video` ("یوٹیوب ویڈیوز"), `video` badge + channel/scholar/clip tags in result rows, `دیکھیں` button → in-app player modal (`videoPlayerModal`, YouTube embed) with links to `vid.html?yt=<id>&t=<title>&ch=<channel>` and to YouTube, plus the in-app browser modal (`videosModal`) with search, channel/scholar filters, sorting and a thumbnail grid.
 - Offline UX: `navigator.onLine` drives an "آف لائن" notice in the browser modal, placeholder thumbnails, "انٹرنیٹ درکار" tags on video results, an offline panel + retry button in the player, and auto-resume of the pending video when connectivity returns. `closeVideoPlayer()` removes the iframe so playback stops on close.
