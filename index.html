@@ -20,6 +20,41 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
   window.location.replace(window.location.pathname.replace(/\/{2,}/g, "/") + window.location.search + window.location.hash);
 }
 </script>
+<script>
+(function () {
+  try {
+    var map = {
+      maktabatullah_theme: "maktab_theme",
+      maktabatullah_font_size: "maktab_font_size",
+      maktabatullah_font_family: "maktab_font_family",
+      maktabatullah_pdf_base: "maktab_pdf_base",
+      maktabatullah_video_base: "maktab_video_base",
+      maktabatullah_drive_images: "maktab_drive_images",
+      maktabatullah_qa_enabled: "maktab_qa_enabled",
+      maktabatullah_toggles_v1: "maktab_toggles_v1",
+      maktabatullah_page_size: "maktab_page_size",
+      maktabatullah_bookmarks_v2: "maktab_bookmarks_v2",
+      maktabatullah_custom_bm_cats: "maktab_custom_bm_cats",
+      maktabatullah_recent_v1: "maktab_recent_v1",
+      maktabatullah_history_v2: "maktab_history_v2",
+      maktabatullah_last_read_v1: "maktab_last_read_v1",
+      maktabatullah_z_gold_rate: "maktab_z_gold_rate",
+      maktabatullah_z_silver_rate: "maktab_z_silver_rate",
+      maktabatullah_z_unit: "maktab_z_unit",
+      maktabatullah_z_method: "maktab_z_method",
+      maktabatullah_z_nisab_std: "maktab_z_nisab_std",
+      maktabatullah_db: "db",
+      maktabatullah_searchT: "searchT"
+    };
+    for (var k in map) {
+      if (localStorage.getItem(k) === null) {
+        var v = localStorage.getItem(map[k]);
+        if (v !== null) localStorage.setItem(k, v);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 <script src="jquery.min.js"></script>
 <script src="localforage.js"></script>
 <script src="eng_ur_db.js?v=4"></script>
@@ -6896,6 +6931,10 @@ html[data-theme="dark"] {
   var mjbBookStore = (typeof localforage !== "undefined")
     ? localforage.createInstance({ name: "MaktabatullahMjb", storeName: "mjb_cache" })
     : null;
+  var mainStore = (typeof localforage !== "undefined")
+    ? localforage.createInstance({ name: "MaktabatullahMain", storeName: "corpus_cache" })
+    : null;
+  var APP_CACHE_PREFIX = "fatawa-and-fiqh-pwa-";
 
   function yieldToMain() {
     if (typeof window !== "undefined" && window.scheduler && typeof window.scheduler.yield === "function") {
@@ -6905,7 +6944,7 @@ html[data-theme="dark"] {
   }
 
   function qaDatasetEnabled() {
-    return localStorage.getItem("maktab_qa_enabled") !== "0";
+    return localStorage.getItem("maktabatullah_qa_enabled") !== "0";
   }
 
   function updateQaDbInfoBox(fallbackText) {
@@ -7621,7 +7660,7 @@ html[data-theme="dark"] {
   var drivePreloadTimer = null;
 
   function driveImagesEnabled() {
-    return localStorage.getItem("maktab_drive_images") !== "0";
+    return localStorage.getItem("maktabatullah_drive_images") !== "0";
   }
 
   function loadDrivePagesMap(cb, forceRetry) {
@@ -7749,7 +7788,7 @@ html[data-theme="dark"] {
       return state.localPdfObjectUrls[fileName.toLowerCase()] + hash;
     }
 
-    var customBase = localStorage.getItem("maktab_pdf_base") || "../PDF/";
+    var customBase = localStorage.getItem("maktabatullah_pdf_base") || "../PDF/";
     if (!customBase.endsWith("/")) customBase += "/";
     return customBase + fileName + hash;
   }
@@ -7838,13 +7877,13 @@ html[data-theme="dark"] {
 
   function saveBookmarks() {
     try {
-      localStorage.setItem("maktab_bookmarks_v2", JSON.stringify(state.bookmarks));
+      localStorage.setItem("maktabatullah_bookmarks_v2", JSON.stringify(state.bookmarks));
     } catch (e) {}
   }
 
   function loadBookmarks() {
     try {
-      var raw = localStorage.getItem("maktab_bookmarks_v2");
+      var raw = localStorage.getItem("maktabatullah_bookmarks_v2");
       state.bookmarks = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
     } catch (e) {
@@ -7867,7 +7906,7 @@ html[data-theme="dark"] {
 
   function loadRecentViewed() {
     try {
-      var raw = localStorage.getItem("maktab_recent_v1");
+      var raw = localStorage.getItem("maktabatullah_recent_v1");
       state.recentViewed = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(state.recentViewed)) state.recentViewed = [];
     } catch (e) {
@@ -7878,7 +7917,7 @@ html[data-theme="dark"] {
 
   function saveRecentViewed() {
     try {
-      localStorage.setItem("maktab_recent_v1", JSON.stringify(state.recentViewed.slice(0, 40)));
+      localStorage.setItem("maktabatullah_recent_v1", JSON.stringify(state.recentViewed.slice(0, 40)));
     } catch (e) {}
     updateRecentBadge();
   }
@@ -8436,12 +8475,12 @@ html[data-theme="dark"] {
   function saveLastReadState(entry) {
     if (!entry) return;
     entry.savedAt = new Date().toISOString();
-    safeStorageSet("maktab_last_read_v1", JSON.stringify(entry));
+    safeStorageSet("maktabatullah_last_read_v1", JSON.stringify(entry));
   }
 
   function loadLastReadState() {
     try {
-      var raw = localStorage.getItem("maktab_last_read_v1");
+      var raw = localStorage.getItem("maktabatullah_last_read_v1");
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -10136,7 +10175,7 @@ html[data-theme="dark"] {
 
   function loadHistory() {
     try {
-      var jsonHist = localStorage.getItem("maktab_history_v2");
+      var jsonHist = localStorage.getItem("maktabatullah_history_v2");
       if (jsonHist) {
         var parsed = JSON.parse(jsonHist);
         if (Array.isArray(parsed)) {
@@ -10144,7 +10183,7 @@ html[data-theme="dark"] {
           return;
         }
       }
-      var legacy = localStorage.getItem("searchT");
+      var legacy = localStorage.getItem("maktabatullah_searchT");
       if (legacy) {
         state.history = legacy.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
       } else {
@@ -10158,8 +10197,8 @@ html[data-theme="dark"] {
 
   function saveHistory() {
     try {
-      localStorage.setItem("maktab_history_v2", JSON.stringify(state.history.slice(0, 30)));
-      localStorage.setItem("searchT", state.history.slice(0, 30).join("|"));
+      localStorage.setItem("maktabatullah_history_v2", JSON.stringify(state.history.slice(0, 30)));
+      localStorage.setItem("maktabatullah_searchT", state.history.slice(0, 30).join("|"));
     } catch (e) {}
   }
 
@@ -10367,9 +10406,9 @@ html[data-theme="dark"] {
     hideFirstLoadOverlay();
     var txtInput = document.getElementById("txt");
     txtInput.placeholder = "فتاویٰ و فقہ میں تلاش کریں (مثال: نماز، زکوۃ، فر۔ض، zakat on gold)...";
-    if (saveToCache) {
-      localforage.setItem("QuranData", rawData).then(function () {
-        localStorage.setItem("db", "3");
+    if (saveToCache && mainStore) {
+      mainStore.setItem("QuranData", rawData).then(function () {
+        localStorage.setItem("maktabatullah_db", "3");
       }).catch(function () {});
     }
 
@@ -10400,17 +10439,30 @@ html[data-theme="dark"] {
   }
 
   function initData() {
-    var dbState = localStorage.getItem("db");
+    var dbState = localStorage.getItem("maktabatullah_db");
     if (!dbState || dbState === "2") {
       fetchMainData();
       return;
     }
-    localforage.getItem("QuranData").then(function (value) {
+    var mainRead = mainStore ? mainStore.getItem("QuranData") : Promise.resolve(null);
+    mainRead.then(function (value) {
       if (typeof value === "string" && value.trim().length > 0) {
         onCorpusReady(value, false);
-      } else {
-        fetchMainData();
+        return;
       }
+      var legacyMarker = null;
+      try { legacyMarker = localStorage.getItem("db"); } catch (e) {}
+      if (legacyMarker === "3" && typeof localforage !== "undefined") {
+        return localforage.getItem("QuranData").then(function (legacyValue) {
+          if (typeof legacyValue === "string" && legacyValue.trim().length > 0) {
+            if (mainStore) mainStore.setItem("QuranData", legacyValue).catch(function () {});
+            onCorpusReady(legacyValue, false);
+          } else {
+            fetchMainData();
+          }
+        });
+      }
+      fetchMainData();
     }).catch(function () {
       fetchMainData();
     });
@@ -11244,7 +11296,7 @@ html[data-theme="dark"] {
     gram: 1 / GRAMS_PER_TOLA,
     oz: GRAMS_PER_OZ / GRAMS_PER_TOLA
   };
-  var zWeightUnit = localStorage.getItem("maktab_z_unit") || "tola";
+  var zWeightUnit = localStorage.getItem("maktabatullah_z_unit") || "tola";
   if (!UNIT_TO_TOLA[zWeightUnit]) zWeightUnit = "tola";
   var zKaratRows = [{ karat: 22, weight: 0 }, { karat: 21, weight: 0 }];
 
@@ -11285,10 +11337,10 @@ html[data-theme="dark"] {
 
   function loadZakatRatesFromStorage() {
     try {
-      var gr = localStorage.getItem("maktab_z_gold_rate");
-      var sr = localStorage.getItem("maktab_z_silver_rate");
-      var mt = localStorage.getItem("maktab_z_method");
-      var ns = localStorage.getItem("maktab_z_nisab_std");
+      var gr = localStorage.getItem("maktabatullah_z_gold_rate");
+      var sr = localStorage.getItem("maktabatullah_z_silver_rate");
+      var mt = localStorage.getItem("maktabatullah_z_method");
+      var ns = localStorage.getItem("maktabatullah_z_nisab_std");
       if (gr !== null && document.getElementById("zGoldRate")) document.getElementById("zGoldRate").value = gr;
       if (sr !== null && document.getElementById("zSilverRate")) document.getElementById("zSilverRate").value = sr;
       if (mt && document.getElementById("zCalcMethod")) document.getElementById("zCalcMethod").value = mt;
@@ -11298,10 +11350,10 @@ html[data-theme="dark"] {
 
   function saveZakatRatesToStorage() {
     try {
-      localStorage.setItem("maktab_z_gold_rate", document.getElementById("zGoldRate").value);
-      localStorage.setItem("maktab_z_silver_rate", document.getElementById("zSilverRate").value);
-      localStorage.setItem("maktab_z_method", document.getElementById("zCalcMethod").value);
-      localStorage.setItem("maktab_z_nisab_std", document.getElementById("zNisabStd").value);
+      localStorage.setItem("maktabatullah_z_gold_rate", document.getElementById("zGoldRate").value);
+      localStorage.setItem("maktabatullah_z_silver_rate", document.getElementById("zSilverRate").value);
+      localStorage.setItem("maktabatullah_z_method", document.getElementById("zCalcMethod").value);
+      localStorage.setItem("maktabatullah_z_nisab_std", document.getElementById("zNisabStd").value);
     } catch (e) {}
   }
 
@@ -12293,7 +12345,7 @@ html[data-theme="dark"] {
   function applyTheme(theme) {
     var safeTheme = (theme === "light" || theme === "sepia" || theme === "dark") ? theme : "light";
     document.documentElement.setAttribute("data-theme", safeTheme);
-    localStorage.setItem("maktab_theme", safeTheme);
+    localStorage.setItem("maktabatullah_theme", safeTheme);
     var labels = { light: "روشن", sepia: "مطالعہ", dark: "تاریک" };
     var metaColors = { light: "#065f38", sepia: "#7c3f0d", dark: "#080d0a" };
     var themeLbl = document.getElementById("themeToggleLabel");
@@ -12306,7 +12358,7 @@ html[data-theme="dark"] {
   }
 
   function applyTypography() {
-    var rawSize = parseInt(localStorage.getItem("maktab_font_size") || "20", 10);
+    var rawSize = parseInt(localStorage.getItem("maktabatullah_font_size") || "20", 10);
     var size = isNaN(rawSize) ? 20 : Math.max(15, Math.min(28, rawSize));
     var families = {
       jameel: "\"Jameel Noori Nastaleeq\", \"Noto Nastaliq Urdu\", system-ui, sans-serif",
@@ -12314,7 +12366,7 @@ html[data-theme="dark"] {
       calibri: "Calibri, \"Segoe UI\", Tahoma, sans-serif",
       system: "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif"
     };
-    var familyKey = localStorage.getItem("maktab_font_family") || "jameel";
+    var familyKey = localStorage.getItem("maktabatullah_font_family") || "jameel";
     if (!Object.prototype.hasOwnProperty.call(families, familyKey)) familyKey = "jameel";
     document.documentElement.style.setProperty("--result-size", size + "px");
     document.documentElement.style.setProperty("--font-main", families[familyKey]);
@@ -12333,13 +12385,13 @@ html[data-theme="dark"] {
         exactMode: document.getElementById("exactMode").checked,
         liveSearch: document.getElementById("liveSearch").checked
       };
-      localStorage.setItem("maktab_toggles_v1", JSON.stringify(data));
+      localStorage.setItem("maktabatullah_toggles_v1", JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadTogglesState() {
     try {
-      var raw = localStorage.getItem("maktab_toggles_v1");
+      var raw = localStorage.getItem("maktabatullah_toggles_v1");
       if (!raw) return;
       var t = JSON.parse(raw);
       if (!t || typeof t !== "object") return;
@@ -12356,7 +12408,7 @@ html[data-theme="dark"] {
   }
 
   function loadPageBatchSize() {
-    var ps = parseInt(localStorage.getItem("maktab_page_size") || "50", 10);
+    var ps = parseInt(localStorage.getItem("maktabatullah_page_size") || "50", 10);
     if (ps !== 25 && ps !== 50 && ps !== 100 && ps !== 200) ps = 50;
     state.pageBatchSize = ps;
     var sel = document.getElementById("pageSizeSelect");
@@ -12408,14 +12460,19 @@ html[data-theme="dark"] {
     if ("caches" in window) {
       tasks.push(
         caches.keys().then(function (keys) {
-          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+          return Promise.all(keys.filter(function (k) {
+            return k.indexOf(APP_CACHE_PREFIX) === 0 || k.indexOf("maktabatullah-v") === 0;
+          }).map(function (k) { return caches.delete(k); }));
         })
       );
     }
     if ("serviceWorker" in navigator) {
       tasks.push(
         navigator.serviceWorker.getRegistrations().then(function (regs) {
-          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          var appScope = new URL("./", window.location.href).href;
+          return Promise.all(regs.filter(function (r) {
+            return r.scope && r.scope.indexOf(appScope) === 0;
+          }).map(function (r) { return r.unregister(); }));
         })
       );
     }
@@ -12603,7 +12660,7 @@ html[data-theme="dark"] {
     document.getElementById("pageSizeSelect").addEventListener("change", function () {
       var val = parseInt(this.value, 10) || 50;
       state.pageBatchSize = val;
-      localStorage.setItem("maktab_page_size", String(val));
+      localStorage.setItem("maktabatullah_page_size", String(val));
       if (state.filteredMatches.length > 0) {
         renderResultsPage(true);
       }
@@ -12830,7 +12887,7 @@ html[data-theme="dark"] {
           }
         });
         zWeightUnit = nextUnit;
-        try { localStorage.setItem("maktab_z_unit", zWeightUnit); } catch (e) {}
+        try { localStorage.setItem("maktabatullah_z_unit", zWeightUnit); } catch (e) {}
         applyZWeightUnitUI();
         renderZKaratRows();
         updateZakatCalculator();
@@ -12967,7 +13024,7 @@ html[data-theme="dark"] {
     document.getElementById("mCalcBtn").addEventListener("click", runMirasCalculator);
 
     document.getElementById("openSettingsBtn").addEventListener("click", function () {
-      document.getElementById("pdfBaseInput").value = localStorage.getItem("maktab_pdf_base") || "../PDF/";
+      document.getElementById("pdfBaseInput").value = localStorage.getItem("maktabatullah_pdf_base") || "../PDF/";
       document.getElementById("driveImagesToggle").checked = driveImagesEnabled();
       document.getElementById("qaDatasetToggle").checked = qaDatasetEnabled();
       updateDbInfoBox();
@@ -12975,7 +13032,7 @@ html[data-theme="dark"] {
     });
 
     document.getElementById("driveImagesToggle").addEventListener("change", function () {
-      localStorage.setItem("maktab_drive_images", this.checked ? "1" : "0");
+      localStorage.setItem("maktabatullah_drive_images", this.checked ? "1" : "0");
       showToast(this.checked ? "گوگل ڈرائیو صفحات فعال ہو گئے" : "PDF ویور فعال ہو گیا");
     });
 
@@ -13118,7 +13175,7 @@ html[data-theme="dark"] {
       openModal("bookmarksModal");
     });
     document.getElementById("tabSettingsBtn").addEventListener("click", function () {
-      document.getElementById("pdfBaseInput").value = localStorage.getItem("maktab_pdf_base") || "../PDF/";
+      document.getElementById("pdfBaseInput").value = localStorage.getItem("maktabatullah_pdf_base") || "../PDF/";
       document.getElementById("driveImagesToggle").checked = driveImagesEnabled();
       document.getElementById("qaDatasetToggle").checked = qaDatasetEnabled();
       updateDbInfoBox();
@@ -13136,11 +13193,11 @@ html[data-theme="dark"] {
 
     document.getElementById("savePdfBaseBtn").addEventListener("click", function () {
       var val = document.getElementById("pdfBaseInput").value.trim() || "../PDF/";
-      localStorage.setItem("maktab_pdf_base", val);
+      localStorage.setItem("maktabatullah_pdf_base", val);
       showToast("PDF پاتھ محفوظ ہو گیا");
     });
     document.getElementById("resetPdfBaseBtn").addEventListener("click", function () {
-      localStorage.setItem("maktab_pdf_base", "../PDF/");
+      localStorage.setItem("maktabatullah_pdf_base", "../PDF/");
       document.getElementById("pdfBaseInput").value = "../PDF/";
       showToast("ڈیفالٹ PDF پاتھ بحال ہو گیا");
     });
@@ -13152,14 +13209,14 @@ html[data-theme="dark"] {
 
     document.getElementById("resetPrefsBtn").addEventListener("click", function () {
       if (!confirm("کیا آپ تمام ظاہری و تلاش کی ترتیبات ڈیفالٹ پر بحال کرنا چاہتے ہیں؟")) return;
-      localStorage.removeItem("maktab_theme");
-      localStorage.removeItem("maktab_font_size");
-      localStorage.removeItem("maktab_font_family");
-      localStorage.removeItem("maktab_pdf_base");
-      localStorage.removeItem("maktab_drive_images");
-      localStorage.removeItem("maktab_toggles_v1");
-      localStorage.removeItem("maktab_page_size");
-      localStorage.removeItem("maktab_qa_enabled");
+      localStorage.removeItem("maktabatullah_theme");
+      localStorage.removeItem("maktabatullah_font_size");
+      localStorage.removeItem("maktabatullah_font_family");
+      localStorage.removeItem("maktabatullah_pdf_base");
+      localStorage.removeItem("maktabatullah_drive_images");
+      localStorage.removeItem("maktabatullah_toggles_v1");
+      localStorage.removeItem("maktabatullah_page_size");
+      localStorage.removeItem("maktabatullah_qa_enabled");
       applyTheme("light");
       applyTypography();
       document.getElementById("pdfBaseInput").value = "../PDF/";
@@ -13183,7 +13240,7 @@ html[data-theme="dark"] {
 
     document.getElementById("reloadDbBtn").addEventListener("click", function () {
       if (confirm("کیا آپ ڈیٹابیس دوبارہ لوڈ کرنا چاہتے ہیں؟")) {
-        localStorage.removeItem("db");
+        localStorage.removeItem("maktabatullah_db");
         closeModal("settingsModal");
         fetchMainData();
       }
@@ -13198,7 +13255,7 @@ html[data-theme="dark"] {
     });
 
     document.getElementById("qaDatasetToggle").addEventListener("change", function () {
-      localStorage.setItem("maktab_qa_enabled", this.checked ? "1" : "0");
+      localStorage.setItem("maktabatullah_qa_enabled", this.checked ? "1" : "0");
       if (this.checked) {
         initMjbDataset(false);
         showToast("سوال و جواب و یونیکوڈ ڈیٹابیس فعال ہو گیا");
@@ -13223,7 +13280,7 @@ html[data-theme="dark"] {
 
     document.getElementById("reloadQaDbBtn").addEventListener("click", function () {
       closeModal("settingsModal");
-      localStorage.setItem("maktab_qa_enabled", "1");
+      localStorage.setItem("maktabatullah_qa_enabled", "1");
       document.getElementById("qaDatasetToggle").checked = true;
       initMjbDataset(true);
       showToast("سوال و جواب ڈیٹا دوبارہ لوڈ ہو رہا ہے");
@@ -13264,20 +13321,20 @@ html[data-theme="dark"] {
           liveSearch: document.getElementById("liveSearch").checked
         },
         settings: {
-          theme: localStorage.getItem("maktab_theme") || "light",
-          fontSize: localStorage.getItem("maktab_font_size") || "20",
-          fontFamily: localStorage.getItem("maktab_font_family") || "jameel",
-          pdfBase: localStorage.getItem("maktab_pdf_base") || "../PDF/",
-          driveImages: localStorage.getItem("maktab_drive_images") || "1",
-          qaEnabled: localStorage.getItem("maktab_qa_enabled") || "1",
-          videoBase: localStorage.getItem("maktab_video_base") || "",
+          theme: localStorage.getItem("maktabatullah_theme") || "light",
+          fontSize: localStorage.getItem("maktabatullah_font_size") || "20",
+          fontFamily: localStorage.getItem("maktabatullah_font_family") || "jameel",
+          pdfBase: localStorage.getItem("maktabatullah_pdf_base") || "../PDF/",
+          driveImages: localStorage.getItem("maktabatullah_drive_images") || "1",
+          qaEnabled: localStorage.getItem("maktabatullah_qa_enabled") || "1",
+          videoBase: localStorage.getItem("maktabatullah_video_base") || "",
           pageSize: state.pageBatchSize,
-          zGoldRate: localStorage.getItem("maktab_z_gold_rate") || "",
-          zSilverRate: localStorage.getItem("maktab_z_silver_rate") || "",
-          zUnit: localStorage.getItem("maktab_z_unit") || "tola",
-          zMethod: localStorage.getItem("maktab_z_method") || "",
-          zNisabStd: localStorage.getItem("maktab_z_nisab_std") || "",
-          customBmCats: localStorage.getItem("maktab_custom_bm_cats") || "[]",
+          zGoldRate: localStorage.getItem("maktabatullah_z_gold_rate") || "",
+          zSilverRate: localStorage.getItem("maktabatullah_z_silver_rate") || "",
+          zUnit: localStorage.getItem("maktabatullah_z_unit") || "tola",
+          zMethod: localStorage.getItem("maktabatullah_z_method") || "",
+          zNisabStd: localStorage.getItem("maktabatullah_z_nisab_std") || "",
+          customBmCats: localStorage.getItem("maktabatullah_custom_bm_cats") || "[]",
           lastRead: loadLastReadState()
         }
       };
@@ -13316,41 +13373,41 @@ html[data-theme="dark"] {
             restoredAny = true;
           }
           if (data.toggles && typeof data.toggles === "object") {
-            localStorage.setItem("maktab_toggles_v1", JSON.stringify(data.toggles));
+            localStorage.setItem("maktabatullah_toggles_v1", JSON.stringify(data.toggles));
             loadTogglesState();
             syncCheckboxStyles();
             restoredAny = true;
           }
           if (data.settings && typeof data.settings === "object") {
             if (data.settings.theme) applyTheme(data.settings.theme);
-            if (data.settings.fontSize) localStorage.setItem("maktab_font_size", String(data.settings.fontSize));
-            if (data.settings.fontFamily) localStorage.setItem("maktab_font_family", String(data.settings.fontFamily));
+            if (data.settings.fontSize) localStorage.setItem("maktabatullah_font_size", String(data.settings.fontSize));
+            if (data.settings.fontFamily) localStorage.setItem("maktabatullah_font_family", String(data.settings.fontFamily));
             if (data.settings.pdfBase && typeof data.settings.pdfBase === "string") {
-              localStorage.setItem("maktab_pdf_base", data.settings.pdfBase);
+              localStorage.setItem("maktabatullah_pdf_base", data.settings.pdfBase);
               document.getElementById("pdfBaseInput").value = data.settings.pdfBase;
             }
             if (data.settings.driveImages === "0" || data.settings.driveImages === "1") {
-              localStorage.setItem("maktab_drive_images", data.settings.driveImages);
+              localStorage.setItem("maktabatullah_drive_images", data.settings.driveImages);
               document.getElementById("driveImagesToggle").checked = driveImagesEnabled();
             }
             if (data.settings.qaEnabled === "0" || data.settings.qaEnabled === "1") {
-              localStorage.setItem("maktab_qa_enabled", data.settings.qaEnabled);
+              localStorage.setItem("maktabatullah_qa_enabled", data.settings.qaEnabled);
               document.getElementById("qaDatasetToggle").checked = qaDatasetEnabled();
             }
             if (data.settings.videoBase && typeof data.settings.videoBase === "string") {
-              localStorage.setItem("maktab_video_base", data.settings.videoBase);
+              localStorage.setItem("maktabatullah_video_base", data.settings.videoBase);
             }
             if (data.settings.pageSize) {
-              localStorage.setItem("maktab_page_size", String(data.settings.pageSize));
+              localStorage.setItem("maktabatullah_page_size", String(data.settings.pageSize));
               loadPageBatchSize();
             }
-            if (data.settings.zGoldRate) safeStorageSet("maktab_z_gold_rate", String(data.settings.zGoldRate));
-            if (data.settings.zSilverRate) safeStorageSet("maktab_z_silver_rate", String(data.settings.zSilverRate));
-            if (data.settings.zUnit) safeStorageSet("maktab_z_unit", String(data.settings.zUnit));
-            if (data.settings.zMethod) safeStorageSet("maktab_z_method", String(data.settings.zMethod));
-            if (data.settings.zNisabStd) safeStorageSet("maktab_z_nisab_std", String(data.settings.zNisabStd));
+            if (data.settings.zGoldRate) safeStorageSet("maktabatullah_z_gold_rate", String(data.settings.zGoldRate));
+            if (data.settings.zSilverRate) safeStorageSet("maktabatullah_z_silver_rate", String(data.settings.zSilverRate));
+            if (data.settings.zUnit) safeStorageSet("maktabatullah_z_unit", String(data.settings.zUnit));
+            if (data.settings.zMethod) safeStorageSet("maktabatullah_z_method", String(data.settings.zMethod));
+            if (data.settings.zNisabStd) safeStorageSet("maktabatullah_z_nisab_std", String(data.settings.zNisabStd));
             if (data.settings.customBmCats) {
-              safeStorageSet("maktab_custom_bm_cats", typeof data.settings.customBmCats === "string" ? data.settings.customBmCats : JSON.stringify(data.settings.customBmCats));
+              safeStorageSet("maktabatullah_custom_bm_cats", typeof data.settings.customBmCats === "string" ? data.settings.customBmCats : JSON.stringify(data.settings.customBmCats));
               if (typeof loadCustomBookmarkCategories === "function") loadCustomBookmarkCategories();
             }
             if (data.settings.lastRead && typeof data.settings.lastRead === "object") {
@@ -13380,11 +13437,11 @@ html[data-theme="dark"] {
       applyTheme(this.value);
     });
     document.getElementById("fontSizeSlider").addEventListener("input", function () {
-      localStorage.setItem("maktab_font_size", this.value);
+      localStorage.setItem("maktabatullah_font_size", this.value);
       applyTypography();
     });
     document.getElementById("fontFamilySelect").addEventListener("change", function () {
-      localStorage.setItem("maktab_font_family", this.value);
+      localStorage.setItem("maktabatullah_font_family", this.value);
       applyTypography();
     });
 
@@ -13552,7 +13609,7 @@ html[data-theme="dark"] {
 
   function loadCustomBookmarkCategories() {
     try {
-      var raw = localStorage.getItem("maktab_custom_bm_cats");
+      var raw = localStorage.getItem("maktabatullah_custom_bm_cats");
       var arr = raw ? JSON.parse(raw) : [];
       if (Array.isArray(arr)) {
         arr.forEach(function (c) {
@@ -13966,7 +14023,7 @@ html[data-theme="dark"] {
         if (BOOKMARK_CATEGORIES.indexOf(name) === -1) {
           BOOKMARK_CATEGORIES.push(name);
           var customOnly = BOOKMARK_CATEGORIES.slice(5);
-          safeStorageSet("maktab_custom_bm_cats", JSON.stringify(customOnly));
+          safeStorageSet("maktabatullah_custom_bm_cats", JSON.stringify(customOnly));
           syncBookmarkCategorySelect();
           renderBookmarksModal();
           showToast("نیا زمرہ '" + name + "' شامل ہو گیا");
@@ -13993,9 +14050,9 @@ html[data-theme="dark"] {
 
     // Q&A / Unicode Modal Font A-/A+ and Share
     function adjustReaderFont(delta) {
-      var cur = parseInt(localStorage.getItem("maktab_font_size") || "20", 10) || 20;
+      var cur = parseInt(localStorage.getItem("maktabatullah_font_size") || "20", 10) || 20;
       var next = Math.max(15, Math.min(28, cur + delta));
-      safeStorageSet("maktab_font_size", String(next));
+      safeStorageSet("maktabatullah_font_size", String(next));
       applyTypography();
       showToast("فونٹ سائز: " + next + "px");
     }
@@ -14050,7 +14107,7 @@ html[data-theme="dark"] {
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    applyTheme(localStorage.getItem("maktab_theme") || "light");
+    applyTheme(localStorage.getItem("maktabatullah_theme") || "light");
     applyTypography();
     loadTogglesState();
     loadPageBatchSize();

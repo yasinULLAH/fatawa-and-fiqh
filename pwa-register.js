@@ -21,7 +21,7 @@
     base = new URL('./', location.href);
   }
 
-  var RELOAD_KEY = 'pwa-register-last-reload';
+  var RELOAD_KEY = 'pwa-register-last-reload:' + base.pathname;
   var RELOAD_COOLDOWN_MS = 30000;
   var hadController = !!navigator.serviceWorker.controller;
   var reloading = false;

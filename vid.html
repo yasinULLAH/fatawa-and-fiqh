@@ -144,6 +144,41 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#065f38">
+<script>
+(function () {
+  try {
+    var map = {
+      maktabatullah_theme: "maktab_theme",
+      maktabatullah_font_size: "maktab_font_size",
+      maktabatullah_font_family: "maktab_font_family",
+      maktabatullah_pdf_base: "maktab_pdf_base",
+      maktabatullah_video_base: "maktab_video_base",
+      maktabatullah_drive_images: "maktab_drive_images",
+      maktabatullah_qa_enabled: "maktab_qa_enabled",
+      maktabatullah_toggles_v1: "maktab_toggles_v1",
+      maktabatullah_page_size: "maktab_page_size",
+      maktabatullah_bookmarks_v2: "maktab_bookmarks_v2",
+      maktabatullah_custom_bm_cats: "maktab_custom_bm_cats",
+      maktabatullah_recent_v1: "maktab_recent_v1",
+      maktabatullah_history_v2: "maktab_history_v2",
+      maktabatullah_last_read_v1: "maktab_last_read_v1",
+      maktabatullah_z_gold_rate: "maktab_z_gold_rate",
+      maktabatullah_z_silver_rate: "maktab_z_silver_rate",
+      maktabatullah_z_unit: "maktab_z_unit",
+      maktabatullah_z_method: "maktab_z_method",
+      maktabatullah_z_nisab_std: "maktab_z_nisab_std",
+      maktabatullah_db: "db",
+      maktabatullah_searchT: "searchT"
+    };
+    for (var k in map) {
+      if (localStorage.getItem(k) === null) {
+        var v = localStorage.getItem(map[k]);
+        if (v !== null) localStorage.setItem(k, v);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -179,7 +214,7 @@
 </div>
 <script>
 (function () {
-  var savedTheme = localStorage.getItem("maktab_theme") || "light";
+  var savedTheme = localStorage.getItem("maktabatullah_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
   var fontFamilies = {
     jameel: "\"Jameel Noori Nastaleeq\", \"Noto Nastaliq Urdu\", system-ui, sans-serif",
@@ -187,7 +222,7 @@
     calibri: "Calibri, \"Segoe UI\", Tahoma, sans-serif",
     system: "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif"
   };
-  var savedFont = localStorage.getItem("maktab_font_family");
+  var savedFont = localStorage.getItem("maktabatullah_font_family");
   if (savedFont && fontFamilies[savedFont]) {
     document.body.style.fontFamily = fontFamilies[savedFont];
   }
@@ -196,7 +231,7 @@
   var rawTitle = params.get("video") || "Video";
   var youtubeUrl = params.get("ytube") || "";
   var cleanName = rawTitle.replace(/\s{0,4}\?/, "?").replace(/(.*)\?.*/, "$1").replace(/[\\/:*?"<>|]/g, "").trim();
-  var defaultBase = localStorage.getItem("maktab_video_base") || "file:///D:/Short Clips Aap Kay Masail Live Transmission/";
+  var defaultBase = localStorage.getItem("maktabatullah_video_base") || "file:///D:/Short Clips Aap Kay Masail Live Transmission/";
 
   document.getElementById("vidTitle").textContent = rawTitle;
   document.getElementById("basePath").value = defaultBase;
@@ -283,7 +318,7 @@
   document.getElementById("savePathBtn").addEventListener("click", function () {
     var val = document.getElementById("basePath").value.trim();
     if (val) {
-      localStorage.setItem("maktab_video_base", val);
+      localStorage.setItem("maktabatullah_video_base", val);
       loadVideo(val);
     }
   });
