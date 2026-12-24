@@ -6709,6 +6709,8 @@ html[data-theme="dark"] {
     return t;
   }
 
+  var bookLineCache = Object.create(null);
+
   function parseRecordLine(line, idx, registerInCorpus) {
     var trimmed = line.trim();
     if (!trimmed) return null;
@@ -6757,9 +6759,20 @@ html[data-theme="dark"] {
       }
     }
 
-    if (isDroppedBookPage(pdf)) return null;
-    var junkBook = isJunkBookName(pdf) || isJunkBookName(bookTitle) || isVideoHref(href);
-    var displayBookTitle = junkBook ? "" : prettifyBookTitle(bookTitle, pdf);
+    var lineKey = pdf + "\u0000" + bookTitle;
+    var lineInfo = bookLineCache[lineKey];
+    if (!lineInfo) {
+      lineInfo = {
+        drop: isDroppedBookPage(pdf),
+        junk: isJunkBookName(pdf) || isJunkBookName(bookTitle) || isVideoHref(href),
+        title: ""
+      };
+      if (!lineInfo.drop && !lineInfo.junk) lineInfo.title = prettifyBookTitle(bookTitle, pdf);
+      bookLineCache[lineKey] = lineInfo;
+    }
+    if (lineInfo.drop) return null;
+    var junkBook = lineInfo.junk;
+    var displayBookTitle = lineInfo.title;
     var bookKey = junkBook ? "" : (pdf || bookTitle || "متفرق");
     var bookIdx = -1;
     if (registerInCorpus && !junkBook) {
@@ -6885,6 +6898,7 @@ html[data-theme="dark"] {
     state.corpus = [];
     state.books = [];
     state.bookByPdf = Object.create(null);
+    bookLineCache = Object.create(null);
     state.bookByMjbId = Object.create(null);
     state.rawDataText = rawData;
     state.qaMerged = false;
@@ -10444,6 +10458,7 @@ html[data-theme="dark"] {
       fetchMainData();
       return;
     }
+    showFirstLoadOverlay("ڈیٹابیس تیار ہو رہا ہے", "مقامی کیش سے ڈیٹابیس لوڈ ہو رہا ہے...");
     var mainRead = mainStore ? mainStore.getItem("QuranData") : Promise.resolve(null);
     mainRead.then(function (value) {
       if (typeof value === "string" && value.trim().length > 0) {
