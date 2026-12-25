@@ -61,7 +61,7 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
 <script src="eng_ur_db.js?v=4"></script>
 <script src="fatawa.js?v=4"></script>
 <script src="fatawa_eng.js?v=4"></script>
-<script src="eng_synonyms.js?v=4"></script>
+<script src="eng_synonyms.js?v=5"></script>
 <style>
 :root {
   --bg: #edf2ef;
@@ -6875,6 +6875,15 @@ html[data-theme="dark"] {
     return out;
   }
 
+  function clauseItemsKey(items) {
+    var key = "";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      key += (it.neg ? "!" : "") + it.kind + ":" + it.text + (it.engPhrase ? "~P" : "") + "|";
+    }
+    return key;
+  }
+
   function compileExpression(exprStr, opts) {
     var rawClauses = splitTopLevelClauses(exprStr);
     var compiledClauses = [];
@@ -6882,16 +6891,23 @@ html[data-theme="dark"] {
     for (var c = 0; c < rawClauses.length; c++) {
       var items = tokenizeClauseItems(rawClauses[c]);
       if (items.length === 0) continue;
-      if (opts.useEngSynonyms) items = mergeEnglishSynonymPhraseItems(items);
+      var itemVariants = null;
+      if (opts.useEngSynonyms) {
+        var mergedItems = mergeEnglishSynonymPhraseItems(items);
+        if (clauseItemsKey(mergedItems) !== clauseItemsKey(items)) itemVariants = [mergedItems, items];
+      }
+      if (!itemVariants) itemVariants = [items];
 
+      for (var v = 0; v < itemVariants.length; v++) {
+      var curItems = itemVariants[v];
       var posItems = [];
       var negItems = [];
       var allLeafOnly = true;
       var seqPatterns = [];
       var seqHighlights = [];
 
-      for (var t = 0; t < items.length; t++) {
-        var item = items[t];
+      for (var t = 0; t < curItems.length; t++) {
+        var item = curItems[t];
         if (item.kind === "group") {
           allLeafOnly = false;
           var sub = compileExpression(item.text, opts);
@@ -6949,6 +6965,7 @@ html[data-theme="dark"] {
         orderedRe: orderedRe,
         seqHighlights: seqHighlights
       });
+      }
     }
 
     return compiledClauses;
