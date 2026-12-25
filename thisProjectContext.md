@@ -8,7 +8,7 @@
 
 ## 1. What this project is
 
-**Maktabatullah (مکتبۃ اللہ)** is an offline-first, backend-free, single-page **bilingual (Urdu + English)** research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 bilingual topic records from 620 classical book PDFs** (`data.AM`, 61.8 MB — every record carries both Urdu and English topic/book titles) and searches them in milliseconds with **real hybrid bilingual search**, an **Urdu regex-style operator language**, automatic synonym expansion, diacritic-insensitive matching and English→Urdu semantic expansion.
+**Maktabatullah (مکتبۃ اللہ)** is an offline-first, backend-free, single-page **bilingual (Urdu + English)** research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 bilingual topic records from 620 classical book PDFs** (`data.AM`, 61.8 MB — every record carries both Urdu and English topic/book titles) and searches them in milliseconds with **real hybrid bilingual search**, an **Urdu regex-style operator language**, automatic **Urdu and English synonym expansion**, diacritic-insensitive matching and English→Urdu semantic expansion.
 
 Shipped as: **PWA**, **two Android APKs** (native WebView: self-updating **Live** + fully bundled **Offline**), **Windows portable EXE** (Electron 40). All work fully offline.
 
@@ -16,7 +16,7 @@ Key facts:
 - **No backend. No PHP. No MySQL/SQL database.** No server code, no accounts, no analytics. (Despite living in `www`, nothing is server-side.)
 - UI is **Urdu, RTL** (`<html lang="ur" dir="rtl">`), with bilingual (Urdu/English) docs.
 - Tech: Vanilla JavaScript + jQuery (barely used) + localForage + Service Worker + native Android WebView/Gradle flavors + Electron + GitHub Actions.
-- The whole app (HTML + CSS + JS, ~13,100+ lines, ~534 KB) lives in **`index.html`**.
+- The whole app (HTML + CSS + JS, ~17,100+ lines, ~689 KB) lives in **`index.html`**.
 - PDFs are **not** shipped (copyright). Only the index is.
 
 ### User rules to respect when editing (from the owner)
@@ -31,7 +31,7 @@ Key facts:
 
 ```
 fatawa-and-fiqh/
-├── index.html                 534 KB  ENTIRE APP: markup, CSS, all JS (search engine, UI, modals, tools)
+├── index.html                 689 KB  ENTIRE APP: markup, CSS, all JS (search engine, UI, modals, tools)
 ├── help.html                  14 KB   Standalone Urdu operator & shortcut guide
 ├── vid.html                   10 KB   Video player page for video/YouTube index entries
 ├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-vX.Y.Z' (rewritten each release)
@@ -42,6 +42,7 @@ fatawa-and-fiqh/
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
 ├── eng_ur_db.js               225 KB  English→Urdu term pairs (~9,973), global string `a`
 ├── fatawa_eng.js              11 KB   window.FATAWA_ENG_MAP: English phrase → Urdu query map
+├── eng_synonyms.js            ~19 KB  window.ENGLISH_SYNONYMS: 147 English fiqh synonym groups / 800 unique terms
 ├── fatawa.js                  11 KB   341 definitions / 334 unique Urdu synonym groups, function synonoms() using inp.rp("a-b-c")
 ├── drive_pages_map.js         8.5 MB  window.MAKTAB_DRIVE_PAGES: per-book Google Drive page-image IDs
 ├── jquery.min.js, localforage.js      vendored libs
@@ -69,7 +70,7 @@ fatawa-and-fiqh/
 └── .gitignore                 ignores build outputs, keystores/signing, node_modules, logs
 ```
 
-`index.html` script loading order: inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=4` → `fatawa.js?v=4` → `fatawa_eng.js?v=4` → inline `<style>` → body → main inline `<script>` (starts ~line 4359). `drive_pages_map.js` is loaded lazily/optionally.
+`index.html` script loading order: inline key migration → inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=4` → `fatawa.js?v=4` → `fatawa_eng.js?v=4` → `eng_synonyms.js?v=4` → inline `<style>` → body → main inline `<script>` (starts ~line 5382). `drive_pages_map.js` is loaded lazily/optionally.
 
 ---
 
@@ -104,6 +105,9 @@ sunnah-سنت|
 
 ### 3.4 `fatawa.js` — Urdu synonym groups
 Function `synonoms()` with lines like `inp = inp.rp("فرج-شرمگاہ-اندام نہانی")` — each call is one group of hyphen-separated synonyms (341 definitions / 334 unique groups). A trailing `٪` on a term means whole-word match only. Parsed into `state.synonymGroups` / `synNormGroups`. Note: code is parsed as text/pattern, not executed with a real `inp`.
+
+### 3.4.1 `eng_synonyms.js` — English synonym groups
+`window.ENGLISH_SYNONYMS = [ ... ]`: **147 curated `/`-separated English fiqh synonym groups, 800 unique terms** (802 term occurrences; overlapping groups are transitively merged, e.g. `prophetic tradition` links `sunnah` ↔ `hadith`; `trust` links `waqf` ↔ `amanah`). Supports single words (`prayer/prayers/praying/pray/salah/salat/namaz`, `wudu/ablution`) and 2–3 word phrases (`blood money`, `ritual bath`, `prayer times`). Parsed by `parseEnglishSynonymGroups()` into `state.engSynonymGroups` / `engSynNormGroups`; `buildEnglishSynonymIndex()` builds a union-find index (`normToId`, unique `terms`, `termComp`, `comps`) used by the independent `#engsyn` toggle. Query matching is case-insensitive and whole-word (`\b`), inflection/plural-aware, merges adjacent Latin query tokens up to 3 words for known phrases, and disables expansion for negated tokens, exact mode, and translated Urdu alt clauses. English synonym terms also feed the Explorer (`Alt+T`) and suggestion/alternative scoring.
 
 ### 3.5 `drive_pages_map.js` (8.5 MB)
 `window.MAKTAB_DRIVE_PAGES = { "book.pdf": { "f": "<Drive folder id>", "p": ["<page1 file id>", "<page2 file id>", ...] }, ... }`.
@@ -144,7 +148,7 @@ Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`**
 | `maktab_theme` | `light` / `sepia` / `dark` |
 | `maktab_font_size` | 15–28 (default 20) |
 | `maktab_font_family` | Jameel / Noto / Calibri / System (synced to help.html, vid.html) |
-| `maktab_toggles_v1` | JSON of 6 search toggles (synonyms, anyOrder, ignoreDiacritics, exactMode, engDirect, …) |
+| `maktabatullah_toggles_v1` (legacy `maktab_toggles_v1`) | JSON of 7 search toggles (`dpsrch`, `engsrch`, `engsyn`, `ch`, `od`, `exactMode`, `liveSearch`) |
 | `maktab_page_size` | 25/50/100/200 (default 50) |
 | `maktab_pdf_base` | PDF base path (default `../PDF/`) |
 | `maktab_video_base` | video base path |
@@ -173,7 +177,7 @@ Backup/Restore = JSON export (`version: 3`; imports v2 & v3) of bookmarks, recen
 
 ### 5.2 Runtime flow
 1. `DOMContentLoaded` → theme/typography → load bookmarks & history → `initDictionaries()` → `bindEvents()` → load data.
-2. Data load: if `localStorage.maktabatullah_db==="4"` → `localforage.getItem("QuranData")` (verified to contain ` | `); else XHR `data.AM` (`overrideMimeType text/plain; charset=utf-8`, progress bar capped at 99%, fallback total 61,786,136 bytes) then `localforage.setItem("QuranData")` and `maktabatullah_db="4"`.
+2. Data load: known-stale flags (`"2"`/`"3"`) force XHR `data.AM`; otherwise the app reads `localforage.getItem("QuranData")` **first** (accepts a string or a Blob decoded via `text()`/FileReader, validated to contain ` | `) and only downloads when the cache is missing/invalid (XHR with `overrideMimeType text/plain; charset=utf-8`, progress bar capped at 99%, fallback total 61,786,136 bytes). The corpus is saved back as a **Blob** (fallback: raw string), and `maktabatullah_db="4"` is set best-effort afterwards; cache reads do not depend on the flag, so a failed flag write cannot cause a re-download loop. Cache write/read failures log a console warning and show a toast.
 3. `buildCorpusIndex` splits lines → `processIndexChunk(35000)` async batches (sync via `ensureCorpusIndexedSync()` when a `?q=` URL search must run immediately) → finalize books/counters.
 4. Search: `compileSearchSpec()` → scan corpus with `matchRecordAgainstSpec()` → `allMatches` → sort/filter → batched render (`renderedCount`) → export/print/bookmark.
 5. Q&A dataset loads in the background and merges into results.

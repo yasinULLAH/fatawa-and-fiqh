@@ -3,6 +3,7 @@ const APP_VERSION = '1.0.33';
 const PRECACHE_URLS = [
   "apple-touch-icon.png",
   "drive_pages_map.js",
+  "eng_synonyms.js",
   "eng_ur_db.js",
   "fatawa.js",
   "fatawa_eng.js",

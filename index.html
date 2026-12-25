@@ -61,6 +61,7 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
 <script src="eng_ur_db.js?v=4"></script>
 <script src="fatawa.js?v=4"></script>
 <script src="fatawa_eng.js?v=4"></script>
+<script src="eng_synonyms.js?v=4"></script>
 <style>
 :root {
   --bg: #edf2ef;
@@ -304,10 +305,16 @@ body {
   border-color: var(--border);
   color: var(--text);
   height: 36px;
-  padding: 0 11px;
+  padding: 0 8px;
+  gap: 4px;
   border-radius: 999px;
   font-size: 0.88rem;
   white-space: nowrap;
+}
+
+.btn.nav-btn .nav-btn-label,
+.btn.nav-btn .nav-fs-label {
+  display: none;
 }
 
 .btn.nav-btn:hover {
@@ -859,7 +866,7 @@ select.ctrl-select:focus {
 
 .stats-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1px;
   background: var(--border);
   border-bottom: 1px solid var(--border);
@@ -2561,13 +2568,12 @@ body.modal-open {
     padding: 8px 14px;
     gap: 8px;
   }
-  .btn.nav-btn.nav-compact-md {
-    width: 36px;
-    padding: 0;
-  }
-  .btn.nav-btn.nav-compact-md .nav-btn-label,
-  .btn.nav-btn.nav-compact-md .nav-fs-label {
-    display: none;
+}
+
+@media (max-width: 1120px) {
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 8px;
   }
 }
 
@@ -2597,13 +2603,21 @@ body.modal-open {
     font-size: 0.7rem;
   }
   .nav-actions {
-    gap: 5px;
+    gap: 4px;
+  }
+  .lang-pill-btn {
+    padding: 4px 6px;
+    font-size: 0.68rem;
   }
   .btn.nav-btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border-radius: 999px;
+    height: 34px;
+    padding: 0 6px;
+  }
+  .btn.nav-btn .nav-btn-icon,
+  .btn.nav-btn .nav-fs-icon,
+  .btn.nav-btn .nav-fs-icon-collapse {
+    width: 16px;
+    height: 16px;
   }
   .btn.nav-btn .nav-btn-label,
   .btn.nav-btn .nav-fs-label {
@@ -2701,6 +2715,9 @@ body.modal-open {
   }
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-strip .stat-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .results-bar {
     border-radius: 14px 14px 0 0;
@@ -2925,6 +2942,11 @@ body.modal-open {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .qa-load-pill.ready {
@@ -3693,6 +3715,10 @@ html[data-theme="dark"] {
   color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .net-status-pill.offline {
   display: inline-flex;
@@ -4131,6 +4157,7 @@ html[data-theme="dark"] {
       <div class="toggles-group">
         <label class="chkbb active" title="ایک لفظ کے تمام ہم معنی اور مترادف الفاظ بھی خودکار تلاش کرے گا (مثلاً نماز، صلوٰۃ، صلاۃ)۔ نوٹ: آن ہونے پر انگریزی سرچ خودکار بند ہو جاتی ہے۔"><input id="dpsrch" type="checkbox" checked title="مترادف الفاظ سمیت تلاش کریں"> مترادفات</label>
         <label class="chkbb" title="انگریزی اصطلاحات یا PDF فائل نام براہِ راست تلاش کریں (مثلاً zakat, divorce, QAMOOS)۔ نوٹ: اس کے آن ہونے پر مترادفات بند ہو جاتے ہیں۔"><input id="engsrch" type="checkbox" title="انگریزی الفاظ یا PDF نام تلاش کریں"> انگریزی سرچ</label>
+        <label class="chkbb" title="انگریزی الفاظ کے مترادف، ہم معنی اور عربی/اردو فقہی اصطلاحات بھی خودکار تلاش کرے گا (مثلاً prayer سے salah, salat, namaz بھی)۔ اردو اور انگریزی سرچ دونوں کے ساتھ کام کرتا ہے۔"><input id="engsyn" type="checkbox" title="انگریزی مترادف الفاظ سمیت تلاش کریں"> انگریزی مترادفات</label>
         <label class="chkbb active" title="زیر، زبر، پیش اور مشابہ حروف (آ/ا/أ، ی/ي/ئ، ؤ/و، ہ/ۃ) کے فرق کو نظر انداز کر کے تلاش کرے گا (تجربہ کار نہ ہوں تو آن رکھیں)"><input id="ch" type="checkbox" checked title="اعراب اور مشابہ حروف کا فرق نظرانداز کریں"> اعراب نظرانداز</label>
         <label class="chkbb active" title="الفاظ کی ترتیب ضروری نہیں؛ ایک ہی سطر یا عنوان میں تمام الفاظ کسی بھی جگہ موجود ہوں تو نتیجہ دکھائے گا"><input id="od" type="checkbox" checked title="الفاظ کی ترتیب کے بغیر تلاش کریں"> ترتیب نظرانداز</label>
         <label class="chkbb" title="خصوصی علامات (۔ ، / &amp; -) کو نظرانداز کر کے لکھی گئی عبارت کو بالکل ہو بہو (Exact Literal) تلاش کرے گا"><input id="exactMode" type="checkbox" title="بغیر خصوصی علامات کے ہو بہو عبارت تلاش کریں"> حرف بہ حرف</label>
@@ -4415,6 +4442,7 @@ html[data-theme="dark"] {
     <div class="modal-body">
       <div class="modal-tabs">
         <button type="button" class="modal-tab-btn active" data-tools-tab="synonyms" title="ایک جیسے معنی والے اردو و عربی فقہی الفاظ کے گروپ دیکھیں">اردو مترادفات</button>
+        <button type="button" class="modal-tab-btn" data-tools-tab="engsyn" title="انگریزی فقہی الفاظ کے مترادف گروپ دیکھیں اور سرچ کریں">انگریزی مترادفات</button>
         <button type="button" class="modal-tab-btn" data-tools-tab="eng" title="انگریزی فقہی اصطلاحات کے اردو مترادفات دیکھیں اور سرچ کریں">انگریزی تا اردو لغت</button>
         <button type="button" class="modal-tab-btn" data-tools-tab="zakat" title="حنفی فقہ و نصاب کے مکمل قواعد کے مطابق زکوٰۃ کا حساب اور شرعی اوزان دیکھیں">زکوٰۃ و شرعی اوزان</button>
         <button type="button" class="modal-tab-btn" data-tools-tab="islamic" title="عشر، فدیہ/کفارہ/فطرانہ، ہجری تاریخ و حول اور فقہ حنفی میراث کیلکولیٹر">عشر، فدیہ، حول و میراث</button>
@@ -4422,6 +4450,10 @@ html[data-theme="dark"] {
       <div id="toolsSynPane">
         <input type="text" id="synExplorerSearch" class="form-input" dir="rtl" placeholder="مترادف لفظ تلاش کریں (مثلاً نماز، نکاح، سود)..." style="margin-bottom:10px;">
         <div id="synExplorerList"></div>
+      </div>
+      <div id="toolsEngSynPane" style="display:none;">
+        <input type="text" id="engSynExplorerSearch" class="form-input" dir="ltr" placeholder="Search English synonym (e.g., prayer, zakat, divorce)..." style="margin-bottom:10px;">
+        <div id="engSynExplorerList"></div>
       </div>
       <div id="toolsEngPane" style="display:none;">
         <div class="settings-card" style="margin-bottom:12px;">
@@ -5460,6 +5492,8 @@ html[data-theme="dark"] {
   var ALTERNATIVES_FEW_THRESHOLD = 8;
   var SYNONYM_MAX_ALTERNATIVES = 56;
   var SYNONYM_MAX_COMPONENT_TERMS = 64;
+  var ENG_SYNONYM_MAX_ALTERNATIVES = 64;
+  var ENG_SYNONYM_MAX_COMPONENT_TERMS = 48;
   var URDU_INFLECTION_SUFFIXES = [
     "اتوں", "ئیوں", "ئیں", "یاں", "یوں", "وں", "یں", "ات", "ین", "ان",
     "ے", "ی", "و", "ہ"
@@ -5608,6 +5642,9 @@ html[data-theme="dark"] {
     displayLang: "both",
     suggestHistory: [],
     synonymIndex: null,
+    engSynonymGroups: [],
+    engSynonymIndex: null,
+    engSynNormGroups: null,
     engPhraseMap: null,
     engMaxPhraseWords: 1,
     engVocabKeys: null,
@@ -5838,6 +5875,266 @@ html[data-theme="dark"] {
     state.synonymIndex = { normToId: normToId, terms: terms, termComp: termComp, comps: comps };
   }
 
+  function normalizeEnglishSynTerm(raw) {
+    return String(raw || "").toLowerCase().replace(/’/g, "'").replace(/\s+/g, " ").trim();
+  }
+
+  function englishTermRegexFragment(term) {
+    var words = String(term).split(/\s+/).filter(Boolean);
+    var out = [];
+    for (var i = 0; i < words.length; i++) {
+      out.push(escapeRegex(words[i]).replace(/'/g, "['\u2019]"));
+    }
+    return out.join("\\s+");
+  }
+
+  function englishPluralForms(word) {
+    var out = [word];
+    var parts = String(word).split(" ");
+    if (parts.length > 1) {
+      var last = parts.pop();
+      var lastForms = englishPluralForms(last);
+      var prefix = parts.join(" ");
+      for (var p = 0; p < lastForms.length; p++) {
+        var combined = prefix + " " + lastForms[p];
+        if (out.indexOf(combined) === -1) out.push(combined);
+      }
+      return out;
+    }
+    if (!/^[a-z]{3,}$/.test(word)) return out;
+    if (/(?:s|ing|ed|ly)$/.test(word)) return out;
+    if (/[^aeiou]y$/.test(word)) out.push(word.slice(0, -1) + "ies");
+    else if (/(?:x|z|ch|sh)$/.test(word)) out.push(word + "es");
+    else out.push(word + "s");
+    return out;
+  }
+
+  function parseEnglishSynonymGroups(raw) {
+    var source = [];
+    if (Object.prototype.toString.call(raw) === "[object Array]") {
+      for (var ai = 0; ai < raw.length; ai++) {
+        var item = String(raw[ai] || "");
+        if (item.indexOf("|") !== -1) {
+          var pipeParts = item.split("|");
+          for (var pi = 0; pi < pipeParts.length; pi++) source.push(pipeParts[pi]);
+        } else {
+          source.push(item);
+        }
+      }
+    } else if (typeof raw === "string") {
+      source = raw.split("|");
+    }
+    var groups = [];
+    var seenGroup = Object.create(null);
+    for (var g = 0; g < source.length; g++) {
+      var rawParts = String(source[g] || "").split("/");
+      var terms = [];
+      var seenTerm = Object.create(null);
+      for (var p = 0; p < rawParts.length; p++) {
+        var term = normalizeEnglishSynTerm(rawParts[p]);
+        if (!term || seenTerm[term]) continue;
+        seenTerm[term] = true;
+        terms.push(term);
+      }
+      if (terms.length < 2) continue;
+      var key = terms.slice().sort().join("|");
+      if (seenGroup[key]) continue;
+      seenGroup[key] = true;
+      groups.push(terms);
+    }
+    return groups;
+  }
+
+  function buildEnglishSynonymIndex() {
+    var groups = parseEnglishSynonymGroups(window.ENGLISH_SYNONYMS);
+    state.engSynonymGroups = groups;
+    state.engSynNormGroups = groups.map(function (grp) {
+      return grp.map(function (term) {
+        return { text: term, norm: term };
+      });
+    });
+    var normToId = Object.create(null);
+    var terms = [];
+    var parent = [];
+    function find(x) {
+      while (parent[x] !== x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+      }
+      return x;
+    }
+    function union(a, b) {
+      var ra = find(a);
+      var rb = find(b);
+      if (ra !== rb) parent[rb] = ra;
+    }
+    function termId(raw) {
+      var norm = normalizeEnglishSynTerm(raw);
+      if (!norm) return -1;
+      var existing = normToId[norm];
+      if (existing !== undefined) return existing;
+      var id = terms.length;
+      normToId[norm] = id;
+      var formMap = Object.create(null);
+      var forms = [];
+      var rawForms = englishPluralForms(norm);
+      for (var i = 0; i < rawForms.length; i++) {
+        var f = normalizeEnglishSynTerm(rawForms[i]);
+        if (!f || formMap[f]) continue;
+        formMap[f] = true;
+        forms.push(f);
+      }
+      var parts = [];
+      for (var j = 0; j < forms.length; j++) {
+        var pf = englishTermRegexFragment(forms[j]);
+        if (pf && parts.indexOf(pf) === -1) parts.push(pf);
+      }
+      terms.push({ text: norm, norm: norm, pattern: parts.join("|"), forms: forms });
+      parent.push(id);
+      return id;
+    }
+    for (var g = 0; g < groups.length; g++) {
+      var first = -1;
+      for (var t = 0; t < groups[g].length; t++) {
+        var id = termId(groups[g][t]);
+        if (id < 0) continue;
+        if (first < 0) first = id;
+        else union(first, id);
+      }
+    }
+    var rootComp = Object.create(null);
+    var comps = [];
+    var termComp = [];
+    for (var k = 0; k < terms.length; k++) {
+      var root = find(k);
+      if (rootComp[root] === undefined) {
+        rootComp[root] = comps.length;
+        comps.push([]);
+      }
+      var ci = rootComp[root];
+      termComp[k] = ci;
+      comps[ci].push(k);
+    }
+    state.engSynonymIndex = { normToId: normToId, terms: terms, termComp: termComp, comps: comps };
+  }
+
+  function englishSynonymComponentIds(lowerTok) {
+    var idx = state.engSynonymIndex;
+    if (!idx || !lowerTok) return null;
+    var out = null;
+    function probe(key) {
+      var id = idx.normToId[key];
+      if (id === undefined) return false;
+      if (!out) out = Object.create(null);
+      out[idx.termComp[id]] = true;
+      return true;
+    }
+    if (probe(lowerTok)) return out;
+    var forms = englishInflectionForms(lowerTok);
+    for (var i = 0; i < forms.length; i++) {
+      probe(normalizeEnglishSynTerm(forms[i]));
+    }
+    return out;
+  }
+
+  function collectEnglishSynonymExpansion(componentIds) {
+    var idx = state.engSynonymIndex;
+    if (!idx || !componentIds) return null;
+    var fragments = [];
+    var literals = [];
+    var seenFrag = Object.create(null);
+    var seenLit = Object.create(null);
+    var termCount = 0;
+    for (var cid in componentIds) {
+      var ids = idx.comps[cid] || [];
+      if (ids.length > ENG_SYNONYM_MAX_COMPONENT_TERMS) {
+        ids = ids.slice(0, ENG_SYNONYM_MAX_COMPONENT_TERMS);
+      }
+      for (var i = 0; i < ids.length; i++) {
+        termCount++;
+        if (termCount > ENG_SYNONYM_MAX_COMPONENT_TERMS * 2) break;
+        var term = idx.terms[ids[i]];
+        if (!term) continue;
+        var frags = String(term.pattern || "").split("|");
+        for (var f = 0; f < frags.length; f++) {
+          var frag = frags[f];
+          if (!frag || seenFrag[frag]) continue;
+          seenFrag[frag] = true;
+          fragments.push(frag);
+          if (fragments.length >= ENG_SYNONYM_MAX_ALTERNATIVES) break;
+        }
+        var forms = term.forms || [term.norm];
+        for (var l = 0; l < forms.length; l++) {
+          var lit = forms[l];
+          if (!lit || seenLit[lit]) continue;
+          seenLit[lit] = true;
+          literals.push(lit);
+        }
+      }
+      if (fragments.length >= ENG_SYNONYM_MAX_ALTERNATIVES) break;
+    }
+    if (fragments.length === 0) return null;
+    return {
+      pattern: "\\b(?:" + fragments.join("|") + ")\\b",
+      literals: literals
+    };
+  }
+
+  function expandTokenWithEnglishSynonyms(rawToken) {
+    var token = normalizeEnglishSynTerm(rawToken);
+    if (!token || !/[a-z]/.test(token) || /[\u0600-\u06FF]/.test(token) || /\s/.test(token)) return null;
+    var compIds = englishSynonymComponentIds(token);
+    if (!compIds) return null;
+    var expansion = collectEnglishSynonymExpansion(compIds);
+    if (!expansion) return null;
+    return {
+      patterns: [expansion.pattern],
+      literals: expansion.literals
+    };
+  }
+
+  function findEnglishSynonymPhrase(phraseText) {
+    var phrase = normalizeEnglishSynTerm(phraseText);
+    if (!phrase) return null;
+    var idx = state.engSynonymIndex;
+    if (!idx) return null;
+    var id = idx.normToId[phrase];
+    if (id === undefined) {
+      var probeKeys = [phrase];
+      var words = phrase.split(" ");
+      if (words.length > 1) {
+        var lastWord = words[words.length - 1];
+        var stems = englishInflectionForms(lastWord);
+        var stemPrefix = words.slice(0, -1).join(" ");
+        for (var w = 0; w < stems.length; w++) probeKeys.push(stemPrefix + " " + stems[w]);
+      }
+      for (var pk = 0; pk < probeKeys.length && id === undefined; pk++) {
+        var forms = englishInflectionForms(probeKeys[pk]);
+        if (idx.normToId[probeKeys[pk]] !== undefined) {
+          id = idx.normToId[probeKeys[pk]];
+          break;
+        }
+        for (var i = 0; i < forms.length; i++) {
+          var probeKey = normalizeEnglishSynTerm(forms[i]);
+          if (idx.normToId[probeKey] !== undefined) {
+            id = idx.normToId[probeKey];
+            break;
+          }
+        }
+      }
+    }
+    if (id === undefined) return null;
+    var compIds = Object.create(null);
+    compIds[idx.termComp[id]] = true;
+    var expansion = collectEnglishSynonymExpansion(compIds);
+    if (!expansion) return null;
+    return {
+      pattern: expansion.pattern,
+      literals: expansion.literals,
+      wordCount: phrase.split(" ").length
+    };
+  }
+
   function urduStemKeys(normTok) {
     var out = [];
     if (!normTok) return out;
@@ -5965,6 +6262,7 @@ html[data-theme="dark"] {
     }
     state.synonymGroups = uniqueGroups;
     buildSynonymIndex();
+    buildEnglishSynonymIndex();
 
     var singleMap = Object.create(null);
     var phrases = [];
@@ -6311,13 +6609,15 @@ html[data-theme="dark"] {
     return false;
   }
 
-  function convertUrduRegexToken(rawToken, useSynonyms, normalizeLetters) {
+  function convertUrduRegexToken(rawToken, useSynonyms, normalizeLetters, useEngSynonyms) {
     var token = rawToken.trim();
     if (!token) return null;
 
     var subParts = token.split("/");
     var compiledSubs = [];
     var compiledHSubs = [];
+    var compiledEngLits = [];
+    var seenEngLits = Object.create(null);
     var seenSubPatterns = Object.create(null);
     var seenHPatterns = Object.create(null);
 
@@ -6343,6 +6643,9 @@ html[data-theme="dark"] {
       var hasOperators = /[۔،'؎ْ؛؟٭"():]/.test(part);
       var synAlts = useSynonyms && !hasStartAnchor && !isOptional && !hasOperators
         ? expandTokenWithSynonyms(part, normalizeLetters)
+        : null;
+      var engSyn = useEngSynonyms && !hasStartAnchor && !isOptional && !hasOperators
+        ? expandTokenWithEnglishSynonyms(part)
         : null;
 
       var core = escapeRegex(part);
@@ -6370,14 +6673,31 @@ html[data-theme="dark"] {
       }
 
       var basePat = core;
-      if (synAlts && synAlts.length > 0) {
+      if ((synAlts && synAlts.length > 0) || (engSyn && engSyn.patterns && engSyn.patterns.length > 0)) {
         var dedup = [core];
         var seen = Object.create(null);
         seen[core] = true;
-        for (var a = 0; a < synAlts.length; a++) {
-          if (!seen[synAlts[a]]) {
-            seen[synAlts[a]] = true;
-            dedup.push(synAlts[a]);
+        if (synAlts) {
+          for (var a = 0; a < synAlts.length; a++) {
+            if (!seen[synAlts[a]]) {
+              seen[synAlts[a]] = true;
+              dedup.push(synAlts[a]);
+            }
+          }
+        }
+        if (engSyn && engSyn.patterns) {
+          for (var ea = 0; ea < engSyn.patterns.length; ea++) {
+            if (!seen[engSyn.patterns[ea]]) {
+              seen[engSyn.patterns[ea]] = true;
+              dedup.push(engSyn.patterns[ea]);
+            }
+          }
+          var engLits = engSyn.literals || [];
+          for (var el = 0; el < engLits.length; el++) {
+            var engLit = normalizeText(String(engLits[el] || "").toLowerCase(), true, false);
+            if (!engLit || seenEngLits[engLit]) continue;
+            seenEngLits[engLit] = true;
+            compiledEngLits.push(engLit);
           }
         }
         basePat = "(?:" + dedup.join("|") + ")";
@@ -6397,7 +6717,8 @@ html[data-theme="dark"] {
     if (compiledSubs.length === 0) return null;
     return {
       pattern: compiledSubs.length === 1 ? compiledSubs[0] : ("(?:" + compiledSubs.join("|") + ")"),
-      highlightPattern: compiledHSubs.length === 1 ? compiledHSubs[0] : ("(?:" + compiledHSubs.join("|") + ")")
+      highlightPattern: compiledHSubs.length === 1 ? compiledHSubs[0] : ("(?:" + compiledHSubs.join("|") + ")"),
+      engLiterals: compiledEngLits.length ? compiledEngLits : null
     };
   }
 
@@ -6509,6 +6830,51 @@ html[data-theme="dark"] {
     };
   }
 
+  function mergeEnglishSynonymPhraseItems(items) {
+    if (!state.engSynonymIndex || !items || items.length < 2) return items;
+    var out = [];
+    var wordRe = /^[A-Za-z][A-Za-z'’-]*$/;
+    var i = 0;
+    while (i < items.length) {
+      var it = items[i];
+      if (it.kind !== "token" || it.neg || !wordRe.test(it.text)) {
+        out.push(it);
+        i++;
+        continue;
+      }
+      var maxLen = Math.min(3, items.length - i);
+      var matchedLen = 0;
+      var matchedText = "";
+      for (var len = maxLen; len >= 2; len--) {
+        var parts = [];
+        var ok = true;
+        for (var j = 0; j < len; j++) {
+          var cand = items[i + j];
+          if (!cand || cand.kind !== "token" || cand.neg || !wordRe.test(cand.text)) {
+            ok = false;
+            break;
+          }
+          parts.push(cand.text);
+        }
+        if (!ok) continue;
+        var joined = parts.join(" ");
+        if (findEnglishSynonymPhrase(joined)) {
+          matchedLen = len;
+          matchedText = joined;
+          break;
+        }
+      }
+      if (matchedLen >= 2) {
+        out.push({ kind: "token", neg: it.neg, text: matchedText, engPhrase: true });
+        i += matchedLen;
+      } else {
+        out.push(it);
+        i++;
+      }
+    }
+    return out;
+  }
+
   function compileExpression(exprStr, opts) {
     var rawClauses = splitTopLevelClauses(exprStr);
     var compiledClauses = [];
@@ -6516,6 +6882,7 @@ html[data-theme="dark"] {
     for (var c = 0; c < rawClauses.length; c++) {
       var items = tokenizeClauseItems(rawClauses[c]);
       if (items.length === 0) continue;
+      if (opts.useEngSynonyms) items = mergeEnglishSynonymPhraseItems(items);
 
       var posItems = [];
       var negItems = [];
@@ -6545,15 +6912,18 @@ html[data-theme="dark"] {
             }
           }
         } else {
-          var tok = convertUrduRegexToken(item.text, opts.useSynonyms && !opts.useEnglishDirect && !item.neg, opts.ignoreDiacritics);
+          var engPhraseInfo = item.engPhrase ? findEnglishSynonymPhrase(item.text) : null;
+          var tok = engPhraseInfo
+            ? { pattern: engPhraseInfo.pattern, highlightPattern: engPhraseInfo.pattern, engLiterals: engPhraseInfo.literals }
+            : convertUrduRegexToken(item.text, opts.useSynonyms && !opts.useEnglishDirect && !item.neg, opts.ignoreDiacritics, opts.useEngSynonyms && !item.neg);
           if (tok) {
             var leaf = {
               kind: "leaf",
               re: new RegExp(tok.pattern, "i"),
-              hRe: new RegExp(tok.highlightPattern, "gi"),
+              hRe: new RegExp(tok.highlightPattern || tok.pattern, "gi"),
               pattern: tok.pattern,
               fastLit: patternToLiteral(tok.pattern),
-              fastAlts: patternToAlternatives(tok.pattern)
+              fastAlts: tok.engLiterals || patternToAlternatives(tok.pattern)
             };
             if (item.neg) {
               negItems.push(leaf);
@@ -6644,6 +7014,7 @@ html[data-theme="dark"] {
 
     var useEnglishDirect = options.engDirect;
     var useSynonyms = options.synonyms;
+    var useEngSynonyms = options.engSynonyms;
     var ignoreDiacritics = options.ignoreDiacritics;
     var anyOrder = options.anyOrder;
     var exactMode = options.exactMode;
@@ -6673,6 +7044,7 @@ html[data-theme="dark"] {
         ignoreDiacritics: ignoreDiacritics,
         useEnglishDirect: useEnglishDirect,
         useSynonyms: useSynonyms,
+        useEngSynonyms: false,
         anyOrder: anyOrder,
         exactMode: exactMode,
         usedBangShortcut: usedBangShortcut,
@@ -6706,6 +7078,7 @@ html[data-theme="dark"] {
     var compiledClauses = compileExpression(primaryQuery, {
       useSynonyms: useSynonyms && !useEnglishDirect,
       useEnglishDirect: useEnglishDirect,
+      useEngSynonyms: useEngSynonyms,
       ignoreDiacritics: ignoreDiacritics,
       anyOrder: anyOrder
     });
@@ -6721,6 +7094,7 @@ html[data-theme="dark"] {
           var compiledAlt = compileExpression(transText, {
             useSynonyms: useSynonyms,
             useEnglishDirect: false,
+            useEngSynonyms: false,
             ignoreDiacritics: ignoreDiacritics,
             anyOrder: anyOrder
           });
@@ -6746,6 +7120,7 @@ html[data-theme="dark"] {
       ignoreDiacritics: ignoreDiacritics,
       useEnglishDirect: useEnglishDirect,
       useSynonyms: useSynonyms,
+      useEngSynonyms: useEngSynonyms,
       anyOrder: anyOrder,
       exactMode: exactMode,
       usedBangShortcut: usedBangShortcut,
@@ -7080,6 +7455,7 @@ html[data-theme="dark"] {
       spec.useEnglishDirect ? 1 : 0,
       spec.ignoreDiacritics ? 1 : 0,
       spec.useSynonyms ? 1 : 0,
+      spec.useEngSynonyms ? 1 : 0,
       spec.anyOrder ? 1 : 0,
       spec.exactMode ? 1 : 0,
       bookFilter,
@@ -7290,6 +7666,7 @@ html[data-theme="dark"] {
     var out = {
       synonyms: !!base.synonyms,
       engDirect: !!base.engDirect,
+      engSynonyms: !!base.engSynonyms,
       ignoreDiacritics: !!base.ignoreDiacritics,
       anyOrder: !!base.anyOrder,
       exactMode: !!base.exactMode
@@ -7297,6 +7674,7 @@ html[data-theme="dark"] {
     if (overrides) {
       if (overrides.synonyms !== undefined) out.synonyms = !!overrides.synonyms;
       if (overrides.engDirect !== undefined) out.engDirect = !!overrides.engDirect;
+      if (overrides.engSynonyms !== undefined) out.engSynonyms = !!overrides.engSynonyms;
       if (overrides.ignoreDiacritics !== undefined) out.ignoreDiacritics = !!overrides.ignoreDiacritics;
       if (overrides.anyOrder !== undefined) out.anyOrder = !!overrides.anyOrder;
       if (overrides.exactMode !== undefined) out.exactMode = !!overrides.exactMode;
@@ -7496,6 +7874,12 @@ html[data-theme="dark"] {
     if (latinRuns.length > 0 && !options.engDirect) {
       push(q, "mode", "انگریزی سرچ آن کر کے تلاش", options.exactMode ? { exactMode: false, engDirect: true, synonyms: false } : { engDirect: true, synonyms: false });
     }
+    if (latinRuns.length > 0 && !options.engSynonyms) {
+      push(q, "mode", "انگریزی مترادفات آن کر کے تلاش", { engSynonyms: true });
+    }
+    if (latinRuns.length > 0 && options.engSynonyms) {
+      push(q, "mode", "انگریزی مترادفات بند کر کے تلاش", { engSynonyms: false });
+    }
 
     var verified = [];
     var cap = currentCount > 0 ? Math.min(200, currentCount + 120) : 80;
@@ -7588,7 +7972,7 @@ html[data-theme="dark"] {
     var txt = document.getElementById("txt");
     if (alt.text) txt.value = alt.text;
     if (alt.options) {
-      var map = { synonyms: "dpsrch", engDirect: "engsrch", ignoreDiacritics: "ch", anyOrder: "od", exactMode: "exactMode" };
+      var map = { synonyms: "dpsrch", engDirect: "engsrch", engSynonyms: "engsyn", ignoreDiacritics: "ch", anyOrder: "od", exactMode: "exactMode" };
       Object.keys(alt.options).forEach(function (k) {
         var el = document.getElementById(map[k]);
         if (el) el.checked = !!alt.options[k];
@@ -7944,6 +8328,7 @@ html[data-theme="dark"] {
       navFs: "فل اسکرین",
       lblSynonyms: "مترادفات",
       lblEngDirect: "صرف EN/PDF",
+      lblEngSynonyms: "انگریزی مترادفات",
       lblDiacritics: "اعراب نظرانداز",
       lblAnyOrder: "ترتیب نظرانداز",
       lblExact: "حرف بہ حرف",
@@ -7953,6 +8338,7 @@ html[data-theme="dark"] {
       statRecs: "کل فتاویٰ و مسائل",
       statBooks: "مستند کتبِ فقہ",
       statSyns: "اردو مترادف الفاظ",
+      statEngSyns: "انگریزی مترادف الفاظ",
       statEng: "انگریزی تا اردو اصطلاحات",
       starterTitle: "مقبول فقہی موضوعات · Popular Bilingual Topics",
       randomTitle: "منتخب مسائل · Random Highlights",
@@ -8003,6 +8389,7 @@ html[data-theme="dark"] {
       navFs: "فل اسکرین",
       lblSynonyms: "مترادفات",
       lblEngDirect: "انگریزی سرچ",
+      lblEngSynonyms: "انگریزی مترادفات",
       lblDiacritics: "اعراب نظرانداز",
       lblAnyOrder: "ترتیب نظرانداز",
       lblExact: "حرف بہ حرف",
@@ -8012,6 +8399,7 @@ html[data-theme="dark"] {
       statRecs: "کل فتاویٰ و مسائل",
       statBooks: "مستند کتبِ فقہ",
       statSyns: "اردو مترادف الفاظ",
+      statEngSyns: "انگریزی مترادف الفاظ",
       statEng: "انگریزی تا اردو اصطلاحات",
       starterTitle: "مقبول فقہی موضوعات سے فوری تلاش",
       randomTitle: "منتخب مسائل (Random Highlights)",
@@ -8062,6 +8450,7 @@ html[data-theme="dark"] {
       navFs: "Fullscreen",
       lblSynonyms: "Synonyms",
       lblEngDirect: "EN/PDF Only",
+      lblEngSynonyms: "English Synonyms",
       lblDiacritics: "Ignore Diacritics",
       lblAnyOrder: "Any Order",
       lblExact: "Exact Match",
@@ -8071,6 +8460,7 @@ html[data-theme="dark"] {
       statRecs: "Total Fatwas & Topics",
       statBooks: "Classical Fiqh Books",
       statSyns: "Urdu Synonym Terms",
+      statEngSyns: "English Synonym Terms",
       statEng: "English-Urdu Dictionary",
       starterTitle: "Popular Fiqh Topics",
       randomTitle: "Random Highlights",
@@ -8183,6 +8573,7 @@ html[data-theme="dark"] {
 
     setCheckLabelText("dpsrch", uiText("lblSynonyms"));
     setCheckLabelText("engsrch", uiText("lblEngDirect"));
+    setCheckLabelText("engsyn", uiText("lblEngSynonyms"));
     setCheckLabelText("ch", uiText("lblDiacritics"));
     setCheckLabelText("od", uiText("lblAnyOrder"));
     setCheckLabelText("exactMode", uiText("lblExact"));
@@ -11577,6 +11968,7 @@ html[data-theme="dark"] {
       spec = compileSearchSpec(q, {
         synonyms: document.getElementById("dpsrch").checked,
         engDirect: document.getElementById("engsrch").checked,
+        engSynonyms: document.getElementById("engsyn").checked,
         ignoreDiacritics: document.getElementById("ch").checked,
         anyOrder: document.getElementById("od").checked,
         exactMode: document.getElementById("exactMode").checked
@@ -11770,6 +12162,7 @@ html[data-theme="dark"] {
     var options = {
       synonyms: document.getElementById("dpsrch").checked,
       engDirect: document.getElementById("engsrch").checked,
+      engSynonyms: document.getElementById("engsyn").checked,
       ignoreDiacritics: document.getElementById("ch").checked,
       anyOrder: document.getElementById("od").checked,
       exactMode: document.getElementById("exactMode").checked
@@ -12094,6 +12487,7 @@ html[data-theme="dark"] {
     var options = {
       synonyms: document.getElementById("dpsrch").checked,
       engDirect: document.getElementById("engsrch").checked,
+      engSynonyms: document.getElementById("engsyn").checked,
       ignoreDiacritics: document.getElementById("ch").checked,
       anyOrder: document.getElementById("od").checked,
       exactMode: document.getElementById("exactMode").checked
@@ -12291,6 +12685,7 @@ html[data-theme="dark"] {
       var filterSpec = compileSearchSpec(filterVal, {
         synonyms: false,
         engDirect: engDirect,
+        engSynonyms: document.getElementById("engsyn").checked,
         ignoreDiacritics: ignoreDia,
         anyOrder: anyOrder,
         exactMode: exactMode
@@ -12335,6 +12730,7 @@ html[data-theme="dark"] {
       { id: "homeRecCountStat", v: totalAvailable.toLocaleString(), l: uiText("statRecs") },
       { id: "homeBookCountStat", v: state.indexDone ? state.books.length.toLocaleString() : "620+", l: uiText("statBooks") },
       { id: "", v: (state.synonymIndex ? state.synonymIndex.terms.length : state.synonymGroups.length).toLocaleString(), l: uiText("statSyns") },
+      { id: "", v: (state.engSynonymGroups || []).length.toLocaleString(), l: uiText("statEngSyns") },
       { id: "", v: engCount.toLocaleString() + "+", l: uiText("statEng") }
     ];
     for (var st = 0; st < statItems.length; st++) {
@@ -12504,6 +12900,21 @@ html[data-theme="dark"] {
           if (pass === 0 && at !== 0) continue;
           if (pass === 1 && at === 0) continue;
           addSug(entry.text, entry.tag, "");
+        }
+      }
+      var enSynGroups = state.engSynonymGroups || [];
+      for (var es = 0; es < enSynGroups.length && out.length < 10; es++) {
+        var enSynGrp = enSynGroups[es];
+        var enSynGroupHit = false;
+        for (var em = 0; em < enSynGrp.length; em++) {
+          if (enSynGrp[em].indexOf(normQ) !== -1) {
+            enSynGroupHit = true;
+            break;
+          }
+        }
+        if (!enSynGroupHit) continue;
+        for (var ek = 0; ek < enSynGrp.length && out.length < 10; ek++) {
+          addSug(enSynGrp[ek], sugLang === "en" ? "EN Synonym" : "انگریزی مترادف");
         }
       }
     } else {
@@ -12831,9 +13242,22 @@ html[data-theme="dark"] {
     var txtInput = document.getElementById("txt");
     txtInput.placeholder = uiText("placeholder");
     if (saveToCache && mainStore) {
-      mainStore.setItem("QuranData", rawData).then(function () {
-        localStorage.setItem("maktabatullah_db", "4");
-      }).catch(function () {});
+      var cachePayload = rawData;
+      try {
+        cachePayload = new Blob([rawData], { type: "text/plain;charset=utf-8" });
+      } catch (e) {
+        cachePayload = rawData;
+      }
+      var markDbFlag = function () {
+        try { localStorage.setItem("maktabatullah_db", "4"); } catch (e) {}
+      };
+      mainStore.setItem("QuranData", cachePayload).then(markDbFlag).catch(function (err) {
+        console.warn("[Maktabatullah] Corpus cache (blob) write failed, retrying as text:", err);
+        mainStore.setItem("QuranData", rawData).then(markDbFlag).catch(function (err2) {
+          console.warn("[Maktabatullah] Corpus cache write failed:", err2);
+          showToast("ڈیٹابیس کیش محفوظ نہیں ہو سکا — ہر بار کھلنے پر دوبارہ لوڈ ہوگا");
+        });
+      });
     }
 
     var params = new URLSearchParams(window.location.search);
@@ -12866,20 +13290,51 @@ html[data-theme="dark"] {
   }
 
   function initData() {
-    var dbState = localStorage.getItem("maktabatullah_db");
-    if (!dbState || dbState === "2" || dbState === "3") {
+    var dbState = null;
+    try { dbState = localStorage.getItem("maktabatullah_db"); } catch (e) { dbState = null; }
+    if (dbState === "2" || dbState === "3") {
       fetchMainData();
       return;
     }
     showFirstLoadOverlay("ڈیٹابیس تیار ہو رہا ہے", "مقامی کیش سے ڈیٹابیس لوڈ ہو رہا ہے...");
     var mainRead = mainStore ? mainStore.getItem("QuranData") : Promise.resolve(null);
     mainRead.then(function (value) {
+      if (value && typeof value === "object" && typeof value.size === "number") {
+        if (typeof value.text === "function") {
+          value.text().then(function (text) {
+            if (typeof text === "string" && text.trim().length > 0 && text.indexOf(" | ") !== -1) {
+              onCorpusReady(text, false);
+              return;
+            }
+            fetchMainData();
+          }).catch(function (err) {
+            console.warn("[Maktabatullah] Corpus cache blob read failed:", err);
+            fetchMainData();
+          });
+          return;
+        }
+        var blobReader = new FileReader();
+        blobReader.onload = function (ev) {
+          var text = ev.target && typeof ev.target.result === "string" ? ev.target.result : "";
+          if (text.trim().length > 0 && text.indexOf(" | ") !== -1) {
+            onCorpusReady(text, false);
+            return;
+          }
+          fetchMainData();
+        };
+        blobReader.onerror = function () {
+          fetchMainData();
+        };
+        blobReader.readAsText(value, "utf-8");
+        return;
+      }
       if (typeof value === "string" && value.trim().length > 0 && value.indexOf(" | ") !== -1) {
         onCorpusReady(value, false);
         return;
       }
       fetchMainData();
-    }).catch(function () {
+    }).catch(function (err) {
+      console.warn("[Maktabatullah] Corpus cache read failed:", err);
       fetchMainData();
     });
   }
@@ -13635,6 +14090,88 @@ html[data-theme="dark"] {
       empty.className = "empty-state";
       empty.style.color = "var(--muted)";
       empty.textContent = "کوئی مترادف گروپ نہیں ملا";
+      listEl.appendChild(empty);
+    } else {
+      listEl.appendChild(frag);
+    }
+  }
+
+  function renderEngSynExplorer() {
+    var searchEl = document.getElementById("engSynExplorerSearch");
+    var listEl = document.getElementById("engSynExplorerList");
+    if (!searchEl || !listEl) return;
+    var rawQuery = searchEl.value.trim().toLowerCase();
+    var groups = state.engSynonymGroups || [];
+    listEl.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    var count = 0;
+    var totalTerms = 0;
+
+    var summary = document.createElement("div");
+    summary.className = "tool-info-strip";
+    summary.style.marginBottom = "10px";
+    summary.id = "engSynExplorerSummary";
+
+    for (var i = 0; i < groups.length; i++) {
+      var grp = groups[i];
+      totalTerms += grp.length;
+      var hit = !rawQuery;
+      if (rawQuery) {
+        for (var q = 0; q < grp.length; q++) {
+          if (grp[q].indexOf(rawQuery) !== -1) {
+            hit = true;
+            break;
+          }
+        }
+      }
+      if (!hit) continue;
+      count++;
+      var card = document.createElement("div");
+      card.className = "toc-row";
+      card.style.marginBottom = "6px";
+      card.style.flexWrap = "wrap";
+
+      var chips = document.createElement("div");
+      chips.style.display = "flex";
+      chips.style.flexWrap = "wrap";
+      chips.style.gap = "5px";
+      for (var k = 0; k < grp.length; k++) {
+        (function (term) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "starter-chip";
+          btn.dir = "ltr";
+          btn.style.fontSize = "0.86rem";
+          btn.style.padding = "2px 10px";
+          btn.textContent = term;
+          btn.title = "اس انگریزی مترادف لفظ کو انگریزی مترادفات کے ساتھ تلاش کریں";
+          btn.addEventListener("click", function () {
+            var enSynEl = document.getElementById("engsyn");
+            if (enSynEl) enSynEl.checked = true;
+            saveTogglesState();
+            syncCheckboxStyles();
+            document.getElementById("txt").value = term;
+            closeModal("toolsModal");
+            rns2();
+            searchTT();
+          });
+          chips.appendChild(btn);
+        })(grp[k]);
+      }
+      card.appendChild(chips);
+      frag.appendChild(card);
+    }
+
+    summary.textContent = rawQuery
+      ? ("تلاش: " + count.toLocaleString() + " گروپ ملے (کل " + groups.length.toLocaleString() + " انگریزی مترادف گروپس، " + totalTerms.toLocaleString() + " الفاظ)")
+      : ("کل " + groups.length.toLocaleString() + " انگریزی مترادف گروپس • " + totalTerms.toLocaleString() + " الفاظ — کسی لفظ پر کلک کر کے سرچ کریں");
+    listEl.appendChild(summary);
+
+    if (count === 0) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.style.color = "var(--muted)";
+      empty.textContent = "کوئی انگریزی مترادف گروپ نہیں ملا";
       listEl.appendChild(empty);
     } else {
       listEl.appendChild(frag);
@@ -14856,6 +15393,7 @@ html[data-theme="dark"] {
       var data = {
         dpsrch: document.getElementById("dpsrch").checked,
         engsrch: document.getElementById("engsrch").checked,
+        engsyn: document.getElementById("engsyn").checked,
         ch: document.getElementById("ch").checked,
         od: document.getElementById("od").checked,
         exactMode: document.getElementById("exactMode").checked,
@@ -14873,6 +15411,7 @@ html[data-theme="dark"] {
       if (!t || typeof t !== "object") return;
       if (typeof t.dpsrch === "boolean") document.getElementById("dpsrch").checked = t.dpsrch;
       if (typeof t.engsrch === "boolean") document.getElementById("engsrch").checked = t.engsrch;
+      if (typeof t.engsyn === "boolean") document.getElementById("engsyn").checked = t.engsyn;
       if (typeof t.ch === "boolean") document.getElementById("ch").checked = t.ch;
       if (typeof t.od === "boolean") document.getElementById("od").checked = t.od;
       if (typeof t.exactMode === "boolean") document.getElementById("exactMode").checked = t.exactMode;
@@ -14902,7 +15441,8 @@ html[data-theme="dark"] {
     var baseText = "مسائل: " + state.corpus.length.toLocaleString() +
       (qaCnt > 0 ? " (سوال و جواب: " + qaCnt.toLocaleString() + ")" : "") +
       (videoCnt > 0 ? " (ویڈیوز: " + videoCnt.toLocaleString() + ")" : "") +
-      " • کتب: " + state.books.length.toLocaleString() + " • مترادفات: " + state.synonymGroups.length;
+      " • کتب: " + state.books.length.toLocaleString() + " • مترادفات: " + state.synonymGroups.length +
+      " • انگریزی مترادفات: " + (state.engSynonymGroups || []).length;
     box.textContent = baseText;
     updateQaDbInfoBox();
     if (navigator.storage && navigator.storage.estimate) {
@@ -15101,6 +15641,10 @@ html[data-theme="dark"] {
       saveTogglesState();
       rns2();
     });
+    document.getElementById("engsyn").addEventListener("change", function () {
+      saveTogglesState();
+      rns2();
+    });
     document.getElementById("ch").addEventListener("change", function () {
       saveTogglesState();
       rns2();
@@ -15274,6 +15818,7 @@ html[data-theme="dark"] {
 
     function openToolsModal() {
       renderSynExplorer();
+      renderEngSynExplorer();
       renderEngExplorer();
       renderEngTranslator();
       loadZakatRatesFromStorage();
@@ -15294,11 +15839,14 @@ html[data-theme="dark"] {
         var tab = this.getAttribute("data-tools-tab");
         document.querySelectorAll("[data-tools-tab]").forEach(function (b) { b.classList.toggle("active", b === tabBtn); });
         document.getElementById("toolsSynPane").style.display = tab === "synonyms" ? "block" : "none";
+        document.getElementById("toolsEngSynPane").style.display = tab === "engsyn" ? "block" : "none";
         document.getElementById("toolsEngPane").style.display = tab === "eng" ? "block" : "none";
         document.getElementById("toolsZakatPane").style.display = tab === "zakat" ? "block" : "none";
         document.getElementById("toolsIslamicPane").style.display = tab === "islamic" ? "block" : "none";
         if (tab === "synonyms") {
           renderSynExplorer();
+        } else if (tab === "engsyn") {
+          renderEngSynExplorer();
         } else if (tab === "eng") {
           renderEngExplorer();
           renderEngTranslator();
@@ -15319,6 +15867,7 @@ html[data-theme="dark"] {
       });
     });
     document.getElementById("synExplorerSearch").addEventListener("input", renderSynExplorer);
+    document.getElementById("engSynExplorerSearch").addEventListener("input", renderEngSynExplorer);
     document.getElementById("engExplorerSearch").addEventListener("input", renderEngExplorer);
     document.getElementById("engTranslateInput").addEventListener("input", renderEngTranslator);
     document.getElementById("engTranslateInput").addEventListener("keydown", function (e) {
@@ -15705,6 +16254,7 @@ html[data-theme="dark"] {
       document.getElementById("qaDatasetToggle").checked = true;
       document.getElementById("dpsrch").checked = true;
       document.getElementById("engsrch").checked = false;
+      document.getElementById("engsyn").checked = false;
       document.getElementById("ch").checked = true;
       document.getElementById("od").checked = true;
       document.getElementById("exactMode").checked = false;
@@ -15796,6 +16346,7 @@ html[data-theme="dark"] {
         toggles: {
           dpsrch: document.getElementById("dpsrch").checked,
           engsrch: document.getElementById("engsrch").checked,
+          engsyn: document.getElementById("engsyn").checked,
           ch: document.getElementById("ch").checked,
           od: document.getElementById("od").checked,
           exactMode: document.getElementById("exactMode").checked,

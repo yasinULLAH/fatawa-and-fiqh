@@ -29,6 +29,7 @@ const RUNTIME_FILES = [
   'localforage.js',
   'fatawa.js',
   'fatawa_eng.js',
+  'eng_synonyms.js',
   'eng_ur_db.js',
   'drive_pages_map.js',
   'youtube_fatwa_videos.js',
