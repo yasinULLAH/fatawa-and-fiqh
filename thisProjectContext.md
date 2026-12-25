@@ -42,7 +42,7 @@ fatawa-and-fiqh/
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
 ├── eng_ur_db.js               225 KB  English→Urdu term pairs (~9,973), global string `a`
 ├── fatawa_eng.js              11 KB   window.FATAWA_ENG_MAP: English phrase → Urdu query map
-├── eng_synonyms.js            25 KB   window.ENGLISH_SYNONYMS: 365 English fiqh synonym groups / 2,319 unique terms (corpus-audited)
+├── eng_synonyms.js            29 KB   window.ENGLISH_SYNONYMS: 463 English fiqh synonym groups / 2,944 unique terms (corpus-audited)
 ├── fatawa.js                  11 KB   341 definitions / 334 unique Urdu synonym groups, function synonoms() using inp.rp("a-b-c")
 ├── drive_pages_map.js         8.5 MB  window.MAKTAB_DRIVE_PAGES: per-book Google Drive page-image IDs
 ├── jquery.min.js, localforage.js      vendored libs
@@ -70,7 +70,7 @@ fatawa-and-fiqh/
 └── .gitignore                 ignores build outputs, keystores/signing, node_modules, logs
 ```
 
-`index.html` script loading order: inline key migration → inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=4` → `fatawa.js?v=4` → `fatawa_eng.js?v=4` → `eng_synonyms.js?v=4` → inline `<style>` → body → main inline `<script>` (starts ~line 5382). `drive_pages_map.js` is loaded lazily/optionally.
+`index.html` script loading order: inline key migration → inline redirect (collapses `//` in path) → `jquery.min.js` → `localforage.js` → `eng_ur_db.js?v=4` → `fatawa.js?v=4` → `fatawa_eng.js?v=4` → `eng_synonyms.js?v=5` → inline `<style>` → body → main inline `<script>` (starts ~line 5382). `drive_pages_map.js` is loaded lazily/optionally.
 
 ---
 
@@ -107,7 +107,7 @@ sunnah-سنت|
 Function `synonoms()` with lines like `inp = inp.rp("فرج-شرمگاہ-اندام نہانی")` — each call is one group of hyphen-separated synonyms (341 definitions / 334 unique groups). A trailing `٪` on a term means whole-word match only. Parsed into `state.synonymGroups` / `synNormGroups`. Note: code is parsed as text/pattern, not executed with a real `inp`.
 
 ### 3.4.1 `eng_synonyms.js` — English synonym groups
-`window.ENGLISH_SYNONYMS = [ ... ]`: **365 curated `/`-separated English fiqh synonym groups, 2,319 unique terms**, built by auditing the real corpus (frequency-mining uncovered fiqh unigrams/bigrams/trigrams from the 221,900 English topics; honorifics and generic words intentionally excluded; two intentional cross-group merges exist: `prophetic tradition` links `sunnah` ↔ `hadith`, `trust` links `waqf` ↔ `amanah`). Supports single words (`prayer/prayers/praying/pray/salah/salat/namaz`, `wudu/ablution`) and 2–3 word phrases (`blood money`, `ritual bath`, `prayer times`, `sajdah sahw`, `mahr dower`). Parsed by `parseEnglishSynonymGroups()` into `state.engSynonymGroups` / `engSynNormGroups`; `buildEnglishSynonymIndex()` builds a union-find index (`normToId`, unique `terms`, `termComp`, `comps`) used by the independent `#engsyn` toggle. Query matching is case-insensitive and whole-word (`\b`), inflection/plural-aware, merges adjacent Latin query tokens up to 3 words for known phrases, and disables expansion for negated tokens, exact mode, and translated Urdu alt clauses. When a phrase merge occurs, `compileExpression` emits the phrase-expanded clause **and** keeps the original token clause as an OR fallback so expansion never reduces recall. English synonym terms also feed the Explorer (`Alt+T`) and suggestion/alternative scoring.
+`window.ENGLISH_SYNONYMS = [ ... ]`: **463 curated `/`-separated English fiqh synonym groups, 2,944 unique terms**, built by auditing the real corpus (frequency-mining uncovered fiqh unigrams/bigrams/trigrams from the 221,900 English topics; honorifics and generic words intentionally excluded; zero cross-group term collisions—each group forms an isolated component with no accidental Union-Find merges). Supports single words (`prayer/prayers/praying/pray/salah/salat/namaz`, `wudu/ablution`) and 2–3 word phrases (`blood money`, `ritual bath`, `prayer times`, `sajdah sahw`, `mahr dower`). Parsed by `parseEnglishSynonymGroups()` into `state.engSynonymGroups` / `engSynNormGroups`; `buildEnglishSynonymIndex()` builds a union-find index (`normToId`, unique `terms`, `termComp`, `comps`) used by the independent `#engsyn` toggle. Query matching is case-insensitive and whole-word (`\b`), inflection/plural-aware, merges adjacent Latin query tokens up to 3 words for known phrases, and disables expansion for negated tokens, exact mode, and translated Urdu alt clauses. When a phrase merge occurs, `compileExpression` emits the phrase-expanded clause **and** keeps the original token clause as an OR fallback so expansion never reduces recall. English synonym terms also feed the Explorer (`Alt+T`) and suggestion/alternative scoring.
 
 ### 3.5 `drive_pages_map.js` (8.5 MB)
 `window.MAKTAB_DRIVE_PAGES = { "book.pdf": { "f": "<Drive folder id>", "p": ["<page1 file id>", "<page2 file id>", ...] }, ... }`.
