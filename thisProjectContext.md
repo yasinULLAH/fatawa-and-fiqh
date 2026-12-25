@@ -8,7 +8,7 @@
 
 ## 1. What this project is
 
-**Maktabatullah (مکتبۃ اللہ)** is an offline-first, backend-free, single-page research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **~221,900 topic records from ~620 classical Urdu/Arabic book PDFs** and searches them in milliseconds with an **Urdu regex-style operator language**, automatic synonym expansion, diacritic-insensitive matching and English→Urdu query translation.
+**Maktabatullah (مکتبۃ اللہ)** is an offline-first, backend-free, single-page **bilingual (Urdu + English)** research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 bilingual topic records from 620 classical book PDFs** (`data.AM`, 61.8 MB — every record carries both Urdu and English topic/book titles) and searches them in milliseconds with **real hybrid bilingual search**, an **Urdu regex-style operator language**, automatic synonym expansion, diacritic-insensitive matching and English→Urdu semantic expansion.
 
 Shipped as: **PWA**, **two Android APKs** (native WebView: self-updating **Live** + fully bundled **Offline**), **Windows portable EXE** (Electron 40). All work fully offline.
 
@@ -36,7 +36,7 @@ fatawa-and-fiqh/
 ├── vid.html                   10 KB   Video player page for video/YouTube index entries
 ├── sw.js                      3.7 KB  Service worker, CACHE_NAME 'maktabatullah-vX.Y.Z' (rewritten each release)
 ├── manifest.json / manifest.webmanifest   identical PWA manifests (ur, rtl, standalone, theme #065f38)
-├── data.AM                    41.6 MB MAIN DATASET: 221,900 topic records (text, UTF-8, CRLF)
+├── data.AM                    61.8 MB MAIN DATASET: 221,900 bilingual UR | EN topic records (UTF-8, CRLF)
 ├── youtubeFatwaVidoes.AM      8.1 MB RAW SOURCE: 32,703 YouTube fatwa videos & timestamped segments (HTML-escaped anchor lines)
 ├── youtube_fatwa_videos.js    6.1 MB NORMALIZED video dataset: window.YOUTUBE_FATWA_VIDEOS (v2: ids, Urdu/Indic/Roman/English titles, channels, scholars, clip no., session/extras, startSec)
 ├── data-sample.txt            7 KB    Short sample/description of data.AM format
@@ -75,23 +75,20 @@ fatawa-and-fiqh/
 
 ## 3. Datasets (full structure)
 
-### 3.1 `data.AM` — primary corpus
-- UTF-8 text, 41,601,935 bytes, one record per line (CRLF). **221,900 records, 620 books.**
+### 3.1 `data.AM` — primary bilingual corpus
+- UTF-8 text, 61,786,136 bytes (~61.8 MB), **221,900 bilingual records, 620 books** (100% with canonical English book titles).
 - Exact line shape:
   ```html
-  <a href="../PDF/BOOK_NAME.pdf#page=12">topic : book title صفحہ: 12</a>
+  <a href="../PDF/BOOK_NAME.pdf#page=12">فہرست : اصلی زینت صفحہ: 2 | Table of Contents : Real ornamentation</a>
+  <a href="../PDF/QATL_E_NA_HAQ.pdf#page=42"> دیت : قتل ناحق صفحہ: 42 | Diyat (blood money) : Unjustified killing</a>
   ```
-  Real examples:
-  ```
-  <a href="../PDF/ASLI_ZEENAT.pdf#page=2">فہرست : اصلی زینت صفحہ: 2</a>
-  <a href="../PDF/AAJ_KA_SABAQ.pdf#page=355">قبر : آج کا سبق صفحہ: 355</a>
-  ```
-- `href` → relative PDF path + `#page=N`. Visible text → `topic : book title صفحہ: N`.
-- Parser also accepts plain-text lines, strips other HTML, and supports `--1--` as alternate record separator (falls back to `\n`).
-- Order is **not** sorted; records of different books are interleaved.
-- At index time records are grouped by PDF filename into book objects; each record gets: `topic`, `bookTitle`, `page`, `href`, `raw`, `norm` (diacritics removed + letters unified), `bookIdx`, `kind` (`"am"` for this corpus). Books are sorted by title.
-- Filename in `href` is also used as the English search key (`!QAMOOS` finds the Qamoos PDF).
-- Custom `.AM` file can be loaded from Settings (file picker).
+- `href` → relative PDF path + `#page=N`. Visible text is split on ` | ` into Urdu (`topic : book title صفحہ: N`) and English (`topicEn : bookTitleEn`).
+- `buildCorpusIndex` joins wrapped unclosed `<a href="` lines (cleanly recovering the split record at lines 87850–87851).
+- `parseRecordLine` stores `topic`, `topicEn`, `bookTitle`, `bookTitleEn`, `raw` (clean Urdu display string), `rawEn`, `topicNorm`, `topicEnNorm`, and `norm` (normalized Urdu + lowercased normalized English for instant bilingual scanning).
+- `finalizeCorpusIndex` picks the modal clean English title per PDF as canonical `book.titleEn` and builds `titleNorm`/`titleEnNorm`.
+- Filename in `href` is also used as the English/PDF search key (`!QAMOOS`).
+- Cache version flag `maktabatullah_db = "4"` (auto-refreshes cached IndexedDB copy if older or missing ` | `).
+- Display language preference: `maktabatullah_display_lang` (`both` default / `ur` / `en`), included in v3 backup/restore.
 
 ### 3.2 `eng_ur_db.js` — English→Urdu dictionary
 Global variable `a` = one huge string with `\` line continuations. Entries separated by `|`, each `english/alt english-اردو/متبادل/متبادل`:
@@ -142,7 +139,8 @@ Sister repo **`yasinULLAH/Maktaba-Jibreel-Andriod-Version-With-Books-and-info`**
 ### 4.2 localStorage keys
 | Key | Purpose |
 |---|---|
-| `db` | `"3"` = `QuranData` cache valid; missing/`"2"` → refetch `data.AM` |
+| `maktabatullah_db` (legacy `db`) | `"4"` = bilingual `QuranData` cache valid (must contain ` \| `); missing/`"2"`/`"3"` → refetch `data.AM` |
+| `maktabatullah_display_lang` | `"both"` (default UR+EN) / `"ur"` / `"en"` |
 | `maktab_theme` | `light` / `sepia` / `dark` |
 | `maktab_font_size` | 15–28 (default 20) |
 | `maktab_font_family` | Jameel / Noto / Calibri / System (synced to help.html, vid.html) |
@@ -175,7 +173,7 @@ Backup/Restore = JSON export (`version: 3`; imports v2 & v3) of bookmarks, recen
 
 ### 5.2 Runtime flow
 1. `DOMContentLoaded` → theme/typography → load bookmarks & history → `initDictionaries()` → `bindEvents()` → load data.
-2. Data load: if `localStorage.db==="3"` → `localforage.getItem("QuranData")`; else XHR `data.AM` (`overrideMimeType text/plain; charset=utf-8`, progress bar capped at 99%, fallback total 41,601,935 bytes) then `localforage.setItem("QuranData")` and `db="3"`.
+2. Data load: if `localStorage.maktabatullah_db==="4"` → `localforage.getItem("QuranData")` (verified to contain ` | `); else XHR `data.AM` (`overrideMimeType text/plain; charset=utf-8`, progress bar capped at 99%, fallback total 61,786,136 bytes) then `localforage.setItem("QuranData")` and `maktabatullah_db="4"`.
 3. `buildCorpusIndex` splits lines → `processIndexChunk(35000)` async batches (sync via `ensureCorpusIndexedSync()` when a `?q=` URL search must run immediately) → finalize books/counters.
 4. Search: `compileSearchSpec()` → scan corpus with `matchRecordAgainstSpec()` → `allMatches` → sort/filter → batched render (`renderedCount`) → export/print/bookmark.
 5. Q&A dataset loads in the background and merges into results.

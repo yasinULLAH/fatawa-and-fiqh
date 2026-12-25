@@ -9,18 +9,19 @@
 [![Latest release](https://img.shields.io/github/v/release/yasinULLAH/fatawa-and-fiqh?style=flat-square&label=release)](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest)
 [![Build APK & EXE](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml/badge.svg)](https://github.com/yasinULLAH/fatawa-and-fiqh/actions/workflows/build-release.yml)
 
-> **Maktabatullah** is a fast, offline-first research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 topics from 620 classical volumes** and finds them in milliseconds with Urdu regex-style operators, automatic synonym expansion (including inflections and shared synonym chains), diacritic-insensitive matching, English/Roman-Urdu query translation with typo correction, and smart "did you mean" alternatives when results are few - plus a complete book directory, PDF page jumping, bookmarks with notes, and export/print.
+> **Maktabatullah** is a fast, offline-first **bilingual (Urdu + English)** research engine for Islamic Fatawa, Fiqh, Tafsir and Lughat. It indexes **221,900 bilingual topics from 620 classical volumes** (`data.AM`, 61.8 MB — every record carries both Urdu and English topic/book titles) and searches them in milliseconds using **real hybrid bilingual search**, Urdu regex-style operators, automatic synonym expansion, diacritic-insensitive matching, English/Roman-Urdu translation, corpus-grounded typo correction, and smart "did you mean" alternatives — plus a 3-mode display language switcher (**`UR/EN`** · **`اردو`** · **`EN`**), bilingual book directory & TOCs, PDF page jumping, bookmarks with notes, and bilingual export/print.
 >
 > It is a single-page, backend-free application, shipped as an **installable PWA**, **two fullscreen Android APKs** (a self-updating **Live APK** and a fully bundled **Offline APK**) and a **portable Windows EXE** that all work entirely offline.
 >
-> **مکتبۃ اللہ** 620 کلاسیکی کتب کے **2,21,899 عنوانات** کو ملی سیکنڈوں میں تلاش کرنے والا آف لائن-فرسٹ تحقیقی انجن ہے — اردو ریجیکس نما علامات، خودکار مترادفات، اعراب سے پاک تلاش، انگریزی تا اردو ترجمہ، مکمل کتب ڈائریکٹری، PDF صفحہ تک رسائی، بک مارکس مع ذاتی نوٹس اور ایکسپورٹ/پرنٹ کے ساتھ۔
+> **مکتبۃ اللہ** 620 کلاسیکی کتب کے **2,21,900 دو لسانی (اردو + انگریزی) عنوانات** (`data.AM`، 61.8 MB) کو ملی سیکنڈوں میں تلاش کرنے والا جدید آف لائن-فرسٹ تحقیقی انجن ہے — حقیقی دو لسانی (Real Bilingual) تلاش، **`UR/EN` · `اردو` · `EN`** ڈسپلے سوئچر، اردو ریجیکس نما علامات، خودکار مترادفات، اعراب سے پاک تلاش، انگریزی تا اردو ترجمہ، مکمل دو لسانی کتب ڈائریکٹری، PDF صفحہ تک رسائی، بک مارکس مع ذاتی نوٹس اور دو لسانی ایکسپورٹ/پرنٹ کے ساتھ۔
 
 ### Why Maktabatullah | اہم خصوصیات
 
-- 🔍 **221,900 topics · 620 books** indexed locally — no server, accounts, analytics or tracking.
-- ⚡ **Urdu operator language** — roots, optional letters, word distance, alternatives, exclusion, exact phrases and nested groups.
-- 🌐 **Bilingual search** — ~9,900 English → Urdu terms, curated Roman Urdu spellings, Islamic phrase map, inflections and typo correction.
-- 📚 **Research workspace** — books directory with TOCs, PDF page jumping, bookmarks with categories/notes, recently viewed, and export (TXT/CSV/HTML/print).
+- 🔍 **221,900 bilingual topics · 620 books** (61.8 MB `data.AM`) indexed locally — every topic and book title carries both **Urdu and English**.
+- 🌐 **Real Bilingual Search (UR + EN)** — English queries search the bilingual English corpus directly (even terms not in the dictionary like `rickshaw`, `unjustified killing`, `ornamentation`) AND simultaneously expand via English→Urdu dictionary + Urdu synonyms (`blood money` → English hits + `دیت` hits), with dual-language `EN + UR` match badges and relevance ranking.
+- 🗣️ **3-mode Display Language Switcher (`UR/EN` · `اردو` · `EN`)** — switch seamlessly between paired bilingual cards (default), classic Urdu-only, or English-first LTR layout with proper Nastaleeq + sans-serif font pairing and zero bidi jumbling.
+- ⚡ **Urdu operator language** — roots, optional letters, word distance, alternatives, exclusion (`-term` accurately respects both languages), exact phrases and nested groups.
+- 📚 **Bilingual research workspace** — books directory with Urdu & English titles and TOC filtering, PDF page jumping, bookmarks with categories/notes, recently viewed, and bilingual export (TXT, CSV with separate UR/EN columns, HTML, Print/PDF).
 - 🧮 **Fiqh companion** — glossary, synonym explorer, Zakat and Shar'i measures calculator.
 - 📴 **Truly offline** — the full index is bundled inside the Offline APK and portable EXE; the Live APK and PWA cache it on the first online launch, then keep working with no internet.
 - 🎨 **Comfortable reading** — light/sepia/dark themes, four font families, 15–28 px text, and a responsive mobile tab bar.
@@ -43,7 +44,7 @@
 | Platform | Direct download | What you get |
 |---|---|---|
 | 🟢 **Android — Live APK (recommended)** | **[⬇️ Maktabatullah-live.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-live.apk)** | Install once and forget. Thin WebView shell for the live PWA; after the first online load it works offline and updates itself from GitHub Pages. |
-| 📴 **Android — Offline APK** | **[⬇️ Maktabatullah-offline.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-offline.apk)** | The complete app (including the 41.6 MB index) inside the APK. Works with **no internet ever**; install again to update. The release page also attaches the versioned file `Maktabatullah-vX.Y.Z-offline.apk`. |
+| 📴 **Android — Offline APK** | **[⬇️ Maktabatullah-offline.apk](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-offline.apk)** | The complete app (including the 61.8 MB bilingual index) inside the APK. Works with **no internet ever**; install again to update. The release page also attaches the versioned file `Maktabatullah-vX.Y.Z-offline.apk`. |
 | 🪟 **Windows 10/11 — portable EXE** | **[⬇️ Maktabatullah-portable.exe](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/latest/download/Maktabatullah-portable.exe)** | Single portable EXE, no install, no admin rights, starts fullscreen, fully offline. |
 | 🌐 **Web / PWA** | [yasinullah.github.io/fatawa-and-fiqh](https://yasinullah.github.io/fatawa-and-fiqh/) | Install from the browser (first load needs internet, then works offline). |
 | 📚 **Book page images (backup)** | **[⬇️ images-backup-v1](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/tag/images-backup-v1)** | One zip per book with the pre-rendered page JPGs — 620 books, ~34.3 GB total. Full index: [manifest.json](https://github.com/yasinULLAH/fatawa-and-fiqh/releases/download/images-backup-v1/manifest.json) |
@@ -65,7 +66,7 @@
 1. Download **Maktabatullah-live.apk** (recommended) or **Maktabatullah-offline.apk** on your phone and open it.
 2. If Android asks, allow **Install unknown apps** for your browser or file manager.
 3. Install and open **Maktabatullah**.
-4. **Live APK:** keep internet on for the first launch so the app can cache itself; after that it works offline. **Offline APK:** the 41.6 MB index is already inside, so airplane mode works on the very first launch.
+4. **Live APK:** keep internet on for the first launch so the app can cache itself; after that it works offline. **Offline APK:** the 61.8 MB bilingual index is already inside, so airplane mode works on the very first launch.
 5. If an OEM installer (for example Infinix XOS) hangs on "Installing…", temporarily turn off **Play Protect** during installation, then turn it back on. The APK is checked in CI with `zipalign -c 4` and `apksigner verify` before upload.
 6. Upgrading from a build older than v1.0.25? That older copy used a temporary signing key — uninstall it **once**. All releases from now on use the permanent key and install directly over the previous version without losing data.
 
@@ -110,11 +111,11 @@
 
 **English.** Maktabatullah is a browser-based research tool for Islamic Fatawa and Fiqh. It does not contain the books themselves; instead it contains a very large, carefully structured **topic index** of the Maktaba Jibreel collection. Every record points to one book (PDF file) and one page number. You search the index with ordinary Urdu words or advanced operators, and the app shows matching topics. Clicking a result opens the referenced PDF page — from a PDF folder next to the app, from a folder you attach from your own computer, or from an online link if the index entry is a web/YouTube reference.
 
-The whole interface is Urdu-first and right-to-left, with English search support for users who think in English. After the first successful load, the 41.6 MB data file is cached on the device, and the application shell is cached by a service worker, so daily searches work without an internet connection.
+The interface supports three instant modes (**`UR/EN` bilingual default**, **`اردو` classic RTL**, and **`EN` English-first LTR**) with proper script isolation and font pairing. After the first successful load, the 61.8 MB bilingual `data.AM` file is cached on the device (`maktabatullah_db = "4"`), and the application shell is cached by a service worker, so daily searches work completely offline.
 
 **اردو۔** مکتبۃ اللہ ایک براؤزر میں چلنے والا تحقیقی آلہ ہے جو اسلامی فتاویٰ و فقہ کے لیے بنایا گیا ہے۔ اس میں کتابیں خود موجود نہیں بلکہ مکتبہ جبریل کے مجموعے کا ایک بہت بڑا اور منظم **موضوعاتی اشاریہ** موجود ہے۔ ہر اندراج ایک کتاب (PDF فائل) اور ایک صفحہ نمبر کی طرف اشارہ کرتا ہے۔ آپ عام اردو الفاظ یا جدید علامات سے تلاش کرتے ہیں اور ایپ ملتے جلتے عنوانات دکھاتی ہے۔ نتیجے پر کلک کرنے سے متعلقہ PDF صفحہ کھل جاتا ہے — ایپ کے ساتھ موجود PDF فولڈر سے، آپ کے کمپیوٹر کے منسلک فولڈر سے، یا اگر اندراج کسی ویب/یوٹیوب حوالے کا ہو تو آن لائن لنک سے۔
 
-پورا انٹرفیس اردو اور دائیں سے بائیں ہے، اور انگریزی میں سوچنے والے صارفین کے لیے انگریزی تلاش کی سہولت بھی ہے۔ پہلی کامیاب لوڈنگ کے بعد 41.6 MB کی ڈیٹا فائل ڈیوائس پر محفوظ ہو جاتی ہے اور ایپلیکیشن شیل سروس ورکر کے ذریعے کیش ہو جاتا ہے، اس لیے روزمرہ تلاش انٹرنیٹ کے بغیر بھی کام کرتی ہے۔
+ایپ تین فوری موڈز (**`UR/EN` دو لسانی ڈیفالٹ**، **`اردو` کلاسک RTL**، اور **`EN` انگریزی فرسٹ LTR**) کو سپورٹ کرتی ہے، درست خط اور سمت کی علیحدگی کے ساتھ۔ پہلی کامیاب لوڈنگ کے بعد 61.8 MB کی دو لسانی `data.AM` فائل ڈیوائس پر محفوظ ہو جاتی ہے (`maktabatullah_db = "4"`) اور ایپلیکیشن شیل سروس ورکر کے ذریعے کیش ہو جاتا ہے، اس لیے روزمرہ تلاش انٹرنیٹ کے بغیر بھی کام کرتی ہے۔
 
 ### At a glance | ایک نظر میں
 
@@ -125,7 +126,7 @@ The whole interface is Urdu-first and right-to-left, with English search support
 | YouTube fatwa videos | **32,703** entries (**12,965** unique videos, **19,942** timestamped segments, **31** channels, **24** scholars) | **32,703** یوٹیوب فتوی ویڈیوز و سوالات |
 | Synonym groups | **334** unique fiqhi Urdu groups (341 definitions, 793 linked terms) | **334** فقہی مترادف گروپ |
 | English → Urdu terms | **~9,900** entries + Roman Urdu map + phrase map | **تقریباً 9,900** اصطلاحات |
-| Data file | `data.AM` — 41,601,935 bytes | `data.AM` — تقریباً 41.6 MB |
+| Data file | `data.AM` — 61,786,136 bytes (~61.8 MB, bilingual UR \| EN) | `data.AM` — تقریباً 61.8 MB (دو لسانی) |
 | Interface | Urdu RTL, optional English search | اردو RTL، اختیاری انگریزی تلاش |
 | Works offline | Yes, after first load | جی ہاں، پہلی لوڈنگ کے بعد |
 | Installable | Yes (PWA, Android/desktop Chrome) | جی ہاں (PWA) |
@@ -432,7 +433,7 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 - On activate, old caches are deleted; `skipWaiting` + `clients.claim` apply updates quickly; the page reloads once on `controllerchange`.
 - Registration happens only on `https:`, `localhost` or `127.0.0.1` and requests `sw.js?v=13`.
 
-`localforage` stores the full 41.6 MB text under the key `QuranData`; `localStorage.db = "3"` marks the cache as current. On the next visit the app reads localForage first and only downloads `data.AM` if the flag or value is missing. The first-load overlay shows percentage plus MB loaded / total, with **دوبارہ کوشش** and **data.AM فائل منتخب کریں** fallbacks. A local `.AM` file can also be loaded from Settings.
+`localforage` stores the full 61.8 MB bilingual text under the key `QuranData`; `localStorage.maktabatullah_db = "4"` marks the cache as current. On the next visit the app reads localForage first and only downloads `data.AM` if the flag or value is missing. The first-load overlay shows percentage plus MB loaded / total, with **دوبارہ کوشش** and **data.AM فائل منتخب کریں** fallbacks. A local `.AM` file can also be loaded from Settings.
 
 **اردو۔** `manifest.webmanifest` میں `lang: "ur"`، `dir: "rtl"`، نام، مختصر نام، تفصیل، `start_url: ./index.html`، `display: standalone`، تھیم `#065f38`، پس منظر `#f4f7f4` اور `224×222` آئیکن درج ہے۔ `sw.js` (کیش `maktabatullah-v13`) ایپ شیل پہلے سے محفوظ کرتا ہے: `/`، `index.html`، `help.html`، `vid.html`، `jquery.min.js`، `localforage.js`، `fatawa.js`، `fatawa_eng.js`، `eng_ur_db.js`، `icon.png`، `manifest.webmanifest`۔ حکمتِ عملی:
 - صرف اسی origin کی `GET` درخواستیں سنبھالی جاتی ہیں۔
@@ -442,7 +443,7 @@ Bookmarks persist in `localStorage` (`maktab_bookmarks_v2`) and are included in 
 - فعال ہونے پر پرانے کیش حذف؛ `skipWaiting` + `clients.claim` سے اپ ڈیٹ فوراً؛ `controllerchange` پر صفحہ ایک بار ری لوڈ۔
 - رجسٹریشن صرف `https:`، `localhost` یا `127.0.0.1` پر اور `sw.js?v=13` کے ساتھ۔
 
-`localforage` پوری 41.6 MB متن `QuranData` کلید میں رکھتا ہے؛ `localStorage.db = "3"` کیش کے تازہ ہونے کا نشان ہے۔ اگلی بار ایپ پہلے localForage پڑھتی ہے اور صرف جھنڈا/قدر نہ ملنے پر `data.AM` ڈاؤن لوڈ کرتی ہے۔ پہلی لوڈنگ اوورلے فیصد اور MB (لوڈ شدہ / کل) دکھاتا ہے، **دوبارہ کوشش** اور **data.AM فائل منتخب کریں** کے متبادل کے ساتھ۔ سیٹنگز سے لوکل `.AM` فائل بھی لوڈ ہو سکتی ہے۔
+`localforage` پوری 61.8 MB دو لسانی متن `QuranData` کلید میں رکھتا ہے؛ `localStorage.maktabatullah_db = "4"` کیش کے تازہ ہونے کا نشان ہے۔ اگلی بار ایپ پہلے localForage پڑھتی ہے اور صرف جھنڈا/قدر نہ ملنے پر `data.AM` ڈاؤن لوڈ کرتی ہے۔ پہلی لوڈنگ اوورلے فیصد اور MB (لوڈ شدہ / کل) دکھاتا ہے، **دوبارہ کوشش** اور **data.AM فائل منتخب کریں** کے متبادل کے ساتھ۔ سیٹنگز سے لوکل `.AM` فائل بھی لوڈ ہو سکتی ہے۔
 
 ### 4.19 Feedback & Safety Nets | اطلاعات اور حفاظتی انتظامات
 
@@ -602,7 +603,7 @@ When a search returns few (≤ 8) or zero results, a verified **alternatives eng
 
 1. Put `index.html`, `data.AM`, the JS/CSS assets and `icon.png` in one folder. Put your PDFs in a sibling `PDF` folder (default path `../PDF/`) or prepare to attach a local folder.
 2. Open the app through a local web server or the hosted GitHub Pages URL (recommended). Direct `file://` opening works for the UI, but the browser may block reading `data.AM`; then choose the file when prompted.
-3. Wait for the loading overlay. On the first run it downloads 41.6 MB; percentage and MB progress are shown.
+3. Wait for the loading overlay. On the first run it downloads 61.8 MB; percentage and MB progress are shown.
 4. When the overlay closes, the header badge shows the corpus size, the placeholder becomes the search hint, and the home statistics appear.
 5. Install it: in Chrome/Edge use the install icon in the address bar (or menu → "Install app"). On Android use "Add to Home screen".
 
@@ -728,7 +729,7 @@ fatawa-and-fiqh/
 ├── sw.js                   # Service worker (versioned cache, maktabatullah-vX.Y.Z)
 ├── manifest.webmanifest    # PWA manifest
 ├── icon.png                # App icon (224×222 declared)
-├── data.AM                 # 41.6 MB topic index (221,900 records, 620 books)
+├── data.AM                 # 61.8 MB bilingual UR | EN topic index (221,900 records, 620 books)
 ├── eng_ur_db.js            # ~9,900 English→Urdu term pairs (global `a`)
 ├── fatawa_eng.js           # window.FATAWA_ENG_MAP phrase dictionary
 ├── fatawa.js               # 334 unique synonym groups / 341 definitions (inp.rp format)
@@ -775,11 +776,11 @@ fatawa-and-fiqh/
 
 ## 11. First Load, Cache & Offline | پہلی لوڈنگ، کیش اور آف لائن
 
-**English.** The first visit downloads `data.AM` with `XMLHttpRequest`, using `overrideMimeType("text/plain; charset=utf-8")`, progress events and a 41,601,935-byte fallback total so the bar never goes backwards. The app caps the visible progress at 99% until parsing begins, then shows 100% and "ڈیٹابیس تیار ہو رہا ہے...". The raw text is written to localForage under `QuranData` and `localStorage.db` is set to `"3"`. Subsequent loads read from localForage (much faster, no network), then build the in-memory index. If the database flag is missing/old (`"2"`), it refetches.
+**English.** The first visit downloads `data.AM` with `XMLHttpRequest`, using `overrideMimeType("text/plain; charset=utf-8")`, progress events and a 61,786,136-byte fallback total so the bar never goes backwards. The app caps the visible progress at 99% until parsing begins, then shows 100% and "ڈیٹابیس تیار ہو رہا ہے...". The raw text is written to localForage under `QuranData` and `localStorage.maktabatullah_db` is set to `"4"`. Subsequent loads read from localForage (much faster, no network, verified to contain ` | `), then build the in-memory index. If the database flag is missing/old (`"2"`/`"3"`), it refetches.
 
 Clearing browser site data removes the corpus cache and requires a re-download; the Settings button does the same but also removes the service worker so a new deployment is picked up. Because the service worker uses network-first for HTML/JS, updates reach users when they are online; the page reloads once when the new worker takes control.
 
-**اردو۔** پہلی بار `data.AM` `XMLHttpRequest` سے ڈاؤن لوڈ ہوتی ہے، `overrideMimeType("text/plain; charset=utf-8")`، progress ایونٹس اور 41,601,935 بائٹ کے متبادل کل کے ساتھ تاکہ بار پیچھے نہ جائے۔ ایپ 99% پر رکتی ہے جب تک پارسنگ شروع نہ ہو، پھر 100% اور "ڈیٹابیس تیار ہو رہا ہے..." دکھاتی ہے۔ خام متن localForage میں `QuranData` کے تحت اور `localStorage.db` میں `"3"` محفوظ ہوتا ہے۔ اگلی بار localForage سے پڑھا جاتا ہے (تیز، بغیر نیٹ ورک)، پھر یادداشت میں اشاریہ بنتا ہے۔ جھنڈا نہ ہو یا پرانا (`"2"`) ہو تو دوبارہ حاصل ہوتا ہے۔
+**اردو۔** پہلی بار `data.AM` `XMLHttpRequest` سے ڈاؤن لوڈ ہوتی ہے، `overrideMimeType("text/plain; charset=utf-8")`، progress ایونٹس اور 61,786,136 بائٹ کے متبادل کل کے ساتھ تاکہ بار پیچھے نہ جائے۔ ایپ 99% پر رکتی ہے جب تک پارسنگ شروع نہ ہو، پھر 100% اور "ڈیٹابیس تیار ہو رہا ہے..." دکھاتی ہے۔ خام متن localForage میں `QuranData` کے تحت اور `localStorage.maktabatullah_db` میں `"4"` محفوظ ہوتا ہے۔ اگلی بار localForage سے پڑھا جاتا ہے (تیز، بغیر نیٹ ورک، ` | ` کی تصدیق کے ساتھ)، پھر یادداشت میں اشاریہ بنتا ہے۔ جھنڈا نہ ہو یا پرانا (`"2"`/`"3"`) ہو تو دوبارہ حاصل ہوتا ہے۔
 
 براؤزر کی سائٹ ڈیٹا صاف کرنے سے کیش ختم اور دوبارہ ڈاؤن لوڈ ضروری؛ سیٹنگز کا بٹن یہی کرتا ہے مگر سروس ورکر بھی ہٹا دیتا ہے تاکہ نیا ورژن آ جائے۔ سروس ورکر HTML/JS کے لیے پہلے نیٹ ورک استعمال کرتا ہے، اس لیے آن لائن ہونے پر اپ ڈیٹ مل جاتی ہے؛ نیا ورکر کنٹرول لینے پر صفحہ ایک بار ری لوڈ ہوتا ہے۔
 
@@ -853,7 +854,7 @@ Signing: both APKs are signed with one permanent RSA 2048 keystore (validity 10,
 - **Backup** covers bookmarks, notes, history and settings only. It does not include `data.AM` or PDFs. Keep a copy of `data.AM` separately if you maintain a custom index.
 - The index is **topic-level**, not full-text search inside PDF pages. A result is a heading/topic entry and its page pointer; the actual content is in the PDF.
 - **PDFs are not included** for copyright reasons. Without a correctly placed or attached PDF folder, the viewer cannot display pages (the TOC still works).
-- First load needs 41.6 MB of transfer/storage; search memory use grows with the corpus (about 222k records).
+- First load needs 61.8 MB of transfer/storage; search memory use grows with the corpus (about 222k bilingual records).
 - Works best in current Chrome, Edge, Firefox and Safari. Very old browsers may lack lookbehind regex, `webkitdirectory`, Fullscreen API or service workers; core search still works but some conveniences degrade.
 - YouTube-linked entries need internet and may be region/embed restricted.
 - The search engine treats operator characters as syntax; if you want them literally, use **حرف بہ حرف** mode.
@@ -865,7 +866,7 @@ Signing: both APKs are signed with one permanent RSA 2048 keystore (validity 10,
 - **بیک اپ** صرف بک مارکس، نوٹس، سرگزشت اور سیٹنگز کا ہے۔ `data.AM` یا PDFs شامل نہیں۔ اپنا حسبِ ضرورت اشاریہ رکھیں تو `data.AM` الگ محفوظ رکھیں۔
 - اشاریہ **موضوع کی سطح** کا ہے، PDF صفحات کے اندر مکمل متن کا نہیں۔ نتیجہ ایک عنوان/موضوع اور صفحہ کا اشارہ ہے؛ اصل متن PDF میں ہے۔
 - **PDFs کاپی رائٹ کی وجہ سے شامل نہیں۔** درست جگہ یا منسلک فولڈر نہ ہو تو ویور صفحہ نہیں دکھا سکتا (فہرست پھر بھی کام کرتی ہے)۔
-- پہلی لوڈنگ 41.6 MB منتقلی/اسٹوریج مانگتی ہے؛ تلاش کی یادداشت مجموعے کے ساتھ بڑھتی ہے (تقریباً 2,22,000 اندراجات)۔
+- پہلی لوڈنگ 61.8 MB منتقلی/اسٹوریج مانگتی ہے؛ تلاش کی یادداشت مجموعے کے ساتھ بڑھتی ہے (تقریباً 2,22,000 دو لسانی اندراجات)۔
 - جدید Chrome، Edge، Firefox اور Safari بہترین۔ بہت پرانے براؤزر میں lookbehind regex، `webkitdirectory`، Fullscreen API یا سروس ورکر نہ ہوں تو بنیادی تلاش چلتی رہتی ہے مگر کچھ سہولتیں کم ہوتی ہیں۔
 - یوٹیوب والے اندراجات کے لیے انٹرنیٹ اور علاقائی/ایمبیڈ اجازت ضروری۔
 - انجن علامات کو syntax سمجھتا ہے؛ انہیں سادہ متن کی طرح ڈھونڈنا ہو تو **حرف بہ حرف** موڈ استعمال کریں۔

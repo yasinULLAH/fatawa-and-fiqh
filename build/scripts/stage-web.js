@@ -63,7 +63,7 @@ if (!fs.existsSync(dataFile)) {
 }
 const dataSize = fs.statSync(dataFile).size;
 if (dataSize < 10 * 1024 * 1024) {
-  fail('data.AM looks too small (' + dataSize + ' bytes); expected the full ~41.6 MB index.');
+  fail('data.AM looks too small (' + dataSize + ' bytes); expected the full ~61.8 MB bilingual index.');
 }
 
 fs.rmSync(destination, { recursive: true, force: true });

@@ -2,8 +2,8 @@
 ## 📊 Comprehensive Feature & Module Report
 
 **Application:** Maktabatullah / Maktaba Jibreel Advanced Search Engine
-**Type:** Offline-first, static, single-page research application (PWA)
-**Version:** 5 (service worker cache `maktabatullah-vX.Y.Z`, data flag `db = "3"`)
+**Type:** Offline-first, static, single-page **bilingual (Urdu + English)** research application (PWA)
+**Version:** 6 (service worker cache `fatawa-and-fiqh-pwa-X.Y.Z`, data flag `maktabatullah_db = "4"`)
 **Author:** Yasin Ullah — Bannu Software Solutions
 **Platforms:** Desktop and mobile browsers (Chrome, Edge, Firefox, Safari); installable PWA; **Live Android APK**, **Offline Android APK** and **portable Windows EXE** built by GitHub Actions
 **Backend:** None — 100% client-side
@@ -14,9 +14,10 @@
 
 | Metric | Value |
 |---|---|
-| Indexed topic records | **221,900** |
-| Referenced book volumes | **620** |
-| Data file size | **41,601,935 bytes (~41.6 MB)** |
+| Indexed topic records | **221,900 bilingual (UR + EN)** |
+| Referenced book volumes | **620 (100% with canonical EN titles)** |
+| Data file size | **61,786,136 bytes (~61.8 MB)** |
+| Display language modes | **3 (`UR/EN` bilingual default · `اردو` · `EN`)** |
 | Urdu synonym groups | **334 unique groups / 341 definitions / 793 linked terms** |
 | English → Urdu dictionary | **~9,900 term pairs** + Roman Urdu map + Islamic phrase map |
 | Search operators | **16 one-tap chips** plus extended forms (`x:y`, distance ranges, `"phrase"`, `-exclude`, `()` grouping) |
@@ -48,7 +49,7 @@
 
 **Signing:** both APKs use one permanent RSA 2048 keystore (10,000 days validity) kept only in repository secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). The certificate fingerprint is recorded in `android/EXPECTED-KEYSTORE-SHA256.txt`; CI fails if the restored key or either APK does not match it. There is no debug-APK fallback — a release is never published unsigned.
 
-**Offline behaviour:** the Offline APK and portable EXE bundle the full 41.6 MB `data.AM`, so search and every app module work with no internet. The Live APK needs internet only for its first load, then the site's service worker caches the app. The copyrighted PDF books are **not** bundled; page viewing requires the matching PDFs on the device.
+**Offline behaviour:** the Offline APK and portable EXE bundle the full 61.8 MB bilingual `data.AM`, so search and every app module work with no internet. The Live APK needs internet only for its first load, then the site's service worker caches the app. Returning users auto-refresh their IndexedDB cache when `maktabatullah_db` advances to `"4"` (or if the cached text lacks the ` | ` bilingual delimiter). The copyrighted PDF books are **not** bundled; page viewing requires the matching PDFs on the device.
 
 ---
 
@@ -83,7 +84,7 @@
 | **🎨 Themes & Typography**<br>✅ Light theme<br>✅ Sepia study theme<br>✅ Dark theme<br>✅ One-click theme cycling button<br>✅ Meta theme-color sync<br>✅ Font-size control<br>✅ Four font families (`Jameel Noori Nastaleeq`, `Noto Nastaliq Urdu`, `Calibri`, `System UI`)<br>✅ RTL layout & `dir="auto"` inputs<br>✅ Font family synced to `help.html` & `vid.html` | 🌗 Day/night reading comfort<br>👁️ Larger text for accessibility<br>📖 Nastaliq, Calibri, or clean System UI fonts persisted across reloads<br>📱 Mobile status-bar color matches theme<br>🖨️ Print forces high-contrast white/black | 🔐 Preferences in `localStorage` (`maktab_font_family`, etc.)<br>👁️ Applied on load across pages<br>🧾 CSS variables only, no remote fonts required<br>💾 Restored from backups |
 | **📱 Responsive & Mobile UI**<br>✅ Bottom tab bar (search/books/bookmarks/settings)<br>✅ Active-tab highlighting<br>✅ Bookmark badge<br>✅ Bottom-sheet dialogs with drag handle<br>✅ Book picker & Tools accessible on mobile<br>✅ Wrapping toolbars & Notch-safe viewport<br>✅ Touch-friendly targets | 📲 App-like phone experience<br>🧭 One-thumb navigation<br>👁️ Desktop nav hides on small screens<br>🔄 Dialog ↔ tab state sync<br>📐 Grids collapse gracefully | 🔐 Same local data on phone and desktop (per device)<br>👁️ Full feature parity on mobile<br>💾 PWA install supported |
 | **📲 PWA & Offline Shell**<br>✅ Web app manifest (`lang: "ur"`, `dir: "rtl"`)<br>✅ `224×222` `icon.png`<br>✅ Standalone display<br>✅ Theme/background colors<br>✅ Service worker precache (`maktabatullah-v13`)<br>✅ Network-first app shell with `{ ignoreSearch: true }` offline match<br>✅ Cache-first static assets<br>✅ Old-cache cleanup & `skipWaiting` + `clients.claim`<br>✅ Single reload on update & `.am`/`.pdf` excluded | 🌐 Works offline after first load<br>🏠 Installable home-screen app<br>⚡ Fast repeat launches<br>🔄 Updates propagate automatically<br>🎯 Large data handled separately via localForage<br>🔒 Registration only in secure contexts | 🔐 HTTPS/localhost required for SW<br>🧾 Shell assets cached locally<br>💾 Corpus cached under `QuranData`<br>⚠️ PDFs are never cached by the SW |
-| **⏳ First-Load Data Pipeline**<br>✅ XHR download with progress<br>✅ MB + percentage display<br>✅ 41,601,935-byte fallback total<br>✅ Monotonic progress bar<br>✅ 99% cap until parsing<br>✅ localForage write (`QuranData`)<br>✅ `db = "3"` cache flag<br>✅ Retry action<br>✅ Local-file fallback<br>✅ Chunked indexing (35k records) | 📊 Clear feedback on a large first load<br>⚡ Subsequent loads skip the network<br>🧠 In-memory index built in batches<br>🛟 Recoverable from missing/blocked data<br>📂 Works with a user-supplied `.AM` | 🔐 Data file stays local after download<br>🧾 No credentials or tracking<br>💾 Browser storage usage ~42 MB<br>⚠️ Private mode may discard the cache |
+| **⏳ First-Load Data Pipeline**<br>✅ XHR download with progress<br>✅ MB + percentage display<br>✅ 61,786,136-byte fallback total<br>✅ Monotonic progress bar<br>✅ 99% cap until parsing<br>✅ localForage write (`QuranData`)<br>✅ `maktabatullah_db = "4"` bilingual cache flag<br>✅ Retry action<br>✅ Local-file fallback<br>✅ Chunked indexing (35k records) | 📊 Clear feedback on a large first load<br>⚡ Subsequent loads skip the network<br>🧠 In-memory index built in batches<br>🛟 Recoverable from missing/blocked data<br>📂 Works with a user-supplied `.AM` | 🔐 Data file stays local after download<br>🧾 No credentials or tracking<br>💾 Browser storage usage ~62 MB<br>⚠️ Private mode may discard the cache |
 | **🧠 Corpus Indexer**<br>✅ Line and `--1--` splitting<br>✅ Anchor/HTML parsing<br>✅ Topic/book/page extraction<br>✅ PDF filename extraction<br>✅ Book grouping<br>✅ Title sorting<br>✅ Normalized search text<br>✅ Page-hash parsing<br>✅ Plain-text fallback<br>✅ Synchronous mode for deep links | 🏗️ Turns a 41 MB text file into a queryable model<br>📚 Builds 620 book objects<br>🔗 Keeps href/page for navigation<br>⚡ Async indexing keeps UI responsive<br>🎯 Deep-linked searches index immediately | 🔐 Entirely local parsing<br>🧾 Malformed lines skipped safely<br>💾 Index lives in memory per session<br>⚠️ Large corpora consume RAM |
 | **🆘 Error Handling & Feedback**<br>✅ Toast notifications<br>✅ Red error banner<br>✅ Info banner style<br>✅ Regex error messages<br>✅ Load-failure panel<br>✅ Retry + file pickers<br>✅ Confirmation dialogs<br>✅ Empty states<br>✅ Invalid-backup detection | 💬 Immediate, non-blocking feedback<br>🛟 Multiple recovery paths<br>🧭 Clear next-step guidance<br>🔔 2.4-second toasts<br>⚠️ Destructive actions gated | 🔐 Errors never expose stack traces to users<br>🧾 Messages are user-readable Urdu<br>👁️ Banners dismiss on the next successful action |
 | **🔤 RTL, Urdu & Accessibility**<br>✅ `lang="ur" dir="rtl"`<br>✅ Nastaliq typography<br>✅ Auto-direction inputs<br>✅ LTR paths/code<br>✅ Keyboard shortcuts<br>✅ Visible focusable controls<br>✅ Semantic buttons and labels<br>✅ High-contrast print mode<br>✅ Adjustable text size | 🇵🇰 Native Urdu reading experience<br>⌨️ `/`, `Ctrl+K`, `Alt+F/L/B`, `Esc`, `Enter`<br>📐 Correct punctuation direction<br>👁️ Larger fonts for low vision<br>🖨️ Legible printed output | 🔐 No special permissions<br>👁️ Shortcuts disabled inside text fields where appropriate<br>📱 Touch alternatives for all shortcuts<br>💾 Preferences persisted |
@@ -93,6 +94,8 @@
 | **🌐 Deployment & Portability**<br>✅ Static hosting ready<br>✅ GitHub Pages compatible<br>✅ Localhost testing<br>✅ `file://` fallback with manual data picker<br>✅ Shareable `?q=` URLs<br>✅ Custom dataset support<br>✅ No build step<br>✅ No dependencies to install | 📦 Copy files and run<br>☁️ Deploy on any static host<br>🔗 Deep-link teaching material<br>🧩 Swap datasets without code changes<br>🧑‍💻 Easy maintenance | 🔐 HTTPS recommended for PWA<br>🧾 No server configuration or secrets<br>💾 PDF folder optional and external<br>⚠️ Copyrighted PDFs should not be published |
 
 ---
+
+| **🌐 Real Bilingual Index, Search & UI**<br>✅ `data.AM` `UR \| EN` parser with wrapped-line recovery<br>✅ Canonical EN title selection across all 620 books<br>✅ Hybrid EN + UR query compiler (direct EN + dictionary UR)<br>✅ Exact negation guard (`-term`) & fuzzy-leak protection<br>✅ `EN + UR`, `EN`, and `UR match` result badges<br>✅ Dual-script highlighting & relevance ranking<br>✅ 3-mode Display Switcher (`UR/EN` · `اردو` · `EN`)<br>✅ Bilingual Books Directory, TOC, Breakdown & Bookmarks<br>✅ Bilingual autocomplete & English corpus spellcheck<br>✅ Bilingual CSV (`Topic UR/EN`, `Book UR/EN`), TXT, HTML & citations | ⚡ Instant direct English search even for words not in `eng_ur_db.js` (e.g. `rickshaw`, `ornamentation`, `unjustified killing`)<br>🔀 Semantic dual-branch expansion (`blood money` → English hits + `دیت` hits) with one-click `Exact EN only` switch<br>🎨 Logical CSS (`border-inline-start`, `dir="ltr"` / `dir="rtl"` isolation), Nastaleeq + sans-serif pairing, light/sepia/dark parity<br>💾 Language choice saved in `maktabatullah_display_lang` & v3 backups | 🔐 100% client-side; no external translation API<br>♻️ Auto-upgrades IndexedDB cache from old Urdu-only `data.AM` via `maktabatullah_db = "4"`<br>📱 Works seamlessly on mobile & desktop |
 
 ## 🆕 Additional Modules & Recent Additions
 
@@ -125,7 +128,7 @@
 | **📖 Reading Workflow** | Results → book page → in-app PDF viewer → TOC → next topic, with local copyrighted PDFs attachable without any upload. |
 | **🗂️ Research Management** | Bookmarks with personal notes, searchable saved items, JSON export, and a complete versioned backup of bookmarks, notes, history and settings. |
 | **📱 Accessibility & Language** | Urdu-first RTL interface, three themes, adjustable 15–28 px result text, three font families, mobile tab navigation, keyboard shortcuts, and plain-Urdu help. |
-| **🌐 Offline Reliability** | Service-worker app shell plus a 41.6 MB corpus cached in localForage; after the first load, searching continues without internet. |
+| **🌐 Offline Reliability** | Service-worker app shell plus a 61.8 MB bilingual corpus cached in localForage; after the first load, searching continues without internet. |
 | **🔒 Privacy by Design** | No backend, no accounts, no analytics, no tracking. All queries, bookmarks, notes and settings stay on the user's device. |
 | **🧩 Maintainability** | Entire application in one HTML file plus focused helpers, no build pipeline, no package install, dataset swappable at runtime. |
 
@@ -154,7 +157,7 @@
 | File | Role |
 |---|---|
 | `index.html` | Full application: markup, CSS themes, search compiler, indexer, viewer, bookmarks, glossary/Zakat tools, settings, PWA registration |
-| `data.AM` | UTF-8 topic index — 221,900 records, 620 PDFs, 41.6 MB |
+| `data.AM` | UTF-8 bilingual UR \| EN topic index — 221,900 records, 620 PDFs, 61.8 MB |
 | `eng_ur_db.js` | Global `a` string with ~9,900 English–Urdu pairs |
 | `fatawa_eng.js` | `window.FATAWA_ENG_MAP` Islamic phrase dictionary |
 | `fatawa.js` | 341 `inp.rp(...)` definitions (334 unique groups / 793 linked terms) |

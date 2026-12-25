@@ -1,8 +1,8 @@
 DATA SAMPLE (not the full data).
 
-1) data.AM - 41.6 MB, 221,900 records, 620 books. One record per line:
-   <a href="../PDF/BOOK_NAME.pdf#page=N">topic : book name page: N</a>
-   First 60 lines:
+1) data.AM - 61.8 MB (61,786,136 bytes), 221,900 bilingual records, 620 books. One record per line:
+   <a href="../PDF/BOOK_NAME.pdf#page=N">urdu topic : urdu book صفحہ: N | english topic : english book</a>
+   First 10 bilingual lines (below legacy sample lines retained for reference):
 -----
 <a href="../PDF/ASLI_ZEENAT.pdf#page=2">فہرست : اصلی زینت صفحہ: 2</a>
 <a href="../PDF/ASLI_ZEENAT.pdf#page=2">مقدمہ : اصلی زینت صفحہ: 2</a>

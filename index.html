@@ -44,7 +44,8 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
       maktabatullah_z_method: "maktab_z_method",
       maktabatullah_z_nisab_std: "maktab_z_nisab_std",
       maktabatullah_db: "db",
-      maktabatullah_searchT: "searchT"
+      maktabatullah_searchT: "searchT",
+      maktabatullah_display_lang: "maktab_display_lang"
     };
     for (var k in map) {
       if (localStorage.getItem(k) === null) {
@@ -85,8 +86,10 @@ if (typeof window !== "undefined" && window.location && /\/{2,}/.test(window.loc
   --filter-mark-bg: #6ee7b7;
   --filter-mark-text: #052e16;
   --font-main: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --font-ui: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   --result-size: 20px;
+  --result-en-size: 0.94rem;
 }
 
 html[data-theme="sepia"] {
@@ -895,13 +898,13 @@ select.ctrl-select:focus {
 .result-row {
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
-  border-right: 3px solid transparent;
-  transition: background 0.1s ease, border-right-color 0.1s ease;
+  border-inline-start: 3px solid transparent;
+  transition: background 0.1s ease, border-color 0.1s ease;
   display: flex;
   gap: 12px;
   align-items: flex-start;
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 96px;
+  contain-intrinsic-block-size: auto 108px;
 }
 
 .result-row:last-child {
@@ -910,7 +913,7 @@ select.ctrl-select:focus {
 
 .result-row:hover {
   background: var(--surface-subtle);
-  border-right-color: var(--primary-text);
+  border-inline-start-color: var(--primary-text);
 }
 
 .row-num {
@@ -948,6 +951,286 @@ select.ctrl-select:focus {
 
 .result-link:hover {
   color: var(--primary-text);
+}
+
+.result-primary-ur {
+  display: block;
+  font-family: var(--font-main);
+  font-size: var(--result-size);
+  line-height: 1.72;
+  color: var(--text);
+  text-align: start;
+}
+
+.result-primary-en {
+  display: block;
+  font-family: var(--font-en);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  direction: ltr;
+  text-align: start;
+  letter-spacing: -0.01em;
+}
+
+.result-link:hover .result-primary-ur,
+.result-link:hover .result-primary-en {
+  color: var(--primary-text);
+}
+
+.result-secondary-en {
+  display: block;
+  font-family: var(--font-en);
+  font-size: var(--result-en-size);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  opacity: 0.88;
+  direction: ltr;
+  text-align: left;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.result-secondary-ur {
+  display: block;
+  font-family: var(--font-main);
+  font-size: calc(var(--result-size) * 0.9);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  opacity: 0.9;
+  direction: rtl;
+  text-align: right;
+  margin-top: 2px;
+}
+
+.result-meta-en {
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.match-badge.bilingual-hit {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.match-badge.en-hit {
+  background: var(--surface-subtle);
+  color: var(--primary-text);
+  border-color: var(--primary-border);
+}
+
+.match-badge.tr-hit {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.lang-pill-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  min-block-size: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.lang-pill-btn:hover {
+  color: var(--text);
+}
+
+.lang-pill-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.lang-pill-btn:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+.bilingual-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.query-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-en);
+  font-size: 0.76rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+}
+
+.query-chip-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-en);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.query-chip-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+}
+
+.book-item-en {
+  font-family: var(--font-en);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  opacity: 0.85;
+  direction: ltr;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-en-sub {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  direction: ltr;
+  text-align: start;
+  margin-top: 2px;
+}
+
+.suggestion-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.suggestion-sub {
+  font-family: var(--font-en);
+  font-size: 0.76rem;
+  color: var(--muted);
+  direction: ltr;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.starter-chip-en {
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  opacity: 0.78;
+  margin-inline-start: 4px;
+  direction: ltr;
+}
+
+html[data-lang-mode="en"] body {
+  font-family: var(--font-en);
+  line-height: 1.5;
+}
+
+html[data-lang-mode="en"] .brand-title,
+html[data-lang-mode="en"] .search-heading,
+html[data-lang-mode="en"] .btn,
+html[data-lang-mode="en"] .chkbb,
+html[data-lang-mode="en"] .ctrl-select,
+html[data-lang-mode="en"] .row-action-btn,
+html[data-lang-mode="en"] .book-link-btn,
+html[data-lang-mode="en"] .page-tag,
+html[data-lang-mode="en"] .starter-chip,
+html[data-lang-mode="en"] .book-cat-chip {
+  font-family: var(--font-en);
+}
+
+html[data-lang-mode="en"] .dym-panel {
+  text-align: left;
+}
+
+html[data-lang-mode="en"] .result-secondary-ur {
+  text-align: right;
+  direction: rtl;
+}
+
+html[data-lang-mode="en"] .result-secondary-en {
+  text-align: left;
+  direction: ltr;
+}
+
+html[data-lang-mode="both"] .result-secondary-en {
+  text-align: left;
+  direction: ltr;
+}
+
+@media (max-width: 640px) {
+  .lang-switcher {
+    padding: 1px;
+  }
+  .lang-pill-btn {
+    font-size: 0.68rem;
+    padding: 3px 6px;
+    min-block-size: 26px;
+  }
+  .result-primary-en {
+    font-size: 0.98rem;
+  }
+  .result-secondary-en {
+    font-size: 0.84rem;
+  }
 }
 
 .st {
@@ -3777,6 +4060,11 @@ html[data-theme="dark"] {
       </div>
     </div>
     <nav class="nav-actions" aria-label="بنیادی مینو">
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Display language / زبان">
+        <button type="button" class="lang-pill-btn active" data-lang-btn="both" aria-pressed="true" title="دونوں زبانیں (اردو + انگریزی)">UR/EN</button>
+        <button type="button" class="lang-pill-btn" data-lang-btn="ur" aria-pressed="false" title="صرف اردو">اردو</button>
+        <button type="button" class="lang-pill-btn" data-lang-btn="en" aria-pressed="false" title="English only">EN</button>
+      </div>
       <button type="button" class="btn nav-btn nav-desktop-only" id="openBooksBtn" title="تمام فتاویٰ و فقہی کتب کی فہرست، درجہ بندی اور ابواب دیکھیں (Alt+L)" aria-label="کتب">
         <svg class="nav-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
         <span class="nav-btn-label">کتب</span>
@@ -4720,6 +5008,14 @@ html[data-theme="dark"] {
         <div class="settings-card">
           <h4>ظاہری شکل و فونٹ</h4>
           <div class="form-field">
+            <label for="displayLangSelect">زبان / Display Language</label>
+            <select id="displayLangSelect" class="ctrl-select" style="width:100%;" title="نتائج اور انٹرفیس کی زبان منتخب کریں">
+              <option value="both">دونوں زبانیں (Urdu + English)</option>
+              <option value="ur">صرف اردو (Urdu Only)</option>
+              <option value="en">انگریزی (English First)</option>
+            </select>
+          </div>
+          <div class="form-field">
             <label>تھیم</label>
             <select id="themeSelect" class="ctrl-select" style="width:100%;" title="آنکھوں کی سہولت کے لیے روشن، مطالعہ (Sepia) یا تاریک تھیم منتخب کریں">
               <option value="light">روشن (Light)</option>
@@ -5146,6 +5442,20 @@ html[data-theme="dark"] {
     your: 1, my: 1, we: 1, you: 1, i: 1
   };
   var STARTER_TOPICS = ["نماز", "زکوۃ", "طلاق", "وراثت", "قربانی", "اعتکاف", "بینکاری", "وضو", "حج", "جنازہ"];
+  var BILINGUAL_STARTER_TOPICS = [
+    { ur: "نماز", en: "Prayer", q: "prayer" },
+    { ur: "زکوٰۃ", en: "Zakat", q: "zakat" },
+    { ur: "طلاق", en: "Divorce", q: "divorce" },
+    { ur: "وراثت", en: "Inheritance", q: "inheritance" },
+    { ur: "نکاح", en: "Marriage", q: "nikah" },
+    { ur: "روزہ", en: "Fasting", q: "fasting" },
+    { ur: "حج", en: "Hajj", q: "hajj" },
+    { ur: "وضو", en: "Wudu", q: "wudu" },
+    { ur: "سود", en: "Interest", q: "interest" },
+    { ur: "قربانی", en: "Sacrifice", q: "sacrifice" },
+    { ur: "قبر", en: "Grave", q: "grave" },
+    { ur: "سنت", en: "Sunnah", q: "sunnah" }
+  ];
   var BOOKMARK_CATEGORIES = ["عام", "عبادات", "معاملات", "نکاح و طلاق", "تحقیق"];
   var ALTERNATIVES_FEW_THRESHOLD = 8;
   var SYNONYM_MAX_ALTERNATIVES = 56;
@@ -5291,9 +5601,11 @@ html[data-theme="dark"] {
     lastFilterRegs: null,
     searchCache: new Map(),
     fuzzyVocab: null,
+    fuzzyEnVocab: null,
     fuzzyVocabCursor: 0,
     fuzzyWarmTimer: null,
     dymCache: Object.create(null),
+    displayLang: "both",
     suggestHistory: [],
     synonymIndex: null,
     engPhraseMap: null,
@@ -6357,12 +6669,16 @@ html[data-theme="dark"] {
           orderedRe: null,
           seqHighlights: [litGlobalRe]
         }],
+        altClauses: [],
         ignoreDiacritics: ignoreDiacritics,
         useEnglishDirect: useEnglishDirect,
         useSynonyms: useSynonyms,
         anyOrder: anyOrder,
         exactMode: exactMode,
         usedBangShortcut: usedBangShortcut,
+        bilingualMode: false,
+        hasLatin: /[a-zA-Z]/.test(query),
+        hasUrdu: /[\u0600-\u06FF]/.test(query),
         translatedFrom: "",
         untranslatedWords: [],
         englishCorrections: [],
@@ -6370,79 +6686,124 @@ html[data-theme="dark"] {
         noTranslation: false,
         matchNone: false,
         effectiveQuery: query,
-        probe: normalizeText(query.replace(/\s+/g, " ").trim(), true, false)
+        altProbe: "",
+        probe: normalizeText(query.replace(/\s+/g, " ").trim().toLowerCase(), true, false)
       };
     }
 
     var translatedFrom = "";
     var untranslatedWords = [];
     var englishCorrections = [];
-    if (!useEnglishDirect && /[a-zA-Z]/.test(query)) {
-      var beforeTrans = query;
-      var transInfo = translateEnglishQuery(query);
-      untranslatedWords = transInfo.unknown || [];
-      englishCorrections = transInfo.corrections || [];
-      query = transInfo.text.replace(/[a-zA-Z]+/g, " ").replace(/\s+/g, " ").trim();
-      if (!query) {
-        return {
-          clauses: [],
-          ignoreDiacritics: ignoreDiacritics,
-          useEnglishDirect: useEnglishDirect,
-          useSynonyms: useSynonyms,
-          anyOrder: anyOrder,
-          exactMode: exactMode,
-          usedBangShortcut: usedBangShortcut,
-          translatedFrom: "",
-          untranslatedWords: untranslatedWords,
-          englishCorrections: englishCorrections,
-          originalQuery: beforeTrans,
-          noTranslation: true,
-          matchNone: true,
-          effectiveQuery: beforeTrans,
-          probe: ""
-        };
-      }
-      if (query !== beforeTrans) translatedFrom = query;
-    }
+    var altClauses = [];
+    var altProbe = "";
+    var hasLatin = /[a-zA-Z]/.test(query);
+    var hasUrdu = /[\u0600-\u06FF]/.test(query);
+    var bilingualMode = false;
 
-    query = query.replace(/^[&|]+|[&|]+$/g, "").replace(/\s*&\s*/g, "&").trim();
-    if (!query) return null;
+    var primaryQuery = query.replace(/^[&|]+|[&|]+$/g, "").replace(/\s*&\s*/g, "&").trim();
+    if (!primaryQuery) return null;
 
-    var compiledClauses = compileExpression(query, {
-      useSynonyms: useSynonyms,
+    var compiledClauses = compileExpression(primaryQuery, {
+      useSynonyms: useSynonyms && !useEnglishDirect,
       useEnglishDirect: useEnglishDirect,
       ignoreDiacritics: ignoreDiacritics,
       anyOrder: anyOrder
     });
 
-    if (compiledClauses.length === 0) return null;
+    if (!useEnglishDirect && hasLatin && !/(?:^|\s)-\S/.test(query)) {
+      var transInfo = translateEnglishQuery(query);
+      untranslatedWords = transInfo.unknown || [];
+      englishCorrections = transInfo.corrections || [];
+      var transText = transInfo.text.replace(/[a-zA-Z]+/g, " ").replace(/(?:^|\s)-(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+      transText = transText.replace(/^[&|]+|[&|]+$/g, "").replace(/\s*&\s*/g, "&").trim();
+      if (transText && transText !== primaryQuery && /[\u0600-\u06FF]/.test(transText) && englishCorrections.length === 0) {
+        try {
+          var compiledAlt = compileExpression(transText, {
+            useSynonyms: useSynonyms,
+            useEnglishDirect: false,
+            ignoreDiacritics: ignoreDiacritics,
+            anyOrder: anyOrder
+          });
+          if (compiledAlt.length > 0) {
+            altClauses = compiledAlt;
+            translatedFrom = transText;
+            bilingualMode = true;
+            altProbe = /^[\u0600-\u06FF\s0-9]+$/.test(transText)
+              ? normalizeText(transText.replace(/\s+/g, " ").trim(), true, false)
+              : "";
+          }
+        } catch (e) {}
+      } else if (!hasUrdu) {
+        bilingualMode = true;
+      }
+    }
+
+    if (compiledClauses.length === 0 && altClauses.length === 0) return null;
 
     return {
       clauses: compiledClauses,
+      altClauses: altClauses,
       ignoreDiacritics: ignoreDiacritics,
       useEnglishDirect: useEnglishDirect,
       useSynonyms: useSynonyms,
       anyOrder: anyOrder,
       exactMode: exactMode,
       usedBangShortcut: usedBangShortcut,
+      bilingualMode: bilingualMode,
+      hasLatin: hasLatin,
+      hasUrdu: hasUrdu,
       translatedFrom: translatedFrom,
       untranslatedWords: untranslatedWords,
       englishCorrections: englishCorrections,
       originalQuery: String(rawInput || "").trim(),
       noTranslation: false,
       matchNone: false,
-      effectiveQuery: query,
-      probe: /^[\u0600-\u06FF\sA-Za-z0-9]+$/.test(query)
-        ? normalizeText(query.replace(/\s+/g, " ").trim(), true, false)
+      effectiveQuery: primaryQuery,
+      altProbe: altProbe,
+      probe: /^[\u0600-\u06FF\sA-Za-z0-9]+$/.test(primaryQuery)
+        ? normalizeText(primaryQuery.replace(/\s+/g, " ").trim().toLowerCase(), true, false)
         : ""
     };
   }
 
+  function getRecordMatchTarget(rec, spec) {
+    if (spec.ignoreDiacritics) {
+      if (spec.useEnglishDirect && rec.bookIdx >= 0 && state.books[rec.bookIdx]) {
+        return rec.norm + " " + (state.books[rec.bookIdx].pdf || "").toLowerCase();
+      }
+      return rec.norm;
+    }
+    var base = rec.rawEn ? (rec.raw + " " + rec.rawEn) : rec.raw;
+    if (spec.useEnglishDirect && rec.bookIdx >= 0 && state.books[rec.bookIdx]) {
+      return base + " " + (state.books[rec.bookIdx].pdf || "");
+    }
+    return base;
+  }
+
   function matchRecordAgainstSpec(rec, spec) {
-    var target = spec.ignoreDiacritics ? rec.norm : rec.raw;
-    var book = (rec.bookIdx >= 0 && state.books[rec.bookIdx]) ? state.books[rec.bookIdx] : null;
-    var testTarget = spec.useEnglishDirect && book ? (target + " " + book.pdf) : target;
-    return matchCompiledClauses(spec.clauses, testTarget);
+    var testTarget = getRecordMatchTarget(rec, spec);
+    var directH = spec.clauses && spec.clauses.length ? matchCompiledClauses(spec.clauses, testTarget) : null;
+    var altH = spec.altClauses && spec.altClauses.length ? matchCompiledClauses(spec.altClauses, testTarget) : null;
+    if (!directH && !altH) return null;
+    if (directH && altH) return directH.concat(altH);
+    return directH || altH;
+  }
+
+  function matchRecordDetailed(rec, spec) {
+    var testTarget = getRecordMatchTarget(rec, spec);
+    var directH = spec.clauses && spec.clauses.length ? matchCompiledClauses(spec.clauses, testTarget) : null;
+    var altH = spec.altClauses && spec.altClauses.length ? matchCompiledClauses(spec.altClauses, testTarget) : null;
+    if (!directH && !altH) return null;
+    var hitMode = "ur";
+    if (directH && altH) hitMode = "both";
+    else if (directH) hitMode = spec.hasLatin && !spec.hasUrdu ? "en" : (spec.hasLatin ? "both" : "ur");
+    else hitMode = "tr";
+    return {
+      highlightRegs: (directH && altH) ? directH.concat(altH) : (directH || altH),
+      hitMode: hitMode,
+      directHit: Boolean(directH),
+      altHit: Boolean(altH)
+    };
   }
 
   // ---- Fast literal prefilter (candidate generation over one joined blob) ----
@@ -6450,8 +6811,8 @@ html[data-theme="dark"] {
   function patternToLiteral(pattern) {
     if (!pattern) return "";
     if (/[.^$*+?()[\]{}|\\]/.test(pattern)) return "";
-    if (/[A-Za-z]/.test(pattern)) return "";
-    return pattern;
+    if (/[A-Z]/.test(pattern)) return "";
+    return pattern.toLowerCase();
   }
 
   function patternToAlternatives(pattern) {
@@ -6464,8 +6825,8 @@ html[data-theme="dark"] {
       var p = parts[i];
       if (!p) return null;
       if (/[.^$*+?()[\]{}|\\]/.test(p)) return null;
-      if (/[A-Za-z]/.test(p)) return null;
-      if (out.indexOf(p) === -1) out.push(p);
+      var pl = p.toLowerCase();
+      if (out.indexOf(pl) === -1) out.push(pl);
     }
     return out.length > 1 ? out : null;
   }
@@ -6480,13 +6841,13 @@ html[data-theme="dark"] {
       if (/[.^$*+?()[\]{}|\\]/.test(p)) return "";
       if (p.length > best.length) best = p;
     }
-    return best;
+    return best.toLowerCase();
   }
 
-  function collectSpecLiterals(spec) {
+  function collectClauseListLiterals(clauses) {
     var out = [];
     var seen = Object.create(null);
-    var clauses = spec.clauses || [];
+    clauses = clauses || [];
     for (var c = 0; c < clauses.length; c++) {
       var pos = clauses[c].posItems || [];
       for (var p = 0; p < pos.length; p++) {
@@ -6494,8 +6855,8 @@ html[data-theme="dark"] {
         if (item.kind !== "leaf") continue;
         if (item.fastAlts) {
           for (var a2 = 0; a2 < item.fastAlts.length; a2++) {
-            var alit = normalizeText(item.fastAlts[a2], true, false);
-            if (!alit || /[A-Za-z]/.test(alit) || seen[alit]) continue;
+            var alit = normalizeText(item.fastAlts[a2].toLowerCase(), true, false);
+            if (!alit || seen[alit]) continue;
             seen[alit] = true;
             out.push(alit);
           }
@@ -6503,8 +6864,8 @@ html[data-theme="dark"] {
         }
         var lit = item.fastLit || extractPatternLiteral(item.pattern);
         if (!lit) continue;
-        lit = normalizeText(lit, true, false);
-        if (!lit || /[A-Za-z]/.test(lit) || seen[lit]) continue;
+        lit = normalizeText(lit.toLowerCase(), true, false);
+        if (!lit || seen[lit]) continue;
         seen[lit] = true;
         out.push(lit);
       }
@@ -6512,42 +6873,81 @@ html[data-theme="dark"] {
     return out;
   }
 
-  function computeMatchScore(rec, spec, probe) {
+  function collectSpecLiterals(spec) {
+    return collectClauseListLiterals(spec.clauses);
+  }
+
+  function isWordBoundaryAt(str, at, len) {
+    var beforeOk = at === 0 || /[\s:،۔()\[\]\/"'.,;!?-]/.test(str.charAt(at - 1));
+    var afterPos = at + len;
+    var afterOk = afterPos >= str.length || /[\s:،۔()\[\]\/"'.,;!?-]/.test(str.charAt(afterPos));
+    return beforeOk && afterOk;
+  }
+
+  function computeMatchScore(rec, spec, probe, detail) {
     var score = 0;
     var norm = rec.norm || "";
     var topic = rec.topicNorm || "";
+    var topicEn = rec.topicEnNorm || "";
     var literals = spec.literals || [];
+    var altLiterals = spec.altLiterals || [];
     var matchedInTopic = false;
     var firstAt = -1;
     var i;
     for (i = 0; i < literals.length; i++) {
       var lit = literals[i];
       if (!lit) continue;
-      if (!matchedInTopic && topic.indexOf(lit) !== -1) matchedInTopic = true;
+      if (!matchedInTopic && (topic.indexOf(lit) !== -1 || topicEn.indexOf(lit) !== -1)) matchedInTopic = true;
       var at = norm.indexOf(lit);
       if (at !== -1 && (firstAt === -1 || at < firstAt)) firstAt = at;
     }
     if (probe) {
-      if (topic.indexOf(probe) !== -1) score += 150;
+      if (topic === probe || topicEn === probe) score += 260;
+      else if (topic.indexOf(probe) !== -1 || topicEn.indexOf(probe) !== -1) {
+        score += 170;
+        var tHay = topicEn.indexOf(probe) !== -1 ? topicEn : topic;
+        var tAt = tHay.indexOf(probe);
+        if (tAt === 0) score += 45;
+        if (isWordBoundaryAt(tHay, tAt, probe.length)) score += 35;
+      }
       var pAt = norm.indexOf(probe);
       if (pAt !== -1) {
-        score += 100;
+        score += 105;
         if (pAt < 40) score += 25;
+        if (isWordBoundaryAt(norm, pAt, probe.length)) score += 25;
       }
+    }
+    if (spec.altProbe && detail && detail.altHit) {
+      var ap = spec.altProbe;
+      if (topic === ap) score += 110;
+      else if (topic.indexOf(ap) !== -1) score += 75;
+      else if (norm.indexOf(ap) !== -1) score += 30;
+    } else if (altLiterals.length && detail && detail.altHit) {
+      for (i = 0; i < altLiterals.length; i++) {
+        if (topic.indexOf(altLiterals[i]) !== -1) {
+          score += 50;
+          break;
+        }
+      }
+    }
+    if (detail) {
+      if (detail.directHit && detail.altHit) score += 65;
+      else if (detail.directHit && spec.hasLatin && !spec.hasUrdu) score += 40;
     }
     if (matchedInTopic) score += 90;
     if (firstAt !== -1) {
       score += 8;
       if (firstAt < 40) score += 20;
     }
-    var len = norm.length;
-    if (len < 140) score += 14;
-    else if (len > 700) score -= 12;
+    var len = (rec.raw || "").length;
+    if (len < 120) score += 14;
+    else if (len > 500) score -= 12;
     return score;
   }
 
   function buildLeafFastPlan(spec) {
     if (spec.useEnglishDirect) return null;
+    if (spec.altClauses && spec.altClauses.length > 0) return null;
     var clauses = spec.clauses || [];
     if (clauses.length !== 1) return null;
     var cl = clauses[0];
@@ -6558,39 +6958,49 @@ html[data-theme="dark"] {
     var leaf = pos[0];
     if (!leaf || leaf.kind !== "leaf") return null;
     if (!leaf.fastLit || leaf.fastLit.length < 2) return null;
-    return { alts: [leaf.fastLit], highlights: [leaf.hRe], useNorm: !!spec.ignoreDiacritics };
+    if (!spec.ignoreDiacritics && /[a-z]/.test(leaf.fastLit)) return null;
+    return { alts: [leaf.fastLit], highlights: [leaf.hRe], useNorm: !!spec.ignoreDiacritics, hitMode: spec.hasLatin && !spec.hasUrdu ? "en" : "ur" };
   }
 
   function scoreFastHit(rec, alts, at, probe, useNorm) {
     var score = 8;
     if (at < 40) score += 20;
     var probeText = probe || "";
-    var pTarget = useNorm ? (rec.norm || "") : (rec.raw || "");
+    var pTarget = useNorm ? (rec.norm || "") : (rec.rawEn ? (rec.raw + " " + rec.rawEn) : (rec.raw || ""));
     if (probeText) {
       var pAt = pTarget.indexOf(probeText);
       if (pAt !== -1) {
         score += 100;
         if (pAt < 40) score += 25;
+        if (isWordBoundaryAt(pTarget, pAt, probeText.length)) score += 30;
       }
+    } else if (alts.length === 1 && isWordBoundaryAt(pTarget, at, alts[0].length)) {
+      score += 30;
     }
     var topic = rec.topicNorm || "";
-    if (topic) {
-      var topicHit = false;
-      if (probeText) {
-        topicHit = topic.indexOf(probeText) !== -1;
+    var topicEn = rec.topicEnNorm || "";
+    if (topic || topicEn) {
+      var hitKey = probeText || alts[0];
+      if (topic === hitKey || topicEn === hitKey) {
+        score += 240;
       } else {
-        for (var a = 0; a < alts.length; a++) {
-          if (topic.indexOf(alts[a]) !== -1) {
-            topicHit = true;
-            break;
+        var topicHit = false;
+        if (probeText) {
+          topicHit = topic.indexOf(probeText) !== -1 || topicEn.indexOf(probeText) !== -1;
+        } else {
+          for (var a = 0; a < alts.length; a++) {
+            if (topic.indexOf(alts[a]) !== -1 || topicEn.indexOf(alts[a]) !== -1) {
+              topicHit = true;
+              break;
+            }
           }
         }
+        if (topicHit) score += probeText ? 155 : 100;
       }
-      if (topicHit) score += probeText ? 150 : 90;
     }
-    var len = rec.norm ? rec.norm.length : 0;
-    if (len < 140) score += 14;
-    else if (len > 700) score -= 12;
+    var len = (rec.raw || "").length;
+    if (len < 120) score += 14;
+    else if (len > 500) score -= 12;
     return score;
   }
 
@@ -6606,11 +7016,14 @@ html[data-theme="dark"] {
   function executeSearchScan(spec, bookFilter) {
     if (!spec || spec.matchNone) return [];
     if (!spec.literals) spec.literals = collectSpecLiterals(spec);
+    if (!spec.altLiterals && spec.altClauses && spec.altClauses.length) {
+      spec.altLiterals = collectClauseListLiterals(spec.altClauses);
+    }
     var corpus = state.corpus;
     var matches = [];
     var srcFilter = state.sourceFilter || "all";
     var probe = spec.probe || "";
-    if (probe && spec.literals.length === 1 && spec.literals[0] === probe) probe = "";
+    if (probe && !(spec.altClauses && spec.altClauses.length) && spec.literals.length === 1 && spec.literals[0] === probe) probe = "";
     var fast = buildLeafFastPlan(spec);
     var i;
 
@@ -6619,12 +7032,13 @@ html[data-theme="dark"] {
       var altCount = alts.length;
       var hl = fast.highlights;
       var useNorm = fast.useNorm;
+      var hitMode = fast.hitMode;
       var total = corpus.length;
       for (i = 0; i < total; i++) {
         var rec = corpus[i];
         if (bookFilter >= 0 && rec.bookIdx !== bookFilter) continue;
         if (!matchesSourceFilter(rec, srcFilter)) continue;
-        var target = useNorm ? rec.norm : rec.raw;
+        var target = useNorm ? rec.norm : (rec.rawEn ? (rec.raw + " " + rec.rawEn) : rec.raw);
         if (!target) continue;
         var at = -1;
         for (var a = 0; a < altCount; a++) {
@@ -6635,6 +7049,7 @@ html[data-theme="dark"] {
         matches.push({
           rec: rec,
           highlightRegs: hl,
+          hitMode: hitMode,
           score: scoreFastHit(rec, alts, at, probe, useNorm)
         });
       }
@@ -6645,8 +7060,8 @@ html[data-theme="dark"] {
       var r = corpus[i];
       if (bookFilter >= 0 && r.bookIdx !== bookFilter) continue;
       if (!matchesSourceFilter(r, srcFilter)) continue;
-      var mh = matchRecordAgainstSpec(r, spec);
-      if (mh) matches.push({ rec: r, highlightRegs: mh, score: computeMatchScore(r, spec, probe) });
+      var md = matchRecordDetailed(r, spec);
+      if (md) matches.push({ rec: r, highlightRegs: md.highlightRegs, hitMode: md.hitMode, score: computeMatchScore(r, spec, probe, md) });
     }
     return matches;
   }
@@ -6697,23 +7112,36 @@ html[data-theme="dark"] {
   // ---- Fuzzy fallback (typo tolerant "did you mean") ----
 
   var FUZZY_TOKEN_RE = /[^\s،۔:؛؟()"'\[\]\/]{3,20}/g;
+  var FUZZY_EN_TOKEN_RE = /[a-z][a-z'-]{2,19}/g;
 
-  function addFuzzyTokens(vocab, from, to) {
+  function addFuzzyTokens(vocab, enVocab, from, to) {
     var corpus = state.corpus || [];
     if (to > corpus.length) to = corpus.length;
     var re = FUZZY_TOKEN_RE;
+    var enRe = FUZZY_EN_TOKEN_RE;
     var total = 0;
     for (var i = from; i < to; i++) {
       var t = corpus[i].topicNorm || "";
-      if (!t) continue;
-      re.lastIndex = 0;
-      var m;
-      while ((m = re.exec(t)) !== null) {
-        var tok = m[0];
-        if (tok.length < 3) continue;
-        vocab[tok] = (vocab[tok] || 0) + 1;
-        total++;
-        if (total > 900000) return;
+      if (t) {
+        re.lastIndex = 0;
+        var m;
+        while ((m = re.exec(t)) !== null) {
+          var tok = m[0];
+          if (tok.length < 3) continue;
+          vocab[tok] = (vocab[tok] || 0) + 1;
+          total++;
+          if (total > 900000) return;
+        }
+      }
+      var te = corpus[i].topicEnNorm || "";
+      if (te && enVocab) {
+        enRe.lastIndex = 0;
+        var em;
+        while ((em = enRe.exec(te)) !== null) {
+          var etok = em[0];
+          if (etok.length < 3) continue;
+          enVocab[etok] = (enVocab[etok] || 0) + 1;
+        }
       }
     }
   }
@@ -6722,10 +7150,11 @@ html[data-theme="dark"] {
     var corpus = state.corpus || [];
     if (!state.fuzzyVocab) {
       state.fuzzyVocab = Object.create(null);
+      state.fuzzyEnVocab = Object.create(null);
       state.fuzzyVocabCursor = 0;
     }
     if (state.fuzzyVocabCursor < corpus.length) {
-      addFuzzyTokens(state.fuzzyVocab, state.fuzzyVocabCursor, corpus.length);
+      addFuzzyTokens(state.fuzzyVocab, state.fuzzyEnVocab, state.fuzzyVocabCursor, corpus.length);
       state.fuzzyVocabCursor = corpus.length;
       if (state.fuzzyWarmTimer) {
         clearTimeout(state.fuzzyWarmTimer);
@@ -6735,17 +7164,24 @@ html[data-theme="dark"] {
     return state.fuzzyVocab;
   }
 
+  function getFuzzyEnVocab() {
+    getFuzzyVocab();
+    if (!state.fuzzyEnVocab) state.fuzzyEnVocab = Object.create(null);
+    return state.fuzzyEnVocab;
+  }
+
   function warmFuzzyVocabStep() {
     state.fuzzyWarmTimer = null;
     if (!state.indexDone) return;
     var corpus = state.corpus || [];
     if (!state.fuzzyVocab) {
       state.fuzzyVocab = Object.create(null);
+      state.fuzzyEnVocab = Object.create(null);
       state.fuzzyVocabCursor = 0;
     }
     if (state.fuzzyVocabCursor >= corpus.length) return;
     var next = Math.min(corpus.length, state.fuzzyVocabCursor + 12000);
-    addFuzzyTokens(state.fuzzyVocab, state.fuzzyVocabCursor, next);
+    addFuzzyTokens(state.fuzzyVocab, state.fuzzyEnVocab, state.fuzzyVocabCursor, next);
     state.fuzzyVocabCursor = next;
     if (next < corpus.length) {
       state.fuzzyWarmTimer = setTimeout(warmFuzzyVocabStep, 60);
@@ -6812,7 +7248,7 @@ html[data-theme="dark"] {
         var rec = corpus[i];
         if (bookFilter >= 0 && rec.bookIdx !== bookFilter) continue;
         if (!matchesSourceFilter(rec, srcFilter)) continue;
-        var target = useNorm ? rec.norm : rec.raw;
+        var target = useNorm ? rec.norm : (rec.rawEn ? (rec.raw + " " + rec.rawEn) : rec.raw);
         if (!target) continue;
         var hit = false;
         for (var a = 0; a < altCount; a++) {
@@ -6896,6 +7332,37 @@ html[data-theme="dark"] {
     }
     var out = "";
     if (best && best.dist > 0 && best.count >= 2) out = best.text;
+    state.dymCache[cacheKey] = out;
+    return out;
+  }
+
+  function fuzzyCorrectEnglishCorpusToken(tok, liveOnly) {
+    var norm = String(tok || "").toLowerCase().trim();
+    if (!norm || norm.length < 4 || !/^[a-z]+$/.test(norm)) return "";
+    if (!state.dymCache) state.dymCache = Object.create(null);
+    var cacheKey = "ec:" + norm;
+    if (state.dymCache[cacheKey] !== undefined) return state.dymCache[cacheKey];
+    if (liveOnly) {
+      var corpusLen = (state.corpus || []).length;
+      if (!state.fuzzyEnVocab || state.fuzzyVocabCursor < corpusLen) return "";
+    }
+    var vocab = getFuzzyEnVocab();
+    if (vocab[norm] >= 2) {
+      state.dymCache[cacheKey] = "";
+      return "";
+    }
+    var maxDist = norm.length >= 7 ? 2 : 1;
+    var best = null;
+    for (var t in vocab) {
+      if (Math.abs(t.length - norm.length) > maxDist) continue;
+      if (t.indexOf(norm) === 0 && t.length - norm.length <= 2) continue;
+      var dist = boundedEditDistance(norm, t, maxDist);
+      if (dist > maxDist || dist === 0) continue;
+      if (!best || dist < best.dist || (dist === best.dist && vocab[t] > best.count)) {
+        best = { text: t, dist: dist, count: vocab[t] };
+      }
+    }
+    var out = (best && best.count >= 2) ? best.text : "";
     state.dymCache[cacheKey] = out;
     return out;
   }
@@ -6984,9 +7451,9 @@ html[data-theme="dark"] {
     }
 
     for (var l = 0; l < latinRuns.length && l < 4; l++) {
-      var fixedEn = fuzzyEnglishWord(latinRuns[l].text);
+      var fixedEn = fuzzyEnglishWord(latinRuns[l].text) || fuzzyCorrectEnglishCorpusToken(latinRuns[l].text, false);
       if (fixedEn) {
-        push(q.slice(0, latinRuns[l].start) + fixedEn + q.slice(latinRuns[l].end), "english", "کیا آپ نے یہ لکھنا چاہا؟");
+        push(q.slice(0, latinRuns[l].start) + fixedEn + q.slice(latinRuns[l].end), "english", uiText("dymLead"));
       }
     }
 
@@ -7000,8 +7467,8 @@ html[data-theme="dark"] {
       push(bangText, "english-direct", "انگریزی الفاظ PDF نام میں تلاش کریں", bangOpts);
     }
 
-    if (spec && spec.translatedFrom && suggestionKey(spec.translatedFrom) !== currentKey) {
-      push(spec.translatedFrom, "translation", "اردو ترجمے کے ساتھ تلاش");
+    if (spec.translatedFrom && suggestionKey(spec.translatedFrom) !== currentKey) {
+      push(spec.translatedFrom, "translation", uiText("trSearchLead"));
     }
 
     if (urduRuns.length > 1) {
@@ -7302,15 +7769,32 @@ html[data-theme="dark"] {
       }
     }
 
-    var topic = visible;
+    var pipePos = visible.indexOf(" | ");
+    var urPart = pipePos !== -1 ? visible.slice(0, pipePos).trim() : visible;
+    var enPart = pipePos !== -1 ? visible.slice(pipePos + 3).trim() : "";
+
+    var topic = urPart;
     var bookTitle = "";
-    var pgMarker = visible.lastIndexOf("صفحہ:");
+    var pgMarker = urPart.lastIndexOf("صفحہ:");
     if (pgMarker !== -1) {
-      var colonPos = visible.lastIndexOf(":", pgMarker);
+      var colonPos = urPart.lastIndexOf(":", pgMarker);
       if (colonPos !== -1) {
-        topic = visible.slice(0, colonPos).trim();
-        bookTitle = visible.slice(colonPos + 1, pgMarker).trim();
-        if (!page) page = parseInt(visible.slice(pgMarker + 5), 10) || 0;
+        topic = urPart.slice(0, colonPos).trim();
+        bookTitle = urPart.slice(colonPos + 1, pgMarker).trim();
+        if (!page) page = parseInt(urPart.slice(pgMarker + 5), 10) || 0;
+      }
+    }
+    topic = topic.replace(/^[:\s]+/, "").trim();
+
+    var topicEn = "";
+    var bookTitleEn = "";
+    if (enPart) {
+      var enColon = enPart.lastIndexOf(" : ");
+      if (enColon !== -1) {
+        topicEn = enPart.slice(0, enColon).trim();
+        bookTitleEn = enPart.slice(enColon + 3).replace(/^[:\s]+/, "").trim();
+      } else {
+        bookTitleEn = enPart.replace(/^[:\s]+/, "").trim();
       }
     }
 
@@ -7340,25 +7824,41 @@ html[data-theme="dark"] {
           id: bookIdx,
           pdf: pdf,
           title: resolvedTitle,
+          titleEn: "",
+          enTitleCounts: bookTitleEn ? {} : null,
           cat: classifyBookCategory(resolvedTitle),
           entries: []
         });
       }
+      if (bookTitleEn) {
+        var bObj = state.books[bookIdx];
+        if (!bObj.enTitleCounts) bObj.enTitleCounts = Object.create(null);
+        bObj.enTitleCounts[bookTitleEn] = (bObj.enTitleCounts[bookTitleEn] || 0) + 1;
+      }
     }
 
-    var norm = visible.replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+    var cleanRaw = urPart;
+    var rawEn = topicEn ? (bookTitleEn ? (topicEn + " : " + bookTitleEn) : topicEn) : bookTitleEn;
+    var normUr = urPart.replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+    var normEn = enPart ? enPart.toLowerCase().replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; }) : "";
+    var norm = normEn ? (normUr + " " + normEn) : normUr;
     var topicNorm = topic.replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; });
+    var topicEnNorm = topicEn ? topicEn.toLowerCase().replace(DIACRITICS_ZW_RE, "").replace(NORM_CHARS_RE, function (ch) { return NORM_MAP[ch]; }) : "";
     var rec = {
       id: idx,
       href: href,
       page: page,
-      raw: visible,
+      raw: cleanRaw,
+      rawEn: rawEn,
       topic: topic,
+      topicEn: topicEn,
       topicNorm: topicNorm,
+      topicEnNorm: topicEnNorm,
       norm: norm,
       bookIdx: bookIdx,
       bookKey: bookKey,
-      bookTitle: junkBook ? "" : displayBookTitle
+      bookTitle: junkBook ? "" : displayBookTitle,
+      bookTitleEn: junkBook ? "" : bookTitleEn
     };
     if (registerInCorpus && bookIdx >= 0) {
       state.books[bookIdx].entries.push(rec);
@@ -7367,6 +7867,24 @@ html[data-theme="dark"] {
   }
 
   function finalizeCorpusIndex() {
+    for (var bx = 0; bx < state.books.length; bx++) {
+      var bk = state.books[bx];
+      if (!bk.titleEn && bk.enTitleCounts) {
+        var bestEn = "";
+        var bestCnt = 0;
+        for (var et in bk.enTitleCounts) {
+          if (bk.enTitleCounts[et] > bestCnt) {
+            bestCnt = bk.enTitleCounts[et];
+            bestEn = et;
+          }
+        }
+        bk.titleEn = bestEn;
+      }
+      bk.enTitleCounts = null;
+      bk.titleNorm = normalizeText((bk.title || "").toLowerCase(), true);
+      bk.titleEnNorm = normalizeText((bk.titleEn || "").toLowerCase(), true);
+    }
+
     state.books.sort(function (a, b) {
       return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
     });
@@ -7391,6 +7909,7 @@ html[data-theme="dark"] {
     state.indexDone = true;
     clearSearchCache();
     state.fuzzyVocab = null;
+    state.fuzzyEnVocab = null;
     state.fuzzyVocabCursor = 0;
     state.dymCache = Object.create(null);
     scheduleFuzzyWarmup();
@@ -7409,8 +7928,308 @@ html[data-theme="dark"] {
     }
   }
 
+  var UI_I18N = {
+    both: {
+      brandTitle: "فتاویٰ و فقہ سرچ انجن",
+      searchHeading: "جامع فتاویٰ و فقہ تلاش · Bilingual Search",
+      placeholder: "تلاش کریں: نماز، zakat, blood money، فر۔ض...",
+      searchBtn: "تلاش",
+      opsBtn: "علامات ⌄",
+      navBooks: "کتب",
+      navVideos: "ویڈیوز",
+      navBookmarks: "بک مارکس",
+      navTools: "لغت و اوزان",
+      navSettings: "سیٹنگز",
+      navHelp: "رہنمائی",
+      navFs: "فل اسکرین",
+      lblSynonyms: "مترادفات",
+      lblEngDirect: "صرف EN/PDF",
+      lblDiacritics: "اعراب نظرانداز",
+      lblAnyOrder: "ترتیب نظرانداز",
+      lblExact: "حرف بہ حرف",
+      lblLive: "فوری تلاش",
+      pickBook: "کتاب منتخب کریں",
+      filterPlaceholder: "نتائج فلٹر کریں (Alt+F)...",
+      statRecs: "کل فتاویٰ و مسائل",
+      statBooks: "مستند کتبِ فقہ",
+      statSyns: "اردو مترادف الفاظ",
+      statEng: "انگریزی تا اردو اصطلاحات",
+      starterTitle: "مقبول فقہی موضوعات · Popular Bilingual Topics",
+      randomTitle: "منتخب مسائل · Random Highlights",
+      shuffleBtn: "نئے مسائل دکھائیں",
+      noResults: "کوئی نتیجہ نہیں ملا",
+      noResultsHint: "الفاظ اردو یا انگریزی میں تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آزمائیں۔",
+      actOpen: "کھولیں",
+      actRead: "پڑھیں",
+      actWatch: "دیکھیں",
+      actToc: "فہرست",
+      actCite: "حوالہ کاپی",
+      actShare: "شیئر",
+      actBookmark: "☆ بک مارک",
+      actSaved: "★ محفوظ",
+      bmSaved: "بک مارک محفوظ ہو گیا",
+      bmRemoved: "بک مارک ہٹا دیا گیا",
+      citeCopied: "دو لسانی حوالہ کاپی ہو گیا",
+      dymLead: "کیا آپ یہ چاہتے تھے؟",
+      trSearchLead: "اردو ترجمے کے ساتھ تلاش",
+      moreBtn: function (shown, total) { return "مزید دکھائیں (" + shown + " / " + total + ")"; },
+      resultsCount: function (n) { return "نتائج / Results: " + n.toLocaleString(); },
+      headerBadge: function (recs, books) { return recs.toLocaleString() + " مسائل • " + books.toLocaleString() + " کتب · UR/EN"; },
+      sortRelevance: "بہترین مطابقت",
+      sortDefault: "اصل ترتیب",
+      sortBook: "نام کتاب",
+      sortPage: "صفحہ نمبر",
+      sortShort: "مختصر عنوان",
+      srcAll: "سب ذرائع",
+      srcAm: "PDF اشاریہ",
+      srcQa: "سوال و جواب (Q&A)",
+      srcUnicode: "یونیکوڈ (بلا PDF)",
+      srcVideo: "یوٹیوب ویڈیوز",
+      restrictedBook: "محدود کتاب: ",
+      clearFilter: "ختم کریں ×"
+    },
+    ur: {
+      brandTitle: "فتاویٰ و فقہ سرچ انجن",
+      searchHeading: "جامع فتاویٰ و فقہ تلاش",
+      placeholder: "فتاویٰ و فقہ میں تلاش کریں (مثال: نماز، زکوۃ، فر۔ض)...",
+      searchBtn: "تلاش",
+      opsBtn: "علامات ⌄",
+      navBooks: "کتب",
+      navVideos: "ویڈیوز",
+      navBookmarks: "بک مارکس",
+      navTools: "لغت و اوزان",
+      navSettings: "سیٹنگز",
+      navHelp: "رہنمائی",
+      navFs: "فل اسکرین",
+      lblSynonyms: "مترادفات",
+      lblEngDirect: "انگریزی سرچ",
+      lblDiacritics: "اعراب نظرانداز",
+      lblAnyOrder: "ترتیب نظرانداز",
+      lblExact: "حرف بہ حرف",
+      lblLive: "فوری تلاش",
+      pickBook: "کتاب منتخب کریں",
+      filterPlaceholder: "نتائج فلٹر کریں (Alt+F)...",
+      statRecs: "کل فتاویٰ و مسائل",
+      statBooks: "مستند کتبِ فقہ",
+      statSyns: "اردو مترادف الفاظ",
+      statEng: "انگریزی تا اردو اصطلاحات",
+      starterTitle: "مقبول فقہی موضوعات سے فوری تلاش",
+      randomTitle: "منتخب مسائل (Random Highlights)",
+      shuffleBtn: "نئے مسائل دکھائیں",
+      noResults: "کوئی نتیجہ نہیں ملا",
+      noResultsHint: "الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔",
+      actOpen: "کھولیں",
+      actRead: "پڑھیں",
+      actWatch: "دیکھیں",
+      actToc: "فہرست",
+      actCite: "حوالہ کاپی",
+      actShare: "شیئر",
+      actBookmark: "☆ بک مارک",
+      actSaved: "★ محفوظ",
+      bmSaved: "بک مارک محفوظ ہو گیا",
+      bmRemoved: "بک مارک ہٹا دیا گیا",
+      citeCopied: "حوالہ کاپی ہو گیا",
+      dymLead: "کیا آپ یہ چاہتے تھے؟",
+      trSearchLead: "اردو ترجمے کے ساتھ تلاش",
+      moreBtn: function (shown, total) { return "مزید دکھایئے (" + shown + " / " + total + ")"; },
+      resultsCount: function (n) { return "Total Result: " + n; },
+      headerBadge: function (recs, books) { return recs.toLocaleString() + " مسائل • " + books.toLocaleString() + " کتب"; },
+      sortRelevance: "بہترین مطابقت",
+      sortDefault: "اصل ترتیب",
+      sortBook: "نام کتاب",
+      sortPage: "صفحہ نمبر",
+      sortShort: "مختصر عنوان",
+      srcAll: "سب ذرائع",
+      srcAm: "PDF اشاریہ",
+      srcQa: "سوال و جواب (Q&A)",
+      srcUnicode: "یونیکوڈ (بلا PDF)",
+      srcVideo: "یوٹیوب ویڈیوز",
+      restrictedBook: "محدود کتاب: ",
+      clearFilter: "ختم کریں ×"
+    },
+    en: {
+      brandTitle: "Maktabatullah Fatawa & Fiqh",
+      searchHeading: "Bilingual Fatawa & Fiqh Search",
+      placeholder: "Search in English or Urdu (e.g., zakat, prayer, blood money)...",
+      searchBtn: "Search",
+      opsBtn: "Operators ⌄",
+      navBooks: "Books",
+      navVideos: "Videos",
+      navBookmarks: "Saved",
+      navTools: "Glossary & Tools",
+      navSettings: "Settings",
+      navHelp: "Guide",
+      navFs: "Fullscreen",
+      lblSynonyms: "Synonyms",
+      lblEngDirect: "EN/PDF Only",
+      lblDiacritics: "Ignore Diacritics",
+      lblAnyOrder: "Any Order",
+      lblExact: "Exact Match",
+      lblLive: "Instant Search",
+      pickBook: "Select Book",
+      filterPlaceholder: "Filter results (Alt+F)...",
+      statRecs: "Total Fatwas & Topics",
+      statBooks: "Classical Fiqh Books",
+      statSyns: "Urdu Synonym Terms",
+      statEng: "English-Urdu Dictionary",
+      starterTitle: "Popular Fiqh Topics",
+      randomTitle: "Random Highlights",
+      shuffleBtn: "Shuffle",
+      noResults: "No matching results",
+      noResultsHint: "Try English or Urdu keywords, enable synonyms, or ignore diacritics and word order.",
+      actOpen: "Open",
+      actRead: "Read",
+      actWatch: "Watch",
+      actToc: "Contents",
+      actCite: "Cite",
+      actShare: "Share",
+      actBookmark: "☆ Save",
+      actSaved: "★ Saved",
+      bmSaved: "Bookmark saved",
+      bmRemoved: "Bookmark removed",
+      citeCopied: "Citation copied",
+      dymLead: "Did you mean:",
+      trSearchLead: "Search Urdu translation",
+      moreBtn: function (shown, total) { return "Show more (" + shown + " / " + total + ")"; },
+      resultsCount: function (n) { return n.toLocaleString() + " results"; },
+      headerBadge: function (recs, books) { return recs.toLocaleString() + " topics • " + books.toLocaleString() + " books • Bilingual"; },
+      sortRelevance: "Best match",
+      sortDefault: "Original order",
+      sortBook: "Book title",
+      sortPage: "Page number",
+      sortShort: "Shortest first",
+      srcAll: "All sources",
+      srcAm: "PDF index",
+      srcQa: "Q&A database",
+      srcUnicode: "Unicode books",
+      srcVideo: "YouTube videos",
+      restrictedBook: "Book filter: ",
+      clearFilter: "Clear ×"
+    }
+  };
+
+  function getDisplayLang() {
+    var v = state.displayLang || "both";
+    return (v === "ur" || v === "en" || v === "both") ? v : "both";
+  }
+
+  function uiText(key) {
+    var lang = getDisplayLang();
+    var dict = UI_I18N[lang] || UI_I18N.both;
+    return dict[key] !== undefined ? dict[key] : (UI_I18N.both[key] || "");
+  }
+
+  function setCheckLabelText(inputId, text) {
+    var inp = document.getElementById(inputId);
+    if (!inp || !inp.parentNode) return;
+    var label = inp.parentNode;
+    var nodes = label.childNodes;
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      if (nodes[i].nodeType === 3) {
+        nodes[i].nodeValue = " " + text;
+        return;
+      }
+    }
+    label.appendChild(document.createTextNode(" " + text));
+  }
+
+  function applyDisplayLang(lang, persist, rerender) {
+    var safe = (lang === "ur" || lang === "en" || lang === "both") ? lang : "both";
+    state.displayLang = safe;
+    if (persist) safeStorageSet("maktabatullah_display_lang", safe);
+    var htmlEl = document.documentElement;
+    htmlEl.setAttribute("data-lang-mode", safe);
+    htmlEl.setAttribute("dir", safe === "en" ? "ltr" : "rtl");
+    htmlEl.setAttribute("lang", safe === "en" ? "en" : "ur");
+
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      var active = btn.getAttribute("data-lang-btn") === safe;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    var sel = document.getElementById("displayLangSelect");
+    if (sel) sel.value = safe;
+
+    var brand = document.querySelector(".brand-title");
+    if (brand) brand.textContent = uiText("brandTitle");
+    var sHead = document.querySelector(".search-heading");
+    if (sHead) sHead.textContent = uiText("searchHeading");
+    var txtEl = document.getElementById("txt");
+    if (txtEl && !state.isLoading) txtEl.placeholder = uiText("placeholder");
+    var runBtn = document.getElementById("searchRunBtn");
+    if (runBtn) runBtn.textContent = uiText("searchBtn");
+    var opsBtn = document.getElementById("toggleOpsBtn");
+    if (opsBtn) opsBtn.textContent = uiText("opsBtn");
+    var pickBtn = document.getElementById("pickBookBtn");
+    if (pickBtn) pickBtn.textContent = uiText("pickBook");
+    var txtR = document.getElementById("txtR");
+    if (txtR) txtR.placeholder = uiText("filterPlaceholder");
+
+    var navMap = {
+      openBooksBtn: "navBooks",
+      openVideosNavBtn: "navVideos",
+      openBookmarksBtn: "navBookmarks",
+      openToolsBtn: "navTools",
+      openSettingsBtn: "navSettings",
+      openHelpBtn: "navHelp"
+    };
+    Object.keys(navMap).forEach(function (id) {
+      var el = document.getElementById(id);
+      var lbl = el ? el.querySelector(".nav-btn-label") : null;
+      if (lbl) lbl.textContent = uiText(navMap[id]);
+    });
+    var fsLbl = document.querySelector("#appFullscreenBtn .nav-fs-label");
+    if (fsLbl) fsLbl.textContent = uiText("navFs");
+
+    setCheckLabelText("dpsrch", uiText("lblSynonyms"));
+    setCheckLabelText("engsrch", uiText("lblEngDirect"));
+    setCheckLabelText("ch", uiText("lblDiacritics"));
+    setCheckLabelText("od", uiText("lblAnyOrder"));
+    setCheckLabelText("exactMode", uiText("lblExact"));
+    setCheckLabelText("liveSearch", uiText("lblLive"));
+
+    var sortSel = document.getElementById("sortSelect");
+    if (sortSel) {
+      var sortMap = { relevance: "sortRelevance", default: "sortDefault", book: "sortBook", page: "sortPage", short: "sortShort" };
+      for (var si = 0; si < sortSel.options.length; si++) {
+        var sk = sortMap[sortSel.options[si].value];
+        if (sk) sortSel.options[si].textContent = uiText(sk);
+      }
+    }
+    var srcSel = document.getElementById("sourceFilterSelect");
+    if (srcSel) {
+      var srcMap = { all: "srcAll", am: "srcAm", qa: "srcQa", unicode: "srcUnicode", video: "srcVideo" };
+      for (var sr = 0; sr < srcSel.options.length; sr++) {
+        var rk = srcMap[srcSel.options[sr].value];
+        if (rk) srcSel.options[sr].textContent = uiText(rk);
+      }
+    }
+
+    if (rerender !== false) {
+      if (state.indexDone) updateCorpusHeaderStats();
+      renderActiveFiltersBar();
+      var cntEl = document.getElementById("cnt");
+      if (cntEl) cntEl.textContent = uiText("resultsCount")(state.filteredMatches.length);
+      if (state.lastQueryMeta || (state.filteredMatches && state.filteredMatches.length > 0)) {
+        renderResultsPage(true);
+      } else if (state.corpus.length > 0) {
+        theRand();
+      }
+      var booksModal = document.getElementById("booksModal");
+      if (booksModal && booksModal.classList.contains("open")) {
+        renderBooksDirectory();
+        if (state.activeTocBookIdx >= 0) renderBookToc(state.activeTocBookIdx, state.activeTocPage);
+      }
+      var bmModal = document.getElementById("bookmarksModal");
+      if (bmModal && bmModal.classList.contains("open")) {
+        renderBookmarksModal();
+        renderRecentModalList();
+      }
+    }
+  }
+
   function updateCorpusHeaderStats() {
-    var badgeText = state.corpus.length.toLocaleString() + " مسائل • " + state.books.length.toLocaleString() + " کتب";
+    var badgeText = uiText("headerBadge")(state.corpus.length, state.books.length);
     document.getElementById("corpusStatsBadge").textContent = badgeText;
     document.getElementById("booksCountBadge").textContent = String(state.books.length);
     var homeBookEl = document.getElementById("homeBookCountStat");
@@ -7477,7 +8296,20 @@ html[data-theme="dark"] {
     }
     clearSearchCache();
 
-    var lines = rawData.indexOf("--1--") !== -1 ? rawData.split("--1--") : rawData.split(/\r?\n/);
+    var rawSplit = rawData.indexOf("--1--") !== -1 ? rawData.split("--1--") : rawData.split(/\r?\n/);
+    var lines = [];
+    for (var li = 0; li < rawSplit.length; li++) {
+      var curLine = rawSplit[li];
+      if (curLine.indexOf("<a href=\"") !== -1 && curLine.indexOf("</a>") === -1 && li + 1 < rawSplit.length) {
+        var nextLine = rawSplit[li + 1];
+        if (nextLine.indexOf("</a>") !== -1) {
+          lines.push(curLine + " " + nextLine.trim());
+          li++;
+          continue;
+        }
+      }
+      lines.push(curLine);
+    }
     state.rawLines = lines;
     state.indexCursor = 0;
     state.indexDone = false;
@@ -8154,12 +8986,16 @@ html[data-theme="dark"] {
         href: buildYouTubeWatchUrl(vid, startSec),
         page: 0,
         raw: raw,
+        rawEn: eng || roman || "",
         topic: display,
+        topicEn: eng || roman || "",
         topicNorm: normVideoText(display),
+        topicEnNorm: normVideoText(eng || roman || "").toLowerCase(),
         norm: normText,
         bookIdx: -1,
         bookKey: "",
         bookTitle: channel,
+        bookTitleEn: channel,
         videoId: vid,
         videoChannel: channel,
         videoScholar: scholar,
@@ -8996,12 +9832,16 @@ html[data-theme="dark"] {
       return;
     }
     bar.classList.add("visible");
+    var langBar = getDisplayLang();
+    var abk = state.books[state.activeBookIdx];
+    var abkLabel = (langBar === "en" && abk.titleEn) ? abk.titleEn :
+      ((langBar === "both" && abk.titleEn) ? (abk.title + " · " + abk.titleEn) : abk.title);
     var span = document.createElement("span");
-    span.textContent = "محدود کتاب: " + state.books[state.activeBookIdx].title;
+    span.textContent = uiText("restrictedBook") + abkLabel;
     var clrBtn = document.createElement("button");
     clrBtn.type = "button";
     clrBtn.className = "btn btn-sm";
-    clrBtn.textContent = "ختم کریں ×";
+    clrBtn.textContent = uiText("clearFilter");
     clrBtn.title = "کتاب کی پابندی ختم کر کے دوبارہ تمام کتب میں تلاش کریں";
     clrBtn.addEventListener("click", function () {
       state.activeBookIdx = -1;
@@ -9226,6 +10066,7 @@ html[data-theme="dark"] {
   function toggleBookmark(rec) {
     var bIdx = resolveRecBookIdx(rec);
     var book = bIdx >= 0 ? state.books[bIdx] : null;
+    var bookEnVal = book ? (book.titleEn || "") : (rec.bookTitleEn || "");
     var idx = -1;
     for (var i = 0; i < state.bookmarks.length; i++) {
       if (getBookmarkMatch(state.bookmarks[i], rec)) {
@@ -9235,7 +10076,7 @@ html[data-theme="dark"] {
     }
     if (idx !== -1) {
       state.bookmarks.splice(idx, 1);
-      showToast("بک مارک ہٹا دیا گیا");
+      showToast(uiText("bmRemoved"));
     } else {
       state.bookmarks.unshift({
         id: rec.id,
@@ -9243,8 +10084,11 @@ html[data-theme="dark"] {
         qaId: rec.qaId || "",
         mjbBookId: rec.mjbBookId || (book && book.mjbId) || "",
         raw: rec.raw,
+        rawEn: rec.rawEn || "",
         topic: rec.topic,
+        topicEn: rec.topicEn || "",
         book: book ? book.title : (rec.bookTitle || ""),
+        bookEn: bookEnVal,
         pdf: (book ? book.pdf : "") || rec.pdf || "",
         page: rec.page,
         href: rec.href || "",
@@ -9253,7 +10097,7 @@ html[data-theme="dark"] {
         note: "",
         savedAt: new Date().toISOString()
       });
-      showToast("بک مارک محفوظ ہو گیا");
+      showToast(uiText("bmSaved"));
     }
     saveBookmarks();
     updateBookmarkBadge();
@@ -9325,8 +10169,11 @@ html[data-theme="dark"] {
       qaId: rec.qaId || "",
       mjbBookId: rec.mjbBookId || (book && book.mjbId) || "",
       raw: rec.raw,
+      rawEn: rec.rawEn || "",
       topic: rec.topic,
+      topicEn: rec.topicEn || "",
       book: book ? book.title : (rec.bookTitle || ""),
+      bookEn: book ? (book.titleEn || "") : (rec.bookTitleEn || ""),
       pdf: (book ? book.pdf : "") || rec.pdf || "",
       page: rec.page,
       href: rec.href || "",
@@ -9359,15 +10206,26 @@ html[data-theme="dark"] {
     return -1;
   }
 
-  function copyCitation(rec, displayBookTitle) {
-    var cite = rec.topic + " — " + (displayBookTitle || rec.bookTitle || "") + (rec.page ? (" (صفحہ " + rec.page + ")") : "");
-    copyTextReliable(cite, "حوالہ کاپی ہو گیا");
+  function copyCitation(rec, displayBookTitle, displayBookTitleEn) {
+    var lang = getDisplayLang();
+    var pgUr = rec.page ? (" (صفحہ " + rec.page + ")") : "";
+    var pgEn = rec.page ? (" (p. " + rec.page + ")") : "";
+    var urLine = (rec.topic || rec.raw || "") + (displayBookTitle ? (" — " + displayBookTitle) : "") + pgUr;
+    var enTopic = rec.topicEn || "";
+    var enBook = displayBookTitleEn || rec.bookTitleEn || "";
+    var enLine = enTopic ? (enTopic + (enBook ? (" — " + enBook) : "") + pgEn) : "";
+    var cite = urLine;
+    if (lang === "en" && enLine) cite = enLine;
+    else if (lang === "both" && enLine) cite = urLine + "\n" + enLine;
+    copyTextReliable(cite, uiText("citeCopied"));
   }
 
   function createResultRow(matchItem, displayNumber) {
     var rec = matchItem.rec;
+    var lang = getDisplayLang();
     var book = rec.bookIdx >= 0 ? state.books[rec.bookIdx] : null;
     var displayBookTitle = book ? book.title : (rec.bookTitle || "");
+    var displayBookTitleEn = book ? (book.titleEn || "") : (rec.bookTitleEn || "");
     var row = document.createElement("article");
     row.className = "result-row";
 
@@ -9386,7 +10244,34 @@ html[data-theme="dark"] {
     a.href = rec.href || "#";
 
     var ignoreDia = state.lastQueryMeta ? state.lastQueryMeta.ignoreDiacritics : document.getElementById("ch").checked;
-    a.innerHTML = highlightRawText(rec.raw, matchItem.highlightRegs, state.lastFilterRegs, ignoreDia);
+    var urTopicText = rec.topic || rec.raw || "";
+    var enTopicText = rec.topicEn || "";
+    var hasSeparateEn = Boolean(enTopicText && rec.kind !== "video");
+    var titleHtml = "";
+
+    if (lang === "en" && hasSeparateEn) {
+      titleHtml = "<span class=\"result-primary-en\" dir=\"ltr\" lang=\"en\">" +
+        highlightRawText(enTopicText, matchItem.highlightRegs, state.lastFilterRegs, true) + "</span>";
+      if (urTopicText) {
+        titleHtml += "<span class=\"result-secondary-ur\" dir=\"rtl\" lang=\"ur\">" +
+          highlightRawText(urTopicText, matchItem.highlightRegs, state.lastFilterRegs, ignoreDia) + "</span>";
+      }
+    } else if (lang === "both" && hasSeparateEn) {
+      if (urTopicText) {
+        titleHtml = "<span class=\"result-primary-ur\" dir=\"rtl\" lang=\"ur\">" +
+          highlightRawText(urTopicText, matchItem.highlightRegs, state.lastFilterRegs, ignoreDia) + "</span>";
+      }
+      titleHtml += "<span class=\"result-secondary-en\" dir=\"ltr\" lang=\"en\">" +
+        highlightRawText(enTopicText, matchItem.highlightRegs, state.lastFilterRegs, true) + "</span>";
+    } else if (!urTopicText && hasSeparateEn) {
+      titleHtml = "<span class=\"result-primary-en\" dir=\"ltr\" lang=\"en\">" +
+        highlightRawText(enTopicText, matchItem.highlightRegs, state.lastFilterRegs, true) + "</span>";
+    } else {
+      titleHtml = "<span class=\"result-primary-ur\" dir=\"rtl\" lang=\"ur\">" +
+        highlightRawText(rec.kind === "video" ? rec.raw : (urTopicText || rec.raw), matchItem.highlightRegs, state.lastFilterRegs, ignoreDia) + "</span>";
+    }
+
+    a.innerHTML = titleHtml;
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
       openResourceViewer(rec, matchItem.highlightRegs);
@@ -9397,7 +10282,7 @@ html[data-theme="dark"] {
     if (matchItem.snippet) {
       var snipDiv = document.createElement("div");
       snipDiv.className = "qa-snippet";
-      snipDiv.innerHTML = (matchItem.matchWhere ? "<span class=\"kind-badge qa\" style=\"margin-left:6px;\">" + escapeHtml(matchItem.matchWhere) + "</span>" : "") +
+      snipDiv.innerHTML = (matchItem.matchWhere ? "<span class=\"kind-badge qa\" style=\"margin-inline-end:6px;\">" + escapeHtml(matchItem.matchWhere) + "</span>" : "") +
         highlightRawText(matchItem.snippet, matchItem.highlightRegs, state.lastFilterRegs, ignoreDia);
       body.appendChild(snipDiv);
     }
@@ -9407,27 +10292,48 @@ html[data-theme="dark"] {
 
     var source = document.createElement("div");
     source.className = "result-source";
+
+    if (matchItem.hitMode && state.lastQueryMeta && state.lastQueryMeta.hasLatin) {
+      var mBadge = document.createElement("span");
+      if (matchItem.hitMode === "both") {
+        mBadge.className = "match-badge bilingual-hit";
+        mBadge.textContent = "EN + UR";
+        mBadge.title = lang === "en" ? "Matched both English & Urdu" : "انگریزی اور اردو دونوں میں مطابقت";
+        source.appendChild(mBadge);
+      } else if (matchItem.hitMode === "en") {
+        mBadge.className = "match-badge en-hit";
+        mBadge.textContent = "EN";
+        mBadge.title = lang === "en" ? "Direct English match" : "براہِ راست انگریزی مطابقت";
+        source.appendChild(mBadge);
+      } else if (matchItem.hitMode === "tr") {
+        mBadge.className = "match-badge tr-hit";
+        mBadge.textContent = lang === "en" ? "UR match" : "ترجمہ";
+        mBadge.title = lang === "en" ? "Matched via Urdu translation" : "اردو ترجمہ سے مطابقت";
+        source.appendChild(mBadge);
+      }
+    }
+
     if (rec.kind === "qa") {
       var qaBadge = document.createElement("span");
       qaBadge.className = "kind-badge qa";
-      qaBadge.textContent = "سوال و جواب";
+      qaBadge.textContent = lang === "en" ? "Q&A" : "سوال و جواب";
       source.appendChild(qaBadge);
       var mediaBadge = document.createElement("span");
       mediaBadge.className = rec.hasPdf ? "kind-badge pdf" : "kind-badge unicode";
-      mediaBadge.textContent = rec.hasPdf ? "PDF + یونیکوڈ" : "یونیکوڈ";
+      mediaBadge.textContent = rec.hasPdf ? (lang === "en" ? "PDF + Text" : "PDF + یونیکوڈ") : (lang === "en" ? "Unicode" : "یونیکوڈ");
       source.appendChild(mediaBadge);
     }
     if (rec.kind === "video") {
       var vidBadge = document.createElement("span");
       vidBadge.className = "kind-badge video";
-      vidBadge.textContent = "یوٹیوب ویڈیو";
+      vidBadge.textContent = lang === "en" ? "Video" : "یوٹیوب ویڈیو";
       source.appendChild(vidBadge);
       if (rec.videoChannel) {
         var chTag = document.createElement("button");
         chTag.type = "button";
         chTag.className = "video-meta-btn";
         chTag.textContent = rec.videoChannel;
-        chTag.title = "اس چینل کے تمام ویڈیوز دیکھیں";
+        chTag.title = lang === "en" ? "Filter by this channel" : "اس چینل کے تمام ویڈیوز دیکھیں";
         chTag.addEventListener("click", function () {
           openVideosFiltered({ channel: rec.videoChannel });
         });
@@ -9438,7 +10344,7 @@ html[data-theme="dark"] {
         scTag.type = "button";
         scTag.className = "video-meta-btn";
         scTag.textContent = rec.videoScholar;
-        scTag.title = "اس مفتی کے تمام ویڈیوز دیکھیں";
+        scTag.title = lang === "en" ? "Filter by this scholar" : "اس مفتی کے تمام ویڈیوز دیکھیں";
         scTag.addEventListener("click", function () {
           openVideosFiltered({ scholar: rec.videoScholar });
         });
@@ -9448,28 +10354,34 @@ html[data-theme="dark"] {
         var tTag = document.createElement("span");
         tTag.className = "video-time-tag";
         tTag.textContent = "⏱ " + formatVideoTime(rec.videoStart);
-        tTag.title = "یہ ویڈیو براہِ راست اس وقت سے شروع ہوگی";
+        tTag.title = lang === "en" ? "Starts at this timestamp" : "یہ ویڈیو براہِ راست اس وقت سے شروع ہوگی";
         source.appendChild(tTag);
       }
       if (rec.videoClip) {
         var clipTag = document.createElement("span");
         clipTag.className = "page-tag";
-        clipTag.textContent = "کلپ " + rec.videoClip;
+        clipTag.textContent = (lang === "en" ? "Clip " : "کلپ ") + rec.videoClip;
         source.appendChild(clipTag);
       }
       if (!isVideoOnline()) {
         var netTag = document.createElement("span");
         netTag.className = "video-net-tag";
-        netTag.textContent = "انٹرنیٹ درکار";
+        netTag.textContent = lang === "en" ? "Internet required" : "انٹرنیٹ درکار";
         source.appendChild(netTag);
       }
     }
-    if (displayBookTitle && rec.kind !== "video") {
+    if ((displayBookTitle || displayBookTitleEn) && rec.kind !== "video") {
       var bookBtn = document.createElement("button");
       bookBtn.type = "button";
       bookBtn.className = "book-link-btn";
-      bookBtn.textContent = displayBookTitle;
-      bookBtn.title = "صرف اس کتاب کے نتائج دیکھیں";
+      if (lang === "en" && displayBookTitleEn) {
+        bookBtn.innerHTML = "<span dir=\"ltr\" lang=\"en\">" + escapeHtml(displayBookTitleEn) + "</span>";
+      } else if (lang === "both" && displayBookTitleEn) {
+        bookBtn.innerHTML = "<span dir=\"rtl\" lang=\"ur\">" + escapeHtml(displayBookTitle) + "</span> <span class=\"result-meta-en\">· " + escapeHtml(displayBookTitleEn) + "</span>";
+      } else {
+        bookBtn.textContent = displayBookTitle || displayBookTitleEn;
+      }
+      bookBtn.title = lang === "en" ? "Filter results to this book" : "صرف اس کتاب کے نتائج دیکھیں";
       bookBtn.addEventListener("click", function () {
         state.activeBookIdx = resolveRecBookIdx(rec);
         renderActiveFiltersBar();
@@ -9480,7 +10392,7 @@ html[data-theme="dark"] {
     if (rec.page > 0) {
       var pg = document.createElement("span");
       pg.className = "page-tag";
-      pg.textContent = "صفحہ " + rec.page;
+      pg.textContent = (lang === "en" ? "p. " : "صفحہ ") + rec.page;
       source.appendChild(pg);
     }
     if (book && book.pdf && state.lastQueryMeta && state.lastQueryMeta.useEnglishDirect) {
@@ -9497,14 +10409,14 @@ html[data-theme="dark"] {
     openBtn.type = "button";
     openBtn.className = "row-action-btn";
     if (rec.kind === "qa") {
-      openBtn.textContent = "پڑھیں";
-      openBtn.title = "مکمل سوال و جواب اور یونیکوڈ متن پڑھیں";
+      openBtn.textContent = uiText("actRead");
+      openBtn.title = lang === "en" ? "Read full Q&A" : "مکمل سوال و جواب اور یونیکوڈ متن پڑھیں";
     } else if (rec.kind === "video") {
-      openBtn.textContent = "دیکھیں";
-      openBtn.title = "یوٹیوب پر یہ فتوی ویڈیو کھولیں";
+      openBtn.textContent = uiText("actWatch");
+      openBtn.title = lang === "en" ? "Play fatwa video" : "یوٹیوب پر یہ فتوی ویڈیو کھولیں";
     } else {
-      openBtn.textContent = "کھولیں";
-      openBtn.title = "اس مسئلے کا متعلقہ PDF صفحہ کھولیں";
+      openBtn.textContent = uiText("actOpen");
+      openBtn.title = lang === "en" ? "Open PDF page" : "اس مسئلے کا متعلقہ PDF صفحہ کھولیں";
     }
     openBtn.addEventListener("click", function () { openResourceViewer(rec, matchItem.highlightRegs); });
     actions.appendChild(openBtn);
@@ -9516,7 +10428,7 @@ html[data-theme="dark"] {
       ytBtn.target = "_blank";
       ytBtn.rel = "noopener";
       ytBtn.textContent = "YouTube";
-      ytBtn.title = "یوٹیوب پر اصل ویڈیو کھولیں";
+      ytBtn.title = lang === "en" ? "Open on YouTube" : "یوٹیوب پر اصل ویڈیو کھولیں";
       actions.appendChild(ytBtn);
     }
 
@@ -9525,15 +10437,15 @@ html[data-theme="dark"] {
       pdfOpenBtn.type = "button";
       pdfOpenBtn.className = "row-action-btn";
       pdfOpenBtn.textContent = "PDF";
-      pdfOpenBtn.title = "اس سوال کا متعلقہ PDF / گوگل ڈرائیو صفحہ کھولیں";
+      pdfOpenBtn.title = lang === "en" ? "Open linked PDF page" : "اس سوال کا متعلقہ PDF / گوگل ڈرائیو صفحہ کھولیں";
       pdfOpenBtn.addEventListener("click", function () { openPdfModalForRecord(rec); });
       actions.appendChild(pdfOpenBtn);
     } else if (rec.kind !== "qa" && book && book.mjbId && book.hasText) {
       var uniBtn = document.createElement("button");
       uniBtn.type = "button";
       uniBtn.className = "row-action-btn";
-      uniBtn.textContent = "متن";
-      uniBtn.title = "اس صفحے کا یونیکوڈ متن پڑھیں";
+      uniBtn.textContent = lang === "en" ? "Text" : "متن";
+      uniBtn.title = lang === "en" ? "Read Unicode text" : "اس صفحے کا یونیکوڈ متن پڑھیں";
       uniBtn.addEventListener("click", function () {
         openMjbBookReader(book.mjbId, rec.page || 1, matchItem.highlightRegs);
       });
@@ -9545,8 +10457,8 @@ html[data-theme="dark"] {
       var tocBtn = document.createElement("button");
       tocBtn.type = "button";
       tocBtn.className = "row-action-btn";
-      tocBtn.textContent = "فہرست";
-      tocBtn.title = "اس کتاب کی مکمل فہرستِ ابواب اور اس صفحے کا مقام دیکھیں";
+      tocBtn.textContent = uiText("actToc");
+      tocBtn.title = lang === "en" ? "Open book table of contents" : "اس کتاب کی مکمل فہرستِ ابواب اور اس صفحے کا مقام دیکھیں";
       tocBtn.addEventListener("click", function () { openBookTocModal(tocBookIdx, rec.page); });
       actions.appendChild(tocBtn);
     }
@@ -9554,21 +10466,23 @@ html[data-theme="dark"] {
     var copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "row-action-btn";
-    copyBtn.textContent = "حوالہ کاپی";
-    copyBtn.title = "فتویٰ کا عنوان، کتاب کا نام اور صفحہ نمبر بطور حوالہ کاپی کریں";
+    copyBtn.textContent = uiText("actCite");
+    copyBtn.title = lang === "en" ? "Copy bilingual citation" : "فتویٰ کا عنوان، کتاب کا نام اور صفحہ نمبر بطور حوالہ کاپی کریں";
     copyBtn.addEventListener("click", function () {
-      copyCitation(rec, displayBookTitle);
+      copyCitation(rec, displayBookTitle, displayBookTitleEn);
     });
     actions.appendChild(copyBtn);
 
     var shareBtn = document.createElement("button");
     shareBtn.type = "button";
     shareBtn.className = "row-action-btn";
-    shareBtn.textContent = "شیئر";
-    shareBtn.title = "اس مسئلے کا حوالہ واٹس ایپ یا دیگر ایپس پر شیئر کریں";
+    shareBtn.textContent = uiText("actShare");
+    shareBtn.title = lang === "en" ? "Share citation" : "اس مسئلے کا حوالہ واٹس ایپ یا دیگر ایپس پر شیئر کریں";
     shareBtn.addEventListener("click", function () {
-      var cite = "📖 " + rec.topic + "\n📚 " + (displayBookTitle || rec.bookTitle || "") + (rec.page ? (" — صفحہ " + rec.page) : "");
-      shareTextNativeOrWhatsApp(rec.topic, cite, "");
+      var pgStr = rec.page ? ((lang === "en" ? " — p. " : " — صفحہ ") + rec.page) : "";
+      var cite = "📖 " + (rec.topic || "") + (rec.topicEn ? ("\n   " + rec.topicEn) : "") +
+        "\n📚 " + (displayBookTitle || "") + (displayBookTitleEn ? (" · " + displayBookTitleEn) : "") + pgStr;
+      shareTextNativeOrWhatsApp(lang === "en" && rec.topicEn ? rec.topicEn : rec.topic, cite, "");
     });
     actions.appendChild(shareBtn);
 
@@ -9577,8 +10491,8 @@ html[data-theme="dark"] {
     bmBtn.setAttribute("data-bm-rec-id", String(rec.id));
     bmBtn.setAttribute("data-bm-key", rec.qaId ? ("qa:" + rec.qaId) : String(rec.id));
     bmBtn.className = "row-action-btn" + (isBookmarked(rec) ? " bookmarked" : "");
-    bmBtn.textContent = isBookmarked(rec) ? "★ محفوظ" : "☆ بک مارک";
-    bmBtn.title = "اس مسئلے کو بعد میں مطالعہ کے لیے بک مارکس میں محفوظ کریں یا ہٹائیں";
+    bmBtn.textContent = isBookmarked(rec) ? uiText("actSaved") : uiText("actBookmark");
+    bmBtn.title = lang === "en" ? "Save or remove bookmark" : "اس مسئلے کو بعد میں مطالعہ کے لیے بک مارکس میں محفوظ کریں یا ہٹائیں";
     bmBtn.addEventListener("click", function () {
       toggleBookmark(rec);
     });
@@ -9615,8 +10529,12 @@ html[data-theme="dark"] {
         var row = document.createElement("div");
         row.className = "toc-row" + (entry.page === page ? " highlight-page" : "");
         var left = document.createElement("div");
-        var badge = entry.kind === "qa" ? "<span class=\"kind-badge qa\" style=\"margin-left:4px;\">سوال</span> " : "";
-        left.innerHTML = badge + "<span>" + escapeHtml(entry.topic) + "</span>" + (entry.page ? " <span class=\"count-tag\">ص " + entry.page + "</span>" : "");
+        var badge = entry.kind === "qa" ? "<span class=\"kind-badge qa\" style=\"margin-inline-end:4px;\">سوال</span> " : "";
+        var langPdf = getDisplayLang();
+        var topicMain = (langPdf === "en" && entry.topicEn) ? entry.topicEn : (entry.topic || entry.topicEn || "");
+        var topicSub = (langPdf === "both" && entry.topic && entry.topicEn) ? "<span class=\"toc-en-sub\" dir=\"ltr\" lang=\"en\">" + escapeHtml(entry.topicEn) + "</span>" :
+          ((langPdf === "en" && entry.topicEn && entry.topic) ? "<span class=\"toc-en-sub\" dir=\"rtl\" lang=\"ur\" style=\"text-align:right;\">" + escapeHtml(entry.topic) + "</span>" : "");
+        left.innerHTML = badge + "<span>" + escapeHtml(topicMain) + "</span>" + (entry.page ? " <span class=\"count-tag\">" + (langPdf === "en" ? "p. " : "ص ") + entry.page + "</span>" : "") + topicSub;
         var goBtn = document.createElement("button");
         goBtn.type = "button";
         goBtn.className = "btn btn-sm";
@@ -11065,7 +11983,7 @@ html[data-theme="dark"] {
         bindAlternatives(container);
         return;
       }
-      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">کوئی نتیجہ نہیں ملا</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">الفاظ تبدیل کریں، مترادفات آن کریں، یا اعراب/ترتیب نظرانداز آپشن آزمائیں۔</p>" + buildAlternativesHtml() + "</div>";
+      container.innerHTML = "<div class=\"empty-state\"><p style=\"margin:0;font-size:1.25rem;font-weight:700;\">" + escapeHtml(uiText("noResults")) + "</p><p style=\"color:var(--muted);margin:6px 0 0;font-size:0.95rem;\">" + escapeHtml(uiText("noResultsHint")) + "</p>" + buildAlternativesHtml() + "</div>";
       bindAlternatives(container);
       return;
     }
@@ -11092,7 +12010,7 @@ html[data-theme="dark"] {
       moreBtn.type = "button";
       moreBtn.id = "more";
       moreBtn.className = "btn primary";
-      moreBtn.textContent = "مزید دکھایئے (" + state.renderedCount + " / " + total + ")";
+      moreBtn.textContent = uiText("moreBtn")(state.renderedCount, total);
       moreBtn.addEventListener("click", function () {
         renderResultsPage(false);
       });
@@ -11113,10 +12031,13 @@ html[data-theme="dark"] {
     } else if (mode === "default") {
       state.filteredMatches.sort(function (a, b) { return a.rec.id - b.rec.id; });
     } else if (mode === "book") {
+      var sortLang = getDisplayLang();
       state.filteredMatches.sort(function (a, b) {
-        var ba = (a.rec.bookIdx >= 0 && state.books[a.rec.bookIdx]) ? state.books[a.rec.bookIdx].title : (a.rec.bookTitle || "");
-        var bb = (b.rec.bookIdx >= 0 && state.books[b.rec.bookIdx]) ? state.books[b.rec.bookIdx].title : (b.rec.bookTitle || "");
-        var cmp = ba.localeCompare(bb, "ur");
+        var bka = (a.rec.bookIdx >= 0 && state.books[a.rec.bookIdx]) ? state.books[a.rec.bookIdx] : null;
+        var bkb = (b.rec.bookIdx >= 0 && state.books[b.rec.bookIdx]) ? state.books[b.rec.bookIdx] : null;
+        var ba = sortLang === "en" ? ((bka && bka.titleEn) || a.rec.bookTitleEn || (bka ? bka.title : a.rec.bookTitle) || "") : ((bka ? bka.title : a.rec.bookTitle) || "");
+        var bb = sortLang === "en" ? ((bkb && bkb.titleEn) || b.rec.bookTitleEn || (bkb ? bkb.title : b.rec.bookTitle) || "") : ((bkb ? bkb.title : b.rec.bookTitle) || "");
+        var cmp = ba.localeCompare(bb, sortLang === "en" ? "en" : "ur");
         return cmp !== 0 ? cmp : a.rec.page - b.rec.page;
       });
     } else if (mode === "page") {
@@ -11262,19 +12183,6 @@ html[data-theme="dark"] {
     state.filteredMatches = matches.slice();
     state.lastFilterRegs = null;
 
-    var metaText = elapsed + " ms" + (fromCache ? " • کیش" : "");
-    if (spec.translatedFrom) {
-      metaText += " • ترجمہ: " + spec.translatedFrom;
-    }
-    if (spec.untranslatedWords && spec.untranslatedWords.length) {
-      metaText += " • ترجمہ نہیں ہوا: " + spec.untranslatedWords.join(", ");
-    }
-    if (spec.matchNone) {
-      metaText = "انگریزی الفاظ کا اردو ترجمہ نہیں ملا" +
-        (spec.untranslatedWords && spec.untranslatedWords.length ? (": " + spec.untranslatedWords.join(", ")) : "") +
-        " — 'انگریزی سرچ' آن کریں یا اردو میں تلاش کریں";
-    }
-
     var filterInput = document.getElementById("txtR");
     filterInput.disabled = matches.length === 0;
     if (matches.length === 0) filterInput.value = "";
@@ -11298,13 +12206,43 @@ html[data-theme="dark"] {
         if (state.suggestHistory.length > 12) state.suggestHistory.shift();
       }
     }
-    document.getElementById("queryMeta").textContent = metaText;
+    var metaEl = document.getElementById("queryMeta");
+    var langMeta = getDisplayLang();
+    var metaParts = ["<span>" + elapsed + " ms" + (fromCache ? (langMeta === "en" ? " • cached" : " • کیش") : "") + "</span>"];
+    if (spec.bilingualMode && spec.translatedFrom) {
+      metaParts.push("<span class=\"query-chip\">EN + UR: \"" + escapeHtml(spec.originalQuery) + "\" + <span dir=\"rtl\">" + escapeHtml(spec.translatedFrom) + "</span></span>");
+      metaParts.push("<button type=\"button\" class=\"query-chip-btn\" id=\"metaSwitchEngOnly\">" + (langMeta === "en" ? "Exact EN only" : "صرف انگریزی") + "</button>");
+    } else if (spec.useEnglishDirect && spec.hasLatin) {
+      metaParts.push("<span class=\"query-chip\">" + (langMeta === "en" ? "EN/PDF direct mode" : "براہِ راست انگریزی/PDF") + "</span>");
+      metaParts.push("<button type=\"button\" class=\"query-chip-btn\" id=\"metaSwitchBilingual\">" + (langMeta === "en" ? "Search bilingual" : "دو لسانی تلاش") + "</button>");
+    }
+    metaEl.innerHTML = "<span class=\"bilingual-meta-bar\">" + metaParts.join("") + "</span>";
+    var swEnBtn = document.getElementById("metaSwitchEngOnly");
+    if (swEnBtn) {
+      swEnBtn.addEventListener("click", function () {
+        document.getElementById("engsrch").checked = true;
+        document.getElementById("dpsrch").checked = false;
+        saveTogglesState();
+        syncCheckboxStyles();
+        rns2();
+      });
+    }
+    var swBiBtn = document.getElementById("metaSwitchBilingual");
+    if (swBiBtn) {
+      swBiBtn.addEventListener("click", function () {
+        document.getElementById("engsrch").checked = false;
+        document.getElementById("dpsrch").checked = true;
+        saveTogglesState();
+        syncCheckboxStyles();
+        rns2();
+      });
+    }
 
     if (filterInput.value.trim() && matches.length > 0) {
       rns3();
     } else {
       sortFilteredMatches();
-      document.getElementById("cnt").textContent = "Total Result: " + state.filteredMatches.length;
+      document.getElementById("cnt").textContent = uiText("resultsCount")(state.filteredMatches.length);
       renderResultsPage(true);
     }
   }
@@ -11394,10 +12332,10 @@ html[data-theme="dark"] {
     stats.className = "stats-strip";
     var engCount = Object.keys(state.engSingleMap).length + state.engPhrases.length;
     var statItems = [
-      { id: "homeRecCountStat", v: totalAvailable.toLocaleString(), l: "کل فتاویٰ و مسائل" },
-      { id: "homeBookCountStat", v: state.indexDone ? state.books.length.toLocaleString() : "620+", l: "مستند کتبِ فقہ" },
-      { id: "", v: (state.synonymIndex ? state.synonymIndex.terms.length : state.synonymGroups.length).toLocaleString(), l: "اردو مترادف الفاظ" },
-      { id: "", v: engCount.toLocaleString() + "+", l: "انگریزی تا اردو اصطلاحات" }
+      { id: "homeRecCountStat", v: totalAvailable.toLocaleString(), l: uiText("statRecs") },
+      { id: "homeBookCountStat", v: state.indexDone ? state.books.length.toLocaleString() : "620+", l: uiText("statBooks") },
+      { id: "", v: (state.synonymIndex ? state.synonymIndex.terms.length : state.synonymGroups.length).toLocaleString(), l: uiText("statSyns") },
+      { id: "", v: engCount.toLocaleString() + "+", l: uiText("statEng") }
     ];
     for (var st = 0; st < statItems.length; st++) {
       var cell = document.createElement("div");
@@ -11446,23 +12384,30 @@ html[data-theme="dark"] {
 
     var topBox = document.createElement("div");
     topBox.className = "empty-state";
-    topBox.innerHTML = "<div style=\"font-weight:700;color:var(--text);font-size:1.05rem;\">مقبول فقہی موضوعات سے فوری تلاش</div>";
+    topBox.innerHTML = "<div style=\"font-weight:700;color:var(--text);font-size:1.05rem;\">" + escapeHtml(uiText("starterTitle")) + "</div>";
     var grid = document.createElement("div");
     grid.className = "starter-topics";
-    for (var s = 0; s < STARTER_TOPICS.length; s++) {
-      (function (term) {
+    var curHomeLang = getDisplayLang();
+    for (var s = 0; s < BILINGUAL_STARTER_TOPICS.length; s++) {
+      (function (item) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "starter-chip";
-        b.textContent = term;
-        b.title = "اس موضوع پر فتاویٰ و فقہی مسائل فوری تلاش کریں";
+        if (curHomeLang === "en") {
+          b.textContent = item.en;
+        } else if (curHomeLang === "both") {
+          b.innerHTML = "<span>" + escapeHtml(item.ur) + "</span><span class=\"starter-chip-en\">" + escapeHtml(item.en) + "</span>";
+        } else {
+          b.textContent = item.ur;
+        }
+        b.title = item.ur + " · " + item.en;
         b.addEventListener("click", function () {
-          document.getElementById("txt").value = term;
+          document.getElementById("txt").value = curHomeLang === "ur" ? item.ur : item.q;
           rns2();
           searchTT();
         });
         grid.appendChild(b);
-      })(STARTER_TOPICS[s]);
+      })(BILINGUAL_STARTER_TOPICS[s]);
     }
     topBox.appendChild(grid);
     container.appendChild(topBox);
@@ -11470,12 +12415,12 @@ html[data-theme="dark"] {
     var secHead = document.createElement("div");
     secHead.className = "home-section-head";
     var secTitle = document.createElement("span");
-    secTitle.textContent = "منتخب مسائل (Random Highlights)";
+    secTitle.textContent = uiText("randomTitle");
     var shuffleBtn = document.createElement("button");
     shuffleBtn.type = "button";
     shuffleBtn.className = "btn btn-sm";
-    shuffleBtn.textContent = "نئے مسائل دکھائیں";
-    shuffleBtn.title = "مختلف کتب سے مزید نئے منتخب مسائل لوڈ کریں";
+    shuffleBtn.textContent = uiText("shuffleBtn");
+    shuffleBtn.title = uiText("shuffleBtn");
     shuffleBtn.addEventListener("click", window.theRand);
     secHead.appendChild(secTitle);
     secHead.appendChild(shuffleBtn);
@@ -11506,57 +12451,79 @@ html[data-theme="dark"] {
     var out = [];
     var seen = Object.create(null);
 
-    function addSug(text, tag) {
-      if (out.length >= 8) return;
+    function addSug(text, tag, sub) {
+      if (out.length >= 10) return;
       var k = text.toLowerCase();
       if (k === q.toLowerCase()) return;
       if (seen[k]) return;
       seen[k] = true;
-      out.push({ text: text, tag: tag });
+      out.push({ text: text, tag: tag, sub: sub || "" });
     }
+
+    var sugLang = getDisplayLang();
+    var hasLatinQ = /[a-zA-Z]/.test(q);
 
     for (var h = 0; h < state.history.length && out.length < 3; h++) {
       if (normalizeText(state.history[h].toLowerCase(), true).indexOf(normQ) !== -1) {
-        addSug(state.history[h], "حالیہ");
+        addSug(state.history[h], sugLang === "en" ? "Recent" : "حالیہ");
       }
     }
 
-    for (var s = 0; s < STARTER_TOPICS.length; s++) {
-      if (normalizeText(STARTER_TOPICS[s], true).indexOf(normQ) !== -1) {
-        addSug(STARTER_TOPICS[s], "موضوع");
+    if (normQ.length >= 2 && state.books.length > 0) {
+      var bookHits = 0;
+      for (var bkIdx = 0; bkIdx < state.books.length && bookHits < 2; bkIdx++) {
+        var bItem = state.books[bkIdx];
+        if (!bItem || (!bItem.titleNorm && !bItem.titleEnNorm)) continue;
+        var matchUr = bItem.titleNorm && bItem.titleNorm.indexOf(normQ) !== -1;
+        var matchEn = bItem.titleEnNorm && bItem.titleEnNorm.indexOf(normQ) !== -1;
+        if (matchUr || matchEn) {
+          var mainBk = (hasLatinQ || sugLang === "en") && bItem.titleEn ? bItem.titleEn : bItem.title;
+          var subBk = (hasLatinQ || sugLang === "en") ? bItem.title : (bItem.titleEn || "");
+          addSug(mainBk, sugLang === "en" ? "Book" : "کتاب", subBk !== mainBk ? subBk : "");
+          bookHits++;
+        }
       }
     }
 
-    if (/[a-zA-Z]/.test(q)) {
+    for (var bs = 0; bs < BILINGUAL_STARTER_TOPICS.length; bs++) {
+      var stItem = BILINGUAL_STARTER_TOPICS[bs];
+      if (normalizeText(stItem.ur, true).indexOf(normQ) !== -1 || stItem.en.toLowerCase().indexOf(normQ) !== -1) {
+        var stMain = hasLatinQ || sugLang === "en" ? stItem.en : stItem.ur;
+        var stSub = hasLatinQ || sugLang === "en" ? stItem.ur : stItem.en;
+        addSug(stMain, sugLang === "en" ? "Topic" : "موضوع", stSub);
+      }
+    }
+
+    if (hasLatinQ) {
       var engEntries = state.engNormEntries || [];
-      for (var pass = 0; pass < 2 && out.length < 8; pass++) {
-        for (var e = 0; e < engEntries.length && out.length < 8; e++) {
+      for (var pass = 0; pass < 2 && out.length < 10; pass++) {
+        for (var e = 0; e < engEntries.length && out.length < 10; e++) {
           var entry = engEntries[e];
           var at = entry.norm.indexOf(normQ);
           if (at === -1) continue;
           if (pass === 0 && at !== 0) continue;
           if (pass === 1 && at === 0) continue;
-          addSug(entry.text, entry.tag);
+          addSug(entry.text, entry.tag, "");
         }
       }
     } else {
       var synGroups = state.synNormGroups || [];
-      for (var g = 0; g < synGroups.length && out.length < 8; g++) {
+      for (var g = 0; g < synGroups.length && out.length < 10; g++) {
         var grp = synGroups[g];
         for (var m = 0; m < grp.length; m++) {
           if (grp[m].norm.indexOf(normQ) !== -1) {
-            addSug(grp[m].text, "مترادف");
+            addSug(grp[m].text, sugLang === "en" ? "Synonym" : "مترادف");
             break;
           }
         }
       }
     }
 
-    if (out.length < 8 && q.length >= 3) {
-      if (/[a-zA-Z]/.test(q)) {
+    if (out.length < 10 && q.length >= 3) {
+      if (hasLatinQ) {
         var trSug = translateEnglishQuery(q);
         if (trSug && trSug.translated && trSug.text && /[\u0600-\u06FF]/.test(trSug.text)) {
-          addSug(trSug.text, "اردو ترجمہ");
+          addSug(trSug.text, sugLang === "en" ? "Urdu" : "اردو ترجمہ");
         }
         var qRuns = queryWordRuns(q);
         var lastLatin = null;
@@ -11567,9 +12534,9 @@ html[data-theme="dark"] {
           }
         }
         if (lastLatin) {
-          var enFix = fuzzyEnglishWord(lastLatin.text);
+          var enFix = fuzzyEnglishWord(lastLatin.text) || fuzzyCorrectEnglishCorpusToken(lastLatin.text, true);
           if (enFix) {
-            addSug(q.slice(0, lastLatin.start) + enFix + q.slice(lastLatin.end), "کیا آپ نے یہ لکھا؟");
+            addSug(q.slice(0, lastLatin.start) + enFix + q.slice(lastLatin.end), sugLang === "en" ? "Did you mean?" : "کیا آپ نے یہ لکھا؟");
           }
         }
       } else {
@@ -11614,7 +12581,8 @@ html[data-theme="dark"] {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "suggestion-item";
-        btn.innerHTML = "<span>" + escapeHtml(item.text) + "</span><span class=\"suggestion-tag\">" + escapeHtml(item.tag) + "</span>";
+        var subHtml = item.sub ? "<span class=\"suggestion-sub\">" + escapeHtml(item.sub) + "</span>" : "";
+        btn.innerHTML = "<span class=\"suggestion-main\"><span dir=\"auto\">" + escapeHtml(item.text) + "</span>" + subHtml + "</span><span class=\"suggestion-tag\">" + escapeHtml(item.tag) + "</span>";
         btn.addEventListener("mousedown", function (ev) {
           ev.preventDefault();
           txtEl.value = item.text;
@@ -11769,9 +12737,9 @@ html[data-theme="dark"] {
     state.isLoading = true;
     showError("");
     showFirstLoadOverlay("فتاویٰ و فقہ ڈیٹابیس لوڈ ہو رہا ہے", "انتظار فرمائیں، یہ لوڈنگ صرف پہلی بار ہوگی");
-    updateLoadProgress(0, 0, 41601935);
+    updateLoadProgress(0, 0, 61786136);
 
-    var fallbackTotal = 41601935;
+    var fallbackTotal = 61786136;
     var maxPctSeen = 0;
     var xhr = new window.XMLHttpRequest();
     xhr.open("GET", "data.AM", true);
@@ -11861,10 +12829,10 @@ html[data-theme="dark"] {
     state.isLoading = false;
     hideFirstLoadOverlay();
     var txtInput = document.getElementById("txt");
-    txtInput.placeholder = "فتاویٰ و فقہ میں تلاش کریں (مثال: نماز، زکوۃ، فر۔ض، zakat on gold)...";
+    txtInput.placeholder = uiText("placeholder");
     if (saveToCache && mainStore) {
       mainStore.setItem("QuranData", rawData).then(function () {
-        localStorage.setItem("maktabatullah_db", "3");
+        localStorage.setItem("maktabatullah_db", "4");
       }).catch(function () {});
     }
 
@@ -11899,28 +12867,16 @@ html[data-theme="dark"] {
 
   function initData() {
     var dbState = localStorage.getItem("maktabatullah_db");
-    if (!dbState || dbState === "2") {
+    if (!dbState || dbState === "2" || dbState === "3") {
       fetchMainData();
       return;
     }
     showFirstLoadOverlay("ڈیٹابیس تیار ہو رہا ہے", "مقامی کیش سے ڈیٹابیس لوڈ ہو رہا ہے...");
     var mainRead = mainStore ? mainStore.getItem("QuranData") : Promise.resolve(null);
     mainRead.then(function (value) {
-      if (typeof value === "string" && value.trim().length > 0) {
+      if (typeof value === "string" && value.trim().length > 0 && value.indexOf(" | ") !== -1) {
         onCorpusReady(value, false);
         return;
-      }
-      var legacyMarker = null;
-      try { legacyMarker = localStorage.getItem("db"); } catch (e) {}
-      if (legacyMarker === "3" && typeof localforage !== "undefined") {
-        return localforage.getItem("QuranData").then(function (legacyValue) {
-          if (typeof legacyValue === "string" && legacyValue.trim().length > 0) {
-            if (mainStore) mainStore.setItem("QuranData", legacyValue).catch(function () {});
-            onCorpusReady(legacyValue, false);
-          } else {
-            fetchMainData();
-          }
-        });
       }
       fetchMainData();
     }).catch(function () {
@@ -12046,11 +13002,16 @@ html[data-theme="dark"] {
     var listEl = document.getElementById("booksDirList");
     listEl.innerHTML = "";
 
+    var bkLang = getDisplayLang();
     var booksCopy = state.books.slice();
     if (sortMode === "most") {
       booksCopy.sort(function (a, b) { return b.entries.length - a.entries.length; });
     } else if (sortMode === "least") {
       booksCopy.sort(function (a, b) { return a.entries.length - b.entries.length; });
+    } else if (bkLang === "en") {
+      booksCopy.sort(function (a, b) {
+        return (a.titleEn || a.title || "").localeCompare(b.titleEn || b.title || "", "en");
+      });
     }
 
     var frag = document.createDocumentFragment();
@@ -12063,7 +13024,10 @@ html[data-theme="dark"] {
       if (srcFilter === "unicode" && bk.pdf) continue;
       if (srcFilter === "qa" && !(bk.qaCount > 0)) continue;
       if (query) {
-        var hay = normalizeText((bk.title + " " + (bk.author || "")).toLowerCase(), true) + " " + (bk.pdf || "").toLowerCase() + " " + (bk.mjbId || "");
+        var hay = (bk.titleNorm || normalizeText((bk.title || "").toLowerCase(), true)) + " " +
+          (bk.titleEnNorm || normalizeText((bk.titleEn || "").toLowerCase(), true)) + " " +
+          normalizeText((bk.author || "").toLowerCase(), true) + " " +
+          (bk.pdf || "").toLowerCase() + " " + (bk.mjbId || "");
         if (hay.indexOf(query) === -1) continue;
       }
       matched++;
@@ -12071,17 +13035,24 @@ html[data-theme="dark"] {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "book-item" + (state.activeTocBookIdx === bookObj.id ? " active" : "");
-        btn.title = "اس کتاب کے تمام ابواب اور عنوانات دائیں طرف دیکھیں";
+        btn.title = bkLang === "en" ? "View chapters and table of contents" : "اس کتاب کے تمام ابواب اور عنوانات دائیں طرف دیکھیں";
+        var mainTitle = (bkLang === "en" && bookObj.titleEn) ? bookObj.titleEn : prettifyBookTitle(bookObj.title, bookObj.pdf);
+        var enSubLine = "";
+        if (bkLang === "both" && bookObj.titleEn) {
+          enSubLine = "<div class=\"book-item-en\" dir=\"ltr\" lang=\"en\">" + escapeHtml(bookObj.titleEn) + "</div>";
+        } else if (bkLang === "en" && bookObj.titleEn && bookObj.title) {
+          enSubLine = "<div style=\"font-size:0.78rem;color:var(--muted);direction:rtl;text-align:right;\">" + escapeHtml(bookObj.title) + "</div>";
+        }
         var subLine = "";
         if (bookObj.pdf) {
-          subLine = "<div style=\"font-family:var(--font-ui);font-size:0.72rem;color:var(--muted);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">" +
+          subLine = "<div style=\"font-family:var(--font-ui);font-size:0.72rem;color:var(--muted);direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">" +
             escapeHtml(bookObj.pdf) + (bookObj.qaCount > 0 ? " • Q&amp;A: " + bookObj.qaCount : "") + "</div>";
         } else {
           subLine = "<div style=\"font-size:0.76rem;color:var(--accent);\">یونیکوڈ کتاب" +
             (bookObj.qaCount > 0 ? " • سوال و جواب: " + bookObj.qaCount : "") +
             (bookObj.author ? " • " + escapeHtml(bookObj.author) : "") + "</div>";
         }
-        btn.innerHTML = "<div style=\"flex:1 1 auto;min-width:0;text-align:right;overflow-wrap:anywhere;\"><div>" + escapeHtml(prettifyBookTitle(bookObj.title, bookObj.pdf)) + "</div>" + subLine +
+        btn.innerHTML = "<div style=\"flex:1 1 auto;min-width:0;text-align:start;overflow-wrap:anywhere;\"><div>" + escapeHtml(mainTitle) + "</div>" + enSubLine + subLine +
           "</div><span class=\"count-tag\">" + (bookObj.entries.length || bookObj.pageCount || 0) + "</span>";
         btn.addEventListener("click", function () {
           renderBookToc(bookObj.id, 0);
@@ -12120,7 +13091,9 @@ html[data-theme="dark"] {
       return;
     }
 
-    titleEl.textContent = prettifyBookTitle(book.title, book.pdf);
+    var tocLang = getDisplayLang();
+    titleEl.textContent = (tocLang === "en" && book.titleEn) ? book.titleEn :
+      ((tocLang === "both" && book.titleEn) ? (prettifyBookTitle(book.title, book.pdf) + " · " + book.titleEn) : prettifyBookTitle(book.title, book.pdf));
     metaEl.textContent = (book.pdf ? book.pdf + " • " : "صرف یونیکوڈ • ") +
       (book.author ? book.author + " • " : "") +
       book.entries.length + " اندراجات" +
@@ -12160,7 +13133,7 @@ html[data-theme="dark"] {
     }
     var tocTypeFilter = (tocTypeEl && tocTypeEl.style.display !== "none") ? tocTypeEl.value : "all";
 
-    var tocFilter = normalizeText(document.getElementById("tocSearchInput").value.trim(), true);
+    var tocFilter = normalizeText(document.getElementById("tocSearchInput").value.trim().toLowerCase(), true);
     var sorted = book.entries.slice().sort(function (a, b) {
       return (a.page - b.page) || (a.id - b.id);
     });
@@ -12191,15 +13164,18 @@ html[data-theme="dark"] {
       var entry = sorted[i];
       if (tocTypeFilter === "am" && entry.kind === "qa") continue;
       if (tocTypeFilter === "qa" && entry.kind !== "qa") continue;
-      if (tocFilter && (entry.topicNorm || entry.norm || "").indexOf(tocFilter) === -1) continue;
+      if (tocFilter && (entry.topicNorm || "").indexOf(tocFilter) === -1 && (entry.topicEnNorm || "").indexOf(tocFilter) === -1 && (entry.norm || "").indexOf(tocFilter) === -1) continue;
       (function (rec) {
         var row = document.createElement("div");
         row.className = "toc-row" + (highlightPage && rec.page === highlightPage ? " highlight-page" : "");
         if (highlightPage && rec.page === highlightPage && !targetRow) targetRow = row;
 
         var left = document.createElement("div");
-        var qTag = rec.kind === "qa" ? "<span class=\"kind-badge qa\" style=\"margin-left:5px;\">سوال و جواب</span>" : "";
-        left.innerHTML = qTag + "<span>" + escapeHtml(rec.topic) + "</span>" + (rec.page ? " <span class=\"count-tag\">ص " + rec.page + "</span>" : "");
+        var qTag = rec.kind === "qa" ? "<span class=\"kind-badge qa\" style=\"margin-inline-end:5px;\">سوال و جواب</span>" : "";
+        var tMain = (tocLang === "en" && rec.topicEn) ? rec.topicEn : (rec.topic || rec.topicEn || "");
+        var tSub = (tocLang === "both" && rec.topic && rec.topicEn) ? "<span class=\"toc-en-sub\" dir=\"ltr\" lang=\"en\">" + escapeHtml(rec.topicEn) + "</span>" :
+          ((tocLang === "en" && rec.topicEn && rec.topic) ? "<span class=\"toc-en-sub\" dir=\"rtl\" lang=\"ur\" style=\"text-align:right;\">" + escapeHtml(rec.topic) + "</span>" : "");
+        left.innerHTML = qTag + "<span>" + escapeHtml(tMain) + "</span>" + (rec.page ? " <span class=\"count-tag\">" + (tocLang === "en" ? "p. " : "ص ") + rec.page + "</span>" : "") + tSub;
 
         var openBtn = document.createElement("button");
         openBtn.type = "button";
@@ -12248,7 +13224,7 @@ html[data-theme="dark"] {
     }).filter(function (item) {
       if (!item.book) return false;
       if (!query) return true;
-      var hay = normalizeText(item.book.title.toLowerCase(), true) + " " + item.book.pdf.toLowerCase();
+      var hay = normalizeText((item.book.title + " " + (item.book.titleEn || "")).toLowerCase(), true) + " " + (item.book.pdf || "").toLowerCase();
       return hay.indexOf(query) !== -1;
     }).sort(function (a, b) {
       return b.count - a.count;
@@ -12267,8 +13243,10 @@ html[data-theme="dark"] {
         row.style.marginBottom = "6px";
 
         var info = document.createElement("div");
-        info.innerHTML = "<strong>" + escapeHtml(item.book.title) + "</strong>" +
-          (item.book.pdf ? " <span class=\"pdf-tag\">" + escapeHtml(item.book.pdf) + "</span>" : "");
+        var bdLang = getDisplayLang();
+        var bdTitle = (bdLang === "en" && item.book.titleEn) ? escapeHtml(item.book.titleEn) :
+          ("<strong>" + escapeHtml(item.book.title) + "</strong>" + (bdLang === "both" && item.book.titleEn ? "<span class=\"toc-en-sub\" dir=\"ltr\" lang=\"en\">" + escapeHtml(item.book.titleEn) + "</span>" : ""));
+        info.innerHTML = bdTitle + (item.book.pdf ? " <span class=\"pdf-tag\">" + escapeHtml(item.book.pdf) + "</span>" : "");
 
         var right = document.createElement("div");
         right.style.display = "flex";
@@ -12327,14 +13305,23 @@ html[data-theme="dark"] {
 
         var title = document.createElement("div");
         title.style.fontWeight = "600";
-        title.textContent = item.raw;
+        var rvLang = getDisplayLang();
+        if (rvLang === "en" && item.rawEn) {
+          title.innerHTML = "<span dir=\"ltr\" lang=\"en\">" + escapeHtml(item.rawEn) + "</span>" +
+            "<span class=\"toc-en-sub\" dir=\"rtl\" lang=\"ur\" style=\"text-align:right;\">" + escapeHtml(item.raw) + "</span>";
+        } else if (rvLang === "both" && item.rawEn) {
+          title.innerHTML = "<span dir=\"rtl\" lang=\"ur\">" + escapeHtml(item.raw) + "</span>" +
+            "<span class=\"toc-en-sub\" dir=\"ltr\" lang=\"en\">" + escapeHtml(item.rawEn) + "</span>";
+        } else {
+          title.textContent = item.raw;
+        }
         body.appendChild(title);
 
         var meta = document.createElement("div");
         meta.className = "bm-meta-row";
-        if (item.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(item.book) + "</span>";
-        if (item.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + escapeHtml(item.page) + "</span>";
-        if (item.viewedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(item.viewedAt).toLocaleDateString("ur-PK")) + "</span>";
+        if (item.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(rvLang === "en" && item.bookEn ? item.bookEn : item.book) + "</span>";
+        if (item.page) meta.innerHTML += "<span class=\"page-tag\">" + (rvLang === "en" ? "p. " : "صفحہ ") + escapeHtml(item.page) + "</span>";
+        if (item.viewedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(item.viewedAt).toLocaleDateString(rvLang === "en" ? "en-US" : "ur-PK")) + "</span>";
         body.appendChild(meta);
 
         var actions = document.createElement("div");
@@ -12379,7 +13366,7 @@ html[data-theme="dark"] {
   }
 
   function renderBookmarksModal() {
-    var query = normalizeText(document.getElementById("bookmarkSearchInput").value.trim(), true);
+    var query = normalizeText(document.getElementById("bookmarkSearchInput").value.trim().toLowerCase(), true);
     var catFilter = document.getElementById("bookmarkCatFilter").value;
     var listEl = document.getElementById("bookmarksList");
     listEl.innerHTML = "";
@@ -12388,7 +13375,7 @@ html[data-theme="dark"] {
       var bmCat = bm.category || "عام";
       if (catFilter !== "all" && bmCat !== catFilter) return false;
       if (!query) return true;
-      var hay = normalizeText((bm.raw || "") + " " + (bm.note || "") + " " + (bm.book || ""), true);
+      var hay = normalizeText(((bm.raw || "") + " " + (bm.rawEn || "") + " " + (bm.note || "") + " " + (bm.book || "") + " " + (bm.bookEn || "")).toLowerCase(), true);
       return hay.indexOf(query) !== -1;
     });
 
@@ -12417,14 +13404,23 @@ html[data-theme="dark"] {
 
         var title = document.createElement("div");
         title.style.fontWeight = "600";
-        title.textContent = bm.raw;
+        var bmLang = getDisplayLang();
+        if (bmLang === "en" && bm.rawEn) {
+          title.innerHTML = "<span dir=\"ltr\" lang=\"en\">" + escapeHtml(bm.rawEn) + "</span>" +
+            "<span class=\"toc-en-sub\" dir=\"rtl\" lang=\"ur\" style=\"text-align:right;\">" + escapeHtml(bm.raw) + "</span>";
+        } else if (bmLang === "both" && bm.rawEn) {
+          title.innerHTML = "<span dir=\"rtl\" lang=\"ur\">" + escapeHtml(bm.raw) + "</span>" +
+            "<span class=\"toc-en-sub\" dir=\"ltr\" lang=\"en\">" + escapeHtml(bm.rawEn) + "</span>";
+        } else {
+          title.textContent = bm.raw;
+        }
         body.appendChild(title);
 
         var meta = document.createElement("div");
         meta.className = "bm-meta-row";
-        if (bm.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(bm.book) + "</span>";
-        if (bm.page) meta.innerHTML += "<span class=\"page-tag\">صفحہ " + escapeHtml(bm.page) + "</span>";
-        if (bm.savedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(bm.savedAt).toLocaleDateString("ur-PK")) + "</span>";
+        if (bm.book) meta.innerHTML += "<span class=\"count-tag\">" + escapeHtml(bmLang === "en" && bm.bookEn ? bm.bookEn : bm.book) + "</span>";
+        if (bm.page) meta.innerHTML += "<span class=\"page-tag\">" + (bmLang === "en" ? "p. " : "صفحہ ") + escapeHtml(bm.page) + "</span>";
+        if (bm.savedAt) meta.innerHTML += "<span>" + escapeHtml(new Date(bm.savedAt).toLocaleDateString(bmLang === "en" ? "en-US" : "ur-PK")) + "</span>";
         body.appendChild(meta);
 
         var controlsRow = document.createElement("div");
@@ -13800,21 +14796,22 @@ html[data-theme="dark"] {
       content = rows.map(function (m, idx) {
         var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
         var tag = (bk && bk.pdf) ? bk.pdf : (m.rec.kind === "qa" ? "Unicode Q&A" : (m.rec.kind === "video" ? ("YouTube: " + (m.rec.videoId || "")) : ""));
-        return (idx + 1) + ". " + m.rec.raw + (tag ? " [" + tag + "]" : "") + (m.snippet ? "\n   " + m.snippet : "");
+        var enLine = m.rec.rawEn ? ("\n   EN: " + m.rec.rawEn) : "";
+        return (idx + 1) + ". " + m.rec.raw + (tag ? " [" + tag + "]" : "") + enLine + (m.snippet ? "\n   " + m.snippet : "");
       }).join("\n");
     } else if (format === "csv") {
       mime = "text/csv;charset=utf-8";
-      content = "\uFEFFTopic,Book,Page,PDF,Source\n" + rows.map(function (m) {
+      content = "\uFEFFTopic (UR),Topic (EN),Book (UR),Book (EN),Page,PDF,Source\n" + rows.map(function (m) {
         var bk = m.rec.bookIdx >= 0 ? state.books[m.rec.bookIdx] : null;
         var srcLabel = m.rec.kind === "qa" ? (m.rec.hasPdf ? "Q&A + PDF" : "Q&A Unicode") : (m.rec.kind === "video" ? "YouTube Video" : "PDF Index");
-        return [m.rec.topic, bk ? bk.title : m.rec.bookTitle, m.rec.page, bk ? bk.pdf : "", srcLabel].map(function (v) {
+        return [m.rec.topic, m.rec.topicEn || "", bk ? bk.title : m.rec.bookTitle, bk ? (bk.titleEn || "") : (m.rec.bookTitleEn || ""), m.rec.page, bk ? bk.pdf : "", srcLabel].map(function (v) {
           return "\"" + String(v || "").replace(/"/g, "\"\"") + "\"";
         }).join(",");
       }).join("\n");
     } else if (format === "html") {
       mime = "text/html;charset=utf-8";
-      content = "<!DOCTYPE html><html lang=\"ur\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>Fatawa & Fiqh Export</title></head><body><h2>نتائج کی فہرست (" + rows.length + ")</h2><ol>" +
-        rows.map(function (m) { return "<li>" + escapeHtml(m.rec.raw) + (m.snippet ? "<br><small>" + escapeHtml(m.snippet) + "</small>" : "") + "</li>"; }).join("") + "</ol></body></html>";
+      content = "<!DOCTYPE html><html lang=\"ur\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>Fatawa & Fiqh Bilingual Export</title><style>body{font-family:system-ui,sans-serif;line-height:1.6;padding:20px}li{margin-bottom:10px}.en{display:block;direction:ltr;text-align:left;color:#444;font-size:0.92em}</style></head><body><h2>نتائج کی فہرست / Results (" + rows.length + ")</h2><ol>" +
+        rows.map(function (m) { return "<li>" + escapeHtml(m.rec.raw) + (m.rec.rawEn ? "<span class=\"en\">" + escapeHtml(m.rec.rawEn) + "</span>" : "") + (m.snippet ? "<br><small>" + escapeHtml(m.snippet) + "</small>" : "") + "</li>"; }).join("") + "</ol></body></html>";
     }
 
     downloadBlob(content, mime, "fatawa-results." + ext);
@@ -14699,6 +15696,8 @@ html[data-theme="dark"] {
       localStorage.removeItem("maktabatullah_toggles_v1");
       localStorage.removeItem("maktabatullah_page_size");
       localStorage.removeItem("maktabatullah_qa_enabled");
+      localStorage.removeItem("maktabatullah_display_lang");
+      applyDisplayLang("both", false, true);
       applyTheme("light");
       applyTypography();
       document.getElementById("pdfBaseInput").value = "../PDF/";
@@ -14804,6 +15803,7 @@ html[data-theme="dark"] {
         },
         settings: {
           theme: localStorage.getItem("maktabatullah_theme") || "light",
+          displayLang: getDisplayLang(),
           fontSize: localStorage.getItem("maktabatullah_font_size") || "20",
           fontFamily: localStorage.getItem("maktabatullah_font_family") || "jameel",
           pdfBase: localStorage.getItem("maktabatullah_pdf_base") || "../PDF/",
@@ -14862,6 +15862,7 @@ html[data-theme="dark"] {
           }
           if (data.settings && typeof data.settings === "object") {
             if (data.settings.theme) applyTheme(data.settings.theme);
+            if (data.settings.displayLang) applyDisplayLang(data.settings.displayLang, true, true);
             if (data.settings.fontSize) localStorage.setItem("maktabatullah_font_size", String(data.settings.fontSize));
             if (data.settings.fontFamily) localStorage.setItem("maktabatullah_font_family", String(data.settings.fontFamily));
             if (data.settings.pdfBase && typeof data.settings.pdfBase === "string") {
@@ -15606,6 +16607,18 @@ html[data-theme="dark"] {
     renderHistory();
     initDictionaries();
     firstME();
+    applyDisplayLang(localStorage.getItem("maktabatullah_display_lang") || "both", false, false);
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyDisplayLang(this.getAttribute("data-lang-btn"), true, true);
+      });
+    });
+    var dLangSel = document.getElementById("displayLangSelect");
+    if (dLangSel) {
+      dLangSel.addEventListener("change", function () {
+        applyDisplayLang(this.value, true, true);
+      });
+    }
     bindEvents();
     bindVideoEvents();
     initProductionEnhancements();
