@@ -407,26 +407,57 @@ function main() {
 
     const titleSourceSegs = channel && rightSegs.length ? leftSegs : leftSegs.concat(rightSegs);
     const titleSegs = [];
+    let arabicTitle = '';
+    let quadPicked = null;
 
-    for (const original of titleSourceSegs) {
-      const ch = channelOf(original);
-      if (ch && !channel) channel = ch;
-      const sc = scholarOf(original) || scholarOf(stripNoise(original));
-      if (sc && !scholar) scholar = sc;
+    if (
+      leftSegs.length === 4 &&
+      isLatin(leftSegs[0]) &&
+      isLatin(leftSegs[1]) &&
+      (isUrdu(leftSegs[2]) || isBengali(leftSegs[2]) || isDevanagari(leftSegs[2])) &&
+      isUrdu(leftSegs[3])
+    ) {
+      for (const original of leftSegs) {
+        const ch = channelOf(original);
+        if (ch && !channel) channel = ch;
+        const sc = scholarOf(original) || scholarOf(stripNoise(original));
+        if (sc && !scholar) scholar = sc;
+      }
+      const qRom = clean(stripNoise(leftSegs[0]));
+      const qEng = clean(stripNoise(leftSegs[1]));
+      const qUr = clean(stripNoise(leftSegs[2]));
+      const qAr = clean(stripNoise(leftSegs[3]));
+      if (qUr && qAr) {
+        quadPicked = {
+          romanTitle: qRom,
+          englishTitle: qEng,
+          urduTitle: qUr,
+          arabicTitle: qAr
+        };
+      }
+    }
 
-      let s = stripNoise(original);
-      const chAgain = channelOf(s);
-      if (chAgain && !channel) channel = chAgain;
-      s = stripChannelPhrases(s);
-      if (!s) continue;
-      s = stripClipMarkers(s);
-      s = stripScholarText(s);
-      s = stripScholarText(s);
-      s = stripChannelPhrases(s);
-      s = clean(s.replace(/^[\s"'“”«»\-–—:،.]+|[\s"'“”«»\-–—:،.]+$/g, ''));
-      if (!s) continue;
-      if (GENERIC.some((re) => re.test(s))) continue;
-      titleSegs.push(s);
+    if (!quadPicked) {
+      for (const original of titleSourceSegs) {
+        const ch = channelOf(original);
+        if (ch && !channel) channel = ch;
+        const sc = scholarOf(original) || scholarOf(stripNoise(original));
+        if (sc && !scholar) scholar = sc;
+
+        let s = stripNoise(original);
+        const chAgain = channelOf(s);
+        if (chAgain && !channel) channel = chAgain;
+        s = stripChannelPhrases(s);
+        if (!s) continue;
+        s = stripClipMarkers(s);
+        s = stripScholarText(s);
+        s = stripScholarText(s);
+        s = stripChannelPhrases(s);
+        s = clean(s.replace(/^[\s"'“”«»\-–—:،.]+|[\s"'“”«»\-–—:،.]+$/g, ''));
+        if (!s) continue;
+        if (GENERIC.some((re) => re.test(s))) continue;
+        titleSegs.push(s);
+      }
     }
 
     const clipM = inner.match(/(?:short\s*c?lip|شارٹ\s*کلپ)\s*#?\s*(\d{1,5})/i);
@@ -448,7 +479,16 @@ function main() {
     });
 
     const preferIndic = /bengali|deoband/i.test(channel) || uniq.some((s) => isBengali(s));
-    const picked = collectTitles(uniq, preferIndic);
+    const picked = quadPicked
+      ? {
+          urduTitle: quadPicked.urduTitle,
+          englishTitle: quadPicked.englishTitle,
+          romanTitle: quadPicked.romanTitle
+        }
+      : collectTitles(uniq, preferIndic);
+    if (quadPicked) {
+      arabicTitle = quadPicked.arabicTitle;
+    }
 
     if (picked.urduTitle && isLatin(picked.urduTitle)) {
       const parts = splitMixedScript(picked.urduTitle);
@@ -467,7 +507,7 @@ function main() {
       }
     }
 
-    const usedKeys = new Set([picked.urduTitle, picked.romanTitle, picked.englishTitle].map(normKey));
+    const usedKeys = new Set([picked.urduTitle, picked.romanTitle, picked.englishTitle, arabicTitle].map(normKey));
     const extraParts = [];
     if (session && !usedKeys.has(normKey(session))) {
       extraParts.push(session);
@@ -490,6 +530,7 @@ function main() {
       urduTitle: picked.urduTitle,
       romanTitle: picked.romanTitle,
       englishTitle: picked.englishTitle,
+      arabicTitle,
       channel,
       scholar,
       clipNo,
@@ -522,18 +563,25 @@ function main() {
       r.clipNo,
       r.extras
     ];
-    if (r.startSec > 0) row.push(r.startSec);
+    if (r.arabicTitle) {
+      row.push(r.startSec > 0 ? r.startSec : 0);
+      row.push(r.arabicTitle);
+    } else if (r.startSec > 0) {
+      row.push(r.startSec);
+    }
     return row;
   });
 
   const uniqueIds = new Set(records.map((r) => r.id)).size;
   const timestamped = records.filter((r) => r.startSec > 0).length;
+  const arabicCount = records.filter((r) => r.arabicTitle).length;
 
   const payload = 'window.YOUTUBE_FATWA_VIDEOS = {\n' +
-    '"v": 2,\n' +
+    '"v": 3,\n' +
     '"total": ' + items.length + ',\n' +
     '"uniqueVideos": ' + uniqueIds + ',\n' +
     '"timestamped": ' + timestamped + ',\n' +
+    '"arabicCount": ' + arabicCount + ',\n' +
     '"channels": ' + JSON.stringify(channelList) + ',\n' +
     '"scholars": ' + JSON.stringify(scholarList) + ',\n' +
     '"items": [\n' + items.map((it) => JSON.stringify(it)).join(',\n') + '\n]\n};\n';
@@ -550,6 +598,7 @@ function main() {
   console.log('no title    :', noTitle.length);
   console.log('no channel  :', noChannel.length);
   console.log('with urdu   :', records.filter((r) => r.urduTitle).length);
+  console.log('with arabic :', arabicCount);
   console.log('with english:', records.filter((r) => r.englishTitle).length);
   console.log('with roman  :', records.filter((r) => r.romanTitle).length);
   console.log('channels    :', channelList.length, '| scholars:', scholarList.length);

@@ -5281,7 +5281,7 @@ html[data-theme="dark"] {
         <button type="button" class="btn btn-sm" id="videoNoticeRetryBtn" style="margin-inline-start:auto;">دوبارہ جانچیں</button>
       </div>
       <div class="video-toolbar">
-        <input type="text" id="videoSearchInput" class="form-input" dir="rtl" placeholder="ویڈیوز تلاش کریں (اردو، انگریزی یا رومن اردو)..." title="عنوان، چینل یا مفتی کے نام سے تلاش کریں">
+        <input type="text" id="videoSearchInput" class="form-input" dir="rtl" placeholder="ویڈیوز تلاش کریں (اردو، عربی، انگریزی یا رومن اردو)..." title="عنوان، عربی، چینل یا مفتی کے نام سے تلاش کریں">
         <select id="videoChannelFilter" class="ctrl-select" title="صرف ایک چینل کے ویڈیوز دکھائیں">
           <option value="all">تمام چینلز</option>
         </select>
@@ -5325,7 +5325,7 @@ html[data-theme="dark"] {
         <svg class="offline-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22"></path><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path><path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
         <div><strong>ویڈیو چلانے کے لیے انٹرنیٹ ضروری ہے</strong></div>
         <div class="offline-meta" id="videoPlayerOfflineMeta"></div>
-        <div class="offline-hint">آپ آف لائن ہیں۔ تمام 32,703 ویڈیوز کی فہرست اور تلاش آف لائن دستیاب ہے؛ انٹرنیٹ آنے پر یہ ویڈیو خودکار چل جائے گی، یا آپ مقامی MP4 فائل چلا سکتے ہیں۔</div>
+        <div class="offline-hint">آپ آف لائن ہیں۔ تمام 53,759 ویڈیوز کی فہرست اور تلاش آف لائن دستیاب ہے؛ انٹرنیٹ آنے پر یہ ویڈیو خودکار چل جائے گی، یا آپ مقامی MP4 فائل چلا سکتے ہیں۔</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
           <button type="button" class="btn btn-sm primary" id="videoPlayerRetryBtn">دوبارہ کوشش</button>
           <button type="button" class="btn btn-sm" id="videoPlayerOfflineCopyBtn">لنک کاپی</button>
@@ -9216,7 +9216,7 @@ html[data-theme="dark"] {
   }
 
   var VIDEO_DATA_FILE = "youtube_fatwa_videos.js";
-  var VIDEO_DATA_VERSION = "2";
+  var VIDEO_DATA_VERSION = "3";
   var VIDEO_BASE_ID = 5000000;
   var VIDEO_PAGE_STEP = 60;
   var ENGLISH_VIDEO_CHANNELS = {
@@ -9283,8 +9283,8 @@ html[data-theme="dark"] {
     return "یوٹیوب ویڈیو";
   }
 
-  function videoSecondaryTitle(urdu, roman, eng, display) {
-    var order = [eng, urdu, roman];
+  function videoSecondaryTitle(urdu, roman, eng, display, arabic) {
+    var order = [eng, urdu, roman, arabic];
     for (var i = 0; i < order.length; i++) {
       var value = order[i];
       if (value && value !== display) return value;
@@ -9381,10 +9381,14 @@ html[data-theme="dark"] {
       var clipNo = parseInt(it[6], 10) || 0;
       var extras = String(it[7] || "");
       var startSec = parseInt(it[8], 10) || 0;
+      var arabic = String(it[9] || "");
       var display = videoDisplayTitle(urdu, roman, eng, channel);
-      var secondary = videoSecondaryTitle(urdu, roman, eng, display);
-      var raw = secondary ? (display + " — " + secondary) : display;
-      var searchText = display + " " + secondary + " " + urdu + " " + roman + " " + eng + " " +
+      var secondary = videoSecondaryTitle(urdu, roman, eng, display, arabic);
+      var rawParts = [display];
+      if (secondary && secondary !== display) rawParts.push(secondary);
+      if (arabic && arabic !== display && arabic !== secondary) rawParts.push(arabic);
+      var raw = rawParts.join(" — ");
+      var searchText = display + " " + secondary + " " + urdu + " " + arabic + " " + roman + " " + eng + " " +
         channel + " " + scholar + " " + extras + (clipNo ? (" #" + clipNo) : "");
       var normText = normVideoText(searchText);
       searchIndex[i] = normText.toLowerCase();
@@ -9410,6 +9414,7 @@ html[data-theme="dark"] {
         videoClip: clipNo,
         videoStart: startSec,
         videoUrdu: urdu,
+        videoArabic: arabic,
         videoRoman: roman,
         videoEnglish: eng
       });
@@ -9705,7 +9710,7 @@ html[data-theme="dark"] {
       if (tokens.length) {
         var hay = searchIndex[i];
         if (hay === undefined) {
-          hay = normVideoText((String(it[1] || "") + " " + String(it[2] || "") + " " + String(it[3] || "") + " " + channel + " " + scholar + " " + String(it[7] || "")).toLowerCase());
+          hay = normVideoText((String(it[1] || "") + " " + String(it[9] || "") + " " + String(it[2] || "") + " " + String(it[3] || "") + " " + channel + " " + scholar + " " + String(it[7] || "")).toLowerCase());
         }
         var ok = true;
         for (var t = 0; t < tokens.length; t++) {
