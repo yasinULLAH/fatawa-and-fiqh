@@ -5,16 +5,12 @@ name: Build & Release (Offline APK + Live APK + Portable EXE)
 # on the local machine.
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       version:
         description: "Optional version override (for example 1.2.3). Leave empty to auto-increment."
         required: false
         type: string
-
 permissions:
   contents: read
 
